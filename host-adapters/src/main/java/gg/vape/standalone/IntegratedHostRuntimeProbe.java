@@ -15,6 +15,7 @@ import gg.vape.ui.click.component.ToolTips;
 import gg.vape.ui.click.component.DropdownSelectComponent;
 import gg.vape.ui.click.component.DropdownSelectOptionComponent;
 import gg.vape.ui.click.component.input.SmallTextInputComponent;
+import gg.vape.ui.click.component.input.CompactTextInputComponent;
 import gg.vape.ui.click.component.value.ColorPaletteSliderComponent;
 import gg.vape.ui.click.component.OptionTextFormatter;
 import gg.vape.ui.click.component.PanelComponent;
@@ -47,6 +48,7 @@ import gg.vape.ui.click.frame.impl.main.ClickGuiSection;
 import gg.vape.ui.click.frame.impl.main.ClickGuiSectionTabComponent;
 import gg.vape.ui.click.frame.impl.VisibleModuleListFrame;
 import gg.vape.ui.click.frame.impl.FrameMacros;
+import gg.vape.ui.click.frame.impl.profile.ProfileCreateActionButtonComponent;
 import gg.vape.ui.click.frame.impl.profile.ProfilesSettingsFrame;
 import gg.vape.friend.ui.OnlineFriendsFrame;
 import gg.vape.ui.click.frame.impl.online.OnlineConnectionSettingsFrame;
@@ -1213,7 +1215,8 @@ public final class IntegratedHostRuntimeProbe {
     }
 
     private static void verifyFramesMiscPanels(java.util.List<Frame> frames,
-            OriginalUiInputAdapter input, ClickGuiFrameManager frameManager, ClickGuiMainFrame central) {
+            OriginalUiInputAdapter input, ClickGuiFrameManager frameManager, ClickGuiMainFrame central)
+            throws ReflectiveOperationException {
         ClientSettings.INSTANCE.switchFrameStack(ClientSettings.mainStack);
         input.setActiveFrames(frames);
         try {
@@ -1223,8 +1226,11 @@ public final class IntegratedHostRuntimeProbe {
             ClientSettingsSearchFrame searchFrame =
                     ClientSettings.getFrame(ClientSettingsSearchFrame.class);
 
+            verifyFramesTextGuiPlaceholder(input);
             verifyFramesMiscPanel(friends, frames, searchFrame, input, "Friends");
+            verifyFramesMinecraftFriendAdding(friends, input);
             verifyFramesMiscPanel(profiles, frames, searchFrame, input, "Profiles");
+            verifyProfileCreation(profiles, input);
             verifyFramesMiscPanel(macros, frames, searchFrame, input, "Macros");
             if (profiles.getProfileList().f().isEmpty()) {
                 throw new IllegalStateException("The standalone Profiles frame has no demo profile rows");
@@ -1234,6 +1240,7 @@ public final class IntegratedHostRuntimeProbe {
             ClientSettings.INSTANCE.switchFrameStack(frameManager);
             input.setActiveFrame(central);
         }
+        verifyProfileCreation(ClientSettings.getFrame(ProfilesSettingsFrame.class), input);
     }
 
     private static void verifyCentralPanelDragging(ClickGuiFrameManager frameManager,
@@ -1301,6 +1308,105 @@ public final class IntegratedHostRuntimeProbe {
             throw new IllegalStateException("The Frames " + name + " panel did not render");
         }
         frame.t(false, false);
+    }
+
+    private static void verifyFramesTextGuiPlaceholder(OriginalUiInputAdapter input) {
+        gg.vape.module.none.TextGuiSettingsFrame textGui =
+                ClientSettings.getFrame(gg.vape.module.none.TextGuiSettingsFrame.class);
+        gg.vape.ui.click.frame.impl.TextGuiOverlayComponent overlay =
+                textGui.K$src$Lgg_vape_ui_click_frame_impl_TextGuiOverlayCompo$1shgn4i();
+        boolean originalInputEnabled = ClientSettings.INSTANCE.isInputEnabled();
+        ClientSettings.INSTANCE.switchFrameStack(ClientSettings.mainStack);
+        try {
+            ClientSettings.INSTANCE.setInputEnabled(false);
+            input.renderFrames(ClientSettings.mainStack.Y());
+            double previewHeight = overlay.C();
+            if (gg.vape.ui.click.frame.impl.hud.HudModuleConfigFrameBase.isHudEditorContext()) {
+                throw new IllegalStateException("Frames Text GUI placeholder probe unexpectedly entered HUD editor context");
+            }
+            ClientSettings.INSTANCE.setInputEnabled(true);
+            double normalHeight = overlay.C();
+            if (previewHeight <= normalHeight) {
+                throw new IllegalStateException("Frames Text GUI placeholder modules are not retained outside the Overlays menu");
+            }
+        } finally {
+            ClientSettings.INSTANCE.setInputEnabled(originalInputEnabled);
+        }
+        System.out.println("Frames Text GUI placeholder preview passed.");
+    }
+
+    private static void verifyFramesMinecraftFriendAdding(OnlineFriendsFrame frame,
+            OriginalUiInputAdapter input) throws ReflectiveOperationException {
+        String probeName = "VapeProbeFriend";
+        Vape.INSTANCE.getFriendManager().removeFriend(
+                Vape.INSTANCE.getFriendManager().getFriendsByName(probeName).stream().findFirst().orElse(null));
+        frame.t(true, false);
+        input.setActiveFrame(frame);
+        input.renderFrames(ClientSettings.mainStack.Y());
+        GuiComponent rightModeButton = frame.getModeToggle().f().get(1);
+        moveToComponent(input, rightModeButton, 960, 600, 960, 600);
+        input.onMouseButton(0, org.lwjgl.glfw.GLFW.GLFW_PRESS);
+        input.onMouseButton(0, org.lwjgl.glfw.GLFW.GLFW_RELEASE);
+        if (frame.getModeToggle().isLeftSelected()) {
+            throw new IllegalStateException("Frames Friends toggle did not select Minecraft Friends (hovered="
+                    + rightModeButton.w$src$Z$e457mb() + ", activeStack="
+                    + ClientSettings.INSTANCE.getActiveStack().getClass().getSimpleName()
+                    + ", activeComponent=" + (ClientSettings.activeComponent == null
+                            ? "null" : ClientSettings.activeComponent.getClass().getSimpleName()) + ")");
+        }
+        input.setActiveFrame(frame);
+        input.renderFrames(ClientSettings.mainStack.Y());
+        java.lang.reflect.Field popupField = OnlineFriendsFrame.class.getDeclaredField("friendManagementPopup");
+        popupField.setAccessible(true);
+        gg.vape.ui.click.frame.PopupFrame popup =
+                (gg.vape.ui.click.frame.PopupFrame) popupField.get(frame);
+        if (popup == null || !popup.V$src$Z$1xhop3l()) {
+            throw new IllegalStateException("Selecting Minecraft Friends did not open the add-friend panel");
+        }
+        GuiComponent usernameComponent = findComponent(
+                popup.D$src$Lgg_vape_ui_click_component_GuiComponent_$srx612(),
+                CompactTextInputComponent.class);
+        CompactTextInputComponent usernameInput = usernameComponent instanceof CompactTextInputComponent
+                ? (CompactTextInputComponent) usernameComponent : null;
+        if (usernameInput == null || !usernameInput.V$src$Z$1xhop3l()) {
+            throw new IllegalStateException("Minecraft Friends popup has no visible username input");
+        }
+        moveToComponent(input, usernameInput, 960, 600, 960, 600);
+        input.onMouseButton(0, org.lwjgl.glfw.GLFW.GLFW_PRESS);
+        input.onMouseButton(0, org.lwjgl.glfw.GLFW.GLFW_RELEASE);
+        for (int codepoint : probeName.codePoints().toArray()) {
+            input.onCharacter(codepoint);
+        }
+        input.onKey(org.lwjgl.glfw.GLFW.GLFW_KEY_ENTER, org.lwjgl.glfw.GLFW.GLFW_PRESS);
+        input.onKey(org.lwjgl.glfw.GLFW.GLFW_KEY_ENTER, org.lwjgl.glfw.GLFW.GLFW_RELEASE);
+        if (Vape.INSTANCE.getFriendManager().getFriendsByName(probeName).isEmpty()) {
+            throw new IllegalStateException("Submitting a Minecraft username did not add a friend in Frames");
+        }
+        Vape.INSTANCE.getFriendManager().removeFriend(
+                Vape.INSTANCE.getFriendManager().getFriendsByName(probeName).get(0));
+        frame.getModeToggle().setLeftSelected(true);
+        frame.t(false, false);
+        System.out.println("Frames Minecraft Friends add flow passed.");
+    }
+
+    private static void verifyProfileCreation(ProfilesSettingsFrame profiles,
+            OriginalUiInputAdapter input) {
+        ProfileCreateActionButtonComponent createButton =
+                (ProfileCreateActionButtonComponent) profiles.getCreatePanel().f().get(0);
+        gg.vape.config.Profile originalProfile = Vape.INSTANCE.getProfilesManager().getActiveProfile();
+        profiles.t(true, false);
+        input.renderFrame(profiles);
+        createButton.dispatchPrimaryClick();
+        if (profiles.getActivePopup() == null
+                || !Vape.INSTANCE.getProfilesManager().getActiveProfile().isDraft()) {
+            throw new IllegalStateException("Create new did not open a draft profile editor");
+        }
+        profiles.closePopupAndDiscardDraft();
+        if (Vape.INSTANCE.getProfilesManager().getActiveProfile() != originalProfile) {
+            throw new IllegalStateException("Canceling profile creation did not restore the active profile");
+        }
+        profiles.t(false, false);
+        System.out.println("Profiles Create new draft flow passed.");
     }
 
     private static FrameNavigationButtonComponent findFrameNavigationButton(GuiComponent component, String name) {

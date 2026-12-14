@@ -144,7 +144,7 @@ extends GuiComponent {
     @Override
     public double C() {
         int n = this.R();
-        if (n == 0 && !ClientSettings.INSTANCE.inputEnabled && HudModuleConfigFrameBase.isHudEditorContext()) {
+        if (n == 0 && !ClientSettings.INSTANCE.inputEnabled) {
             return this.o(3);
         }
         return this.o(n);
@@ -279,7 +279,7 @@ extends GuiComponent {
                 double d4 = this.o(smoothFontRenderer, smoothFontRenderer2, string, string2, f2, bl2);
                 d3 = Math.max(d3, d4);
             }
-            boolean bl5 = arrayList.isEmpty() && !ClientSettings.INSTANCE.inputEnabled && HudModuleConfigFrameBase.isHudEditorContext();
+            boolean bl5 = arrayList.isEmpty() && !ClientSettings.INSTANCE.inputEnabled;
             String[] stringArray = new String[]{"Example 1", "Example 2", "Example 3"};
             int n4 = n3 = bl5 ? stringArray.length : arrayList.size();
             if (bl5) {
@@ -749,7 +749,7 @@ extends GuiComponent {
             double d57 = this.o(smoothFontRenderer, smoothFontRenderer2, string, string4, f2, bl2);
             d56 = Math.max(d56, d57);
         }
-        boolean bl21 = arrayList.isEmpty() && !ClientSettings.INSTANCE.inputEnabled && HudModuleConfigFrameBase.isHudEditorContext();
+        boolean bl21 = arrayList.isEmpty() && !ClientSettings.INSTANCE.inputEnabled;
         String[] stringArray = new String[]{"Example 1", "Example 2", "Example 3"};
         int n23 = n = bl21 ? stringArray.length : arrayList.size();
         if (bl21) {

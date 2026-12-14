@@ -9,6 +9,7 @@ import gg.vape.config.PublicProfileSettings;
 import gg.vape.event.EventBus;
 import gg.vape.manager.MacroManager;
 import gg.vape.manager.ModManager;
+import gg.vape.manager.SearchManager;
 import gg.vape.manager.ValueManager;
 import gg.vape.manager.client.FriendManager;
 import gg.vape.manager.client.IndependentSettingsManager;
@@ -55,6 +56,7 @@ public final class InertVape extends Vape {
         ModManager modManager = new ModManager();
         setField("modManager", modManager);
         setField("macroManager", new MacroManager());
+        setField("searchManager", new SearchManager());
         setField("fontSelector", new FontSelector());
         setField("publicProfileSettings", new PublicProfileSettings());
         setField("clientSettings", new InertClientSettings());
