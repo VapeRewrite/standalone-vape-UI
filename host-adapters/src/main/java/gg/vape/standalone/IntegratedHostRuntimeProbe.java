@@ -136,6 +136,7 @@ public final class IntegratedHostRuntimeProbe {
             frameManager.q(frames);
             java.util.List<Frame> framesStack = StandaloneUiFrameBootstrap.initialize(frames);
             ClientSettings.INSTANCE.switchFrameStack(frameManager);
+            verifySortGuiWithoutMappings();
             verifyFramesMiscPanels(framesStack, input, frameManager, central);
             verifyFriendsSearchWithMockWorld(central, input);
             verifyGuiModeSwitch(frameManager, central, frames, framesStack, input, window);
@@ -1044,6 +1045,26 @@ public final class IntegratedHostRuntimeProbe {
             }
             ClientSettings.INSTANCE.rainbowSpeed.setValue(originalSpeed);
         }
+    }
+
+    private static void verifySortGuiWithoutMappings() {
+        if (Minecraft.isDemoOverlayMockMode() || Vape.INSTANCE.getMappings().U != null) {
+            throw new IllegalStateException("Sort GUI probe requires the unmapped standalone runtime");
+        }
+        java.util.List<Frame> activeFrames = ClientSettings.INSTANCE.getActiveStack().Y();
+        java.util.Map<Frame, double[]> originalPositions = new java.util.IdentityHashMap<>();
+        for (Frame frame : activeFrames) {
+            originalPositions.put(frame, new double[]{frame.G$src$D$1b2f02a(), frame.n()});
+        }
+        try {
+            new gg.vape.ui.click.frame.impl.ClientSettingsFrameSortGuiClickHandler(
+                    ClientSettings.getFrame(ClientSettingsFrame.class)).onPrimaryClick();
+        } finally {
+            for (java.util.Map.Entry<Frame, double[]> entry : originalPositions.entrySet()) {
+                entry.getKey().M(entry.getValue()[0], entry.getValue()[1]);
+            }
+        }
+        System.out.println("Sort GUI action passed without game mappings.");
     }
 
     private static void verifyFavoriteToggle() {

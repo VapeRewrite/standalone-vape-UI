@@ -222,39 +222,14 @@ extends Wrapper {
     }
 
     public static ScaledResolution G() {
-        if (demoOverlayMockMode) {
+        if (demoOverlayMockMode || Vape.INSTANCE.getMappings().U == null) {
             double scale = 2.0 * Vape.INSTANCE.getClientSettings().getGuiScaleFactor();
             double scaledWidth = (double)Minecraft.J() / scale;
             double scaledHeight = (double)Minecraft.h() / scale;
             int width = (int)Math.ceil(scaledWidth);
             int height = (int)Math.ceil(scaledHeight);
             int scaleFactor = Math.max(1, (int)Math.round(scale));
-            return new ScaledResolution() {
-                @Override
-                public int getScaledWidth() {
-                    return width;
-                }
-
-                @Override
-                public int getScaledHeight() {
-                    return height;
-                }
-
-                @Override
-                public double getScaledWidthDouble() {
-                    return scaledWidth;
-                }
-
-                @Override
-                public double getScaledHeightDouble() {
-                    return scaledHeight;
-                }
-
-                @Override
-                public int getScaleFactor() {
-                    return scaleFactor;
-                }
-            };
+            return new ScaledResolution(width, height, scaledWidth, scaledHeight, scaleFactor);
         }
         return new ScaledResolution();
     }
