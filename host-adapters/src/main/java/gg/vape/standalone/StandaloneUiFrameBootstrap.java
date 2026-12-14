@@ -4,6 +4,7 @@ import gg.vape.Vape;
 import gg.vape.module.Category;
 import gg.vape.module.none.ClientSettings;
 import gg.vape.module.none.TextGuiSettingsFrame;
+import gg.vape.friend.ui.OnlineFriendsFrame;
 import gg.vape.friend.ui.OnlineActivitySettingsFrame;
 import gg.vape.friend.ui.OnlineCombatStatsSettingsFrame;
 import gg.vape.friend.ui.OnlinePlayerPreviewSettingsFrame;
@@ -16,11 +17,13 @@ import gg.vape.ui.click.frame.impl.ClientSettingsSectionFrame;
 import gg.vape.ui.click.frame.impl.ModuleCategoryFrame;
 import gg.vape.ui.click.frame.impl.ModuleSearchFrame;
 import gg.vape.ui.click.frame.impl.VisibleModuleListFrame;
+import gg.vape.ui.click.frame.impl.FrameMacros;
 import gg.vape.ui.click.frame.impl.target.TargetInfoSettingsFrame;
 import gg.vape.ui.click.frame.impl.hud.HudEditorReturnToMainLayerFrame;
 import gg.vape.ui.click.frame.impl.hud.HudModuleConfigFrame;
 import gg.vape.ui.click.frame.impl.hud.HudModuleOverviewFrame;
 import gg.vape.ui.click.frame.impl.hud.HudModuleSelectorFrame;
+import gg.vape.ui.click.frame.impl.profile.ProfilesSettingsFrame;
 import gg.vape.ui.click.frame.impl.quickactions.QuickActionsFrame;
 import gg.vape.wrapper.impl.Minecraft;
 import java.lang.reflect.Field;
@@ -40,6 +43,18 @@ public final class StandaloneUiFrameBootstrap {
         VisibleModuleListFrame favoritesFrame = new VisibleModuleListFrame();
         register(favoritesFrame);
         frames.add(favoritesFrame);
+
+        OnlineFriendsFrame friendsFrame = new OnlineFriendsFrame();
+        register(friendsFrame);
+        frames.add(friendsFrame);
+
+        ProfilesSettingsFrame profilesFrame = new ProfilesSettingsFrame();
+        register(profilesFrame);
+        frames.add(profilesFrame);
+
+        FrameMacros macrosFrame = new FrameMacros();
+        register(macrosFrame);
+        frames.add(macrosFrame);
 
         QuickActionsFrame quickActionsFrame = new QuickActionsFrame();
         register(quickActionsFrame);
@@ -121,6 +136,14 @@ public final class StandaloneUiFrameBootstrap {
             x += frame.A() + 8.0;
         }
         favoritesFrame.M(startX, y + rowHeight + 8.0);
+        double miscX = Math.max(490.0, availableWidth + 20.0);
+        friendsFrame.M(miscX, 20.0);
+        profilesFrame.M(miscX + 120.0, 20.0);
+        macrosFrame.M(miscX + 240.0, 20.0);
+        friendsFrame.setVisible(false);
+        profilesFrame.setVisible(false);
+        macrosFrame.setVisible(false);
+        ProfilesSettingsFrame.refreshProfileList();
         return frames;
     }
 

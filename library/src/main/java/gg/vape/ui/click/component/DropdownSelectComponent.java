@@ -64,6 +64,12 @@ implements FocusableComponent {
     }
 
     @Override
+    public double L() {
+        double height = super.L();
+        return this.isExpanded() ? height + this.optionsPanel.L() : height;
+    }
+
+    @Override
     public void c() {
         super.c();
         PopupFrame popupFrame = this.popupFrame;
@@ -93,11 +99,11 @@ implements FocusableComponent {
             displayText = this.label + " - " + displayText;
         }
         double textHeight = fontRenderer.d(displayText);
-        double centeredTextY = this.n() + this.L() / 2.0 - textHeight / 2.0;
+        double dropdownHeight = super.L();
+        double centeredTextY = this.n() + dropdownHeight / 2.0 - textHeight / 2.0;
         this.getClass();
         double textY = centeredTextY + (double)(5.0f / 8.0f);
-        double arrowY = this.n() + this.L() / 2.0 - (double)(this.arrowSize / 2.0f);
-        double dropdownHeight = this.L();
+        double arrowY = this.n() + dropdownHeight / 2.0 - (double)(this.arrowSize / 2.0f);
         this.getClass();
         double backgroundHeight = dropdownHeight - 5.0;
         if (this.isExpanded()) {
@@ -158,6 +164,7 @@ implements FocusableComponent {
                 this.popupFrame = null;
                 ClientSettings.activeComponent = null;
                 ClientSettings.removePopup(popupFrame);
+                this.updateParentLayout();
             } else {
                 this.optionsPanel.removeMarkedChildren();
                 this.optionsPanel.setExplicitWidth(this.A() - this.getHorizontalInset() - 8.0 + 2.0);
@@ -204,8 +211,15 @@ implements FocusableComponent {
                 this.popupFrame = ClientSettings.createPopup(this, this.optionsPanel, PopupFrame.class);
                 this.popupFrame.addGlobalMouseListener(new DropdownPopupCloseClickHandler(this));
                 ClientSettings.activeComponent = this;
+                this.updateParentLayout();
                 this.positionPopup();
             }
+        }
+    }
+
+    private void updateParentLayout() {
+        if (this.getParentFrameComponent() != null) {
+            this.getParentFrameComponent().l$src$V$1mibm4x();
         }
     }
 
@@ -276,6 +290,7 @@ implements FocusableComponent {
                 if (ClientSettings.activeComponent == this) {
                     ClientSettings.activeComponent = null;
                 }
+                this.updateParentLayout();
             }
         }
     }

@@ -182,5 +182,9 @@ extends GuiComponent {
     public DoubleAnimation k() {
         return this.i;
     }
+
+    public boolean isShowingNotification() {
+        return this.Q != null;
+    }
 }
 

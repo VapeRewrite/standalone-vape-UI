@@ -17,6 +17,7 @@ import gg.vape.ui.click.component.value.SliderInputHandle;
 import gg.vape.ui.click.component.ToolTips;
 import gg.vape.ui.click.frame.Frame;
 import gg.vape.ui.click.frame.PopupFrame;
+import gg.vape.ui.click.frame.impl.hud.AnchoredHudModuleConfigFrame;
 import gg.vape.ui.click.frame.impl.hud.HudModuleConfigFrame;
 import gg.vape.ui.click.frame.impl.hud.HudModuleFrameBase;
 import gg.vape.utils.ClipboardUtil;
@@ -528,17 +529,13 @@ public final class OriginalUiInputAdapter {
     public void renderFrames(List<Frame> frames) {
         ClientSettings.UI_EXECUTOR.runPending();
         ClientSettings.INSTANCE.processPendingFrame(new EventPreRenderTick(0.0f));
+        this.bringVisibleSettingsFramesToFront();
         for (Frame frame : new ArrayList<Frame>(frames)) {
             if (frame != null && frame.V$src$Z$1xhop3l()) {
                 this.renderFrameContents(frame);
             }
         }
-        for (Frame frame : ClientSettings.INSTANCE.getActiveStack().Y()) {
-            if (frame instanceof HudModuleConfigFrame && frame.V$src$Z$1xhop3l()) {
-                ClientSettings.INSTANCE.getActiveStack().v(frame);
-                break;
-            }
-        }
+        this.bringVisibleSettingsFramesToFront();
         ToolTips tooltip = ClientSettings.activeTooltips;
         if (tooltip != null) {
             tooltip.c();
@@ -546,9 +543,13 @@ public final class OriginalUiInputAdapter {
     }
 
     public void renderOverlayFrames(List<Frame> frames) {
+        ClientSettings.UI_EXECUTOR.runPending();
+        ClientSettings.INSTANCE.processPendingFrame(new EventPreRenderTick(0.0f));
+        this.bringVisibleSettingsFramesToFront();
         ArrayList<Frame> overlayFrames = new ArrayList<Frame>();
         for (Frame frame : frames) {
             if (frame != null && (frame instanceof HudModuleFrameBase
+                    || frame instanceof AnchoredHudModuleConfigFrame
                     || StandaloneOverlayDemoData.isOverlayFrame(frame))) {
                 overlayFrames.add(frame);
             }
@@ -559,6 +560,15 @@ public final class OriginalUiInputAdapter {
         ToolTips tooltip = ClientSettings.activeTooltips;
         if (tooltip != null) {
             tooltip.c();
+        }
+    }
+
+    private void bringVisibleSettingsFramesToFront() {
+        for (Frame frame : new ArrayList<Frame>(ClientSettings.INSTANCE.getActiveStack().Y())) {
+            if ((frame instanceof HudModuleConfigFrame || frame instanceof AnchoredHudModuleConfigFrame)
+                    && frame.V$src$Z$1xhop3l()) {
+                ClientSettings.INSTANCE.getActiveStack().v(frame);
+            }
         }
     }
 
@@ -598,9 +608,10 @@ public final class OriginalUiInputAdapter {
 
     private void renderFrameContents(Frame frame) {
         boolean overlayFrame = StandaloneOverlayDemoData.isOverlayFrame(frame);
+        boolean offlineFriendsFrame = frame instanceof gg.vape.friend.ui.OnlineFriendsFrame;
         boolean inputEnabled = StandaloneOverlayDemoData.beginRender(frame);
         try {
-            if (!overlayFrame) {
+            if (!overlayFrame && !offlineFriendsFrame) {
                 this.tickComponents(frame);
             }
             RenderUtils.C();
@@ -608,7 +619,7 @@ public final class OriginalUiInputAdapter {
             for (PopupFrame popup : popups) {
                 popup.A$src$V$4ceaf0();
             }
-            if (!overlayFrame) {
+            if (!overlayFrame && !offlineFriendsFrame) {
                 frame.u();
             }
             frame.c();

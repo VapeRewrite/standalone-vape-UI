@@ -228,9 +228,9 @@ extends OutlinedFrameBase {
         this.Y(FRAME_HEIGHT);
         this.setDisabledOverlayColor(ClickGuiMainFrame.J.i);
         this.setShowDisabledOverlay(false);
-        this.g(true);
+        this.g(false);
         this.L(false, true);
-        this.Y(false);
+        this.Y(true);
         ComponentLayout componentLayout = this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij();
         componentLayout.t(false);
         componentLayout.M(false);
@@ -238,7 +238,7 @@ extends OutlinedFrameBase {
         componentLayout.I(false);
         componentLayout.u(false);
         this.header = new ClickGuiMainFrameHeader(this);
-        this.h(this.header, "wrap");
+        this.Y(this.header);
         this.contentPanel = new PanelComponent(FRAME_WIDTH, FRAME_HEIGHT - HEADER_HEIGHT);
         this.contentPanel.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("widthwrap");
         this.contentPanel.setShowDisabledOverlay(false);

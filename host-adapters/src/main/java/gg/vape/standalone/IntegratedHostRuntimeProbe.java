@@ -22,6 +22,7 @@ import gg.vape.ui.click.component.gui.InteractiveComponent;
 import gg.vape.ui.click.component.module.ModuleComponent;
 import gg.vape.ui.click.frame.impl.ModuleCategoryFrame;
 import gg.vape.ui.click.frame.Frame;
+import gg.vape.ui.click.frame.FrameNavigationButtonComponent;
 import gg.vape.ui.click.frame.impl.ClientSettingsSearchFrame;
 import gg.vape.ui.click.frame.impl.ClientSettingsSearchFrameHeaderSettingsToggleClickHandler;
 import gg.vape.ui.click.frame.ClickGuiQuickActionsComponent;
@@ -43,6 +44,9 @@ import gg.vape.ui.click.frame.impl.main.ClickGuiLayer;
 import gg.vape.ui.click.frame.impl.main.ClickGuiSection;
 import gg.vape.ui.click.frame.impl.main.ClickGuiSectionTabComponent;
 import gg.vape.ui.click.frame.impl.VisibleModuleListFrame;
+import gg.vape.ui.click.frame.impl.FrameMacros;
+import gg.vape.ui.click.frame.impl.profile.ProfilesSettingsFrame;
+import gg.vape.friend.ui.OnlineFriendsFrame;
 import gg.vape.ui.click.frame.impl.online.OnlineConnectionSettingsFrame;
 import gg.vape.ui.click.frame.impl.quickactions.QuickActionsFrame;
 import gg.vape.ui.click.frame.impl.quickactions.QuickActionRowComponent;
@@ -131,8 +135,10 @@ public final class IntegratedHostRuntimeProbe {
             frameManager.q(frames);
             java.util.List<Frame> framesStack = StandaloneUiFrameBootstrap.initialize(frames);
             ClientSettings.INSTANCE.switchFrameStack(frameManager);
+            verifyFramesMiscPanels(framesStack, input, frameManager, central);
             verifyFriendsSearchWithMockWorld(central, input);
             verifyGuiModeSwitch(frameManager, central, frames, framesStack, input, window);
+            verifyCentralPanelDragging(frameManager, central, input);
             verifyNumberSliderTextInput(frameManager, input);
             if (args.length > 0 && "--profile-settings-close-only".equals(args[0])) {
                 verifyProfilesSettingsClose(central, input);
@@ -563,7 +569,7 @@ public final class IntegratedHostRuntimeProbe {
                 throw new IllegalStateException("The enabled " + overlayLabels[i] + " frame was not synchronized");
             }
         }
-        verifyOriginalOverlayWidgets();
+        verifyOriginalOverlayWidgets(input);
         GuiRenderPrimitives.D();
         capture("original-ui-overlays-demo.png");
         gg.vape.config.PublicProfileSettings settings = Vape.INSTANCE.getPublicProfileSettings();
@@ -591,6 +597,7 @@ public final class IntegratedHostRuntimeProbe {
         input.renderOverlayFrames(activeFrames);
         GuiRenderPrimitives.D();
         capture("original-ui-overlays-central-main.png");
+        verifyCentralOverlayDragging(input, manager);
         for (int i = overlayLabels.length - 1; i >= 0; i--) {
             for (gg.vape.ui.click.frame.impl.hud.HudOverlayEntryInteractiveComponent entry : entries) {
                 if (overlayLabels[i].equals(entry.getTooltip())) {
@@ -612,7 +619,46 @@ public final class IntegratedHostRuntimeProbe {
         System.out.println("Five requested HUD overlays toggled and rendered using original components.");
     }
 
-    private static void verifyOriginalOverlayWidgets() throws ReflectiveOperationException {
+    private static void verifyCentralOverlayDragging(OriginalUiInputAdapter input,
+            ClickGuiFrameManager manager) {
+        Frame targetInfo = ClientSettings.getFrame(
+                gg.vape.ui.click.frame.impl.target.TargetInfoSettingsFrame.class);
+        double originalX = targetInfo.G$src$D$1b2f02a();
+        double originalY = targetInfo.n();
+        double pointerScale = 2.0 * Vape.INSTANCE.getClientSettings().getGuiScaleFactor();
+        double startX = 277.0 * pointerScale;
+        double startY = 25.0 * pointerScale;
+        try {
+            targetInfo.M(276.0, 17.0);
+            manager.showLayer(ClickGuiLayer.OVERLAYS);
+            manager.A();
+            input.setActiveFrame(manager.getOverlaySelector());
+            input.renderFrame(manager.getOverlaySelector());
+            input.renderOverlayFrames(manager.Y());
+            input.onCursorPosition(startX, startY);
+            input.onMouseButton(0, org.lwjgl.glfw.GLFW.GLFW_PRESS);
+            input.onCursorPosition(startX + 30.0 * pointerScale, startY + 20.0 * pointerScale);
+            manager.A();
+            input.renderFrame(manager.getOverlaySelector());
+            input.renderOverlayFrames(manager.Y());
+            if (targetInfo.G$src$D$1b2f02a() == originalX && targetInfo.n() == originalY) {
+                throw new IllegalStateException("Dragging an overlay in Central mode did not move the panel");
+            }
+            input.onMouseButton(0, org.lwjgl.glfw.GLFW.GLFW_RELEASE);
+            System.out.println("Central overlay dragging passed.");
+        } finally {
+            if (MouseInput.getState().isButtonDown(0)) {
+                input.onMouseButton(0, org.lwjgl.glfw.GLFW.GLFW_RELEASE);
+            }
+            targetInfo.M(originalX, originalY);
+            manager.showLayer(ClickGuiLayer.MAIN);
+            manager.A();
+            input.setActiveFrame(manager.getMainFrame());
+        }
+    }
+
+    private static void verifyOriginalOverlayWidgets(OriginalUiInputAdapter input)
+            throws ReflectiveOperationException {
         gg.vape.friend.ui.OnlineRadarSettings radarSettings =
                 ClientSettings.getFrame(gg.vape.friend.ui.OnlineRadarSettingsFrame.class).getSettings();
         if (radarSettings.radarMode.getValue() != radarSettings.twoDimensionalRadarMode
@@ -666,10 +712,11 @@ public final class IntegratedHostRuntimeProbe {
         } finally {
             gg.vape.wrapper.impl.Minecraft.setDemoOverlayMockMode(false, false);
         }
-        verifyTextGuiEditorSettingsAccess();
+        verifyTextGuiEditorSettingsAccess(input);
     }
 
-    private static void verifyTextGuiEditorSettingsAccess() throws ReflectiveOperationException {
+    private static void verifyTextGuiEditorSettingsAccess(OriginalUiInputAdapter input)
+            throws ReflectiveOperationException {
         gg.vape.module.none.TextGuiSettingsFrame textGui =
                 ClientSettings.getFrame(gg.vape.module.none.TextGuiSettingsFrame.class);
         Frame anchoredSettings = textGui.getAnchoredSettingsFrameInternal();
@@ -698,6 +745,11 @@ public final class IntegratedHostRuntimeProbe {
             updateEditorControls.invoke(textGui);
             if (!anchoredSettings.V$src$Z$1xhop3l()) {
                 throw new IllegalStateException("Clicking Text GUI editor settings did not open its settings panel");
+            }
+            java.util.List<Frame> activeFrames = ClientSettings.INSTANCE.getActiveStack().Y();
+            input.renderOverlayFrames(activeFrames);
+            if (activeFrames.get(activeFrames.size() - 1) != anchoredSettings) {
+                throw new IllegalStateException("Central overlay rendering did not bring the anchored settings panel to front");
             }
         } finally {
             textGui.setHudEditorSelected(false);
@@ -751,7 +803,7 @@ public final class IntegratedHostRuntimeProbe {
         PanelComponent optionsPanel = (PanelComponent)optionsPanelField.get(dropdown);
         if (dropdown.getPopupFrame() == null
                 || dropdown.getPopupFrame().n() != dropdown.n() + 17.0
-                || dropdown.L() != collapsedHeight) {
+                || dropdown.L() != collapsedHeight + optionsPanel.L()) {
             throw new IllegalStateException("Mode options did not use the original popup position"
                     + " (popupY=" + (dropdown.getPopupFrame() == null ? "missing" : dropdown.getPopupFrame().n())
                     + ", controlY=" + dropdown.n() + ", collapsedHeight=" + collapsedHeight
@@ -1088,6 +1140,113 @@ public final class IntegratedHostRuntimeProbe {
             throw new IllegalStateException("Selecting Central did not restore the Central UI stack");
         }
         System.out.println("GUI mode switching passed.");
+    }
+
+    private static void verifyFramesMiscPanels(java.util.List<Frame> frames,
+            OriginalUiInputAdapter input, ClickGuiFrameManager frameManager, ClickGuiMainFrame central) {
+        ClientSettings.INSTANCE.switchFrameStack(ClientSettings.mainStack);
+        input.setActiveFrames(frames);
+        try {
+            OnlineFriendsFrame friends = ClientSettings.getFrame(OnlineFriendsFrame.class);
+            ProfilesSettingsFrame profiles = ClientSettings.getFrame(ProfilesSettingsFrame.class);
+            FrameMacros macros = ClientSettings.getFrame(FrameMacros.class);
+            ClientSettingsSearchFrame searchFrame =
+                    ClientSettings.getFrame(ClientSettingsSearchFrame.class);
+
+            verifyFramesMiscPanel(friends, frames, searchFrame, input, "Friends");
+            verifyFramesMiscPanel(profiles, frames, searchFrame, input, "Profiles");
+            verifyFramesMiscPanel(macros, frames, searchFrame, input, "Macros");
+            if (profiles.getProfileList().f().isEmpty()) {
+                throw new IllegalStateException("The standalone Profiles frame has no demo profile rows");
+            }
+            System.out.println("Frames Friends, Profiles, and Macros panels rendered.");
+        } finally {
+            ClientSettings.INSTANCE.switchFrameStack(frameManager);
+            input.setActiveFrame(central);
+        }
+    }
+
+    private static void verifyCentralPanelDragging(ClickGuiFrameManager frameManager,
+            ClickGuiMainFrame central, OriginalUiInputAdapter input) throws ReflectiveOperationException {
+        double originalX = central.G$src$D$1b2f02a();
+        double originalY = central.n();
+        double startX = originalX + 300.0;
+        double startY = originalY + 5.0;
+        double pointerScale = 2.0 * Vape.INSTANCE.getClientSettings().getGuiScaleFactor();
+        try {
+            input.updateWindowMetrics(960, 600, 960, 600);
+            frameManager.showLayer(ClickGuiLayer.MAIN);
+            frameManager.A();
+            input.setActiveFrame(central);
+            if (!central.G(startX, startY)
+                    || !central.getHeader().D((int)startX, (int)startY)) {
+                throw new IllegalStateException("Central drag probe did not select an empty header region");
+            }
+            input.onCursorPosition(startX * pointerScale, startY * pointerScale);
+            input.onMouseButton(0, org.lwjgl.glfw.GLFW.GLFW_PRESS);
+            input.onCursorPosition((startX + 35.0) * pointerScale, (startY + 24.0) * pointerScale);
+            input.renderFrame(central);
+            if (central.G$src$D$1b2f02a() == originalX && central.n() == originalY) {
+                throw new IllegalStateException("Dragging the Central GUI header did not move its panel: "
+                        + central.G$src$D$1b2f02a() + "," + central.n());
+            }
+            double draggedX = central.G$src$D$1b2f02a();
+            double draggedY = central.n();
+            input.onMouseButton(0, org.lwjgl.glfw.GLFW.GLFW_RELEASE);
+            for (int i = 0; i < 5; i++) {
+                frameManager.A();
+                input.setActiveFrame(central);
+                input.renderFrame(central);
+            }
+            if (central.G$src$D$1b2f02a() != draggedX || central.n() != draggedY) {
+                throw new IllegalStateException("The Central GUI panel returned after dragging from "
+                        + draggedX + "," + draggedY + " to "
+                        + central.G$src$D$1b2f02a() + "," + central.n());
+            }
+        } finally {
+            central.M(originalX, originalY);
+            input.setActiveFrame(central);
+        }
+        System.out.println("Central GUI panel dragging passed.");
+    }
+
+    private static void verifyFramesMiscPanel(Frame frame, java.util.List<Frame> frames,
+            ClientSettingsSearchFrame searchFrame, OriginalUiInputAdapter input, String name) {
+        if (frame == null || !frames.contains(frame) || !ClientSettings.mainStack.Y().contains(frame)) {
+            throw new IllegalStateException("The Frames " + name + " panel was not registered");
+        }
+        if (frame.f().size() < 2) {
+            throw new IllegalStateException("The Frames " + name + " panel has no visible UI content");
+        }
+        FrameNavigationButtonComponent button = findFrameNavigationButton(searchFrame, name);
+        if (button == null) {
+            throw new IllegalStateException("The Frames Misc menu is missing its " + name + " control");
+        }
+        button.dispatchPrimaryClick();
+        if (!frame.V$src$Z$1xhop3l()) {
+            throw new IllegalStateException("The Frames " + name + " control did not open its panel");
+        }
+        input.renderFrame(frame);
+        if (!frame.V$src$Z$1xhop3l() || frame.A() <= 0.0 || frame.L() <= 0.0) {
+            throw new IllegalStateException("The Frames " + name + " panel did not render");
+        }
+        frame.t(false, false);
+    }
+
+    private static FrameNavigationButtonComponent findFrameNavigationButton(GuiComponent component, String name) {
+        if (component instanceof FrameNavigationButtonComponent) {
+            FrameNavigationButtonComponent button = (FrameNavigationButtonComponent)component;
+            if (name.equals(button.N$src$Ljava_lang_String_$wy122q())) {
+                return button;
+            }
+        }
+        for (GuiComponent child : component.f()) {
+            FrameNavigationButtonComponent button = findFrameNavigationButton(child, name);
+            if (button != null) {
+                return button;
+            }
+        }
+        return null;
     }
 
     private static void verifyFramesSettingsNavigation(java.util.List<Frame> frames,
