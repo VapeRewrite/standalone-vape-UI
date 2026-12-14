@@ -105,6 +105,8 @@ extends FrameHeaderComponent {
     public void H() {
         this.I.p();
         boolean bl = ((ModeSelection)ClientSettings.INSTANCE.searchBarStyle.getValue()).equals(ClientSettings.INSTANCE.floatingSearchBarMode);
+        boolean showCenteredLegitButton = this.I.shouldShowCenteredLegitButton();
+        this.I.setDisabledOverlayColor(showCenteredLegitButton ? ModuleSearchFrameHeader.J.i : ModuleSearchFrameHeader.J.r);
         if (bl) {
             if (ClientSettings.INSTANCE.showLegitMode.getEffectiveValue().booleanValue()) {
                 this.v.setVisible(true);
@@ -154,7 +156,16 @@ extends FrameHeaderComponent {
             this.setUseExplicitWidth(true);
             return;
         }
-        this.v.setVisible(false);
+        this.v.setVisible(showCenteredLegitButton);
+        if (showCenteredLegitButton) {
+            this.v.K(this.G$src$D$1b2f02a() + 3.0);
+            this.v.S(this.n() + 1.0);
+            this.v.o(18.0);
+            this.v.Y(this.L());
+            this.v.setUseExplicitHeight(true);
+            this.v.setShowDisabledOverlay(true);
+            this.v.setOverrideColor(this.v.w$src$Z$e457mb() ? J.z().brighter() : J.z());
+        }
         this.K.setUseExplicitHeight(true);
         double d = this.G$src$D$1b2f02a() + 6.0;
         if (this.v.V$src$Z$1xhop3l()) {
@@ -188,6 +199,7 @@ extends FrameHeaderComponent {
         this.o(22.0);
         this.setExplicitWidth(22.0);
         this.setUseExplicitWidth(true);
+        this.I.p();
     }
 
     public ModuleSearchInputComponent A$src$Lgg_vape_ui_click_component_input_ModuleSearchIn$1efzz7n() {

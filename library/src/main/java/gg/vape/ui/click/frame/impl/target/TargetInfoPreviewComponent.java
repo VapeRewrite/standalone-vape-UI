@@ -169,7 +169,6 @@ implements EventListener {
             return;
         }
         this.updateDamageComparison();
-        this.updateStatVisibility();
         if (this.targetTimeoutTimer.hasTimeElapsed(1000L) && this.getTarget() != null && !this.getTarget().isNull() && this.getTarget().w$src$F$15l9epb() <= 0.0f) {
             this.showTarget(null);
         }
@@ -239,6 +238,7 @@ implements EventListener {
     }
 
     private void renderPreview() {
+        this.updateStatVisibility();
         this.rootLayout.setVisible(this.getTarget() != null || this.isPreviewMode());
         if (!this.rootLayout.V$src$Z$1xhop3l()) {
             return;

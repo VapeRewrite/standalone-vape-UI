@@ -34,7 +34,22 @@ extends ModuleCategoryFrame {
 
     @Override
     public boolean V$src$Z$1xhop3l() {
-        return ((ModeSelection)ClientSettings.INSTANCE.searchBarStyle.getValue()).equals(ClientSettings.INSTANCE.floatingSearchBarMode);
+        return ((ModeSelection)ClientSettings.INSTANCE.searchBarStyle.getValue())
+                .equals(ClientSettings.INSTANCE.floatingSearchBarMode)
+                || this.shouldShowCenteredLegitButton();
+    }
+
+    public boolean shouldShowCenteredLegitButton() {
+        if (!ClientSettings.INSTANCE.showLegitMode.getEffectiveValue().booleanValue()) {
+            return false;
+        }
+        ModeSelection searchBarStyle = (ModeSelection)ClientSettings.INSTANCE.searchBarStyle.getValue();
+        if (searchBarStyle.equals(ClientSettings.INSTANCE.noSearchBarMode)) {
+            return true;
+        }
+        return searchBarStyle.equals(ClientSettings.INSTANCE.integratedSearchBarMode)
+                && (ClientSettings.settingsSearchFrame == null
+                        || !ClientSettings.settingsSearchFrame.getHeader().isSearchFocused());
     }
 
     @Override
@@ -61,7 +76,9 @@ extends ModuleCategoryFrame {
     }
 
     public void p() {
-        this.M((double)Minecraft.J() / (4.0 * Vape.INSTANCE.getClientSettings().getGuiScaleFactor()) - this.A() / 2.0, 7.0);
+        double centerX = (double)Minecraft.J() / (4.0 * Vape.INSTANCE.getClientSettings().getGuiScaleFactor());
+        double frameWidth = this.shouldShowCenteredLegitButton() ? 22.0 : this.A();
+        this.M(centerX - frameWidth / 2.0, 7.0);
     }
 
 

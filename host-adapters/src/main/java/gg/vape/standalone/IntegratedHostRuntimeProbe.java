@@ -24,6 +24,7 @@ import gg.vape.ui.click.frame.impl.ModuleCategoryFrame;
 import gg.vape.ui.click.frame.Frame;
 import gg.vape.ui.click.frame.FrameNavigationButtonComponent;
 import gg.vape.ui.click.frame.impl.ClientSettingsSearchFrame;
+import gg.vape.ui.click.frame.impl.ClientSettingsSearchFrameHeader;
 import gg.vape.ui.click.frame.impl.ClientSettingsSearchFrameHeaderSettingsToggleClickHandler;
 import gg.vape.ui.click.frame.ClickGuiQuickActionsComponent;
 import gg.vape.ui.click.frame.impl.ClientSettingsSectionFrame;
@@ -692,6 +693,7 @@ public final class IntegratedHostRuntimeProbe {
         if (targetPreview == null || !targetPreview.V$src$Z$1xhop3l()) {
             throw new IllegalStateException("The original Target Info preview is not visible");
         }
+        verifyTargetInfoSettingsAffectPreview(targetInfo, targetPreview);
         long partyPanels = gg.vape.friend.ui.OnlineActivitySettingsFrame.getActivityListPanel(
                 ClientSettings.getFrame(gg.vape.friend.ui.OnlineActivitySettingsFrame.class)).f().stream()
                 .filter(gg.vape.friend.ui.OnlineFriendActivityPanel.class::isInstance)
@@ -713,6 +715,49 @@ public final class IntegratedHostRuntimeProbe {
             gg.vape.wrapper.impl.Minecraft.setDemoOverlayMockMode(false, false);
         }
         verifyTextGuiEditorSettingsAccess(input);
+    }
+
+    private static void verifyTargetInfoSettingsAffectPreview(
+            gg.vape.ui.click.frame.impl.target.TargetInfoSettingsFrame frame, GuiComponent preview) {
+        gg.vape.ui.click.frame.impl.target.TargetInfoSettings settings = frame.getSettings();
+        GuiComponent damage = findComponent(preview,
+                gg.vape.ui.click.frame.impl.target.TargetInfoDistanceStatStripComponent.class);
+        GuiComponent combo = findComponent(preview,
+                gg.vape.ui.click.frame.impl.target.TargetInfoResettingCombatStatStripComponent.class);
+        GuiComponent hits = findComponent(preview,
+                gg.vape.ui.click.frame.impl.target.TargetInfoPositiveStatStripComponent.class);
+        GuiComponent pots = findComponent(preview,
+                gg.vape.ui.click.frame.impl.target.TargetInfoCombatStatStripComponent.class);
+        if (damage == null || combo == null || hits == null || pots == null) {
+            throw new IllegalStateException("The Target Info preview is missing a configurable stat strip");
+        }
+        boolean originalDamage = settings.damageComparator.getEffectiveValue().booleanValue();
+        boolean originalCombo = settings.comboCounter.getEffectiveValue().booleanValue();
+        boolean originalHits = settings.hitsComparator.getEffectiveValue().booleanValue();
+        boolean originalPots = settings.potsUsedComparator.getEffectiveValue().booleanValue();
+        try {
+            settings.damageComparator.setValue(false);
+            settings.comboCounter.setValue(false);
+            settings.hitsComparator.setValue(false);
+            settings.potsUsedComparator.setValue(false);
+            preview.H();
+            if (damage.V$src$Z$1xhop3l() || combo.V$src$Z$1xhop3l()
+                    || hits.V$src$Z$1xhop3l() || pots.V$src$Z$1xhop3l()) {
+                throw new IllegalStateException("Disabling Target Info stats did not hide them in the preview");
+            }
+            settings.hitsComparator.setValue(true);
+            preview.H();
+            if (!hits.V$src$Z$1xhop3l() || damage.V$src$Z$1xhop3l()
+                    || combo.V$src$Z$1xhop3l() || pots.V$src$Z$1xhop3l()) {
+                throw new IllegalStateException("Enabling the Hits Comparator did not update only its preview strip");
+            }
+        } finally {
+            settings.damageComparator.setValue(originalDamage);
+            settings.comboCounter.setValue(originalCombo);
+            settings.hitsComparator.setValue(originalHits);
+            settings.potsUsedComparator.setValue(originalPots);
+            preview.H();
+        }
     }
 
     private static void verifyTextGuiEditorSettingsAccess(OriginalUiInputAdapter input)
@@ -1418,16 +1463,70 @@ public final class IntegratedHostRuntimeProbe {
         }
         ModeSelection originalSearchStyle = (ModeSelection)ClientSettings.INSTANCE.searchBarStyle.getValue();
         try {
-            ClientSettings.INSTANCE.searchBarStyle.setValue(ClientSettings.INSTANCE.integratedSearchBarMode);
-            input.setActiveFrames(frames);
-            input.renderFrames(frames);
             ClientSettingsSearchFrame integratedSearchMenu =
                     ClientSettings.getFrame(ClientSettingsSearchFrame.class);
-            IconButtonComponent integratedLegitButton =
-                    integratedSearchMenu.getHeader().getLegitButton();
-            if (searchFrame.V$src$Z$1xhop3l() || !integratedLegitButton.V$src$Z$1xhop3l()) {
-                throw new IllegalStateException("Integrated search left a floating Legit button or hid its menu control");
+            ClientSettingsSearchFrameHeader integratedHeader = integratedSearchMenu.getHeader();
+            IconButtonComponent integratedLegitButton = integratedHeader.getLegitButton();
+            ModuleSearchFrameHeader searchHeader =
+                    searchFrame.n$src$Lgg_vape_ui_click_frame_impl_ModuleSearchFrameHe$xia8v2();
+            IconButtonComponent centeredLegitButton =
+                    searchHeader.G$src$Lgg_vape_ui_click_component_IconButtonComponent_$1pnwa51();
+            double screenCenterX =
+                    Minecraft.J() / (4.0 * Vape.INSTANCE.getClientSettings().getGuiScaleFactor());
+            ClientSettings.INSTANCE.searchBarStyle.setValue(ClientSettings.INSTANCE.noSearchBarMode);
+            integratedHeader.a(false);
+            integratedHeader.getSearchInput().clearFocus();
+            input.setActiveFrames(frames);
+            input.renderFrames(frames);
+            if (!searchFrame.V$src$Z$1xhop3l() || !centeredLegitButton.V$src$Z$1xhop3l()
+                    || integratedLegitButton.V$src$Z$1xhop3l()
+                    || Math.abs(searchFrame.G$src$D$1b2f02a() + searchFrame.A() / 2.0 - screenCenterX) > 0.5) {
+                throw new IllegalStateException("The no-search Legit control did not use the centered original search frame: frame="
+                        + searchFrame.V$src$Z$1xhop3l() + " at " + searchFrame.G$src$D$1b2f02a() + " width="
+                        + searchFrame.A() + ", button=" + centeredLegitButton.V$src$Z$1xhop3l()
+                        + ", inline=" + integratedLegitButton.V$src$Z$1xhop3l() + ", center=" + screenCenterX);
             }
+            moveToComponent(input, centeredLegitButton, 960, 600, 960, 600);
+            input.onMouseButton(0, org.lwjgl.glfw.GLFW.GLFW_PRESS);
+            input.onMouseButton(0, org.lwjgl.glfw.GLFW.GLFW_RELEASE);
+            if (ClientSettings.INSTANCE.getActiveStack() != ClientSettings.hudEditorStack) {
+                throw new IllegalStateException("The centered no-search Legit control did not open the Legit modules UI");
+            }
+            input.setActiveFrames(ClientSettings.hudEditorStack.Y());
+            input.renderFrames(ClientSettings.hudEditorStack.Y());
+            moveToComponent(input, returnFrame.getHeader().getReturnButton(), 960, 600, 960, 600);
+            input.onMouseButton(0, org.lwjgl.glfw.GLFW.GLFW_PRESS);
+            input.onMouseButton(0, org.lwjgl.glfw.GLFW.GLFW_RELEASE);
+            if (ClientSettings.INSTANCE.getActiveStack() != ClientSettings.mainStack) {
+                throw new IllegalStateException("The centered no-search Legit return control did not restore the Frames menu");
+            }
+
+            ClientSettings.INSTANCE.searchBarStyle.setValue(ClientSettings.INSTANCE.integratedSearchBarMode);
+            integratedHeader.a(false);
+            integratedHeader.getSearchInput().clearFocus();
+            input.setActiveFrames(frames);
+            input.renderFrames(frames);
+            if (!searchFrame.V$src$Z$1xhop3l() || !centeredLegitButton.V$src$Z$1xhop3l()
+                    || integratedLegitButton.V$src$Z$1xhop3l()
+                    || Math.abs(searchFrame.G$src$D$1b2f02a() + searchFrame.A() / 2.0 - screenCenterX) > 0.5) {
+                throw new IllegalStateException("Integrated search without an open field did not use the centered original search frame");
+            }
+            integratedHeader.focusSearchInput();
+            input.renderFrames(frames);
+            if (searchFrame.V$src$Z$1xhop3l() || !integratedLegitButton.V$src$Z$1xhop3l()) {
+                throw new IllegalStateException("Focused integrated search did not restore the inline Legit control: "
+                        + "moduleFrame=" + searchFrame.V$src$Z$1xhop3l() + ", inline="
+                        + integratedLegitButton.V$src$Z$1xhop3l() + ", focused="
+                        + integratedHeader.isSearchFocused());
+            }
+            Field searchButtonField = ClientSettingsSearchFrameHeader.class.getDeclaredField("v");
+            searchButtonField.setAccessible(true);
+            IconButtonComponent searchButton = (IconButtonComponent)searchButtonField.get(integratedHeader);
+            if (Math.abs(integratedLegitButton.G$src$D$1b2f02a()
+                    - searchButton.G$src$D$1b2f02a() - 13.0) > 0.5) {
+                throw new IllegalStateException("The Legit switch did not return beside the search control when its input was shown");
+            }
+            integratedHeader.getSearchInput().clearFocus();
             moveToComponent(input, integratedLegitButton, 960, 600, 960, 600);
             input.onMouseButton(0, org.lwjgl.glfw.GLFW.GLFW_PRESS);
             input.onMouseButton(0, org.lwjgl.glfw.GLFW.GLFW_RELEASE);
@@ -1442,6 +1541,8 @@ public final class IntegratedHostRuntimeProbe {
             if (ClientSettings.INSTANCE.getActiveStack() != ClientSettings.mainStack) {
                 throw new IllegalStateException("The integrated Legit return control did not restore the Frames menu");
             }
+            integratedHeader.getSearchInput().clearFocus();
+            integratedHeader.a(false);
         } finally {
             ClientSettings.INSTANCE.searchBarStyle.setValue(originalSearchStyle);
             ClientSettings.INSTANCE.switchFrameStack(ClientSettings.mainStack);

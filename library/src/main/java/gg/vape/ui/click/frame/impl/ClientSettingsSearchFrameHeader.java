@@ -91,14 +91,23 @@ extends FrameHeaderComponent {
         this.getSearchInput().requestFocus();
     }
 
+    public boolean isSearchFocused() {
+        return this.i;
+    }
+
     @Override
     public void H() {
         double d = this.G$src$D$1b2f02a() + this.A() - 7.5 - 8.0;
         boolean integratedSearch = ((ModeSelection)ClientSettings.INSTANCE.searchBarStyle.getValue())
                 .equals(ClientSettings.INSTANCE.integratedSearchBarMode);
-        boolean showLegitButton = integratedSearch && ClientSettings.INSTANCE.showLegitMode.getEffectiveValue();
+        if (!integratedSearch) {
+            this.i = false;
+        }
+        boolean searchFocused = integratedSearch && this.i;
+        boolean showLegitButton = searchFocused
+                && ClientSettings.INSTANCE.showLegitMode.getEffectiveValue().booleanValue();
         int[] nArray = CloseableFrameHeaderComponent.A$src$AI$cq4488();
-        if (this.i) {
+        if (searchFocused) {
             this.o.setVisible(true);
             this.o.K(this.G$src$D$1b2f02a());
             this.o.S(this.n() - 2.5);
@@ -148,13 +157,12 @@ extends FrameHeaderComponent {
             this.legitButton.Y(this.L());
             this.legitButton.setUseExplicitHeight(true);
             this.legitButton.setShowDisabledOverlay(true);
-            this.legitButton.setDisabledOverlayColor(Color.RED);
             this.legitButton.setOverrideColor(this.legitButton.w$src$Z$e457mb() ? J.z().brighter() : J.z());
             d -= 13.0;
         }
         this.v.setVisible(integratedSearch);
         if (this.v.V$src$Z$1xhop3l()) {
-            this.v.setOverrideColor(this.i ? ClientSettingsSearchFrameHeader.J.f : null);
+            this.v.setOverrideColor(searchFocused ? ClientSettingsSearchFrameHeader.J.f : null);
             this.v.K(d);
             this.v.S(this.n());
             this.v.Y(this.L());
