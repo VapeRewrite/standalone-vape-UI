@@ -87,6 +87,7 @@ extends FrameHeaderComponent {
     }
 
     public void focusSearchInput() {
+        ClientSettings.getFrame(ClientSettingsSearchFrame.class).restorePositionBeforeSettingsSync();
         this.i = true;
         this.getSearchInput().requestFocus();
     }
@@ -104,8 +105,7 @@ extends FrameHeaderComponent {
             this.i = false;
         }
         boolean searchFocused = integratedSearch && this.i;
-        boolean showLegitButton = searchFocused
-                && ClientSettings.INSTANCE.showLegitMode.getEffectiveValue().booleanValue();
+        boolean showLegitButton = false;
         int[] nArray = CloseableFrameHeaderComponent.A$src$AI$cq4488();
         if (searchFocused) {
             this.o.setVisible(true);

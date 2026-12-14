@@ -159,6 +159,12 @@ final class ClickGuiOverlayController {
         this.navigationPanel.T$src$V$1wse0de();
     }
 
+    void refreshBoundsForInput() {
+        this.backdrop.K(this.frame.G$src$D$1b2f02a());
+        this.backdrop.S(this.frame.n());
+        this.navigationPanel.refreshBoundsForInput();
+    }
+
     double getVisibilityProgress() {
         return Math.max(0.0, Math.min(1.0, this.visibilityAnimation.getInterpolatedValue()));
     }

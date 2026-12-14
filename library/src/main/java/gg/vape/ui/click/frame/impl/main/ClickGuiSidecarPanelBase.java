@@ -1,6 +1,7 @@
 package gg.vape.ui.click.frame.impl.main;
 
 import gg.vape.ui.click.GuiMouseEvent;
+import gg.vape.ui.click.MouseButton;
 import gg.vape.ui.click.component.GlyphIconComponent;
 import gg.vape.ui.click.component.GuiComponent;
 import gg.vape.ui.click.component.SelectableTextRowToggleClickListener;
@@ -23,6 +24,7 @@ extends GuiComponent {
     @Nullable
     private Runnable closeAction;
     private final SquareIconButtonComponent closeButton;
+    private final SpacerComponent closeButtonHitTarget;
     @Nullable
     private Runnable leadingAction;
     private final List<GuiComponent> trailingComponents;
@@ -78,6 +80,17 @@ extends GuiComponent {
 
     @Override
     public void g(GuiMouseEvent event) {
+        if (event.getAction() == MouseButton.LEFT_CLICK
+                && this.closeButton.V$src$Z$1xhop3l()
+                && this.closeButton.getBounds().J(event.getX(), event.getY())) {
+            this.handleCloseClick();
+        }
+    }
+
+    @Override
+    public void J() {
+        this.layoutHeaderComponents();
+        super.J();
     }
 
     public void setLeadingIconColor(Color color) {
@@ -105,6 +118,14 @@ extends GuiComponent {
         this.leadingIcon = new GlyphIconComponent("online", 5.0, 5.0, 5.0, 5.0, ClickGuiSidecarPanelBase.J.W, ClickGuiSidecarPanelBase.J.f, null);
         this.titleComponent = new TruncatedTextComponent("", 50.0, 0.75);
         this.closeButton = new SquareIconButtonComponent("newclose", 1.2, new Color(0, 0, 0, 0), ClickGuiSidecarPanelBase.J.z, 8.0, 8.0);
+        this.closeButtonHitTarget = new SpacerComponent(16.0, 16.0) {
+            @Override
+            public void g(GuiMouseEvent event) {
+                if (event.getAction() == MouseButton.LEFT_CLICK) {
+                    ClickGuiSidecarPanelBase.this.handleCloseClick();
+                }
+            }
+        };
         this.trailingComponents = new ArrayList<GuiComponent>();
         this.dividerVisible = true;
         this.trailingComponentSpacing = 2.0;
@@ -118,7 +139,8 @@ extends GuiComponent {
         this.leadingClickArea = new SpacerComponent(0.0, 0.0);
         this.leadingClickArea.setVisible(false);
         this.leadingClickArea.addMouseListener(new SelectableTextRowToggleClickListener(this));
-        this.addChildren(this.leadingIcon, this.titleComponent, this.closeButton, this.leadingClickArea);
+        this.addChildren(this.leadingIcon, this.titleComponent, this.closeButton,
+                this.closeButtonHitTarget, this.leadingClickArea);
         this.leadingIcon.setNormalColor(ClickGuiSidecarPanelBase.J.W);
         this.leadingIcon.setHoverColor(ClickGuiSidecarPanelBase.J.f);
         this.Y(20.0);
@@ -187,17 +209,26 @@ extends GuiComponent {
 
     @Override
     public void H() {
+        this.layoutHeaderComponents();
+        if (this.dividerVisible) {
+            GuiRenderPrimitives.C(this.G$src$D$1b2f02a(), this.n() + this.L() - 0.5,
+                    this.A(), 0.5, ClickGuiSidecarPanelBase.J.k);
+        }
+    }
+
+    private void layoutHeaderComponents() {
         double x = this.G$src$D$1b2f02a();
         double y = this.n();
         double width = this.A();
         double height = this.L();
-        if (this.dividerVisible) {
-            GuiRenderPrimitives.C(x, y + height - 0.5, width, 0.5, ClickGuiSidecarPanelBase.J.k);
-        }
         double closeButtonWidth = this.closeButton.V$src$Z$1xhop3l() ? this.closeButton.A() : 0.0;
         double closeButtonX = x + width - 4.0 - closeButtonWidth;
         this.closeButton.K(closeButtonX);
         this.closeButton.S(y + height / 2.0 - this.closeButton.L() / 2.0);
+        this.closeButtonHitTarget.setVisible(this.closeButton.V$src$Z$1xhop3l());
+        this.closeButtonHitTarget.K(closeButtonX + closeButtonWidth / 2.0
+                - this.closeButtonHitTarget.A() / 2.0);
+        this.closeButtonHitTarget.S(y + height / 2.0 - this.closeButtonHitTarget.L() / 2.0);
         double trailingRightEdge = closeButtonWidth == 0.0 ? x + width - 4.0 : closeButtonX - 4.0;
         boolean firstTrailingComponent = true;
         for (GuiComponent component : new ArrayList<GuiComponent>(this.trailingComponents)) {

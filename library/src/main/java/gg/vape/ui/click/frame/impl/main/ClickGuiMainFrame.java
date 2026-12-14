@@ -59,6 +59,12 @@ extends OutlinedFrameBase {
 
     @Override
     public void J() {
+        if (this.contentOverlayController.isVisible()) {
+            this.contentOverlayController.refreshBoundsForInput();
+        }
+        if (this.frameOverlayController.isVisible()) {
+            this.frameOverlayController.refreshBoundsForInput();
+        }
         boolean bl = this.frameOverlayController.capturesInput();
         boolean bl2 = this.contentOverlayController.capturesInput();
         if (!bl && !bl2) {
@@ -81,6 +87,17 @@ extends OutlinedFrameBase {
             }
             guiComponent.J();
         }
+    }
+
+    @Override
+    protected boolean shouldDispatchChildWhenHeaderHovered(GuiComponent child) {
+        if (this.frameOverlayController.capturesInput()) {
+            return child == this.frameOverlayController.getNavigationPanel() || child == this.frameOverlayController.getBackdrop();
+        }
+        if (this.contentOverlayController.capturesInput()) {
+            return child == this.header || child == this.contentOverlayController.getNavigationPanel() || child == this.contentOverlayController.getBackdrop() || child == this.frameOverlayController.getNavigationPanel() || child == this.frameOverlayController.getBackdrop();
+        }
+        return super.shouldDispatchChildWhenHeaderHovered(child);
     }
 
     public void removeFrameOverlayCallback(Runnable runnable) {

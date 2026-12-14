@@ -101,6 +101,10 @@ extends ClickGuiContentPanel {
         this.contentPanel.l$src$V$1mibm4x();
     }
 
+    void refreshBoundsForInput() {
+        this.updateBounds();
+    }
+
     private ClickGuiOverlayPlacement getRootPlacement() {
         ClickGuiOverlaySpec clickGuiOverlaySpec = this.specStack.peekLast();
         return clickGuiOverlaySpec != null ? clickGuiOverlaySpec.getPlacement() : null;

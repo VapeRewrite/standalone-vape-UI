@@ -39,6 +39,7 @@ import gg.vape.ui.click.frame.impl.hud.HudModuleSelectorFrame;
 import gg.vape.ui.click.frame.impl.main.ClickGuiOverlayBackdropComponent;
 import gg.vape.ui.click.frame.impl.main.ClickGuiOverlayNavigationPanel;
 import gg.vape.ui.click.frame.impl.main.ClickGuiMainFrame;
+import gg.vape.ui.click.frame.impl.main.ClickGuiMainFrameHeader;
 import gg.vape.ui.click.frame.impl.main.ClickGuiSidecarPanelBase;
 import gg.vape.ui.click.frame.impl.main.ClickGuiFrameManager;
 import gg.vape.ui.click.frame.impl.main.ClickGuiLayer;
@@ -438,23 +439,26 @@ public final class IntegratedHostRuntimeProbe {
                 (int)Math.round((frame.G$src$D$1b2f02a() + 100.0) * 2.0),
                 (int)Math.round((navigation.n() + 80.0) * 2.0));
         if (settingsPixels < 10_000 || colorDistance(panelColor, contentColor) < 3) {
-            throw new IllegalStateException("Settings side panel background is not visibly distinct from its backdrop");
+            throw new IllegalStateException("Settings side panel background is not visibly distinct from its backdrop"
+                    + " (panel=" + panelColor + ", content=" + contentColor
+                    + ", nav=" + navigation.G$src$D$1b2f02a() + "," + navigation.n() + ","
+                    + navigation.A() + "x" + navigation.L() + ")");
         }
         if (!sidecar.getCloseButton().V$src$Z$1xhop3l()) {
             throw new IllegalStateException("Settings close control is not visible");
         }
-        moveToComponent(input, sidecar.getCloseButton(), 960, 600, 960, 600);
+        input.onCursorPosition(849.0, 106.0);
         frame.J();
         if (!sidecar.getCloseButton().w$src$Z$e457mb()) {
-            throw new IllegalStateException("Pointer did not reach the Settings close control");
+            throw new IllegalStateException("Pointer at the reported Central Settings X position missed its close control");
         }
-        boolean[] closeListenerReached = {false};
-        sidecar.getCloseButton().addClickListener(() -> closeListenerReached[0] = true);
+        ClickGuiMainFrameHeader mainHeader = findVisibleDirectChild(frame, ClickGuiMainFrameHeader.class);
+        if (mainHeader == null) {
+            throw new IllegalStateException("Central GUI header is missing while Settings is open");
+        }
+        mainHeader.setHovered(true);
         input.onMouseButton(0, org.lwjgl.glfw.GLFW.GLFW_PRESS);
         input.onMouseButton(0, org.lwjgl.glfw.GLFW.GLFW_RELEASE);
-        if (!closeListenerReached[0]) {
-            throw new IllegalStateException("The original Settings close control did not receive the click");
-        }
         long closeDeadline = System.nanoTime() + 1_000_000_000L;
         while (System.nanoTime() < closeDeadline && frame.getActiveOverlaySpec() != null) {
             input.renderFrame(frame);
@@ -1319,6 +1323,8 @@ public final class IntegratedHostRuntimeProbe {
             OriginalUiInputAdapter input) throws ReflectiveOperationException {
         ClientSettingsSearchFrame searchFrame = ClientSettings.getFrame(ClientSettingsSearchFrame.class);
         ClientSettingsFrame settingsFrame = ClientSettings.getFrame(ClientSettingsFrame.class);
+        double searchHomeX = searchFrame.G$src$D$1b2f02a();
+        double searchHomeY = searchFrame.n();
         new ClientSettingsSearchFrameHeaderSettingsToggleClickHandler(searchFrame.getHeader()).onPrimaryClick();
         if (!settingsFrame.V$src$Z$1xhop3l()) {
             throw new IllegalStateException("The Frames menu Settings button did not open Settings");
@@ -1329,6 +1335,10 @@ public final class IntegratedHostRuntimeProbe {
         if (settingsFrame.V$src$Z$1xhop3l() || !searchFrame.V$src$Z$1xhop3l()) {
             throw new IllegalStateException("Closing Frames Settings with X did not return to the main menu");
         }
+        if (Math.abs(searchFrame.G$src$D$1b2f02a() - searchHomeX) > 0.5
+                || Math.abs(searchFrame.n() - searchHomeY) > 0.5) {
+            throw new IllegalStateException("Closing Frames Settings did not restore the search frame's position");
+        }
 
         new ClientSettingsSearchFrameHeaderSettingsToggleClickHandler(searchFrame.getHeader()).onPrimaryClick();
         input.renderFrames(frames);
@@ -1336,6 +1346,10 @@ public final class IntegratedHostRuntimeProbe {
         input.renderFrames(frames);
         if (settingsFrame.V$src$Z$1xhop3l() || !searchFrame.V$src$Z$1xhop3l()) {
             throw new IllegalStateException("Closing Frames Settings with Back did not return to the main menu");
+        }
+        if (Math.abs(searchFrame.G$src$D$1b2f02a() - searchHomeX) > 0.5
+                || Math.abs(searchFrame.n() - searchHomeY) > 0.5) {
+            throw new IllegalStateException("Closing Frames Settings with Back did not restore the search frame's position");
         }
         searchFrame.t(true, false);
         settingsFrame.t(false, false);
@@ -1532,27 +1546,54 @@ public final class IntegratedHostRuntimeProbe {
                     || Math.abs(searchFrame.G$src$D$1b2f02a() + searchFrame.A() / 2.0 - screenCenterX) > 0.5) {
                 throw new IllegalStateException("Integrated search without an open field did not use the centered original search frame");
             }
-            integratedHeader.focusSearchInput();
-            input.renderFrames(frames);
-            if (searchFrame.V$src$Z$1xhop3l() || !integratedLegitButton.V$src$Z$1xhop3l()) {
-                throw new IllegalStateException("Focused integrated search did not restore the inline Legit control: "
-                        + "moduleFrame=" + searchFrame.V$src$Z$1xhop3l() + ", inline="
-                        + integratedLegitButton.V$src$Z$1xhop3l() + ", focused="
-                        + integratedHeader.isSearchFocused());
-            }
             Field searchButtonField = ClientSettingsSearchFrameHeader.class.getDeclaredField("v");
             searchButtonField.setAccessible(true);
             IconButtonComponent searchButton = (IconButtonComponent)searchButtonField.get(integratedHeader);
-            if (Math.abs(integratedLegitButton.G$src$D$1b2f02a()
-                    - searchButton.G$src$D$1b2f02a() - 13.0) > 0.5) {
-                throw new IllegalStateException("The Legit switch did not return beside the search control when its input was shown");
+            moveToComponent(input, searchButton, 960, 600, 960, 600);
+            input.onMouseButton(0, org.lwjgl.glfw.GLFW.GLFW_PRESS);
+            input.onMouseButton(0, org.lwjgl.glfw.GLFW.GLFW_RELEASE);
+            input.renderFrames(frames);
+            if (!integratedHeader.isSearchFocused()) {
+                throw new IllegalStateException("Clicking Integrated search did not focus its input");
+            }
+            if (!searchFrame.V$src$Z$1xhop3l() || !centeredLegitButton.V$src$Z$1xhop3l()
+                    || integratedLegitButton.V$src$Z$1xhop3l()
+                    || Math.abs(searchFrame.G$src$D$1b2f02a() + searchFrame.A() / 2.0 - screenCenterX) > 0.5) {
+                throw new IllegalStateException("Focused integrated search moved the centered Legit control: "
+                        + "moduleFrame=" + searchFrame.V$src$Z$1xhop3l() + ", inline="
+                        + integratedLegitButton.V$src$Z$1xhop3l() + ", centered="
+                        + centeredLegitButton.V$src$Z$1xhop3l());
+            }
+            GuiComponent integratedSearchInput = integratedHeader.getSearchInput();
+            double searchInputX = integratedSearchInput.G$src$D$1b2f02a();
+            double searchInputY = integratedSearchInput.n();
+            double searchInputWidth = integratedSearchInput.A();
+            double searchFrameX = integratedSearchMenu.G$src$D$1b2f02a();
+            double searchFrameY = integratedSearchMenu.n();
+            input.onCharacter('s');
+            for (int i = 0; i < 10; i++) {
+                input.renderFrames(frames);
+            }
+            if (!integratedHeader.isSearchFocused()
+                    || !integratedSearchInput.V$src$Z$1xhop3l()
+                    || !"s".equals(integratedHeader.getSearchInput().getText())
+                    || Math.abs(integratedSearchInput.G$src$D$1b2f02a() - searchInputX) > 0.5
+                    || Math.abs(integratedSearchInput.n() - searchInputY) > 0.5
+                    || Math.abs(integratedSearchInput.A() - searchInputWidth) > 0.5
+                    || Math.abs(integratedSearchMenu.G$src$D$1b2f02a() - searchFrameX) > 0.5
+                    || Math.abs(integratedSearchMenu.n() - searchFrameY) > 0.5
+                    || !searchFrame.V$src$Z$1xhop3l()
+                    || !centeredLegitButton.V$src$Z$1xhop3l()) {
+                throw new IllegalStateException("Typing in integrated search changed its focused field or moved the centered Legit control");
             }
             integratedHeader.getSearchInput().clearFocus();
-            moveToComponent(input, integratedLegitButton, 960, 600, 960, 600);
+            integratedHeader.getSearchInput().setText("");
+            ClientSettings.getFrame(ClientSettingsSearchFrame.class).rebuildContent();
+            moveToComponent(input, centeredLegitButton, 960, 600, 960, 600);
             input.onMouseButton(0, org.lwjgl.glfw.GLFW.GLFW_PRESS);
             input.onMouseButton(0, org.lwjgl.glfw.GLFW.GLFW_RELEASE);
             if (ClientSettings.INSTANCE.getActiveStack() != ClientSettings.hudEditorStack) {
-                throw new IllegalStateException("The integrated search Legit control did not open the Legit modules UI");
+                throw new IllegalStateException("The centered integrated Legit control did not open the Legit modules UI");
             }
             input.setActiveFrames(ClientSettings.hudEditorStack.Y());
             input.renderFrames(ClientSettings.hudEditorStack.Y());

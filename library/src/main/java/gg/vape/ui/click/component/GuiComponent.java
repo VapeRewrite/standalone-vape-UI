@@ -298,6 +298,10 @@ implements GuiComponentContract {
         this.hovered = hovered;
     }
 
+    protected boolean shouldDispatchChildWhenHeaderHovered(GuiComponent child) {
+        return child instanceof FrameHeaderComponent;
+    }
+
     public void dispatchMouseEvent(GuiMouseEvent guiMouseEvent) {
         if (guiMouseEvent.equals(this.lastMouseEvent)) {
             return;
@@ -315,7 +319,7 @@ implements GuiComponentContract {
         Iterator iterator = arrayList.iterator();
         while (iterator.hasNext()) {
             GuiComponent guiComponent = (GuiComponent)iterator.next();
-            if (!guiComponent.V$src$Z$1xhop3l() || guiComponent.isChildRenderingSuppressed() || !guiComponent.w$src$Z$e457mb() || this instanceof FrameComponent && ((FrameComponent)this).j$src$Lgg_vape_ui_click_frame_FrameHeaderComponent_$175vsfc() != null && ((FrameComponent)this).j$src$Lgg_vape_ui_click_frame_FrameHeaderComponent_$175vsfc().w$src$Z$e457mb() && !(guiComponent instanceof FrameHeaderComponent) || !guiComponent.acceptsMouseInput()) continue;
+            if (!guiComponent.V$src$Z$1xhop3l() || guiComponent.isChildRenderingSuppressed() || !guiComponent.w$src$Z$e457mb() || this instanceof FrameComponent && ((FrameComponent)this).j$src$Lgg_vape_ui_click_frame_FrameHeaderComponent_$175vsfc() != null && ((FrameComponent)this).j$src$Lgg_vape_ui_click_frame_FrameHeaderComponent_$175vsfc().w$src$Z$e457mb() && !this.shouldDispatchChildWhenHeaderHovered(guiComponent) || !guiComponent.acceptsMouseInput()) continue;
             guiComponent.dispatchMouseEvent(guiMouseEvent);
             if (guiComponent instanceof FrameHeaderComponent || this.propagateMouseEvents) continue;
             return;

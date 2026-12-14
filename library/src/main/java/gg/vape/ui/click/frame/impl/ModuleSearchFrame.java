@@ -44,12 +44,8 @@ extends ModuleCategoryFrame {
             return false;
         }
         ModeSelection searchBarStyle = (ModeSelection)ClientSettings.INSTANCE.searchBarStyle.getValue();
-        if (searchBarStyle.equals(ClientSettings.INSTANCE.noSearchBarMode)) {
-            return true;
-        }
-        return searchBarStyle.equals(ClientSettings.INSTANCE.integratedSearchBarMode)
-                && (ClientSettings.settingsSearchFrame == null
-                        || !ClientSettings.settingsSearchFrame.getHeader().isSearchFocused());
+        return searchBarStyle.equals(ClientSettings.INSTANCE.noSearchBarMode)
+                || searchBarStyle.equals(ClientSettings.INSTANCE.integratedSearchBarMode);
     }
 
     @Override

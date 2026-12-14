@@ -41,6 +41,9 @@ extends ModuleCategoryFrame {
     private final ClientSettingsSearchFrameHeader header;
 //    private MethodHandle timebombClockHandle;
     private final List<GuiComponent> defaultMenuComponents = new ArrayList<GuiComponent>();
+    private double positionBeforeSettingsSyncX;
+    private double positionBeforeSettingsSyncY;
+    private boolean settingsSynchronized;
 //    private long lastTimebombClockSampleMillis;
 //    private long timebombStartMillis;
 
@@ -182,18 +185,36 @@ extends ModuleCategoryFrame {
     private void synchronizeWithSettingsFrames(
             ClientSettingsFrame settingsFrame,
             ClientSettingsSectionFrame settingsSectionFrame) {
+        if (this.header.isSearchFocused()) {
+            this.restorePositionBeforeSettingsSync();
+            return;
+        }
         boolean settingsVisible = settingsFrame.V$src$Z$1xhop3l();
         boolean settingsSectionVisible = settingsSectionFrame.V$src$Z$1xhop3l();
         if (!settingsVisible && !settingsSectionVisible) {
+            this.restorePositionBeforeSettingsSync();
             if (!this.V$src$Z$1xhop3l()) {
                 this.t(true, false);
             }
             return;
         }
 
+        if (!this.settingsSynchronized) {
+            this.positionBeforeSettingsSyncX = this.G$src$D$1b2f02a();
+            this.positionBeforeSettingsSyncY = this.n();
+            this.settingsSynchronized = true;
+        }
         this.t(false, false);
         Frame visibleSettingsFrame = settingsVisible ? settingsFrame : settingsSectionFrame;
         this.M(visibleSettingsFrame.G$src$D$1b2f02a(), visibleSettingsFrame.n());
+    }
+
+    void restorePositionBeforeSettingsSync() {
+        if (!this.settingsSynchronized) {
+            return;
+        }
+        this.M(this.positionBeforeSettingsSyncX, this.positionBeforeSettingsSyncY);
+        this.settingsSynchronized = false;
     }
 
     @Override
