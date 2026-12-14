@@ -1362,6 +1362,18 @@ public final class IntegratedHostRuntimeProbe {
                 || !moduleList.V$src$Z$1xhop3l()) {
             throw new IllegalStateException("The Legit modules UI did not render its selector and module list");
         }
+        boolean foundSampleHud = false;
+        for (GuiComponent child : moduleList.f()) {
+            if (child instanceof gg.vape.ui.click.frame.impl.hud.HudModuleListEntry
+                    && ((gg.vape.ui.click.frame.impl.hud.HudModuleListEntry)child).getModule()
+                            instanceof InertSampleHudModule) {
+                foundSampleHud = true;
+                break;
+            }
+        }
+        if (!foundSampleHud) {
+            throw new IllegalStateException("The Legit modules list did not render the sample HUD placeholder");
+        }
         gg.vape.ui.click.frame.impl.hud.HudModuleConfigFrame legitSettings =
                 ClientSettings.getFrame(gg.vape.ui.click.frame.impl.hud.HudModuleConfigFrame.class);
         if (legitSettings == null || !legitFrames.contains(legitSettings)) {

@@ -23,6 +23,7 @@ import gg.vape.notification.NotificationManager;
 import gg.vape.ui.click.frame.impl.VisibleModuleListFrame;
 import gg.vape.ui.font.FontSelector;
 import java.lang.reflect.Field;
+import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.Map;
 import java.util.function.Predicate;
@@ -79,6 +80,11 @@ public final class InertVape extends Vape {
         Map<Class<? extends Mod>, Mod> active = (Map<Class<? extends Mod>, Mod>)activeModules.get(modManager);
         active.put(InertSampleMod.class, sample);
         active.put(TextGuiSettings.class, new TextGuiSettings());
+
+        Method registerModule = ModManager.class.getDeclaredMethod(
+                "registerModule", Mod.class, java.util.List.class, boolean.class);
+        registerModule.setAccessible(true);
+        registerModule.invoke(modManager, new InertSampleHudModule(), java.util.Collections.emptyList(), false);
 
         setField("onlineManager", (gg.vape.manager.client.OnlineManager)unsafe.allocateInstance(InertOnlineManager.class));
 
