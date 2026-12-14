@@ -139,18 +139,26 @@ implements EventListener {
         EventBus.getInstance().registerListener(this, new Predicate[0]);
     }
 
-    private void updateStatVisibility() {
-        this.hitsStrip.setVisible(this.settingsFrame.getSettings().hitsComparator.getEffectiveValue());
-        this.potsUsedStrip.setVisible(this.settingsFrame.getSettings().potsUsedComparator.getEffectiveValue());
-        this.comboStrip.setVisible(this.settingsFrame.getSettings().comboCounter.getEffectiveValue());
-        this.damageStrip.setVisible(this.settingsFrame.getSettings().damageComparator.getEffectiveValue());
+    private boolean updateStatVisibility() {
+        boolean changed = this.setStatVisible(this.hitsStrip, this.settingsFrame.getSettings().hitsComparator.getEffectiveValue());
+        changed |= this.setStatVisible(this.potsUsedStrip, this.settingsFrame.getSettings().potsUsedComparator.getEffectiveValue());
+        changed |= this.setStatVisible(this.comboStrip, this.settingsFrame.getSettings().comboCounter.getEffectiveValue());
+        changed |= this.setStatVisible(this.damageStrip, this.settingsFrame.getSettings().damageComparator.getEffectiveValue());
         boolean bl = false;
         for (GuiComponent guiComponent : this.statsRow.f()) {
             if (!guiComponent.V$src$Z$1xhop3l()) continue;
             bl = true;
             break;
         }
+        changed |= this.statsPanel.V$src$Z$1xhop3l() != bl;
         this.statsPanel.setVisible(bl);
+        return changed;
+    }
+
+    private boolean setStatVisible(GuiComponent component, boolean visible) {
+        boolean changed = component.V$src$Z$1xhop3l() != visible;
+        component.setVisible(visible);
+        return changed;
     }
 
     private double getContentY() {
@@ -238,7 +246,7 @@ implements EventListener {
     }
 
     private void renderPreview() {
-        this.updateStatVisibility();
+        boolean statsChanged = this.updateStatVisibility();
         this.rootLayout.setVisible(this.getTarget() != null || this.isPreviewMode());
         if (!this.rootLayout.V$src$Z$1xhop3l()) {
             return;
@@ -250,6 +258,9 @@ implements EventListener {
             this.N(10.0);
         }
         this.H(true);
+        if (statsChanged) {
+            this.H(true);
+        }
         float f = this.settingsFrame.getEditorOpacity();
         this.backgroundBlur.setDimensions((int)this.A() * 2, (int)this.L() * 2);
         if (f >= 1.0f) {

@@ -758,12 +758,38 @@ public final class IntegratedHostRuntimeProbe {
                     || combo.V$src$Z$1xhop3l() || pots.V$src$Z$1xhop3l()) {
                 throw new IllegalStateException("Enabling the Hits Comparator did not update only its preview strip");
             }
+            assertTargetInfoStripsInsideBackground(preview, damage, combo, hits, pots);
+            for (int i = 0; i < 10; i++) {
+                settings.hitsComparator.setValue((i & 1) == 0);
+                preview.H();
+                assertTargetInfoStripsInsideBackground(preview, damage, combo, hits, pots);
+            }
         } finally {
             settings.damageComparator.setValue(originalDamage);
             settings.comboCounter.setValue(originalCombo);
             settings.hitsComparator.setValue(originalHits);
             settings.potsUsedComparator.setValue(originalPots);
             preview.H();
+        }
+    }
+
+    private static void assertTargetInfoStripsInsideBackground(
+            GuiComponent preview, GuiComponent... strips) {
+        double left = preview.G$src$D$1b2f02a();
+        double top = preview.n() + 2.0;
+        double right = left + preview.A();
+        double bottom = top + preview.L();
+        for (GuiComponent strip : strips) {
+            if (!strip.V$src$Z$1xhop3l()) {
+                continue;
+            }
+            double stripLeft = strip.G$src$D$1b2f02a();
+            double stripTop = strip.n();
+            if (stripLeft < left - 0.01 || stripTop < top - 0.01
+                    || stripLeft + strip.A() > right + 0.01
+                    || stripTop + strip.L() > bottom + 0.01) {
+                throw new IllegalStateException("A Target Info stat strip escaped its background");
+            }
         }
     }
 
