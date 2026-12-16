@@ -32,12 +32,12 @@ extends FrameComponent {
     public PanelComponent(double width, double height) {
         this.o(width);
         this.Y(height);
-        ComponentLayout componentLayout = this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij();
-        componentLayout.t(false);
-        componentLayout.M(false);
-        componentLayout.U(false);
-        componentLayout.I(false);
-        componentLayout.u(false);
+        ComponentLayout componentLayout = this.getComponentLayout();
+        componentLayout.setNormalizeRowWidths(false);
+        componentLayout.setLayoutChildrenVertically(false);
+        componentLayout.setFitRowsToWidth(false);
+        componentLayout.setEqualizeRowHeights(false);
+        componentLayout.setScaleRowsToMatchWidestWidth(false);
     }
 
     public void setBorderWidth(float borderWidth) {
@@ -97,18 +97,14 @@ extends FrameComponent {
     }
 
     @Override
-    public void V() {
-    }
-
-    @Override
     public void z(boolean useViewportHeight) {
         double renderX = this.G$src$D$1b2f02a();
         double renderY = this.n();
         double renderWidth = this.A();
-        double renderHeight = useViewportHeight ? this.K : this.L();
+        double renderHeight = useViewportHeight ? this.getViewportHeight() : this.L();
         Color backgroundColor = this.getDisabledOverlayColor();
-        if (this.shadowEnabled && this.u$src$I$ikouxa() > 0) {
-            GuiRenderPrimitives.p(renderX, renderY, renderWidth, renderHeight, backgroundColor, this.j$src$Lgg_vape_ui_click_frame_FrameHeaderComponent_$175vsfc() != null, this.cornerRadius, 1.0f, 8.0f, PanelComponent.J.u, this.u$src$I$ikouxa());
+        if (this.shadowEnabled && this.getShadowSize() > 0) {
+            GuiRenderPrimitives.p(renderX, renderY, renderWidth, renderHeight, backgroundColor, this.getHeaderComponent() != null, this.cornerRadius, 1.0f, 8.0f, PanelComponent.J.u, this.getShadowSize());
             if (this.outlineColor != null) {
                 GuiRenderPrimitives.P(renderX, renderY, renderWidth, renderHeight, this.outlineColor, this.cornerRadius, 0.75f, 1.0f);
             }

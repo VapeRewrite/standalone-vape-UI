@@ -8,17 +8,17 @@ import java.awt.Point;
 
 class FrameMacrosEditorRefreshFrameMouseListener
 implements GuiMouseListener {
-    final FrameMacros j;
-    final FrameMacrosEditor k;
+    final FrameMacros frameMacros;
+    final FrameMacrosEditor editor;
 
     @Override
-    public void g(Point point, MouseClickButton mouseClickButton) {
-        this.j.l$src$Lgg_vape_ui_click_frame_impl_FrameMacrosEditor_$1712c36();
+    public void onMouseClick(Point point, MouseClickButton mouseClickButton) {
+        this.frameMacros.getActiveEditor();
     }
 
     FrameMacrosEditorRefreshFrameMouseListener(FrameMacrosEditor frameMacrosEditor, FrameMacros frameMacros) {
-        this.k = frameMacrosEditor;
-        this.j = frameMacros;
+        this.editor = frameMacrosEditor;
+        this.frameMacros = frameMacros;
     }
 }
 

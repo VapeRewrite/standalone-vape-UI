@@ -7,75 +7,114 @@ import java.util.HashMap;
 import java.util.List;
 
 public class FrameStackManager {
-    private HashMap<Frame, Boolean> X;
-    private static String m;
-    private List<Frame> I = new ArrayList<Frame>();
+    private HashMap<Frame, Boolean> frameStateCache;
+    private static String legacyStateToken;
+    private List<Frame> frames = new ArrayList<Frame>();
 
+    public static String getLegacyStateToken() {
+        return legacyStateToken;
+    }
+
+    @Deprecated
     public static String i() {
-        return m;
+        return FrameStackManager.getLegacyStateToken();
     }
 
+    public void update() {
+    }
+
+    @Deprecated
     public void A() {
+        this.update();
     }
 
+    public void removeFrame(Frame frame) {
+        this.frames.remove(frame);
+    }
+
+    @Deprecated
     public void m(Frame frame) {
-        this.I.remove(frame);
+        this.removeFrame(frame);
     }
 
-    public void R(Frame frame, Frame frame2) {
-        if (!this.I.contains(frame) || !this.I.contains(frame2)) {
+    public void insertFrameAfter(Frame anchorFrame, Frame frame) {
+        if (!this.frames.contains(anchorFrame) || !this.frames.contains(frame)) {
             return;
         }
-        if (frame2 instanceof PopupFrame) {
-            int n = this.I.indexOf(frame);
-            PopupFrame popupFrame = (PopupFrame)frame2;
-            ArrayList<PopupFrame> arrayList = popupFrame.Q$src$Lgg_vape_ui_click_frame_Frame_$1y8ivjg().s$src$Ljava_util_ArrayList_$1a2240q();
+        if (frame instanceof PopupFrame) {
+            int n = this.frames.indexOf(anchorFrame);
+            PopupFrame popupFrame = (PopupFrame)frame;
+            ArrayList<PopupFrame> arrayList = popupFrame.getSourceFrame().s$src$Ljava_util_ArrayList_$1a2240q();
             for (int i = 0; i < arrayList.size(); ++i) {
                 PopupFrame popupFrame2 = arrayList.get(i);
-                this.I.remove(popupFrame2);
-                if (n + i + 1 > this.I.size()) {
-                    this.I.add(popupFrame2);
+                this.frames.remove(popupFrame2);
+                if (n + i + 1 > this.frames.size()) {
+                    this.frames.add(popupFrame2);
                     continue;
                 }
-                this.I.add(n + i + 1, popupFrame2);
+                this.frames.add(n + i + 1, popupFrame2);
             }
         } else {
-            this.I.remove(frame2);
-            int n = this.I.indexOf(frame);
-            this.I.add(n + 1, frame2);
+            this.frames.remove(frame);
+            int n = this.frames.indexOf(anchorFrame);
+            this.frames.add(n + 1, frame);
         }
     }
 
-    public static void Y(String string) {
-        m = string;
+    @Deprecated
+    public void R(Frame anchorFrame, Frame frame) {
+        this.insertFrameAfter(anchorFrame, frame);
     }
 
+    public static void setLegacyStateToken(String value) {
+        legacyStateToken = value;
+    }
 
-    public void q(Frame frame) {
-        if (this.I.contains(frame)) {
+    @Deprecated
+    public static void Y(String string) {
+        FrameStackManager.setLegacyStateToken(string);
+    }
+
+    public void addFrame(Frame frame) {
+        if (this.frames.contains(frame)) {
             return;
         }
-        this.I.add(frame);
+        this.frames.add(frame);
     }
 
+    @Deprecated
+    public void q(Frame frame) {
+        this.addFrame(frame);
+    }
+
+    public List<Frame> getFrames() {
+        return this.frames;
+    }
+
+    @Deprecated
     public List<Frame> Y() {
-        return this.I;
+        return this.getFrames();
     }
 
-    public void v(Frame frame) {
-        if (this.Y().contains(frame)) {
-            this.m(frame);
-            this.q(frame);
+    public void bringToFront(Frame frame) {
+        if (this.getFrames().contains(frame)) {
+            this.removeFrame(frame);
+            this.addFrame(frame);
         }
+    }
+
+    @Deprecated
+    public void v(Frame frame) {
+        this.bringToFront(frame);
     }
 
     public FrameStackManager() {
-        this.X = new HashMap();
+        this.frameStateCache = new HashMap<Frame, Boolean>();
     }
 
     static {
-        if (FrameStackManager.i() == null) {
-            FrameStackManager.Y("uGuaM");
+        if (FrameStackManager.getLegacyStateToken() == null) {
+            FrameStackManager.setLegacyStateToken("uGuaM");
         }
     }
 }

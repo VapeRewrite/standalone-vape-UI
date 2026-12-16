@@ -35,7 +35,7 @@ extends HudModuleFrameBase {
 
     @Override
     public void Y() {
-        if (!this.IU || KeyboardInput.isKeyDown(160)) {
+        if (!this.dragging || KeyboardInput.isKeyDown(160)) {
             this.snapReleaseMouseX = -1.0;
             this.snapReleaseMouseY = -1.0;
             this.dragOffsetX = -1.0;
@@ -49,7 +49,7 @@ extends HudModuleFrameBase {
         this.updateEditorControls();
         this.renderHudContent();
         this.renderFrontmostOverlayOutline();
-        if ((this.w$src$Z$e457mb() || this.isHudEditorSelected() || this.isFrontmostOverlay()) && ClientSettings.INSTANCE != null && ClientSettings.INSTANCE.getActiveStack() instanceof ClickGuiFrameManager) {
+        if ((this.isHovered() || this.isHudEditorSelected() || this.isFrontmostOverlay()) && ClientSettings.INSTANCE != null && ClientSettings.INSTANCE.getActiveStack() instanceof ClickGuiFrameManager) {
             this.renderEditorLabel();
         }
     }
@@ -133,11 +133,11 @@ extends HudModuleFrameBase {
             anchoredHudModuleConfigFrame.h(guiComponent, new Object[0]);
         }
         anchoredHudModuleConfigFrame.setVisible(true);
-        anchoredHudModuleConfigFrame.j$src$Lgg_vape_ui_click_frame_FrameHeaderComponent_$175vsfc().setVisible(true);
+        anchoredHudModuleConfigFrame.getHeaderComponent().setVisible(true);
         anchoredHudModuleConfigFrame.t(170.0);
-        anchoredHudModuleConfigFrame.l$src$V$1mibm4x();
-        if (!ClientSettings.INSTANCE.getActiveStack().Y().contains(anchoredHudModuleConfigFrame)) {
-            ClientSettings.INSTANCE.getActiveStack().q(anchoredHudModuleConfigFrame);
+        anchoredHudModuleConfigFrame.refreshLayoutAfterChildrenChange();
+        if (!ClientSettings.INSTANCE.getActiveStack().getFrames().contains(anchoredHudModuleConfigFrame)) {
+            ClientSettings.INSTANCE.getActiveStack().addFrame(anchoredHudModuleConfigFrame);
         }
     }
 
@@ -164,17 +164,17 @@ extends HudModuleFrameBase {
         this.N(true);
         this.setVisible(false);
         this.setDisabledOverlayColor(HudModuleConfigFrameBase.J.t);
-        this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M(false);
-        this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("wrap");
+        this.getComponentLayout().setLayoutChildrenVertically(false);
+        this.getComponentLayout().setDefaultConstraints("wrap");
         this.renderBackgroundSetting = BooleanValue.create(this.module, "Render background", true);
         ((Mod)this.module).P(this.renderBackgroundSetting, new MinecraftVersionConstraint[0]);
         this.initializeEditorControls();
-        ClientSettings.hudEditorStack.q(this.getAnchoredSettingsFrameInternal());
+        ClientSettings.hudEditorStack.addFrame(this.getAnchoredSettingsFrameInternal());
         this.addChildren(this.getCloseButton(), this.getSettingsButton());
     }
 
     public static boolean isHudEditorContext() {
-        return ClientSettings.isHudEditorStack() || ClientSettings.INSTANCE.getActiveStack() == ClientSettings.clickGuiFrameManager && ClientSettings.clickGuiFrameManager.getOverlaySelector() != null && ClientSettings.clickGuiFrameManager.getOverlaySelector().V$src$Z$1xhop3l();
+        return ClientSettings.isHudEditorStack() || ClientSettings.INSTANCE.getActiveStack() == ClientSettings.clickGuiFrameManager && ClientSettings.clickGuiFrameManager.getOverlaySelector() != null && ClientSettings.clickGuiFrameManager.getOverlaySelector().isVisible();
     }
 
     @Override
@@ -202,42 +202,42 @@ extends HudModuleFrameBase {
             d3 -= hudSnapCandidate.getWidth();
             bl = true;
             if (this.snapReleaseMouseX == -1.0) {
-                this.snapReleaseMouseX = mousePosition.O;
+                this.snapReleaseMouseX = mousePosition.screenX;
             }
         }
         if (hudSnapCandidate2 != null && hudSnapCandidate2.getHeight() <= d6) {
             d4 -= hudSnapCandidate2.getHeight();
             bl2 = true;
             if (this.snapReleaseMouseY == -1.0) {
-                this.snapReleaseMouseY = mousePosition.H;
+                this.snapReleaseMouseY = mousePosition.screenY;
             }
         }
         if (bl || bl2) {
             float f;
-            if (this.snapReleaseMouseX != -1.0 && Math.abs(f = (float)((double)mousePosition.O - this.snapReleaseMouseX)) > 5.0f) {
+            if (this.snapReleaseMouseX != -1.0 && Math.abs(f = (float)((double)mousePosition.screenX - this.snapReleaseMouseX)) > 5.0f) {
                 bl = false;
                 d3 += (double)f;
                 this.snapReleaseMouseX = -1.0;
             }
-            if (this.snapReleaseMouseY != -1.0 && Math.abs(f = (float)((double)mousePosition.H - this.snapReleaseMouseY)) > 5.0f) {
+            if (this.snapReleaseMouseY != -1.0 && Math.abs(f = (float)((double)mousePosition.screenY - this.snapReleaseMouseY)) > 5.0f) {
                 bl2 = false;
                 d4 += (double)f;
                 this.snapReleaseMouseY = -1.0;
             }
         }
         this.Y(d3, d4);
-        if (!bl && (d2 = this.G$src$D$1b2f02a() + this.dragOffsetX) != (double)mousePosition.O) {
+        if (!bl && (d2 = this.G$src$D$1b2f02a() + this.dragOffsetX) != (double)mousePosition.screenX) {
             if (this.G$src$D$1b2f02a() < 3.0) {
-                this.dragOffsetX = (double)RenderUtils.h().O - this.G$src$D$1b2f02a();
+                this.dragOffsetX = (double)RenderUtils.h().screenX - this.G$src$D$1b2f02a();
             } else {
-                d3 = Math.abs((double)mousePosition.O - this.dragOffsetX);
+                d3 = Math.abs((double)mousePosition.screenX - this.dragOffsetX);
             }
         }
-        if (!bl2 && (d = this.n() + this.dragOffsetY) != (double)mousePosition.H) {
+        if (!bl2 && (d = this.n() + this.dragOffsetY) != (double)mousePosition.screenY) {
             if (this.n() < 4.0) {
-                this.dragOffsetY = (double)RenderUtils.h().H - this.n();
+                this.dragOffsetY = (double)RenderUtils.h().screenY - this.n();
             } else {
-                d4 = Math.abs((double)mousePosition.H - this.dragOffsetY);
+                d4 = Math.abs((double)mousePosition.screenY - this.dragOffsetY);
             }
         }
         if (!bl || !bl2) {
@@ -298,11 +298,11 @@ extends HudModuleFrameBase {
             return;
         }
         if (this.dragOffsetX == -1.0 || this.dragOffsetY == -1.0) {
-            this.dragOffsetX = (double)RenderUtils.h().O - this.G$src$D$1b2f02a();
-            this.dragOffsetY = (double)RenderUtils.h().H - this.n();
+            this.dragOffsetX = (double)RenderUtils.h().screenX - this.G$src$D$1b2f02a();
+            this.dragOffsetY = (double)RenderUtils.h().screenY - this.n();
         }
         for (Frame frame : ClientSettings.getAllFrames()) {
-            if (!(frame instanceof HudModuleConfigFrameBase) || !frame.V$src$Z$1xhop3l() || frame.equals(this)) continue;
+            if (!(frame instanceof HudModuleConfigFrameBase) || !frame.isVisible() || frame.equals(this)) continue;
             RectData rectData = frame.getBounds();
             RectData rectData2 = new RectData(rectData.o() - 2.0, rectData.W() - 2.0, rectData.e() + 4.0, rectData.R() + 4.0);
             this.applySnapping(rectData2);

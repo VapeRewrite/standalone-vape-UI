@@ -13,7 +13,7 @@ implements GuiClickListener {
         if (this.configFrame.isClosing()) {
             return;
         }
-        if (this.configFrame.V$src$Z$1xhop3l()) {
+        if (this.configFrame.isVisible()) {
             this.configFrame.beginClosing();
             this.configFrame.U();
         }

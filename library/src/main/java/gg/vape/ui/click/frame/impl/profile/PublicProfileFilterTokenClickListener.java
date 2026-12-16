@@ -25,7 +25,7 @@ implements GuiMouseListener {
     }
 
     @Override
-    public void g(Point point, MouseClickButton uA) {
+    public void onMouseClick(Point point, MouseClickButton uA) {
         if (this.clickPending.get()) {
             return;
         }

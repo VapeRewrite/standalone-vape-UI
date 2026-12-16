@@ -39,12 +39,12 @@ extends Frame {
     }
 
     public HudModuleOverviewListFrame() {
-        this.I2 = false;
-        this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M(false);
-        this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().t(false);
-        this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().I(false);
-        this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().U(false);
-        this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().u(false);
+        this.movable = false;
+        this.getComponentLayout().setLayoutChildrenVertically(false);
+        this.getComponentLayout().t(false);
+        this.getComponentLayout().I(false);
+        this.getComponentLayout().U(false);
+        this.getComponentLayout().u(false);
         this.setVisible(false);
         this.L(false, false);
         this.t(50.0);

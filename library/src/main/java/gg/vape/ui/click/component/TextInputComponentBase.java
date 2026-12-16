@@ -533,7 +533,7 @@ implements FocusableComponent {
 
     @Override
     public void u() {
-        if (this.hoverAnimationActive && !this.w$src$Z$e457mb() && !this.isFocused()) {
+        if (this.hoverAnimationActive && !this.isHovered() && !this.isFocused()) {
             this.borderAnimation.J();
             this.hoverAnimationActive = false;
         }
@@ -569,7 +569,7 @@ implements FocusableComponent {
     }
 
     public double getAvailableTextWidth() {
-        return this.getComponentWidth() - (double)this.getLeftInset() - (double)this.getRightInset() - 8.0 - (this.actionButton.V$src$Z$1xhop3l() ? this.actionButton.A() : 0.0);
+        return this.getComponentWidth() - (double)this.getLeftInset() - (double)this.getRightInset() - 8.0 - (this.actionButton.isVisible() ? this.actionButton.A() : 0.0);
     }
 
     @Override

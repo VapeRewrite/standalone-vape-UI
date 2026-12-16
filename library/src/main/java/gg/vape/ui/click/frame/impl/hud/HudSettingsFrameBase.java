@@ -58,9 +58,9 @@ implements CollapsibleFrame {
         }
         anchoredHudModuleConfigFrame.setVisible(true);
         anchoredHudModuleConfigFrame.t(170.0);
-        anchoredHudModuleConfigFrame.H(true);
-        if (!ClientSettings.INSTANCE.getActiveStack().Y().contains(anchoredHudModuleConfigFrame)) {
-            ClientSettings.INSTANCE.getActiveStack().q(anchoredHudModuleConfigFrame);
+        anchoredHudModuleConfigFrame.refreshLayoutAndChildren(true);
+        if (!ClientSettings.INSTANCE.getActiveStack().getFrames().contains(anchoredHudModuleConfigFrame)) {
+            ClientSettings.INSTANCE.getActiveStack().addFrame(anchoredHudModuleConfigFrame);
         }
     }
 
@@ -80,14 +80,14 @@ implements CollapsibleFrame {
     @Override
     public double getComponentHeight() {
         double totalHeight = super.getComponentHeight();
-        if (this.q()) {
+        if (this.isCollapseStateActive()) {
             return totalHeight;
         }
         double excludedHeight = 0.0;
-        for (GuiComponent guiComponent : this.f()) {
-            if (!guiComponent.V$src$Z$1xhop3l()
+        for (GuiComponent guiComponent : this.getChildren()) {
+            if (!guiComponent.isVisible()
                     || this.settingComponents.contains(guiComponent)
-                    || guiComponent.equals(this.j$src$Lgg_vape_ui_click_frame_FrameHeaderComponent_$175vsfc())) continue;
+                    || guiComponent.equals(this.getHeaderComponent())) continue;
             excludedHeight += guiComponent.L();
         }
         return totalHeight - excludedHeight;
@@ -110,8 +110,8 @@ implements CollapsibleFrame {
 
     private void hideHeaderForHudMode() {
         if (!this.headerHiddenForHudMode
-                && this.j$src$Lgg_vape_ui_click_frame_FrameHeaderComponent_$175vsfc() != null) {
-            this.j$src$Lgg_vape_ui_click_frame_FrameHeaderComponent_$175vsfc().setVisible(false);
+                && this.getHeaderComponent() != null) {
+            this.getHeaderComponent().setVisible(false);
             this.headerHiddenForHudMode = true;
             this.updateSettingVisibility();
         }
@@ -123,8 +123,8 @@ implements CollapsibleFrame {
         this.K(300.0);
         this.S(100.0);
         this.setVisible(false);
-        this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M(false);
-        this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M(WRAP_LAYOUT);
+        this.getComponentLayout().setLayoutChildrenVertically(false);
+        this.getComponentLayout().setDefaultConstraints(WRAP_LAYOUT);
         this.Y(new SettingsFrameHeaderComponent(this, title, frameId));
         this.initializeEditorControls();
         this.getAnchoredSettingsFrameInternal().setTitle(this.getName());
@@ -153,14 +153,14 @@ implements CollapsibleFrame {
 
     private void restoreHeaderOutsideHudMode() {
         if (this.headerHiddenForHudMode
-                && this.j$src$Lgg_vape_ui_click_frame_FrameHeaderComponent_$175vsfc() != null) {
+                && this.getHeaderComponent() != null) {
             this.restoreSettingComponents();
-            this.j$src$Lgg_vape_ui_click_frame_FrameHeaderComponent_$175vsfc().setVisible(true);
+            this.getHeaderComponent().setVisible(true);
             this.headerHiddenForHudMode = false;
             this.setHudEditorSelected(false);
             this.getCloseButton().setVisible(false);
             this.getSettingsButton().setVisible(false);
-            if (this.getAnchoredSettingsFrameInternal().V$src$Z$1xhop3l()) {
+            if (this.getAnchoredSettingsFrameInternal().isVisible()) {
                 this.getAnchoredSettingsFrameInternal().setVisible(false);
             }
             this.updateSettingVisibility();
@@ -172,7 +172,7 @@ implements CollapsibleFrame {
         if (this.isManagedByClickGui()) {
             return Math.max(26.0, super.L());
         }
-        return this.q() ? this.j$src$Lgg_vape_ui_click_frame_FrameHeaderComponent_$175vsfc().L() : super.L();
+        return this.isCollapseStateActive() ? this.getHeaderComponent().L() : super.L();
     }
 
     @Override
@@ -203,7 +203,7 @@ implements CollapsibleFrame {
             Color color = value.getOverrideColor() == null ? HudSettingsFrameBase.J.r.darker() : value.getOverrideColor();
             guiComponent.setDisabledOverlayColor(color);
         }
-        this.l$src$V$1mibm4x();
+        this.refreshLayoutAfterChildrenChange();
     }
 
     @Override
@@ -215,9 +215,15 @@ implements CollapsibleFrame {
     }
 
     @Override
-    public void H(boolean active) {
+    public void refreshLayoutAndChildren(boolean active) {
         this.updateInteractionState();
-        super.H(active);
+        super.refreshLayoutAndChildren(active);
+    }
+
+    @Override
+    @Deprecated
+    public void H(boolean active) {
+        this.refreshLayoutAndChildren(active);
     }
 
     @Override
@@ -257,7 +263,7 @@ implements CollapsibleFrame {
             this.renderHudModeBorder();
             this.renderHudBackground();
             this.renderFrontmostOverlayOutline();
-            if (this.w$src$Z$e457mb() || this.isHudEditorSelected() || this.isFrontmostOverlay()) {
+            if (this.isHovered() || this.isHudEditorSelected() || this.isFrontmostOverlay()) {
                 this.renderEditorLabel();
             }
         } else {

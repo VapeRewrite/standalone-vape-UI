@@ -116,7 +116,7 @@ extends TruncatedTextComponent {
         boolean textWasTruncated = truncationIndex < this.textSpec.getText().length() - 1;
         boolean hasAdditionalTooltip = !this.additionalTooltipText.equals("");
         String tooltipText = (textWasTruncated ? this.textSpec.getText() : "") + (hasAdditionalTooltip ? (textWasTruncated ? "\n" + this.additionalTooltipText : this.additionalTooltipText) : "");
-        this.w(tooltipText);
+        this.setToolTipText(tooltipText);
     }
 
     public void setFadeColor(Color fadeColor) {

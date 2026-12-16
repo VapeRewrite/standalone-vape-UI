@@ -29,7 +29,7 @@ extends PanelComponent {
         this.enabledButton = new TextButton("ON", 0.633, ProfileSnapshotModuleDetailsPanel.J.l, ProfileSnapshotModuleDetailsPanel.J.l, 16.0, 10.0);
         this.bindInput = new BindableInputComponent(null, ProfileSnapshotModuleDetailsPanel.J.A);
         this.resetButton = new TextButton("RESET THIS MODULE", 0.633, ProfileSnapshotModuleDetailsPanel.J.i, ProfileSnapshotModuleDetailsPanel.J.i, 52.0, 10.0);
-        this.settingsPanel.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("wrap");
+        this.settingsPanel.getComponentLayout().setDefaultConstraints("wrap");
         this.settingsPanel.t(144.0);
         SimpleTextLabelComponent simpleTextLabelComponent = new SimpleTextLabelComponent("SETTINGS");
         simpleTextLabelComponent.setTextColor(ProfileSnapshotModuleDetailsPanel.J.h);
@@ -42,14 +42,14 @@ extends PanelComponent {
         this.moduleNameLabel.setFontScale(1.0);
         this.bindInput.setVisible(false);
         simpleTextLabelComponent.setOffsetX(0.0f);
-        this.headerPanel.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().Q(true);
+        this.headerPanel.getComponentLayout().Q(true);
         this.headerPanel.h(this.moduleNameLabel, new Object[0]);
         this.headerPanel.h(new SpacerComponent(3.0, 0.0), new Object[0]);
         this.headerPanel.h(this.enabledButton, new Object[0]);
         this.headerPanel.h(new SpacerComponent(3.0, 0.0), new Object[0]);
         this.headerPanel.h(this.bindInput, new Object[0]);
         this.headerPanel.h(this.resetButton, "alignright");
-        this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("wrap");
+        this.getComponentLayout().setDefaultConstraints("wrap");
         this.h(this.headerPanel, new Object[0]);
         this.h(new SpacerComponent(0.0, 4.0), new Object[0]);
         this.h(simpleTextLabelComponent, new Object[0]);
@@ -80,7 +80,7 @@ extends PanelComponent {
         for (GuiComponent settingComponent : settingComponents) {
             this.settingsPanel.h(settingComponent, new Object[0]);
         }
-        this.H(true);
+        this.refreshLayoutAndChildren(true);
     }
 }
 

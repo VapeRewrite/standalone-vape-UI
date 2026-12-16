@@ -7,19 +7,19 @@ import gg.vape.ui.click.frame.Frame;
 
 class FrameHeaderCloseToggleClickHandler
 implements GuiClickListener {
-    final Frame h;
-    final CloseableFrameHeaderComponent x;
+    private final Frame targetFrame;
+    private final CloseableFrameHeaderComponent header;
 
     FrameHeaderCloseToggleClickHandler(CloseableFrameHeaderComponent closeableFrameHeaderComponent, Frame frame) {
-        this.x = closeableFrameHeaderComponent;
-        this.h = frame;
+        this.header = closeableFrameHeaderComponent;
+        this.targetFrame = frame;
     }
 
     @Override
     public void onPrimaryClick() {
-        if (this.h instanceof CollapsibleFrame) {
-            ((CollapsibleFrame)((Object)this.h)).w();
-            CloseableFrameHeaderComponent.c(this.x, ((CollapsibleFrame)((Object)this.h)).q());
+        if (this.targetFrame instanceof CollapsibleFrame) {
+            ((CollapsibleFrame)((Object)this.targetFrame)).toggleCollapseState();
+            CloseableFrameHeaderComponent.setFrameExpanded(this.header, ((CollapsibleFrame)((Object)this.targetFrame)).isCollapseStateActive());
         }
     }
 

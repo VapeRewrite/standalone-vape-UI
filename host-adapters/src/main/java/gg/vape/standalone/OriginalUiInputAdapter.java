@@ -82,7 +82,7 @@ public final class OriginalUiInputAdapter {
         activeFrames.add(frame);
         for (Frame activeFrame : ClientSettings.INSTANCE.getActiveStack().Y()) {
             if (activeFrame instanceof PopupFrame
-                    && activeFrame.V$src$Z$1xhop3l()
+                    && activeFrame.isVisible()
                     && !activeFrames.contains(activeFrame)) {
                 activeFrames.add(activeFrame);
             }
@@ -396,10 +396,10 @@ public final class OriginalUiInputAdapter {
         RenderUtils.C(this.mouseX, this.mouseY);
         for (Frame frame : this.activeFrames) {
             for (PopupFrame popup : new ArrayList<PopupFrame>(frame.s$src$Ljava_util_ArrayList_$1a2240q())) {
-                if (popup.V$src$Z$1xhop3l()) {
+                if (popup.isVisible()) {
                     popup.J();
                     GuiComponent popupContent =
-                            popup.D$src$Lgg_vape_ui_click_component_GuiComponent_$srx612();
+                            popup.getPopupContentComponent();
                     if (popupContent != null) {
                         popupContent.J();
                     }
@@ -407,7 +407,7 @@ public final class OriginalUiInputAdapter {
             }
         }
         for (Frame frame : this.activeFrames) {
-            if (frame.V$src$Z$1xhop3l() && frame.t()) {
+            if (frame.isVisible() && frame.t()) {
                 frame.J();
             }
         }
@@ -436,7 +436,7 @@ public final class OriginalUiInputAdapter {
             if (names.length() > 1) {
                 names.append(", ");
             }
-            names.append(frame.getName()).append(frame.V$src$Z$1xhop3l() ? "*" : "");
+            names.append(frame.getName()).append(frame.isVisible() ? "*" : "");
         }
         return names.append("]").toString();
     }
@@ -531,7 +531,7 @@ public final class OriginalUiInputAdapter {
         ClientSettings.INSTANCE.processPendingFrame(new EventPreRenderTick(0.0f));
         this.bringVisibleSettingsFramesToFront();
         for (Frame frame : new ArrayList<Frame>(frames)) {
-            if (frame != null && frame.V$src$Z$1xhop3l()) {
+            if (frame != null && frame.isVisible()) {
                 this.renderFrameContents(frame);
             }
         }
@@ -566,7 +566,7 @@ public final class OriginalUiInputAdapter {
     private void bringVisibleSettingsFramesToFront() {
         for (Frame frame : new ArrayList<Frame>(ClientSettings.INSTANCE.getActiveStack().Y())) {
             if ((frame instanceof HudModuleConfigFrame || frame instanceof AnchoredHudModuleConfigFrame)
-                    && frame.V$src$Z$1xhop3l()) {
+                    && frame.isVisible()) {
                 ClientSettings.INSTANCE.getActiveStack().v(frame);
             }
         }
@@ -587,9 +587,9 @@ public final class OriginalUiInputAdapter {
 
     private void renderActivePopupFrames() {
         for (Frame frame : new ArrayList<Frame>(ClientSettings.INSTANCE.getActiveStack().Y())) {
-            if (frame instanceof PopupFrame && frame.V$src$Z$1xhop3l()) {
-                GuiComponent owner = ((PopupFrame)frame).V$src$Lgg_vape_ui_click_component_GuiComponent_$jpbobc();
-                GuiComponent content = ((PopupFrame)frame).D$src$Lgg_vape_ui_click_component_GuiComponent_$srx612();
+            if (frame instanceof PopupFrame && frame.isVisible()) {
+                GuiComponent owner = ((PopupFrame)frame).getAnchorComponent();
+                GuiComponent content = ((PopupFrame)frame).getPopupContentComponent();
                 boolean dropdownPopup = owner instanceof DropdownSelectComponent && content instanceof PanelComponent;
                 boolean previousOverlay = dropdownPopup && content.isShowDisabledOverlay();
                 if (dropdownPopup) {
@@ -617,17 +617,17 @@ public final class OriginalUiInputAdapter {
             RenderUtils.C();
             ArrayList<PopupFrame> popups = new ArrayList<PopupFrame>(frame.s$src$Ljava_util_ArrayList_$1a2240q());
             for (PopupFrame popup : popups) {
-                popup.A$src$V$4ceaf0();
+                popup.refreshPopupState();
             }
             if (!overlayFrame && !offlineFriendsFrame) {
                 frame.u();
             }
             frame.c();
             for (PopupFrame popup : popups) {
-                if (popup.V$src$Z$1xhop3l()) {
+                if (popup.isVisible()) {
                     popup.J();
                     GuiComponent popupContent =
-                            popup.D$src$Lgg_vape_ui_click_component_GuiComponent_$srx612();
+                            popup.getPopupContentComponent();
                     if (popupContent != null) {
                         popupContent.J();
                     }
@@ -648,7 +648,7 @@ public final class OriginalUiInputAdapter {
             this.hasComponentUpdate = false;
         }
         if (!this.hasComponentUpdate || now - this.lastComponentUpdateNanos >= UI_TICK_INTERVAL_NANOS) {
-            frame.T$src$V$1wse0de();
+            frame.renderComponentTree();
             this.lastComponentUpdateNanos = now;
             this.hasComponentUpdate = true;
         }

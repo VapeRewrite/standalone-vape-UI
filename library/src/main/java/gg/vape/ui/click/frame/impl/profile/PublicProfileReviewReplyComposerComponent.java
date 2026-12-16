@@ -34,7 +34,7 @@ extends GuiComponent {
     public PublicProfileReviewReplyComposerComponent(PublicProfile publicProfile, PublicProfileReview publicProfileReview, Runnable runnable, double d, double d2) {
         this.closeCallback = runnable;
         this.contentPanel = new PanelComponent(d, d2);
-        this.contentPanel.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("widthwrap");
+        this.contentPanel.getComponentLayout().setDefaultConstraints("widthwrap");
         this.contentPanel.setShowDisabledOverlay(false);
         this.avatar = new PublicProfileUserAvatarComponent(Vape.INSTANCE.getAccountInfo().getUserId(), 10.0, 10.0);
         this.avatar.setInset(2.0f);
@@ -67,7 +67,7 @@ extends GuiComponent {
         this.contentPanel.o(this.A());
         this.contentPanel.Y(this.L());
         this.responseInput.o(this.A() - this.actionButtons.A() - this.avatar.A());
-        this.contentPanel.l$src$V$1mibm4x();
+        this.contentPanel.refreshLayoutAfterChildrenChange();
         GuiRenderPrimitives.u(this.G$src$D$1b2f02a() + 18.0, this.n() + this.L() - 3.0, this.G$src$D$1b2f02a() + this.A() - 4.0, this.n() + this.L() - 3.0, 1.0f, PublicProfileReviewReplyComposerComponent.J.l);
     }
 

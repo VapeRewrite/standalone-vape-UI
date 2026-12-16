@@ -21,25 +21,31 @@ public class FrameMacros
 extends OutlinedFrameBase
 implements CollapsibleFrame,
 EventListener {
+    public static FrameMacros instance;
+    @Deprecated
     public static FrameMacros jo;
-    private boolean jm;
-    private FrameMacrosEditor jg;
+    private boolean expanded;
+    private FrameMacrosEditor activeEditor;
+
+    public static FrameMacros getInstance() {
+        return instance;
+    }
 
     @Override
     public void dispatchMouseEvent(GuiMouseEvent guiMouseEvent) {
-        if (this.jg != null) {
-            this.jg.dispatchMouseEvent(guiMouseEvent);
+        if (this.activeEditor != null) {
+            this.activeEditor.dispatchMouseEvent(guiMouseEvent);
             return;
         }
         super.dispatchMouseEvent(guiMouseEvent);
     }
 
-    private void o$src$V$ezev80() {
-        for (GuiComponent guiComponent : this.f()) {
+    private void updateChildVisibility() {
+        for (GuiComponent guiComponent : this.getChildren()) {
             if (guiComponent instanceof FrameHeaderComponent) continue;
-            guiComponent.setVisible(this.jm);
+            guiComponent.setVisible(this.expanded);
         }
-        this.l$src$V$1mibm4x();
+        this.refreshLayoutAfterChildrenChange();
     }
 
 
@@ -47,40 +53,57 @@ EventListener {
         this.setDisabledOverlayColor(FrameMacros.J.i);
         this.K(300.0);
         this.S(100.0);
-        this.jm = true;
+        this.expanded = true;
         this.setVisible(false);
-        this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M(false);
-        this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("wrap");
+        this.getComponentLayout().setLayoutChildrenVertically(false);
+        this.getComponentLayout().setDefaultConstraints("wrap");
         this.Y(new CloseableFrameHeaderComponent(this, "newmacros", "Macros"));
         this.addChildren(new FrameMacrosAddMacroInputComponent(this));
+        instance = this;
         jo = this;
         EventBus.getInstance().registerListener(this, new Predicate[0]);
     }
 
     @EventHandler
     public void U(ProfileChangeEvent profileChangeEvent) {
-        this.jg = null;
+        this.activeEditor = null;
     }
 
+    public FrameMacrosEditor getActiveEditor() {
+        return this.activeEditor;
+    }
+
+    @Deprecated
     public FrameMacrosEditor l$src$Lgg_vape_ui_click_frame_impl_FrameMacrosEditor_$1712c36() {
-        return this.jg;
+        return this.getActiveEditor();
     }
 
     @Override
-    public void w() {
-        this.jm = !this.jm;
-        this.o$src$V$ezev80();
+    public void toggleCollapseState() {
+        this.expanded = !this.expanded;
+        this.updateChildVisibility();
     }
 
+    @Deprecated
+    @Override
+    public void w() {
+        this.toggleCollapseState();
+    }
+
+    @Deprecated
     public void v(Macro macro) {
+        this.addChildren(new FrameMacrosEditor(this, macro));
+    }
+
+    public void openMacroEditor(Macro macro) {
         this.addChildren(new FrameMacrosEditor(this, macro));
     }
 
     @Override
     public void J() {
-        if (this.jg != null) {
-            if (this.jg.t()) {
-                this.jg.J();
+        if (this.activeEditor != null) {
+            if (this.activeEditor.t()) {
+                this.activeEditor.J();
             }
             return;
         }
@@ -90,13 +113,13 @@ EventListener {
     @Override
     public void c() {
         super.c();
-        if (this.jg != null) {
-            double d = this.jg.n() + this.jg.L() - (this.n() + this.d$src$D$ibccpu());
+        if (this.activeEditor != null) {
+            double d = this.activeEditor.n() + this.activeEditor.L() - (this.n() + this.getViewportHeight());
             if (d > 0.0) {
-                this.b(this.J$src$D$hx1pag() - d);
+                this.applyScrollOffset(this.getScrollOffset() - d);
             }
-            GuiRenderPrimitives.C(this.G$src$D$1b2f02a(), this.n(), this.A(), Math.min(this.L(), this.d$src$D$ibccpu()), ColorUtil.withAlpha(this.getDisabledOverlayColor(), 100));
-            this.jg.c();
+            GuiRenderPrimitives.C(this.G$src$D$1b2f02a(), this.n(), this.A(), Math.min(this.L(), this.getViewportHeight()), ColorUtil.withAlpha(this.getDisabledOverlayColor(), 100));
+            this.activeEditor.c();
         }
     }
 
@@ -108,15 +131,25 @@ EventListener {
     public void Y() {
     }
 
-    public void X(FrameMacrosEditor frameMacrosEditor) {
-        this.jg = frameMacrosEditor;
+    public void setActiveEditor(FrameMacrosEditor editor) {
+        this.activeEditor = editor;
     }
 
-    public void Z(Macro macro) {
-        for (GuiComponent guiComponent : this.f()) {
-            if (!(guiComponent instanceof FrameMacrosEditor) || !((FrameMacrosEditor)guiComponent).z().getName().equals(macro.getName())) continue;
+    @Deprecated
+    public void X(FrameMacrosEditor editor) {
+        this.setActiveEditor(editor);
+    }
+
+    public void removeMacroEditor(Macro macro) {
+        for (GuiComponent guiComponent : this.getChildren()) {
+            if (!(guiComponent instanceof FrameMacrosEditor) || !((FrameMacrosEditor)guiComponent).getMacro().getName().equals(macro.getName())) continue;
             this.removeChild(guiComponent);
         }
+    }
+
+    @Deprecated
+    public void Z(Macro macro) {
+        this.removeMacroEditor(macro);
     }
 
     @Override
@@ -125,8 +158,14 @@ EventListener {
     }
 
     @Override
+    public boolean isCollapseStateActive() {
+        return this.expanded;
+    }
+
+    @Deprecated
+    @Override
     public boolean q() {
-        return this.jm;
+        return this.isCollapseStateActive();
     }
 }
 

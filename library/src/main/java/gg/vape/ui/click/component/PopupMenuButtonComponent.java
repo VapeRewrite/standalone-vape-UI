@@ -112,7 +112,7 @@ extends InteractiveComponent {
             this.setDisabledOverlayColor(baseBackgroundColor);
         }
         this.menuPanel = new PanelComponent(110.0, 20.0);
-        this.menuPanel.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("wrap");
+        this.menuPanel.getComponentLayout().setDefaultConstraints("wrap");
         this.menuPanel.t(120.0);
         this.menuPanel.setShowDisabledOverlay(false);
         this.menuPanel.I(true);
@@ -129,7 +129,7 @@ extends InteractiveComponent {
 
     @Override
     public void u() {
-        if (this.pressed && !this.w$src$Z$e457mb() && !this.isPopupOpen()) {
+        if (this.pressed && !this.isHovered() && !this.isPopupOpen()) {
             this.interactionAnimation.J();
             this.pressed = false;
         }
@@ -158,13 +158,13 @@ extends InteractiveComponent {
             renderHeight = this.L();
         }
         if (this.isPopupOpen()) {
-            this.backgroundAnimation.u(this.w$src$Z$e457mb() && !this.isPopupOpen());
+            this.backgroundAnimation.u(this.isHovered() && !this.isPopupOpen());
             GuiRenderPrimitives.d(this.G$src$D$1b2f02a(), renderY, this.A(), renderHeight, this.backgroundAnimation.getInterpolatedColor());
         } else {
             if (this.isShowDisabledOverlay()) {
                 GuiRenderPrimitives.d(this.G$src$D$1b2f02a(), renderY, this.A(), renderHeight, this.backgroundAnimation.getInterpolatedColor());
             }
-            if (this.w$src$Z$e457mb()) {
+            if (this.isHovered()) {
                 GuiRenderPrimitives.d(this.G$src$D$1b2f02a(), renderY, this.A(), renderHeight, new Color(100, 100, 100, 10));
             }
         }
@@ -246,8 +246,8 @@ extends InteractiveComponent {
                 guiComponent.setExplicitHeight(12.0);
                 this.menuPanel.h(new PaddedComponent(0.0, 0.5, 0.0, 0.0, guiComponent), "wrap");
             }
-            this.menuPanel.setExplicitHeight(Math.min(this.menuPanel.d$src$D$ibccpu(), this.menuPanel.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().y()));
-            this.menuPanel.H(true);
+            this.menuPanel.setExplicitHeight(Math.min(this.menuPanel.getViewportHeight(), this.menuPanel.getComponentLayout().getContentHeight()));
+            this.menuPanel.refreshLayoutAndChildren(true);
             this.popupFrame = ClientSettings.createPopup(this, this.menuPanel, PopupFrame.class);
             this.popupFrame.addGlobalMouseListener(new InteractivePopupOutsideCloseMouseListener(this));
             ClientSettings.activeComponent = this;
@@ -304,7 +304,7 @@ extends InteractiveComponent {
         if (popupFrame != null) {
             this.updatePopupPosition();
             this.menuPanel.setDisabledOverlayColor(this.backgroundAnimation.getInterpolatedColor());
-            this.menuPanel.H(true);
+            this.menuPanel.refreshLayoutAndChildren(true);
             this.menuPanel.c();
         }
     }

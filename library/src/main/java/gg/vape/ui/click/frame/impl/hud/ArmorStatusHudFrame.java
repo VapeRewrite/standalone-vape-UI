@@ -54,7 +54,7 @@ extends HudModuleConfigFrameBase {
 
 
     private void layoutArmorItems() {
-        for (GuiComponent guiComponent : this.f()) {
+        for (GuiComponent guiComponent : this.getChildren()) {
             ArmorStatusItemComponent armorStatusItemComponent;
             if (!(guiComponent instanceof ArmorStatusItemComponent)
                     || !(armorStatusItemComponent = (ArmorStatusItemComponent)guiComponent)
@@ -69,7 +69,7 @@ extends HudModuleConfigFrameBase {
             previewMode = true;
         }
         for (ArmorStatusItemComponent armorStatusItemComponent2 : this.armorItems) {
-            if (armorStatusItemComponent2.V$src$Z$1xhop3l()) {
+            if (armorStatusItemComponent2.isVisible()) {
                 armorStatusItemComponent2.K(this.G$src$D$1b2f02a() + 2.0);
                 armorStatusItemComponent2.S(itemY);
                 itemY += (double)this.getItemHeight();
@@ -89,7 +89,7 @@ extends HudModuleConfigFrameBase {
             armorStatusItemComponent.setLastVisibleEntry(true);
         }
         if (!this.layoutInitialized) {
-            this.l$src$V$1mibm4x();
+            this.refreshLayoutAfterChildrenChange();
             this.layoutInitialized = true;
         }
     }
@@ -147,8 +147,8 @@ extends HudModuleConfigFrameBase {
     @Override
     public double L() {
         int visibleItemCount = 0;
-        for (GuiComponent guiComponent : this.f()) {
-            if (!(guiComponent instanceof ArmorStatusItemComponent) || !guiComponent.V$src$Z$1xhop3l()) continue;
+        for (GuiComponent guiComponent : this.getChildren()) {
+            if (!(guiComponent instanceof ArmorStatusItemComponent) || !guiComponent.isVisible()) continue;
             ++visibleItemCount;
         }
         if (visibleItemCount == 0) {

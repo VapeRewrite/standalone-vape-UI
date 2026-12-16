@@ -46,9 +46,9 @@ extends FrameHeaderComponent {
     public void H() {
         SmoothFontRenderer smoothFontRenderer = this.getFontRenderer(0.9);
         Color color = HudModuleConfigFrameHeaderComponent.J.A;
-        double d = smoothFontRenderer.d(this.w$src$Lgg_vape_ui_click_frame_Frame_$y4htd0().getName());
+        double d = smoothFontRenderer.d(this.getContainingFrame().getName());
         double d2 = this.n() + this.L() / 2.0 - d / 2.0;
-        smoothFontRenderer.d(this.w$src$Lgg_vape_ui_click_frame_Frame_$y4htd0().getName(), this.G$src$D$1b2f02a() + 10.0 + 8.0, d2, color);
+        smoothFontRenderer.d(this.getContainingFrame().getName(), this.G$src$D$1b2f02a() + 10.0 + 8.0, d2, color);
         this.backButton.K(this.G$src$D$1b2f02a() + 5.0 - 2.0);
         this.backButton.S(this.n());
         this.backButton.Y(this.L());

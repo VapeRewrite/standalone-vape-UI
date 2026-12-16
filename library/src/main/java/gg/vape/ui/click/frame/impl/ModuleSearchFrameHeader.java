@@ -22,15 +22,20 @@ import java.util.List;
 
 public class ModuleSearchFrameHeader
 extends FrameHeaderComponent {
-    private final ModuleSearchFrame I;
-    private final IconButtonComponent v;
-    private final SquareIconButtonComponent R;
-    private final IconButtonComponent G = new IconButtonComponent("newsearch", 0.9);
-    private final ModuleSearchInputComponent K;
+    private final ModuleSearchFrame searchFrame;
+    private final IconButtonComponent legitModeButton;
+    private final SquareIconButtonComponent clearButton;
+    private final IconButtonComponent searchButton = new IconButtonComponent("newsearch", 0.9);
+    private final ModuleSearchInputComponent searchInput;
 
+    public void refreshSearchResults() {
+        this.searchFrame.G(null);
+        this.searchFrame.searchModules(this.searchInput.getText());
+    }
+
+    @Deprecated
     public void K$src$V$10w6uwu() {
-        this.I.G(null);
-        ClientSettings.getFrame(ModuleSearchFrame.class).D(this.K.getText());
+        this.refreshSearchResults();
     }
 
     @Override
@@ -38,8 +43,8 @@ extends FrameHeaderComponent {
         return 16.0;
     }
 
-    public void l$src$V$11ec2hr() {
-        List<GuiComponent> list = ClientSettings.getFrame(ModuleSearchFrame.class).f();
+    public void collapseExpandedModules() {
+        List<GuiComponent> list = ClientSettings.getFrame(ModuleSearchFrame.class).getChildren();
         for (GuiComponent guiComponent : list) {
             if (!(guiComponent instanceof ModuleComponent)) continue;
             ModuleComponent moduleComponent = (ModuleComponent)guiComponent;
@@ -47,12 +52,17 @@ extends FrameHeaderComponent {
         }
     }
 
+    @Deprecated
+    public void l$src$V$11ec2hr() {
+        this.collapseExpandedModules();
+    }
+
     @Override
     public void I() {
     }
 
-    private void lambda$new$1() {
-        this.s();
+    private void clearSearch() {
+        this.clearSearchInputAndResults();
     }
 
     @Override
@@ -60,41 +70,60 @@ extends FrameHeaderComponent {
         super.Y(d);
     }
 
-    private void lambda$new$0() {
-        ClientSettings.activeComponent = this.K;
+    private void focusSearchInput() {
+        ClientSettings.activeComponent = this.searchInput;
     }
 
     @Override
     public void u() {
-        this.w$src$Lgg_vape_ui_click_frame_Frame_$y4htd0().l$src$V$1mibm4x();
+        this.getContainingFrame().refreshLayoutAfterChildrenChange();
     }
 
 
+    public IconButtonComponent getLegitModeButton() {
+        return this.legitModeButton;
+    }
+
+    @Deprecated
     public IconButtonComponent G$src$Lgg_vape_ui_click_component_IconButtonComponent_$1pnwa51() {
-        return this.v;
+        return this.getLegitModeButton();
     }
 
     public ModuleSearchFrameHeader(ModuleSearchFrame moduleSearchFrame) {
         super(moduleSearchFrame);
-        this.v = new HalfScaleIconButtonComponent("legit_switch");
-        this.R = new SquareIconButtonComponent("newclose");
-        this.K = new ModuleSearchInputComponent(this);
-        this.I = moduleSearchFrame;
+        this.legitModeButton = new HalfScaleIconButtonComponent("legit_switch");
+        this.clearButton = new SquareIconButtonComponent("newclose");
+        this.searchInput = new ModuleSearchInputComponent(this);
+        this.searchFrame = moduleSearchFrame;
         this.setPropagateMouseEvents(true);
-        this.G.addClickListener(this::lambda$new$0);
-        this.R.addClickListener(this::lambda$new$1);
-        this.K.addRefreshListener(new ModuleSearchFrameHeaderRefreshListener(this));
-        this.v.addClickListener(this::openLegitModules);
+        this.searchButton.addClickListener(this::focusSearchInput);
+        this.clearButton.addClickListener(this::clearSearch);
+        this.searchInput.addRefreshListener(new ModuleSearchFrameHeaderRefreshListener(this));
+        this.legitModeButton.addClickListener(this::openLegitModules);
         ModuleNameSuggestionProvider moduleNameSuggestionProvider = new ModuleNameSuggestionProvider(true);
         moduleNameSuggestionProvider.setComparator(null);
-        this.K.setSuggestionProvider(moduleNameSuggestionProvider);
-        this.addChildren(this.G, this.R, this.K, this.v);
+        this.searchInput.setSuggestionProvider(moduleNameSuggestionProvider);
+        this.addChildren(this.searchButton, this.clearButton, this.searchInput, this.legitModeButton);
     }
 
+    public ModuleSearchInputComponent getSearchInput() {
+        return this.searchInput;
+    }
+
+    @Deprecated
+    public ModuleSearchInputComponent A$src$Lgg_vape_ui_click_component_input_ModuleSearchIn$1efzz7n() {
+        return this.getSearchInput();
+    }
+
+    public void clearSearchInputAndResults() {
+        this.collapseExpandedModules();
+        this.searchInput.setText("");
+        this.refreshSearchResults();
+    }
+
+    @Deprecated
     public void s() {
-        this.l$src$V$11ec2hr();
-        this.K.setText("");
-        this.K$src$V$10w6uwu();
+        this.clearSearchInputAndResults();
     }
 
     @Override
@@ -103,107 +132,107 @@ extends FrameHeaderComponent {
 
     @Override
     public void H() {
-        this.I.p();
-        boolean bl = ((ModeSelection)ClientSettings.INSTANCE.searchBarStyle.getValue()).equals(ClientSettings.INSTANCE.floatingSearchBarMode);
-        boolean showCenteredLegitButton = this.I.shouldShowCenteredLegitButton();
-        this.I.setDisabledOverlayColor(showCenteredLegitButton ? ModuleSearchFrameHeader.J.i : ModuleSearchFrameHeader.J.r);
-        if (bl) {
+        this.searchFrame.positionSearchFrame();
+        boolean usesFloatingSearchBar = ((ModeSelection)ClientSettings.INSTANCE.searchBarStyle.getValue()).equals(ClientSettings.INSTANCE.floatingSearchBarMode);
+        boolean showCenteredLegitButton = this.searchFrame.shouldShowCenteredLegitButton();
+        this.searchFrame.setDisabledOverlayColor(showCenteredLegitButton ? ModuleSearchFrameHeader.J.i : ModuleSearchFrameHeader.J.r);
+        if (usesFloatingSearchBar) {
             if (ClientSettings.INSTANCE.showLegitMode.getEffectiveValue().booleanValue()) {
-                this.v.setVisible(true);
-                this.v.K(this.G$src$D$1b2f02a() + 3.0);
-                this.v.S(this.n() + 1.0);
-                this.v.o(18.0);
-                this.v.Y(this.L());
-                this.v.setUseExplicitHeight(true);
-                this.v.setShowDisabledOverlay(true);
-                this.v.setDisabledOverlayColor(Color.RED);
-                if (this.v.w$src$Z$e457mb()) {
-                    this.v.setOverrideColor(J.z().brighter());
+                this.legitModeButton.setVisible(true);
+                this.legitModeButton.setX(this.getX() + 3.0);
+                this.legitModeButton.setY(this.getY() + 1.0);
+                this.legitModeButton.setComponentWidth(18.0);
+                this.legitModeButton.setComponentHeight(this.getRenderedHeight());
+                this.legitModeButton.setUseExplicitHeight(true);
+                this.legitModeButton.setShowDisabledOverlay(true);
+                this.legitModeButton.setDisabledOverlayColor(Color.RED);
+                if (this.legitModeButton.isHovered()) {
+                    this.legitModeButton.setOverrideColor(J.z().brighter());
                 } else {
-                    this.v.setOverrideColor(J.z());
+                    this.legitModeButton.setOverrideColor(J.z());
                 }
             } else {
-                this.v.setVisible(false);
+                this.legitModeButton.setVisible(false);
             }
-            this.K.setUseExplicitHeight(true);
-            double d = this.G$src$D$1b2f02a() + 6.0;
-            if (this.v.V$src$Z$1xhop3l()) {
-                d = this.v.G$src$D$1b2f02a() + this.v.A() + 4.0;
-                GuiRenderPrimitives.d(this.v.G$src$D$1b2f02a() + this.v.A() + 1.0, this.n() + 6.0, 6.0, 0.75f, new Color(100, 100, 100, 255));
+            this.searchInput.setUseExplicitHeight(true);
+            double searchInputX = this.getX() + 6.0;
+            if (this.legitModeButton.isVisible()) {
+                searchInputX = this.legitModeButton.getX() + this.legitModeButton.getComponentWidth() + 4.0;
+                GuiRenderPrimitives.d(this.legitModeButton.getX() + this.legitModeButton.getComponentWidth() + 1.0, this.getY() + 6.0, 6.0, 0.75f, new Color(100, 100, 100, 255));
             }
-            this.K.K(d);
-            this.K.S(this.n());
-            this.K.o(this.v.V$src$Z$1xhop3l() ? this.A() - this.v.A() - this.R.A() - 4.0 : this.A() - this.R.A() - 3.0);
-            this.K.Y(this.L());
-            if (!this.K.getText().isEmpty()) {
-                this.G.setVisible(false);
-                this.R.setVisible(true);
-                this.R.K(this.G$src$D$1b2f02a() + this.A() - 13.0);
-                this.R.S(this.n() + 1.0);
-                this.R.o(10.0);
-                this.R.Y(this.L());
+            this.searchInput.setX(searchInputX);
+            this.searchInput.setY(this.getY());
+            this.searchInput.setComponentWidth(this.legitModeButton.isVisible()
+                    ? this.getComponentWidth() - this.legitModeButton.getComponentWidth() - this.clearButton.getComponentWidth() - 4.0
+                    : this.getComponentWidth() - this.clearButton.getComponentWidth() - 3.0);
+            this.searchInput.setComponentHeight(this.getRenderedHeight());
+            if (!this.searchInput.getText().isEmpty()) {
+                this.searchButton.setVisible(false);
+                this.clearButton.setVisible(true);
+                this.clearButton.setX(this.getX() + this.getComponentWidth() - 13.0);
+                this.clearButton.setY(this.getY() + 1.0);
+                this.clearButton.setComponentWidth(10.0);
+                this.clearButton.setComponentHeight(this.getRenderedHeight());
             } else {
-                this.R.setVisible(false);
-                this.G.setVisible(true);
-                this.G.K(this.G$src$D$1b2f02a() + this.A() - 14.0);
-                this.G.S(this.n() + 0.5);
-                this.G.o(10.0);
-                this.G.Y(this.L());
+                this.clearButton.setVisible(false);
+                this.searchButton.setVisible(true);
+                this.searchButton.setX(this.getX() + this.getComponentWidth() - 14.0);
+                this.searchButton.setY(this.getY() + 0.5);
+                this.searchButton.setComponentWidth(10.0);
+                this.searchButton.setComponentHeight(this.getRenderedHeight());
             }
-            this.K.setVisible(true);
-            this.o(110.0);
+            this.searchInput.setVisible(true);
+            this.setComponentWidth(110.0);
             this.setExplicitWidth(110.0);
             this.setUseExplicitWidth(true);
             return;
         }
-        this.v.setVisible(showCenteredLegitButton);
+        this.legitModeButton.setVisible(showCenteredLegitButton);
         if (showCenteredLegitButton) {
-            this.v.K(this.G$src$D$1b2f02a() + 3.0);
-            this.v.S(this.n() + 1.0);
-            this.v.o(18.0);
-            this.v.Y(this.L());
-            this.v.setUseExplicitHeight(true);
-            this.v.setShowDisabledOverlay(true);
-            this.v.setOverrideColor(this.v.w$src$Z$e457mb() ? J.z().brighter() : J.z());
+            this.legitModeButton.setX(this.getX() + 3.0);
+            this.legitModeButton.setY(this.getY() + 1.0);
+            this.legitModeButton.setComponentWidth(18.0);
+            this.legitModeButton.setComponentHeight(this.getRenderedHeight());
+            this.legitModeButton.setUseExplicitHeight(true);
+            this.legitModeButton.setShowDisabledOverlay(true);
+            this.legitModeButton.setOverrideColor(this.legitModeButton.isHovered() ? J.z().brighter() : J.z());
         }
-        this.K.setUseExplicitHeight(true);
-        double d = this.G$src$D$1b2f02a() + 6.0;
-        if (this.v.V$src$Z$1xhop3l()) {
+        this.searchInput.setUseExplicitHeight(true);
+        double searchInputX = this.getX() + 6.0;
+        if (this.legitModeButton.isVisible()) {
             // empty if block
         }
-        this.K.K(d);
-        this.K.S(this.n());
-        this.K.o(this.v.V$src$Z$1xhop3l() ? this.A() - this.v.A() - this.R.A() - 4.0 : this.A() - this.R.A() - 3.0);
-        this.K.Y(this.L());
-        if (!this.K.getText().isEmpty()) {
-            this.G.setVisible(false);
-            this.R.setVisible(true);
-            this.R.K(this.G$src$D$1b2f02a() + this.A() - 13.0);
-            this.R.S(this.n() + 1.0);
-            this.R.o(10.0);
-            this.R.Y(this.L());
+        this.searchInput.setX(searchInputX);
+        this.searchInput.setY(this.getY());
+        this.searchInput.setComponentWidth(this.legitModeButton.isVisible()
+                ? this.getComponentWidth() - this.legitModeButton.getComponentWidth() - this.clearButton.getComponentWidth() - 4.0
+                : this.getComponentWidth() - this.clearButton.getComponentWidth() - 3.0);
+        this.searchInput.setComponentHeight(this.getRenderedHeight());
+        if (!this.searchInput.getText().isEmpty()) {
+            this.searchButton.setVisible(false);
+            this.clearButton.setVisible(true);
+            this.clearButton.setX(this.getX() + this.getComponentWidth() - 13.0);
+            this.clearButton.setY(this.getY() + 1.0);
+            this.clearButton.setComponentWidth(10.0);
+            this.clearButton.setComponentHeight(this.getRenderedHeight());
         } else {
-            this.R.setVisible(false);
-            this.G.setVisible(true);
-            this.G.K(this.G$src$D$1b2f02a() + this.A() - 14.0);
-            this.G.S(this.n() + 0.5);
-            this.G.o(10.0);
-            this.G.Y(this.L());
+            this.clearButton.setVisible(false);
+            this.searchButton.setVisible(true);
+            this.searchButton.setX(this.getX() + this.getComponentWidth() - 14.0);
+            this.searchButton.setY(this.getY() + 0.5);
+            this.searchButton.setComponentWidth(10.0);
+            this.searchButton.setComponentHeight(this.getRenderedHeight());
         }
-        boolean bl2 = this.K.V$src$Z$1xhop3l();
-        this.K.setVisible(false);
-        this.G.setVisible(false);
-        if (bl2) {
-            this.s();
+        boolean wasSearchInputVisible = this.searchInput.isVisible();
+        this.searchInput.setVisible(false);
+        this.searchButton.setVisible(false);
+        if (wasSearchInputVisible) {
+            this.clearSearchInputAndResults();
         }
-        this.o(22.0);
+        this.setComponentWidth(22.0);
         this.setExplicitWidth(22.0);
         this.setUseExplicitWidth(true);
-        this.I.p();
-    }
-
-    public ModuleSearchInputComponent A$src$Lgg_vape_ui_click_component_input_ModuleSearchIn$1efzz7n() {
-        return this.K;
+        this.searchFrame.positionSearchFrame();
     }
 
     @Override
@@ -211,8 +240,8 @@ extends FrameHeaderComponent {
     }
 
     public void openLegitModules() {
-        this.K.setText("");
-        this.K$src$V$10w6uwu();
+        this.searchInput.setText("");
+        this.refreshSearchResults();
         if (HudModuleSelectorFrame.overviewVisible) {
             ClientSettings.getFrame(HudModuleOverviewListFrame.class).refreshFavorites();
         } else {

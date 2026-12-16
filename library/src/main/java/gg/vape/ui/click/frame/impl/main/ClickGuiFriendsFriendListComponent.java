@@ -90,7 +90,7 @@ extends InteractiveComponent {
         double d5;
         double d6;
         super.H();
-        boolean bl = this.w$src$Z$e457mb();
+        boolean bl = this.isHovered();
         this.backgroundAnimation.u(bl);
         double d7 = this.G$src$D$1b2f02a();
         double d8 = this.n();

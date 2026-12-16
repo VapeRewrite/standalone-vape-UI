@@ -88,17 +88,17 @@ extends InteractiveComponent {
         this.bindInput = new BindableInputComponent(module.getBind());
         this.setDisabledOverlayColor(ModuleComponent.J.i);
         if (module.getToolTip() != null) {
-            this.w(module.getToolTip());
+            this.setToolTipText(module.getToolTip());
         }
         if (categoryFrame instanceof VisibleModuleListFrame) {
             this.favoriteMode = true;
         }
         this.removeFavoriteButton.addClickListener(new ModuleComponentSelectModuleClickHandler(this, module, categoryFrame));
-        this.removeFavoriteButton.w("Remove module from favorites");
+        this.removeFavoriteButton.setToolTipText("Remove module from favorites");
         this.dragHandleButton.addClickListener(new ModuleComponentDragStartClickHandler(this));
         this.settingsButton.addClickListener(new ModuleComponentExpandToggleClickHandler(this, categoryFrame));
         this.favoriteButton.addClickListener(new ModuleComponentToggleModEnabledClickHandler(this, module));
-        this.favoriteButton.w("Add module to favorites");
+        this.favoriteButton.setToolTipText("Add module to favorites");
         this.addClickListener(new ModuleComponentToggleClickHandler(this, module));
         this.addChildren(this.bindInput, this.removeFavoriteButton, this.dragHandleButton, this.settingsButton, this.favoriteButton);
     }
@@ -126,7 +126,7 @@ extends InteractiveComponent {
             InputEventDispatcher.getInstance().y.put(ThreadLocalRandom.current().nextInt(0, 600), null);
         }
         */
-        if (this.pressed && !this.w$src$Z$e457mb()) {
+        if (this.pressed && !this.isHovered()) {
             this.pressed = false;
             if (this.bindStatusStage == 0 && this.statusText != null && !this.statusText.toLowerCase(Locale.ROOT).startsWith("press") && System.currentTimeMillis() > this.statusTimestamp + STATUS_TIMEOUT_MS) {
                 this.setStatusText(null);
@@ -181,9 +181,9 @@ extends InteractiveComponent {
     }
 
     private void repositionModuleRows(int targetIndex) {
-        double firstRowY = this.categoryFrame.j$src$Lgg_vape_ui_click_frame_FrameHeaderComponent_$175vsfc().n() + this.categoryFrame.j$src$Lgg_vape_ui_click_frame_FrameHeaderComponent_$175vsfc().L();
+        double firstRowY = this.categoryFrame.getHeaderComponent().n() + this.categoryFrame.getHeaderComponent().L();
         ArrayList<ModuleComponent> moduleRows = new ArrayList<ModuleComponent>();
-        for (GuiComponent guiComponent : this.categoryFrame.f()) {
+        for (GuiComponent guiComponent : this.categoryFrame.getChildren()) {
             if (!(guiComponent instanceof ModuleComponent)) continue;
             moduleRows.add((ModuleComponent)guiComponent);
         }
@@ -343,7 +343,7 @@ extends InteractiveComponent {
             this.favoriteButton.setVisible(false);
             this.removeFavoriteButton.setVisible(false);
         }
-        this.bindInput.getBindLabel().setMaxWidth(this.A() - 20.0 - (this.expanded ? this.favoriteButton.A() : 0.0) - (this.settingsButton.V$src$Z$1xhop3l() ? this.settingsButton.A() : 0.0) - (this.statusText != null ? fontRenderer.N(this.statusText) + 3.0 : fontRenderer.N(this.module.getName())) - (double)0.0f - (double)(showNewBadge ? 25.0f : 0.0f));
+        this.bindInput.getBindLabel().setMaxWidth(this.A() - 20.0 - (this.expanded ? this.favoriteButton.A() : 0.0) - (this.settingsButton.isVisible() ? this.settingsButton.A() : 0.0) - (this.statusText != null ? fontRenderer.N(this.statusText) + 3.0 : fontRenderer.N(this.module.getName())) - (double)0.0f - (double)(showNewBadge ? 25.0f : 0.0f));
         if (this.statusText != null) {
             double preferredBindX = this.G$src$D$1b2f02a() + this.A() - 10.0 - 8.0 - this.bindInput.A();
             double minimumBindX = this.G$src$D$1b2f02a() + 15.0 + fontRenderer.N(this.statusText);
@@ -365,7 +365,7 @@ extends InteractiveComponent {
     public void collapseValueComponents() {
         this.expanded = false;
         for (GuiComponent guiComponent : this.valueComponents) {
-            this.categoryFrame.f().get(this.categoryFrame.f().indexOf(guiComponent)).setVisible(false);
+            this.categoryFrame.getChildren().get(this.categoryFrame.getChildren().indexOf(guiComponent)).setVisible(false);
             guiComponent.setDisabledOverlayColor(ModuleComponent.J.r);
         }
     }
@@ -373,7 +373,7 @@ extends InteractiveComponent {
     public void expandValueComponents() {
         this.expanded = true;
         for (GuiComponent guiComponent : this.valueComponents) {
-            this.categoryFrame.f().get(this.categoryFrame.f().indexOf(guiComponent)).setVisible(true);
+            this.categoryFrame.getChildren().get(this.categoryFrame.getChildren().indexOf(guiComponent)).setVisible(true);
             guiComponent.setDisabledOverlayColor(ModuleComponent.J.r);
             Value value = guiComponent.getBoundValue();
             if (value == null || value.getParent() == null) continue;
@@ -390,7 +390,7 @@ extends InteractiveComponent {
                 Vape.INSTANCE.getModuleProfileMetadataCodec().getSelectedModules().remove(this.module);
                 Vape.INSTANCE.getModuleProfileMetadataCodec().getSelectedModules().add(this.pendingOrderIndex, this.module);
             }
-            VisibleModuleListFrame.e();
+            VisibleModuleListFrame.refreshVisibleModules();
             this.pendingOrderIndex = -1;
             return;
         }
@@ -398,7 +398,7 @@ extends InteractiveComponent {
         int rowIndex = -1;
         double componentArea = this.L() * this.A();
         ArrayList<ModuleComponent> moduleRows = new ArrayList<ModuleComponent>();
-        for (GuiComponent guiComponent : this.categoryFrame.f()) {
+        for (GuiComponent guiComponent : this.categoryFrame.getChildren()) {
             if (!(guiComponent instanceof ModuleComponent)) continue;
             moduleRows.add((ModuleComponent)guiComponent);
         }
@@ -420,20 +420,20 @@ extends InteractiveComponent {
 
     private void updateDragPosition() {
         MousePosition mousePosition = RenderUtils.h();
-        double mouseDeltaY = (double)mousePosition.H - this.lastDragMouseY;
+        double mouseDeltaY = (double)mousePosition.screenY - this.lastDragMouseY;
         this.S(this.n() + mouseDeltaY);
-        if (this.n() < this.categoryFrame.n() + this.categoryFrame.j$src$Lgg_vape_ui_click_frame_FrameHeaderComponent_$175vsfc().L()) {
+        if (this.n() < this.categoryFrame.n() + this.categoryFrame.getHeaderComponent().L()) {
             if (this.categoryFrame.k$src$Z$if6xeb()) {
-                this.categoryFrame.b(this.categoryFrame.J$src$D$hx1pag() + 1.0);
+                this.categoryFrame.applyScrollOffset(this.categoryFrame.getScrollOffset() + 1.0);
             }
-            this.S(this.categoryFrame.n() + this.categoryFrame.j$src$Lgg_vape_ui_click_frame_FrameHeaderComponent_$175vsfc().L());
-        } else if (this.categoryFrame.k$src$Z$if6xeb() && this.n() > this.categoryFrame.n() + this.categoryFrame.d$src$D$ibccpu() - this.L()) {
-            this.categoryFrame.b(this.categoryFrame.J$src$D$hx1pag() - 1.0);
-            this.S(this.categoryFrame.n() + this.categoryFrame.d$src$D$ibccpu() - this.L());
+            this.S(this.categoryFrame.n() + this.categoryFrame.getHeaderComponent().L());
+        } else if (this.categoryFrame.k$src$Z$if6xeb() && this.n() > this.categoryFrame.n() + this.categoryFrame.getViewportHeight() - this.L()) {
+            this.categoryFrame.applyScrollOffset(this.categoryFrame.getScrollOffset() - 1.0);
+            this.S(this.categoryFrame.n() + this.categoryFrame.getViewportHeight() - this.L());
         } else if (this.n() > this.categoryFrame.n() + this.categoryFrame.L() - this.L()) {
             this.S(this.categoryFrame.n() + this.categoryFrame.L() - this.L());
         } else {
-            this.lastDragMouseY = mousePosition.H;
+            this.lastDragMouseY = mousePosition.screenY;
         }
     }
 

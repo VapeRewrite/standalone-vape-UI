@@ -44,10 +44,10 @@ extends InteractiveComponent {
             return;
         }
         if (guiMouseEvent.getAction() == MouseButton.LEFT_CLICK && !this.getClickCooldown().isCoolingDown()) {
-            if (this.removeButton.V$src$Z$1xhop3l() && this.removeButton.i(guiMouseEvent.getX(), guiMouseEvent.getY())) {
+            if (this.removeButton.isVisible() && this.removeButton.i(guiMouseEvent.getX(), guiMouseEvent.getY())) {
                 return;
             }
-            if (this.settingsButton.V$src$Z$1xhop3l() && this.settingsButton.i(guiMouseEvent.getX(), guiMouseEvent.getY())) {
+            if (this.settingsButton.isVisible() && this.settingsButton.i(guiMouseEvent.getX(), guiMouseEvent.getY())) {
                 return;
             }
             this.friendEntry.setTargeted(!this.friendEntry.isTargeted());
@@ -60,7 +60,7 @@ extends InteractiveComponent {
     @Override
     public void H() {
         super.H();
-        boolean bl = this.w$src$Z$e457mb();
+        boolean bl = this.isHovered();
         this.backgroundAnimation.u(bl);
         GuiRenderPrimitives.B(this.G$src$D$1b2f02a(), this.n(), this.A(), this.L(), this.backgroundAnimation.getInterpolatedColor(), 3.0f);
         this.statusIcon.updateStyle();
@@ -126,9 +126,9 @@ extends InteractiveComponent {
         this.nameLabel.setShadowEnabled(false);
         this.nameLabel.setAdditionalTooltipText("");
         this.removeButton = new ClickGuiFriendsRequestActionComponent(this, null);
-        this.removeButton.w("Remove friend");
+        this.removeButton.setToolTipText("Remove friend");
         this.settingsButton = new ClickGuiFriendsRequestRemoveComponent(this, null);
-        this.settingsButton.w("Friend settings");
+        this.settingsButton.setToolTipText("Friend settings");
         this.addChildren(this.statusIcon, this.nameLabel, this.settingsButton, this.removeButton);
     }
 

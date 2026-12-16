@@ -116,8 +116,8 @@ extends GuiComponent {
         if (this.suppressChildMouseDispatch) {
             return;
         }
-        for (GuiComponent guiComponent : this.f()) {
-            if (!guiComponent.V$src$Z$1xhop3l() || !guiComponent.w$src$Z$e457mb()) continue;
+        for (GuiComponent guiComponent : this.getChildren()) {
+            if (!guiComponent.isVisible() || !guiComponent.isHovered()) continue;
             guiComponent.dispatchMouseEvent(guiMouseEvent);
             if (guiComponent instanceof FrameHeaderComponent) continue;
             return;

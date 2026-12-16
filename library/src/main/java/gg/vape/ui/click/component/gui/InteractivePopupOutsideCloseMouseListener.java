@@ -10,7 +10,7 @@ implements GuiMouseListener {
     final PopupMenuButtonComponent owner;
 
     @Override
-    public void g(Point point, MouseClickButton mouseClickButton) {
+    public void onMouseClick(Point point, MouseClickButton mouseClickButton) {
         if (!this.owner.t() && !this.owner.getPopupFrame().t()) {
             this.owner.togglePopup();
         }

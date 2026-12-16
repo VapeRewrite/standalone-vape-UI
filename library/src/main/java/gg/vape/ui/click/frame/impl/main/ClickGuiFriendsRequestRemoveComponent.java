@@ -36,7 +36,7 @@ extends InteractiveComponent {
 
     @Override
     public void H() {
-        this.colorAnimation.u(this.w$src$Z$e457mb());
+        this.colorAnimation.u(this.isHovered());
         double d = this.G$src$D$1b2f02a() + (this.A() - 5.0) / 2.0;
         double d2 = this.n() + (this.L() - 5.0) / 2.0;
         ImageRenderer.drawImage(this.colorAnimation.getInterpolatedColor(), (float)d, (float)d2, SETTINGS_ICON, 5.0f, 5.0f, false);

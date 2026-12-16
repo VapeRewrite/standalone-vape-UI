@@ -5,14 +5,14 @@ import gg.vape.ui.click.frame.impl.ClientSettingsFrame;
 
 public class ClientSettingsFrameResetGuiLayoutClickHandler
 implements GuiClickListener {
-    final ClientSettingsFrame j;
+    private final ClientSettingsFrame settingsFrame;
 
     @Override
     public void onPrimaryClick() {
-        ClientSettingsFrame.n(this.j);
+        this.settingsFrame.resetGuiPositions();
     }
 
-    public ClientSettingsFrameResetGuiLayoutClickHandler(ClientSettingsFrame clientSettingsFrame) {
-        this.j = clientSettingsFrame;
+    public ClientSettingsFrameResetGuiLayoutClickHandler(ClientSettingsFrame settingsFrame) {
+        this.settingsFrame = settingsFrame;
     }
 }

@@ -89,7 +89,7 @@ extends InteractiveComponent {
 
     @Override
     public void H() {
-        this.backgroundAnimation.u(this.w$src$Z$e457mb());
+        this.backgroundAnimation.u(this.isHovered());
         this.updateLayout();
         GuiRenderPrimitives.B(this.G$src$D$1b2f02a(), this.n(), this.A(), this.L(), this.backgroundAnimation.getInterpolatedColor(), 3.0f);
         this.renderAvatar();

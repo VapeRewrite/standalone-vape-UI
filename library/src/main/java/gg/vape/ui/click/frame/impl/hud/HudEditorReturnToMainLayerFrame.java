@@ -19,7 +19,7 @@ extends Frame {
     @Override
     public void Y() {
         this.setDisabledOverlayColor(HudEditorReturnToMainLayerFrame.J.i);
-        ClientSettings.INSTANCE.getActiveStack().v(this);
+        ClientSettings.INSTANCE.getActiveStack().bringToFront(this);
         this.centerAtTop();
     }
 
@@ -39,22 +39,22 @@ extends Frame {
 
     @Override
     public void u() {
-        if (this.pressed && !this.w$src$Z$e457mb()) {
+        if (this.pressed && !this.isHovered()) {
             this.pressed = false;
         }
     }
 
     public HudEditorReturnToMainLayerFrame() {
-        this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M(false);
-        this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("wrap");
-        this.I2 = false;
+        this.getComponentLayout().setLayoutChildrenVertically(false);
+        this.getComponentLayout().setDefaultConstraints("wrap");
+        this.movable = false;
         this.setVisible(true);
         this.header = new HudEditorReturnToMainLayerHeaderComponent(this);
         this.Y(this.header);
     }
 
     @Override
-    public boolean V$src$Z$1xhop3l() {
+    public boolean isVisible() {
         return true;
     }
 

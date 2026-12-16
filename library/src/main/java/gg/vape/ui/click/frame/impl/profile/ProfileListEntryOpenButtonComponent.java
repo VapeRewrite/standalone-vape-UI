@@ -36,15 +36,15 @@ extends AnimatedIconButtonComponent {
             this.publishedProfile = nowPublished;
             if (!this.publishedProfile) {
                 if (this.selectedProfile) {
-                    this.w("You cannot delete your selected profile");
+                    this.setToolTipText("You cannot delete your selected profile");
                 } else {
-                    this.w("Delete this profile");
+                    this.setToolTipText("Delete this profile");
                 }
                 this.setIconResource("newtrash");
                 this.getBackgroundAnimation().setEndColor(ProfileListEntryOpenButtonComponent.J.d);
             } else {
                 this.setIconResource("newpublicprofiles");
-                this.w("Open this published profile");
+                this.setToolTipText("Open this published profile");
                 this.getBackgroundAnimation().setEndColor(ProfileListEntryOpenButtonComponent.J.a);
             }
         }
@@ -71,7 +71,7 @@ extends AnimatedIconButtonComponent {
             if (activeStack instanceof ClickGuiFrameManager) {
                 this.openAsOverlay(this.publicProfile.getProfileId(), (ClickGuiFrameManager)activeStack);
             } else {
-                PublicProfilesFrame.J(true, this.publicProfile.getProfileId());
+                PublicProfilesFrame.openPublicProfileEditor(true, this.publicProfile.getProfileId());
             }
         }
     }

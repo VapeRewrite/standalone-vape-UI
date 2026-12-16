@@ -15,11 +15,11 @@ implements GuiMouseListener {
     }
 
     @Override
-    public void g(Point point, MouseClickButton mouseClickButton) {
+    public void onMouseClick(Point point, MouseClickButton mouseClickButton) {
         if (!PublicProfileOverlayPopupFrame.isOutsideClickCloseEnabled(this.popupFrame)) {
             return;
         }
-        if (!this.popupFrame.w$src$Z$e457mb()) {
+        if (!this.popupFrame.isHovered()) {
             ClientSettings.removePopup(this.popupFrame);
         }
     }

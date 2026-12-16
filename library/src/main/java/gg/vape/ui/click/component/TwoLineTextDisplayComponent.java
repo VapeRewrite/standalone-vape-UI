@@ -54,7 +54,7 @@ extends GuiComponent {
         double halfHeight = this.L() / 2.0;
         this.secondaryLabel.S(this.n() + halfHeight + this.secondaryLabel.getTextHeight() / 2.0);
         this.primaryLabel.S(this.n() + halfHeight - 7.0);
-        for (GuiComponent child : this.f()) {
+        for (GuiComponent child : this.getChildren()) {
             child.K(this.G$src$D$1b2f02a());
             child.o(this.A());
             child.H();

@@ -775,6 +775,6 @@ public class NativeBridge {
     }
 
     public static void wh(long windowHandle) {
-        GuiScreenNativeCallbackBridge.h(windowHandle);
+        GuiScreenNativeCallbackBridge.setWindowHandle(windowHandle);
     }
 }

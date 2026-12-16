@@ -42,7 +42,7 @@ extends FrameHeaderComponent {
     }
 
     public void setEntries(FrameToolbarEntry ... entries) {
-        this.actionsLayout.t$src$V$zbu1jn();
+        this.actionsLayout.removeAllChildren();
         for (FrameToolbarEntry entry : entries) {
             this.actionsLayout.h(entry.getLayout(), new Object[0]);
         }
@@ -87,7 +87,7 @@ extends FrameHeaderComponent {
         super(frame);
         this.defaultIconResource = defaultIconResource;
         this.defaultTitle = defaultTitle;
-        this.contentPanel = new PanelComponent(this.x() - 8.0, this.C() - 8.0);
+        this.contentPanel = new PanelComponent(this.getIntrinsicWidth() - 8.0, this.getIntrinsicHeight() - 8.0);
         this.paddedContent = new PaddedComponent(4.0, 4.0, this.contentPanel);
         FlowLayoutComponent titleLayout = new FlowLayoutComponent(90.0);
         this.navigationButton = new IconButtonComponent(defaultIconResource);
@@ -140,7 +140,7 @@ extends FrameHeaderComponent {
     }
 
     public void updateLayout() {
-        this.paddedContent.H(true);
+        this.paddedContent.refreshLayoutAndChildren(true);
         this.paddedContent.K(this.G$src$D$1b2f02a());
         this.paddedContent.S(this.n());
     }

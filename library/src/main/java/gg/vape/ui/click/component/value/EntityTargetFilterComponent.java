@@ -38,7 +38,7 @@ extends AbstractListValueComponent {
     public void setExpanded(boolean expanded) {
         super.setExpanded(expanded);
         if (!expanded && this.dropdownLayer != null && this.frameStackManager != null) {
-            this.frameStackManager.m(this.dropdownLayer);
+            this.frameStackManager.removeFrame(this.dropdownLayer);
         }
     }
 
@@ -112,7 +112,7 @@ extends AbstractListValueComponent {
 
     private void openEditor() {
         Frame frame;
-        if (this.getParentFrameComponent() != null && (frame = this.getParentFrameComponent().L$src$Lgg_vape_ui_click_frame_Frame_$1djx6sa()) instanceof ClickGuiMainFrame) {
+        if (this.getParentFrameComponent() != null && (frame = this.getParentFrameComponent().getContainingFrame()) instanceof ClickGuiMainFrame) {
             ClickGuiMainFrame clickGuiMainFrame = (ClickGuiMainFrame)frame;
             ClickGuiModulesSidecarPanel clickGuiModulesSidecarPanel = new ClickGuiModulesSidecarPanel(null);
             clickGuiModulesSidecarPanel.setFavoriteVisible(false);
@@ -127,7 +127,7 @@ extends AbstractListValueComponent {
                 this.dropdownLayer = new FrameValueDropdownLayer(this);
             }
             this.frameStackManager = ClientSettings.INSTANCE.getActiveStack();
-            this.frameStackManager.q(this.dropdownLayer);
+            this.frameStackManager.addFrame(this.dropdownLayer);
         }
     }
 }

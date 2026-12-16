@@ -12,7 +12,7 @@ implements GuiMouseListener {
     private final ProfileListEntryComponent entry;
 
     @Override
-    public void g(Point point, MouseClickButton button) {
+    public void onMouseClick(Point point, MouseClickButton button) {
         MouseButton action = button == MouseClickButton.LEFT_CLICK
             ? MouseButton.LEFT_CLICK
             : button == MouseClickButton.RIGHT_CLICK

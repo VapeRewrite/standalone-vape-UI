@@ -23,7 +23,7 @@ extends PanelComponent {
     public PublicProfilePublishProfilePickerPanel(PublicProfilesFrame publicProfilesFrame) {
         super(108.0, 155.0);
         this.profilesFrame = publicProfilesFrame;
-        this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("wrap");
+        this.getComponentLayout().setDefaultConstraints("wrap");
         this.setShowDisabledOverlay(true);
         this.I(true);
         this.setDisabledOverlayColor(PublicProfilePublishProfilePickerPanel.J.B);
@@ -57,7 +57,7 @@ extends PanelComponent {
         panelComponent.setShowDisabledOverlay(false);
         panelComponent.setDisabledOverlayColor(this.getDisabledOverlayColor());
         panelComponent.I(true);
-        panelComponent.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("wrap");
+        panelComponent.getComponentLayout().setDefaultConstraints("wrap");
         panelComponent.t(panelComponent.L());
         this.h(panelComponent, "widthwrap");
         List<Profile> list = Vape.INSTANCE.getPublicProfileManager().getDerivedProfiles();

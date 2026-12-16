@@ -71,7 +71,7 @@ extends ClickGuiContentPanel {
         double d4 = this.frame.n();
         double d5 = this.frame.A();
         double d6 = this.frame.L();
-        FrameHeaderComponent frameHeaderComponent = this.frame.j$src$Lgg_vape_ui_click_frame_FrameHeaderComponent_$175vsfc();
+        FrameHeaderComponent frameHeaderComponent = this.frame.getHeaderComponent();
         if (frameHeaderComponent == null) {
             frameHeaderComponent = this.frame.getHeader();
         }
@@ -98,7 +98,7 @@ extends ClickGuiContentPanel {
         this.contentPanel.S(d15);
         this.contentPanel.o(d10);
         this.updateContentBounds();
-        this.contentPanel.l$src$V$1mibm4x();
+        this.contentPanel.refreshLayoutAfterChildrenChange();
     }
 
     void refreshBoundsForInput() {
@@ -120,7 +120,7 @@ extends ClickGuiContentPanel {
         boolean bl;
         double d = this.frame.L();
         double d2 = this.frame.A();
-        FrameHeaderComponent frameHeaderComponent = this.frame.j$src$Lgg_vape_ui_click_frame_FrameHeaderComponent_$175vsfc();
+        FrameHeaderComponent frameHeaderComponent = this.frame.getHeaderComponent();
         if (frameHeaderComponent == null) {
             frameHeaderComponent = this.frame.getHeader();
         }
@@ -196,7 +196,7 @@ extends ClickGuiContentPanel {
         }
         this.updateContentBounds();
         clickGuiOverlaySpec.getContentInitializer().accept(this.contentPanel);
-        this.contentPanel.H(true);
+        this.contentPanel.refreshLayoutAndChildren(true);
         this.notifySpecChanged(clickGuiOverlaySpec);
     }
 
@@ -248,7 +248,7 @@ extends ClickGuiContentPanel {
         }
         double d2 = this.frame.n();
         double d3 = this.frame.L();
-        FrameHeaderComponent frameHeaderComponent = this.frame.j$src$Lgg_vape_ui_click_frame_FrameHeaderComponent_$175vsfc();
+        FrameHeaderComponent frameHeaderComponent = this.frame.getHeaderComponent();
         if (frameHeaderComponent == null) {
             frameHeaderComponent = this.frame.getHeader();
         }

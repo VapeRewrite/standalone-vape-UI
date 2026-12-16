@@ -84,7 +84,7 @@ extends GlyphIconComponent {
         super("external link hover@2x", iconWidth, iconWidth, iconHeight, iconHeight, null, null, null);
         this.profile = profile;
         this.setNormalColor(Color.WHITE);
-        this.w("View public profile");
+        this.setToolTipText("View public profile");
         this.refreshVisibility();
         this.setupClickListener();
     }

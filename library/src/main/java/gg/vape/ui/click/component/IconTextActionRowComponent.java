@@ -29,7 +29,7 @@ extends InteractiveComponent {
 
     @Override
     public void H() {
-        if (this.w$src$Z$e457mb()) {
+        if (this.isHovered()) {
             GuiRenderPrimitives.C(this.G$src$D$1b2f02a(), this.n(), this.A(), this.L(), IconTextActionRowComponent.J.z);
         }
         double iconOffsetX = 12.0;

@@ -78,10 +78,15 @@ implements EventListener {
     }
 
     private static void lambda$openWithEditor$21(PublicProfilesFrame publicProfilesFrame) {
-        publicProfilesFrame.l((PublicProfile)null);
+        publicProfilesFrame.createListingDetailsPanel((PublicProfile)null);
     }
 
+    @Deprecated
     public PublicProfileResultsListComponent P$src$Lgg_vape_ui_click_frame_impl_profile_PublicProfi$1ezbs2g() {
+        return this.getResultsList();
+    }
+
+    public PublicProfileResultsListComponent getResultsList() {
         return this.resultsList;
     }
 
@@ -89,12 +94,12 @@ implements EventListener {
         runnable.run();
     }
 
-    private void t(PanelComponent panelComponent) {
+    private void createLeftContainer(PanelComponent panelComponent) {
         GuiComponent guiComponent;
         PanelComponent panelComponent2 = new PanelComponent(this.showingOwnedProfiles ? 92.0 : 8.0, panelComponent.L());
         this.profileListWrapper = new PaddedComponent(4.0, 4.0, 6.0, 6.0, panelComponent2);
         panelComponent.h(this.profileListWrapper, new Object[0]);
-        panelComponent2.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("wrap");
+        panelComponent2.getComponentLayout().setDefaultConstraints("wrap");
         PanelComponent panelComponent3 = new PanelComponent(panelComponent2.A(), 12.0);
         if (this.showingOwnedProfiles) {
             guiComponent = new SimpleTextLabelComponent("YOUR PUBLIC PROFILES");
@@ -112,7 +117,7 @@ implements EventListener {
         panelComponent2.h(panelComponent3, new Object[0]);
         if (this.showingOwnedProfiles) {
             PanelComponent panelComponent4 = new PanelComponent(panelComponent2.A(), panelComponent2.L() - panelComponent3.L());
-            panelComponent4.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("wrap");
+            panelComponent4.getComponentLayout().setDefaultConstraints("wrap");
             panelComponent2.h(panelComponent4, "widthwrap");
             TextButton textButton = new TextButton("CREATE NEW", 0.8, PublicProfilesFrame.J.B, PublicProfilesFrame.J.O);
             textButton.o(panelComponent4.A());
@@ -128,61 +133,66 @@ implements EventListener {
             this.profileListPanel.k(true);
             this.profileListPanel.t(this.profileListPanel.L());
             this.profileListPanel.setShowDisabledOverlay(false);
-            this.profileListPanel.F(FrameScrollbarPlacement.OUTSIDE);
+            this.profileListPanel.setScrollbarPlacement(FrameScrollbarPlacement.OUTSIDE);
             this.profileListPanel.T(true);
-            this.profileListPanel.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("wrap");
+            this.profileListPanel.getComponentLayout().setDefaultConstraints("wrap");
             panelComponent4.h(this.profileListPanel, new Object[0]);
             for (PublicProfile publicProfile : Vape.INSTANCE.getPublicProfileManager().getProfilesById().values()) {
-                this.e(publicProfile);
+                this.addPublicProfileEntry(publicProfile);
             }
         }
     }
 
-    private void J(PopupFrame popupFrame, boolean bl) {
+    private void removePopupAndNestedPopups(PopupFrame popupFrame, boolean removeNestedOnlyFromAnchor) {
         if (popupFrame == null) {
             return;
         }
         ClientSettings.removeFramePopups(popupFrame);
         ClientSettings.removePopup(popupFrame);
-        if (popupFrame.V$src$Lgg_vape_ui_click_component_GuiComponent_$jpbobc() instanceof PopupFrame && !bl) {
-            this.J((PopupFrame)popupFrame.V$src$Lgg_vape_ui_click_component_GuiComponent_$jpbobc(), true);
+        if (popupFrame.getAnchorComponent() instanceof PopupFrame && !removeNestedOnlyFromAnchor) {
+            this.removePopupAndNestedPopups((PopupFrame)popupFrame.getAnchorComponent(), true);
         }
     }
 
     private static void lambda$openWithPublicListing$16(PublicProfilesFrame publicProfilesFrame) {
-        publicProfilesFrame.l((PublicProfile)null);
+        publicProfilesFrame.createListingDetailsPanel((PublicProfile)null);
     }
 
-    public void O(@Nullable PopupFrame popupFrame) {
+    public void setActivePopup(@Nullable PopupFrame popupFrame) {
         PopupFrame popupFrame2 = this.activePopup;
         if (popupFrame2 != null) {
-            this.D(popupFrame2);
-            this.a();
-            this.l$src$V$1mibm4x();
+            this.closePopupAndNotifyContext(popupFrame2);
+            this.closeActivePopup();
+            this.refreshLayoutAfterChildrenChange();
         }
         this.activePopup = popupFrame;
     }
 
+    @Deprecated
+    public void O(@Nullable PopupFrame popupFrame) {
+        this.setActivePopup(popupFrame);
+    }
+
     private static void lambda$openWithEditor$22(PublicProfileOwnerDetailsPanel publicProfileOwnerDetailsPanel, PublicProfilesFrame publicProfilesFrame, ApiResponse apiResponse, Throwable throwable) {
-        if (publicProfileOwnerDetailsPanel.R$src$Ljava_util_concurrent_CompletableFuture_$1ccqvok().isCancelled()) {
+        if (publicProfileOwnerDetailsPanel.getPendingRequest().isCancelled()) {
             return;
         }
         publicProfileOwnerDetailsPanel.T((CompletableFuture<?>)null);
         if (throwable != null) {
             Vape.logThrowable(throwable);
-            publicProfilesFrame.D(publicProfileOwnerDetailsPanel.E());
+            publicProfilesFrame.closePopupAndNotifyContext(publicProfileOwnerDetailsPanel.E());
             return;
         }
         if (!apiResponse.isSuccessful()) {
             Vape.debugLog("Failed to load public profile data: " + apiResponse.getError());
             PublicProfileManager.showWarning("Failed to view profile: " + apiResponse.getError());
-            publicProfilesFrame.D(publicProfileOwnerDetailsPanel.E());
+            publicProfilesFrame.closePopupAndNotifyContext(publicProfileOwnerDetailsPanel.E());
             return;
         }
         if (!ASSERTIONS_DISABLED && apiResponse.getData() == null) {
             throw new AssertionError();
         }
-        publicProfilesFrame.N((PublicProfile)apiResponse.getData());
+        publicProfilesFrame.createOwnerDetailsPanel((PublicProfile)apiResponse.getData());
     }
 
     private List<GuiComponent> lambda$null$7(Function<PublicProfileSummary, PaddedComponent> function, ApiResponse<PagedResult<PublicProfileSummary>> apiResponse) {
@@ -210,13 +220,18 @@ implements EventListener {
         return (PaddedComponent)function.apply(null);
     }
 
-    public static void a(@Nullable Consumer<PublicProfilesFrame> consumer) {
+    public static void open(@Nullable Consumer<PublicProfilesFrame> consumer) {
         PublicProfilesFrame publicProfilesFrame = ClientSettings.getFrame(PublicProfilesFrame.class);
         publicProfilesFrame.t(true, false);
         ClientSettings.INSTANCE.switchFrameStack(ClientSettings.publicProfilesStack);
         if (consumer != null) {
             consumer.accept(publicProfilesFrame);
         }
+    }
+
+    @Deprecated
+    public static void a(@Nullable Consumer<PublicProfilesFrame> consumer) {
+        PublicProfilesFrame.open(consumer);
     }
 
     @Override
@@ -233,69 +248,95 @@ implements EventListener {
     public void Y() {
     }
 
+    public void removePopup(PopupFrame popupFrame) {
+        this.removePopupAndNestedPopups(popupFrame, false);
+    }
+
+    @Deprecated
     public void T(PopupFrame popupFrame) {
-        this.J(popupFrame, false);
+        this.removePopup(popupFrame);
     }
 
     private void lambda$createLeftContainer$1() {
         this.showingOwnedProfiles = !this.showingOwnedProfiles;
-        this.W();
+        this.rebuildPublicProfilesLayout();
     }
 
-    public PublicProfileOverlayPopupFrame y(@Nullable Frame frame, GuiComponent guiComponent) {
+    public PublicProfileOverlayPopupFrame createCenteredOverlayPopup(@Nullable Frame frame, GuiComponent guiComponent) {
         AtomicReference<PublicProfileOverlayPopupFrame> atomicReference = new AtomicReference<PublicProfileOverlayPopupFrame>();
         Frame frame2 = frame != null ? frame : this;
-        PublicProfileOverlayPopupFrame publicProfileOverlayPopupFrame = ClientSettings.createPopup(frame2, this.Z(guiComponent, () -> this.lambda$addCenteredOverlay$10(atomicReference)), PublicProfileOverlayPopupFrame.class);
+        PublicProfileOverlayPopupFrame publicProfileOverlayPopupFrame = ClientSettings.createPopup(frame2, this.createCenteredOverlayNode(guiComponent, () -> this.lambda$addCenteredOverlay$10(atomicReference)), PublicProfileOverlayPopupFrame.class);
         atomicReference.set(publicProfileOverlayPopupFrame);
         publicProfileOverlayPopupFrame.T((int)((frame2.A() - guiComponent.A()) / 2.0));
         publicProfileOverlayPopupFrame.Q((int)((frame2.L() - guiComponent.L()) / 2.0));
-        this.C(publicProfileOverlayPopupFrame);
+        this.addPopup(publicProfileOverlayPopupFrame);
         return publicProfileOverlayPopupFrame;
     }
 
     private void lambda$createLeftContainer$2(TextButton textButton) {
-        this.h(textButton);
+        this.openPublicProfilePublishPicker(textButton);
     }
 
     @Nullable
-    public static CompletableFuture<?> J(boolean bl, long l) {
-        if (bl) {
+    public static CompletableFuture<?> openPublicProfileEditor(boolean openEditor, long profileId) {
+        if (openEditor) {
             if (!OnlineConnectionManager.INSTANCE.getConnectionState().equals((Object)OnlineConnectionState.ONLINE)) {
-                PublicProfilesFrame.a(PublicProfilesFrame::lambda$openWithEditor$20);
+                PublicProfilesFrame.open(PublicProfilesFrame::lambda$openWithEditor$20);
                 return null;
             }
-            PublicProfilesFrame.a(PublicProfilesFrame::lambda$openWithEditor$21);
+            PublicProfilesFrame.open(PublicProfilesFrame::lambda$openWithEditor$21);
         }
         PublicProfilesFrame publicProfilesFrame = ClientSettings.getFrame(PublicProfilesFrame.class);
-        PublicProfileOwnerDetailsPanel publicProfileOwnerDetailsPanel = publicProfilesFrame.N((PublicProfile)null);
-        publicProfileOwnerDetailsPanel.T(ApiServices.getInstance().getPublicProfileApi().viewProfile(l).whenCompleteAsync((arg_0, arg_1) -> PublicProfilesFrame.lambda$openWithEditor$22(publicProfileOwnerDetailsPanel, publicProfilesFrame, arg_0, arg_1), (Executor)ClientSettings.UI_EXECUTOR).exceptionally(PublicProfilesFrame::lambda$openWithEditor$23));
-        return publicProfileOwnerDetailsPanel.R$src$Ljava_util_concurrent_CompletableFuture_$1ccqvok();
+        PublicProfileOwnerDetailsPanel publicProfileOwnerDetailsPanel = publicProfilesFrame.createOwnerDetailsPanel((PublicProfile)null);
+        publicProfileOwnerDetailsPanel.T(ApiServices.getInstance().getPublicProfileApi().viewProfile(profileId).whenCompleteAsync((arg_0, arg_1) -> PublicProfilesFrame.lambda$openWithEditor$22(publicProfileOwnerDetailsPanel, publicProfilesFrame, arg_0, arg_1), (Executor)ClientSettings.UI_EXECUTOR).exceptionally(PublicProfilesFrame::lambda$openWithEditor$23));
+        return publicProfileOwnerDetailsPanel.getPendingRequest();
+    }
+
+    @Deprecated
+    @Nullable
+    public static CompletableFuture<?> J(boolean bl, long l) {
+        return openPublicProfileEditor(bl, l);
     }
 
     private void lambda$null$3() {
         this.resultsList.reload();
     }
 
-    public PublicProfileOverlayPopupFrame S(@Nullable Frame frame, GuiComponent guiComponent) {
+    public PublicProfileOverlayPopupFrame createActivePopup(@Nullable Frame frame, GuiComponent guiComponent) {
         PublicProfileOverlayPopupFrame publicProfileOverlayPopupFrame = ClientSettings.createPopup(frame != null ? frame : this, guiComponent, PublicProfileOverlayPopupFrame.class);
-        this.O(publicProfileOverlayPopupFrame);
+        this.setActivePopup(publicProfileOverlayPopupFrame);
         return publicProfileOverlayPopupFrame;
     }
 
-    public void l(PublicProfileSortMode publicProfileSortMode) {
+    @Deprecated
+    public PublicProfileOverlayPopupFrame W(@Nullable Frame frame, GuiComponent guiComponent) {
+        return this.createWrappedCenteredOverlay(frame, guiComponent);
+    }
+
+    @Deprecated
+    public PublicProfileOverlayPopupFrame S(@Nullable Frame frame, GuiComponent guiComponent) {
+        return this.createActivePopup(frame, guiComponent);
+    }
+
+    public void setSortMode(PublicProfileSortMode publicProfileSortMode) {
         this.sortMode = publicProfileSortMode;
+    }
+
+    @Deprecated
+    public void l(PublicProfileSortMode publicProfileSortMode) {
+        this.setSortMode(publicProfileSortMode);
     }
 
     public PublicProfilesFrame() {
         this.K(200.0);
-        this.S(200.0);
-        this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M(false);
-        this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().t(false);
-        this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().I(false);
-        this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().U(false);
-        this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("wrap");
+        this.setY(200.0);
+        this.getComponentLayout().setLayoutChildrenVertically(false);
+        this.getComponentLayout().t(false);
+        this.getComponentLayout().I(false);
+        this.getComponentLayout().U(false);
+        this.getComponentLayout().setDefaultConstraints("wrap");
         this.Y(new PublicProfilesFrameHeaderComponent(this, this, "newprofiles", "Public Profiles", 0.5).Q(PublicProfilesFrame::lambda$new$0));
-        this.W();
+        this.rebuildPublicProfilesLayout();
         this.Y(false);
         this.setVisible(true);
         this.L(false, true);
@@ -305,7 +346,7 @@ implements EventListener {
 
 
     private static void lambda$null$17(ApiResponse apiResponse, PublicProfilesFrame publicProfilesFrame) {
-        publicProfilesFrame.l((PublicProfile)apiResponse.getData());
+        publicProfilesFrame.createListingDetailsPanel((PublicProfile)apiResponse.getData());
     }
 
     private static void lambda$new$0() {
@@ -317,39 +358,39 @@ implements EventListener {
         }
     }
 
-    private void W() {
+    private void rebuildPublicProfilesLayout() {
         if (!OnlineConnectionManager.INSTANCE.getConnectionState().equals((Object)OnlineConnectionState.ONLINE)) {
-            this.d$src$V$fo8605();
+            this.showConnectionStatus();
             return;
         }
         this.showingConnectionStatus = false;
         this.removeMarkedChildren();
         this.h(new InsetFilledSpacerComponent(this.A(), 2.0, 0.5, 0.0, PublicProfilesFrame.J.l), new Object[0]);
-        PanelComponent panelComponent = new PanelComponent(this.x(), 185.0);
+        PanelComponent panelComponent = new PanelComponent(this.getIntrinsicWidth(), 185.0);
         this.h(panelComponent, new Object[0]);
-        panelComponent.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("widthwrap");
-        this.t(panelComponent);
+        panelComponent.getComponentLayout().setDefaultConstraints("widthwrap");
+        this.createLeftContainer(panelComponent);
         FilledSpacerComponent filledSpacerComponent = new FilledSpacerComponent(1.0, panelComponent.L() + 2.0, PublicProfilesFrame.J.m);
         if (!this.showingOwnedProfiles) {
             panelComponent.h(filledSpacerComponent, new Object[0]);
         }
         panelComponent.h(new InsetFilledSpacerComponent(4.0, 0.0, 0.5, 0.0, new Color(0, 0, 0, 0)), new Object[0]);
-        this.D(panelComponent);
-        this.resultsList.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("wrap");
-        this.H(true);
+        this.createRightContainer(panelComponent);
+        this.resultsList.getComponentLayout().setDefaultConstraints("wrap");
+        this.refreshLayoutAndChildren(true);
     }
 
     private static void lambda$openWithPublicListing$15(PublicProfilesFrame publicProfilesFrame) {
     }
 
-    public PublicProfileOverlayPopupFrame W(@Nullable Frame frame, GuiComponent guiComponent) {
+    public PublicProfileOverlayPopupFrame createWrappedCenteredOverlay(@Nullable Frame frame, GuiComponent guiComponent) {
         Frame frame2 = frame != null ? frame : this;
         AtomicReference<PublicProfileOverlayPopupFrame> atomicReference = new AtomicReference<PublicProfileOverlayPopupFrame>();
-        PublicProfileOverlayPopupFrame publicProfileOverlayPopupFrame = ClientSettings.createPopup(frame2, this.Z(guiComponent, () -> this.lambda$setCenteredOverlay$9(atomicReference)), PublicProfileOverlayPopupFrame.class);
+        PublicProfileOverlayPopupFrame publicProfileOverlayPopupFrame = ClientSettings.createPopup(frame2, this.createCenteredOverlayNode(guiComponent, () -> this.lambda$setCenteredOverlay$9(atomicReference)), PublicProfileOverlayPopupFrame.class);
         atomicReference.set(publicProfileOverlayPopupFrame);
         publicProfileOverlayPopupFrame.T((int)((frame2.A() - guiComponent.A()) / 2.0));
         publicProfileOverlayPopupFrame.Q((int)((frame2.L() - guiComponent.L()) / 2.0));
-        this.O(publicProfileOverlayPopupFrame);
+        this.setActivePopup(publicProfileOverlayPopupFrame);
         return publicProfileOverlayPopupFrame;
     }
 
@@ -363,18 +404,18 @@ implements EventListener {
         return "Public Profiles";
     }
 
-    private void D(PopupFrame popupFrame) {
+    private void closePopupAndNotifyContext(PopupFrame popupFrame) {
         PanelComponent panelComponent = popupFrame.k(PanelComponent.class);
         if (panelComponent != null) {
-            for (GuiComponent guiComponent : panelComponent.f()) {
+            for (GuiComponent guiComponent : panelComponent.getChildren()) {
                 FrameComponent frameComponent;
                 if (guiComponent instanceof PanelComponent) {
                     frameComponent = (PanelComponent)guiComponent;
-                    for (GuiComponent guiComponent2 : frameComponent.f()) {
+                    for (GuiComponent guiComponent2 : frameComponent.getChildren()) {
                         FrameComponent frameComponent2;
                         if (guiComponent2 instanceof PublicProfileOverlayPanelBase) {
                             frameComponent2 = (PublicProfileOverlayPanelBase)guiComponent2;
-                            ((PublicProfileOverlayPanelBase)frameComponent2).d$src$V$15t6q4y();
+                            ((PublicProfileOverlayPanelBase)frameComponent2).cancelPendingRequest();
                         }
                         if (!(guiComponent2 instanceof HudSettingsFrameBase)) continue;
                         frameComponent2 = (HudSettingsFrameBase)guiComponent2;
@@ -383,7 +424,7 @@ implements EventListener {
                 }
                 if (guiComponent instanceof PublicProfileOverlayPanelBase) {
                     frameComponent = (PublicProfileOverlayPanelBase)guiComponent;
-                    ((PublicProfileOverlayPanelBase)frameComponent).d$src$V$15t6q4y();
+                    ((PublicProfileOverlayPanelBase)frameComponent).cancelPendingRequest();
                 }
                 if (!(guiComponent instanceof HudSettingsFrameBase)) continue;
                 frameComponent = (HudSettingsFrameBase)guiComponent;
@@ -396,22 +437,27 @@ implements EventListener {
         }
     }
 
-    @Override
-    public void a() {
+    public void closeActivePopup() {
         PopupFrame popupFrame = this.activePopup;
         if (popupFrame != null) {
-            this.T(popupFrame);
+            this.removePopup(popupFrame);
             this.activePopup = null;
         }
     }
 
+    @Override
+    @Deprecated
+    public void a() {
+        this.closeActivePopup();
+    }
+
     static void k(PublicProfilesFrame publicProfilesFrame, PopupFrame popupFrame) {
-        publicProfilesFrame.D(popupFrame);
+        publicProfilesFrame.closePopupAndNotifyContext(popupFrame);
     }
 
     private void lambda$onPublicProfileDelete$14(PublicProfileDeletedEvent publicProfileDeletedEvent) {
         ArrayList<GuiComponent> arrayList = new ArrayList<GuiComponent>();
-        for (GuiComponent guiComponent : this.profileListPanel.f()) {
+        for (GuiComponent guiComponent : this.profileListPanel.getChildren()) {
             PaddedComponent paddedComponent;
             PublicProfileListEntryComponent publicProfileListEntryComponent;
             if (!(guiComponent instanceof PaddedComponent) || (publicProfileListEntryComponent = (paddedComponent = (PaddedComponent)guiComponent).t(PublicProfileListEntryComponent.class)) == null || publicProfileListEntryComponent.getPublicProfile().getProfileId() != publicProfileDeletedEvent.getProfile().getProfileId()) continue;
@@ -432,44 +478,60 @@ implements EventListener {
     }
 
     @Nullable
-    public static CompletableFuture<?> s(long l) {
+    public static CompletableFuture<?> viewPublicProfileListing(long profileId) {
         if (!OnlineConnectionManager.INSTANCE.getConnectionState().equals((Object)OnlineConnectionState.ONLINE)) {
-            PublicProfilesFrame.a(PublicProfilesFrame::lambda$openWithPublicListing$15);
+            PublicProfilesFrame.open(PublicProfilesFrame::lambda$openWithPublicListing$15);
             return null;
         }
-        PublicProfilesFrame.a(PublicProfilesFrame::lambda$openWithPublicListing$16);
-        return ApiServices.getInstance().getPublicProfileApi().viewProfile(l).whenCompleteAsync(PublicProfilesFrame::lambda$openWithPublicListing$18, (Executor)ClientSettings.UI_EXECUTOR).exceptionally(PublicProfilesFrame::lambda$openWithPublicListing$19);
+        PublicProfilesFrame.open(PublicProfilesFrame::lambda$openWithPublicListing$16);
+        return ApiServices.getInstance().getPublicProfileApi().viewProfile(profileId).whenCompleteAsync(PublicProfilesFrame::lambda$openWithPublicListing$18, (Executor)ClientSettings.UI_EXECUTOR).exceptionally(PublicProfilesFrame::lambda$openWithPublicListing$19);
+    }
+
+    @Deprecated
+    @Nullable
+    public static CompletableFuture<?> s(long l) {
+        return viewPublicProfileListing(l);
     }
 
     private void lambda$addCenteredOverlay$10(AtomicReference atomicReference) {
         PublicProfileOverlayPopupFrame publicProfileOverlayPopupFrame = (PublicProfileOverlayPopupFrame)atomicReference.get();
         if (publicProfileOverlayPopupFrame != null) {
-            this.D(publicProfileOverlayPopupFrame);
+            this.closePopupAndNotifyContext(publicProfileOverlayPopupFrame);
         }
     }
 
     private static void lambda$openWithEditor$20(PublicProfilesFrame publicProfilesFrame) {
     }
 
+    public void openProfilePublishEditor(Profile profile) {
+        this.createWrappedCenteredOverlay(null, new ProfilePublishEditorPanel(this, profile));
+    }
+
+    @Deprecated
     public void e(Profile profile) {
-        this.W(null, new ProfilePublishEditorPanel(this, profile));
+        this.openProfilePublishEditor(profile);
     }
 
     @Override
     public void u() {
         if (!OnlineConnectionManager.INSTANCE.getConnectionState().equals((Object)OnlineConnectionState.ONLINE) && !this.showingConnectionStatus) {
-            this.d$src$V$fo8605();
+            this.showConnectionStatus();
         } else if (OnlineConnectionManager.INSTANCE.getConnectionState().equals((Object)OnlineConnectionState.ONLINE) && this.showingConnectionStatus) {
             this.connectionRefreshPending = false;
         }
         PopupFrame popupFrame = this.activePopup;
-        if (popupFrame != null && popupFrame.V$src$Z$1xhop3l()) {
-            popupFrame.T$src$V$1wse0de();
+        if (popupFrame != null && popupFrame.isVisible()) {
+            popupFrame.renderComponentTree();
         }
     }
 
-    public PublicProfileSortMode Z$src$Lgg_vape_config_PublicProfileSortMode_$18pvsyy() {
+    public PublicProfileSortMode getSortMode() {
         return this.sortMode;
+    }
+
+    @Deprecated
+    public PublicProfileSortMode Z$src$Lgg_vape_config_PublicProfileSortMode_$18pvsyy() {
+        return this.getSortMode();
     }
 
     private static ApiResponse lambda$openWithPublicListing$19(Throwable throwable) {
@@ -481,31 +543,36 @@ implements EventListener {
         if (!this.connectionRefreshPending) {
             this.connectionRefreshPending = true;
             this.layoutRebuildRequired = true;
-            this.W();
+            this.rebuildPublicProfilesLayout();
             this.layoutRebuildRequired = false;
         }
         if (this.resultsList != null) {
-            this.resultsList.H(true);
+            this.resultsList.refreshLayoutAndChildren(true);
         }
         if (this.resultsPanel != null) {
-            this.resultsPanel.H(true);
+            this.resultsPanel.refreshLayoutAndChildren(true);
         }
         super.c();
     }
 
-    public static void w$src$V$fyo9a0() {
-        PublicProfilesFrame.a((Consumer<PublicProfilesFrame>)null);
+    public static void openPublicProfiles() {
+        PublicProfilesFrame.open((Consumer<PublicProfilesFrame>)null);
     }
 
-    private PanelComponent Z(@NotNull GuiComponent guiComponent, Runnable runnable) {
+    @Deprecated
+    public static void w$src$V$fyo9a0() {
+        PublicProfilesFrame.openPublicProfiles();
+    }
+
+    private PanelComponent createCenteredOverlayNode(@NotNull GuiComponent guiComponent, Runnable runnable) {
         PanelComponent panelComponent = new PanelComponent(guiComponent.A(), guiComponent.L() + 11.0);
         panelComponent.setDisabledOverlayColor(PublicProfilesFrame.J.m);
-        panelComponent.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("wrap");
+        panelComponent.getComponentLayout().setDefaultConstraints("wrap");
         panelComponent.setOutlineColor(PublicProfilesFrame.J.l);
         panelComponent.setBorderWidth(1.0f);
         PanelComponent panelComponent2 = new PanelComponent(guiComponent.A(), 10.0);
         panelComponent2.setShowDisabledOverlay(false);
-        panelComponent2.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("alignright");
+        panelComponent2.getComponentLayout().setDefaultConstraints("alignright");
         panelComponent.h(panelComponent2, new Object[0]);
         SquareIconButtonComponent squareIconButtonComponent = new SquareIconButtonComponent("newclose", 1.2, new Color(0, 0, 0, 0), PublicProfilesFrame.J.h, 8.0, 8.0);
         squareIconButtonComponent.addClickListener(() -> PublicProfilesFrame.lambda$createCenteredOverlayNode$11(runnable));
@@ -514,30 +581,51 @@ implements EventListener {
         return panelComponent;
     }
 
-    public void C(PopupFrame popupFrame) {
+    public void addPopup(PopupFrame popupFrame) {
         Vape.debugLog("addPopup(" + popupFrame + ")");
         PopupFrame popupFrame2 = this.activePopup;
     }
 
-    public PublicProfileOwnerDetailsPanel N(@Nullable PublicProfile publicProfile) {
+    @Deprecated
+    public void C(PopupFrame popupFrame) {
+        this.addPopup(popupFrame);
+    }
+
+    public PublicProfileOwnerDetailsPanel createOwnerDetailsPanel(@Nullable PublicProfile publicProfile) {
         if (publicProfile == null) {
             PublicProfileOwnerDetailsPanel publicProfileOwnerDetailsPanel = new PublicProfileOwnerDetailsPanel(this, null, null);
-            publicProfileOwnerDetailsPanel.S(this.W(null, publicProfileOwnerDetailsPanel));
+            publicProfileOwnerDetailsPanel.S(this.createWrappedCenteredOverlay(null, publicProfileOwnerDetailsPanel));
             return publicProfileOwnerDetailsPanel;
         }
+
         ProfileSnapshot profileSnapshot = ProfileSnapshot.resolvePublicProfileSnapshot(publicProfile);
         PublicProfileOwnerDetailsPanel publicProfileOwnerDetailsPanel = new PublicProfileOwnerDetailsPanel(this, publicProfile, profileSnapshot);
-        publicProfileOwnerDetailsPanel.S(this.W(null, publicProfileOwnerDetailsPanel));
+        publicProfileOwnerDetailsPanel.S(this.createWrappedCenteredOverlay(null, publicProfileOwnerDetailsPanel));
         return publicProfileOwnerDetailsPanel;
     }
 
+    @Deprecated
+    public PublicProfileOwnerDetailsPanel N(@Nullable PublicProfile publicProfile) {
+        return this.createOwnerDetailsPanel(publicProfile);
+    }
+
     @Nullable
-    public PopupFrame A$src$Lgg_vape_ui_click_frame_PopupFrame_$45a6ba() {
+    public PopupFrame getActivePopup() {
         return this.activePopup;
     }
 
-    public String o$src$Ljava_lang_String_$ububnq() {
+    @Deprecated
+    public PopupFrame A$src$Lgg_vape_ui_click_frame_PopupFrame_$45a6ba() {
+        return this.getActivePopup();
+    }
+
+    public String getLastSearchQuery() {
         return this.lastSearchQuery;
+    }
+
+    @Deprecated
+    public String o$src$Ljava_lang_String_$ububnq() {
+        return this.getLastSearchQuery();
     }
 
     private CompletableFuture<List<GuiComponent>> lambda$createRightContainer$8(Function<PublicProfileSummary, PaddedComponent> function) {
@@ -549,11 +637,11 @@ implements EventListener {
     private void lambda$setCenteredOverlay$9(AtomicReference atomicReference) {
         PublicProfileOverlayPopupFrame publicProfileOverlayPopupFrame = (PublicProfileOverlayPopupFrame)atomicReference.get();
         if (publicProfileOverlayPopupFrame != null) {
-            this.D(publicProfileOverlayPopupFrame);
+            this.closePopupAndNotifyContext(publicProfileOverlayPopupFrame);
         }
     }
 
-    private void e(PublicProfile publicProfile) {
+    private void addPublicProfileEntry(PublicProfile publicProfile) {
         PublicProfileListEntryComponent publicProfileListEntryComponent = new PublicProfileListEntryComponent(publicProfile);
         publicProfileListEntryComponent.o(92.0);
         publicProfileListEntryComponent.setSingleFutureClickListener(() -> PublicProfilesFrame.lambda$addPublicProfileButton$12(publicProfile));
@@ -561,8 +649,13 @@ implements EventListener {
     }
 
     @EventHandler
-    public void R(PublicProfileCreatedEvent publicProfileCreatedEvent) {
+    public void onPublicProfileCreated(PublicProfileCreatedEvent publicProfileCreatedEvent) {
         ClientSettings.UI_EXECUTOR.execute(() -> this.lambda$onPublicProfileCreate$13(publicProfileCreatedEvent));
+    }
+
+    @Deprecated
+    public void R(PublicProfileCreatedEvent publicProfileCreatedEvent) {
+        this.onPublicProfileCreated(publicProfileCreatedEvent);
     }
 
     private static void lambda$openWithPublicListing$18(ApiResponse apiResponse, Throwable throwable) {
@@ -578,53 +671,69 @@ implements EventListener {
         if (!ASSERTIONS_DISABLED && apiResponse.getData() == null) {
             throw new AssertionError();
         }
-        PublicProfilesFrame.a(arg_0 -> PublicProfilesFrame.lambda$null$17(apiResponse, arg_0));
+        PublicProfilesFrame.open(arg_0 -> PublicProfilesFrame.lambda$null$17(apiResponse, arg_0));
     }
 
     @EventHandler
-    public void X(PublicProfileDeletedEvent publicProfileDeletedEvent) {
+    public void onPublicProfileDeleted(PublicProfileDeletedEvent publicProfileDeletedEvent) {
         ClientSettings.UI_EXECUTOR.execute(() -> this.lambda$onPublicProfileDelete$14(publicProfileDeletedEvent));
     }
 
-    public PublicProfileListingDetailsPanel l(@Nullable PublicProfile publicProfile) {
+    @Deprecated
+    public void X(PublicProfileDeletedEvent publicProfileDeletedEvent) {
+        this.onPublicProfileDeleted(publicProfileDeletedEvent);
+    }
+
+    public PublicProfileListingDetailsPanel createListingDetailsPanel(@Nullable PublicProfile publicProfile) {
         if (publicProfile == null) {
             PublicProfileListingDetailsPanel publicProfileListingDetailsPanel = new PublicProfileListingDetailsPanel(this, null, null);
-            publicProfileListingDetailsPanel.S(this.W(null, publicProfileListingDetailsPanel));
+            publicProfileListingDetailsPanel.S(this.createWrappedCenteredOverlay(null, publicProfileListingDetailsPanel));
             return publicProfileListingDetailsPanel;
         }
+
         Object serializedModules = publicProfile.getData() != null ? publicProfile.getData().getOrDefault("modules", null) : null;
         ProfileSnapshot profileSnapshot = new ProfileSnapshot(null, (JsonArray)ApiHttpClient.GSON.fromJson(serializedModules != null ? ApiHttpClient.GSON.toJson(serializedModules) : "[]", JsonArray.class));
         PublicProfileListingDetailsPanel publicProfileListingDetailsPanel = new PublicProfileListingDetailsPanel(this, publicProfile, profileSnapshot);
-        publicProfileListingDetailsPanel.S(this.W(null, publicProfileListingDetailsPanel));
+        publicProfileListingDetailsPanel.S(this.createWrappedCenteredOverlay(null, publicProfileListingDetailsPanel));
         return publicProfileListingDetailsPanel;
+    }
+
+    @Deprecated
+    public PublicProfileListingDetailsPanel l(@Nullable PublicProfile publicProfile) {
+        return this.createListingDetailsPanel(publicProfile);
     }
 
     private void lambda$createRightContainer$4() {
         ClientSettings.UI_EXECUTOR.execute(this::lambda$null$3);
     }
 
-    private void d$src$V$fo8605() {
+    private void showConnectionStatus() {
         this.showingConnectionStatus = true;
         this.removeMarkedChildren();
         OnlineConnectionStatusPanelBody onlineConnectionStatusPanelBody = new OnlineConnectionStatusPanelBody();
         this.h(new PaddedComponent(this.A() / 2.0 - onlineConnectionStatusPanelBody.A() / 2.0, this.L() / 2.0 - onlineConnectionStatusPanelBody.L() / 2.0 - 20.0, onlineConnectionStatusPanelBody), new Object[0]);
-        this.H(true);
+        this.refreshLayoutAndChildren(true);
     }
 
     private static CompletableFuture lambda$addPublicProfileButton$12(PublicProfile publicProfile) {
-        return PublicProfilesFrame.J(false, publicProfile.getProfileId());
+        return PublicProfilesFrame.openPublicProfileEditor(false, publicProfile.getProfileId());
     }
 
-    public void h(TextButton textButton) {
-        PublicProfileOverlayPopupFrame publicProfileOverlayPopupFrame = this.S(null, new PublicProfilePublishProfilePickerPanel(this));
+    public void openPublicProfilePublishPicker(TextButton textButton) {
+        PublicProfileOverlayPopupFrame publicProfileOverlayPopupFrame = this.createActivePopup(null, new PublicProfilePublishProfilePickerPanel(this));
         publicProfileOverlayPopupFrame.T((int)(textButton.G$src$D$1b2f02a() - this.G$src$D$1b2f02a()) + 45);
         publicProfileOverlayPopupFrame.Q((int)(textButton.n() - this.n()) + 5);
     }
 
-    private void D(PanelComponent panelComponent) {
+    @Deprecated
+    public void h(TextButton textButton) {
+        this.openPublicProfilePublishPicker(textButton);
+    }
+
+    private void createRightContainer(PanelComponent panelComponent) {
         this.resultsPanel = new PanelComponent(panelComponent.A() - this.profileListWrapper.A() - (double)(this.showingOwnedProfiles ? 5 : 6), panelComponent.L() + 10.0);
         this.resultsPanel.t(this.resultsPanel.L());
-        this.resultsPanel.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("wrap");
+        this.resultsPanel.getComponentLayout().setDefaultConstraints("wrap");
         panelComponent.h(this.resultsPanel, new Object[0]);
         this.resultsPanel.h(new SpacerComponent(0.0, 2.0), new Object[0]);
         SimpleTextLabelComponent simpleTextLabelComponent = new SimpleTextLabelComponent("ALL PUBLIC PROFILES");
@@ -647,10 +756,10 @@ implements EventListener {
         if (this.resultsList == null || this.layoutRebuildRequired) {
             this.resultsList = new PublicProfileResultsListComponent(this.resultsPanel.A() - 6.0, 50.0);
             this.resultsList.N(new WrappingFlowLayout(this.resultsList));
-            this.resultsList.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("widthwrap");
+            this.resultsList.getComponentLayout().setDefaultConstraints("widthwrap");
             this.resultsList.N(false);
             this.resultsList.setComponentsPerRow(this.showingOwnedProfiles ? 3 : 4);
-            this.resultsList.F(FrameScrollbarPlacement.OUTSIDE);
+            this.resultsList.setScrollbarPlacement(FrameScrollbarPlacement.OUTSIDE);
             Function<PublicProfileSummary, PaddedComponent> function = PublicProfilesFrame::lambda$createRightContainer$5;
             this.resultsList.setPlaceholderSupplier(() -> PublicProfilesFrame.lambda$createRightContainer$6(function));
             this.resultsList.setPageLoader(() -> this.lambda$createRightContainer$8(function));
@@ -671,7 +780,7 @@ implements EventListener {
     }
 
     private void lambda$onPublicProfileCreate$13(PublicProfileCreatedEvent publicProfileCreatedEvent) {
-        this.e(publicProfileCreatedEvent.getProfile());
+        this.addPublicProfileEntry(publicProfileCreatedEvent.getProfile());
         Vape.INSTANCE.getProfilesManager().updatePublicProfileLinks();
     }
 }

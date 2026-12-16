@@ -28,13 +28,13 @@ extends FlowLayoutComponent {
         super(width);
         this.profile = profile;
         this.setShowDisabledOverlay(false);
-        this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("wrap");
+        this.getComponentLayout().setDefaultConstraints("wrap");
         this.moduleList = new PanelComponent(width, listHeight);
-        this.moduleList.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("wrap");
-        this.moduleList.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M(false);
+        this.moduleList.getComponentLayout().setDefaultConstraints("wrap");
+        this.moduleList.getComponentLayout().setLayoutChildrenVertically(false);
         this.moduleList.t(this.moduleList.L());
         this.moduleList.setShowDisabledOverlay(false);
-        this.moduleList.F(FrameScrollbarPlacement.OUTSIDE);
+        this.moduleList.setScrollbarPlacement(FrameScrollbarPlacement.OUTSIDE);
         this.applyBar = new ProfileSnapshotApplyBarComponent(null, width, false);
         this.h(this.applyBar, new Object[0]);
         this.h(this.moduleList, new Object[0]);
@@ -43,7 +43,7 @@ extends FlowLayoutComponent {
     }
 
     private void applyStyleToRows() {
-        for (GuiComponent guiComponent : this.moduleList.f()) {
+        for (GuiComponent guiComponent : this.moduleList.getChildren()) {
             if (!(guiComponent instanceof ProfileModuleSnapshotRowComponent)) continue;
             this.applyStyle((ProfileModuleSnapshotRowComponent)guiComponent);
         }

@@ -11,35 +11,46 @@ import java.util.concurrent.CopyOnWriteArrayList;
 
 public class VisibleModuleListFrame
 extends ModuleCategoryFrame {
-    private static VisibleModuleListFrame U2;
+    private static VisibleModuleListFrame instance;
 
 
     public VisibleModuleListFrame() {
         super(Category.FAVORITES);
-        U2 = this;
+        instance = this;
     }
 
     @Override
-    public void s$src$V$1a2f6mi() {
-        this.HF = new ModuleCategoryFrameHeader(this, "newfavorites", "Favorites");
-        this.Y(this.HF);
+    public void initializeCategoryComponents() {
+        this.categoryHeader = new ModuleCategoryFrameHeader(this, "newfavorites", "Favorites");
+        this.setHeaderComponent(this.categoryHeader);
     }
 
+    @Override
+    @Deprecated
+    public void s$src$V$1a2f6mi() {
+        this.initializeCategoryComponents();
+    }
+
+    public static VisibleModuleListFrame getInstance() {
+        return instance;
+    }
+
+    @Deprecated
     public static VisibleModuleListFrame U$src$Lgg_vape_ui_click_frame_impl_VisibleModuleListFr$168oq2s() {
-        return U2;
+        return getInstance();
     }
 
     @Override
     public void v() {
     }
 
-    public static void e() {
-        U2.removeMarkedChildren();
+    public static void refreshVisibleModules() {
+        instance.removeMarkedChildren();
         try {
             CopyOnWriteArrayList<Mod> copyOnWriteArrayList = new CopyOnWriteArrayList<Mod>(Vape.INSTANCE.getModuleProfileMetadataCodec().getSelectedModules());
             for (Mod mod : copyOnWriteArrayList) {
-                ModuleComponent moduleComponent = new ModuleComponent(U2, mod);
-                U2.h(moduleComponent, new Object[0]);
+                ModuleComponent moduleComponent = new ModuleComponent(instance, mod);
+                instance.addChildWithLayout(moduleComponent);
                 moduleComponent.buildValueComponents();
             }
         }
@@ -48,16 +59,26 @@ extends ModuleCategoryFrame {
         }
     }
 
+    @Deprecated
+    public static void e() {
+        refreshVisibleModules();
+    }
+
     @Override
     public void Y() {
     }
 
-    public static ModuleComponent A(Mod mod) {
-        for (GuiComponent guiComponent : U2.f()) {
+    public static ModuleComponent findModuleComponent(Mod mod) {
+        for (GuiComponent guiComponent : instance.getChildren()) {
             if (!(guiComponent instanceof ModuleComponent) || !((ModuleComponent)guiComponent).getModule().equals(mod)) continue;
             return (ModuleComponent)guiComponent;
         }
         return null;
+    }
+
+    @Deprecated
+    public static ModuleComponent A(Mod mod) {
+        return findModuleComponent(mod);
     }
 }
 

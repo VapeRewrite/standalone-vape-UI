@@ -12,8 +12,8 @@ implements GuiClickListener {
 
     @Override
     public void onPrimaryClick() {
-        if (SettingsFrameHeaderComponent.D(this.D) != null) {
-            SettingsFrameHeaderComponent.D(this.D).onPrimaryClick();
+        if (SettingsFrameHeaderComponent.getSecondaryClickListener(this.D) != null) {
+            SettingsFrameHeaderComponent.getSecondaryClickListener(this.D).onPrimaryClick();
         }
         ClientSettings.setFrameVisibility(this.p.getClass(), false);
     }

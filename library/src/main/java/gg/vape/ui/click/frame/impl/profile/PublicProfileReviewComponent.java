@@ -84,17 +84,17 @@ extends GuiComponent {
     }
 
     private void openResponsePanel() {
-        Vape.debugLog("parentFrame = " + this.L$src$Lgg_vape_ui_click_frame_Frame_$1djx6sa());
-        ClientSettings.getFrame(PublicProfilesFrame.class).y(this.L$src$Lgg_vape_ui_click_frame_Frame_$1djx6sa(), new PublicProfileReviewResponsePanel(this.publicProfile, this.review));
+        Vape.debugLog("parentFrame = " + this.getContainingFrame());
+        ClientSettings.getFrame(PublicProfilesFrame.class).createCenteredOverlayPopup(this.getContainingFrame(), new PublicProfileReviewResponsePanel(this.publicProfile, this.review));
     }
 
     private void confirmDeleteReview(PublicProfileReview publicProfileReview) {
-        ConfirmationDialogComponent.showStandard(this.L$src$Lgg_vape_ui_click_frame_Frame_$1djx6sa(), "Are you sure you want to delete your review?", "Delete", "newtrash", () -> this.deleteReview(publicProfileReview));
+        ConfirmationDialogComponent.showStandard(this.getContainingFrame(), "Are you sure you want to delete your review?", "Delete", "newtrash", () -> this.deleteReview(publicProfileReview));
     }
 
     private void createReplyComposer(Consumer consumer, AtomicReference atomicReference) {
         PanelComponent panelComponent = new PanelComponent(this.A(), 20.0);
-        panelComponent.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("widthwrap");
+        panelComponent.getComponentLayout().setDefaultConstraints("widthwrap");
         panelComponent.setShowDisabledOverlay(false);
         this.getClass();
         panelComponent.h(new SpacerComponent(5.0f * 2.0f, 0.0), new Object[0]);
@@ -125,9 +125,9 @@ extends GuiComponent {
         this.displayType = publicProfileReviewDisplayType;
         this.o(d);
         if (this.review == null) {
-            this.contentPanel = new PanelComponent(d, this.C());
+            this.contentPanel = new PanelComponent(d, this.getIntrinsicHeight());
             this.contentPanel.setShowDisabledOverlay(false);
-            this.contentPanel.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("wrap");
+            this.contentPanel.getComponentLayout().setDefaultConstraints("wrap");
             this.contentPanel.h(new SkeletonPlaceholderComponent(d / 2.0, 10.0), new Object[0]);
             this.contentPanel.h(new SpacerComponent(0.0, 2.0), new Object[0]);
             this.contentPanel.h(new SkeletonPlaceholderComponent(d, 12.0), new Object[0]);
@@ -136,7 +136,7 @@ extends GuiComponent {
         }
         this.contentPanel = new PanelComponent(d, 10.0);
         this.contentPanel.setShowDisabledOverlay(false);
-        this.contentPanel.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("wrap");
+        this.contentPanel.getComponentLayout().setDefaultConstraints("wrap");
         this.addChildren(this.contentPanel);
         PanelComponent panelComponent = new PanelComponent(this.contentPanel.A(), 10.0);
         panelComponent.setShowDisabledOverlay(false);
@@ -162,8 +162,8 @@ extends GuiComponent {
         this.metadataSeparator.setTextColor(PublicProfileReviewComponent.J.Z);
         panelComponent2.h(this.metadataSeparator, new Object[0]);
         Date date = this.review.getUpdatedDate() != null ? this.review.getUpdatedDate() : this.review.getCreatedDate();
-        SimpleTextLabelComponent simpleTextLabelComponent2 = new SimpleTextLabelComponent(PublicProfileDateFormatUtil.i(date), 0.7);
-        simpleTextLabelComponent2.w(PublicProfileDateFormatUtil.T(date));
+        SimpleTextLabelComponent simpleTextLabelComponent2 = new SimpleTextLabelComponent(PublicProfileDateFormatUtil.formatRelativeTime(date), 0.7);
+        simpleTextLabelComponent2.setToolTipText(PublicProfileDateFormatUtil.formatDateTime(date));
         double d3 = simpleTextLabelComponent2.getTextWidth();
         this.getClass();
         simpleTextLabelComponent2.o(d3 + (double)(5.0f * 2.0f));
@@ -177,7 +177,7 @@ extends GuiComponent {
         panelComponent2.h(glyphIconComponent, new Object[0]);
         PanelComponent panelComponent3 = new PanelComponent(this.displayType == PublicProfileReviewDisplayType.SELF ? 20.0 : (this.displayType == PublicProfileReviewDisplayType.REPLY ? 20.0 : 5.0), panelComponent.L());
         panelComponent3.setShowDisabledOverlay(false);
-        panelComponent3.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("widthwrap");
+        panelComponent3.getComponentLayout().setDefaultConstraints("widthwrap");
         panelComponent.h(panelComponent3, "alignright");
         if (this.displayType == PublicProfileReviewDisplayType.SELF) {
             guiComponent = new TextLabel("delete", 0.75, false, 20.0, panelComponent3.L());
@@ -201,13 +201,13 @@ extends GuiComponent {
             this.addActivationListener(panelComponent3::setVisible);
         }
         guiComponent = new PanelComponent(this.contentPanel.A(), 20.0);
-        ((FrameComponent)guiComponent).l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("widthwrap");
+        ((FrameComponent)guiComponent).getComponentLayout().setDefaultConstraints("widthwrap");
         guiComponent.setShowDisabledOverlay(false);
         this.contentPanel.h(guiComponent, "wrap");
         double d4 = 15.0;
         ((FrameComponent)guiComponent).h(new SpacerComponent(15.0, 0.0), new Object[0]);
         PanelComponent panelComponent4 = new PanelComponent(this.contentPanel.A() - 15.0, 10.0);
-        panelComponent4.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("wrap");
+        panelComponent4.getComponentLayout().setDefaultConstraints("wrap");
         panelComponent4.setShowDisabledOverlay(false);
         ((FrameComponent)guiComponent).h(panelComponent4, new Object[0]);
         WrappedTextComponent wrappedTextComponent = new WrappedTextComponent(this.review.getMessage(), 0.8, PublicProfileReviewComponent.J.h, true);
@@ -223,16 +223,16 @@ extends GuiComponent {
         panelComponent4.h(new SpacerComponent(5.0, 2.0), new Object[0]);
         if (this.review.getResponse() != null) {
             PanelComponent panelComponent5 = new PanelComponent(this.contentPanel.A() - 15.0, 15.0);
-            panelComponent5.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("widthwrap");
+            panelComponent5.getComponentLayout().setDefaultConstraints("widthwrap");
             panelComponent5.setShowDisabledOverlay(false);
             panelComponent4.h(panelComponent5, "wrap");
             panelComponent5.h(new MirroredSpacerComponent(panelComponent5, 1.0, new FilledSpacerComponent(1.0, panelComponent5.L(), PublicProfileReviewComponent.J.h)), new Object[0]);
             PanelComponent panelComponent6 = new PanelComponent(panelComponent5.A() - 1.0, 50.0);
-            panelComponent6.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("wrap");
+            panelComponent6.getComponentLayout().setDefaultConstraints("wrap");
             panelComponent6.setShowDisabledOverlay(false);
             panelComponent5.h(panelComponent6, new Object[0]);
             PanelComponent panelComponent7 = new PanelComponent(panelComponent6.A(), 6.0);
-            panelComponent7.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("widthwrap");
+            panelComponent7.getComponentLayout().setDefaultConstraints("widthwrap");
             panelComponent7.setShowDisabledOverlay(false);
             panelComponent6.h(panelComponent7, new Object[0]);
             SimpleTextLabelComponent simpleTextLabelComponent3 = new SimpleTextLabelComponent("Response from owner", 0.8, PublicProfileReviewComponent.J.A, true);
@@ -241,14 +241,14 @@ extends GuiComponent {
             panelComponent7.h(simpleTextLabelComponent3, new Object[0]);
             panelComponent7.h(new SpacerComponent(4.0, 0.0), new Object[0]);
             Date date2 = this.review.getResponse().getUpdatedDate() != null ? this.review.getResponse().getUpdatedDate() : this.review.getResponse().getCreatedDate();
-            SimpleTextLabelComponent simpleTextLabelComponent4 = new SimpleTextLabelComponent(PublicProfileDateFormatUtil.i(date2), 0.8, PublicProfileReviewComponent.J.h, true);
-            simpleTextLabelComponent4.w(PublicProfileDateFormatUtil.T(date2));
+            SimpleTextLabelComponent simpleTextLabelComponent4 = new SimpleTextLabelComponent(PublicProfileDateFormatUtil.formatRelativeTime(date2), 0.8, PublicProfileReviewComponent.J.h, true);
+            simpleTextLabelComponent4.setToolTipText(PublicProfileDateFormatUtil.formatDateTime(date2));
             simpleTextLabelComponent4.o(simpleTextLabelComponent4.getTextWidth());
             simpleTextLabelComponent4.Y(8.0);
             panelComponent7.h(simpleTextLabelComponent4, new Object[0]);
             panelComponent6.h(new SpacerComponent(0.0, 2.0), new Object[0]);
             PanelComponent panelComponent8 = new PanelComponent(panelComponent6.A(), 8.0);
-            panelComponent8.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("widthwrap");
+            panelComponent8.getComponentLayout().setDefaultConstraints("widthwrap");
             panelComponent8.setShowDisabledOverlay(false);
             panelComponent6.h(panelComponent8, new Object[0]);
             panelComponent8.h(new SpacerComponent(5.0, 0.0), new Object[0]);
@@ -260,16 +260,16 @@ extends GuiComponent {
             panelComponent8.setExplicitHeight(-1.0);
             panelComponent8.Y(wrappedTextComponent2.L());
             panelComponent6.setExplicitHeight(-1.0);
-            panelComponent6.Y(panelComponent6.f().stream().mapToDouble(GuiComponent::L).sum());
+            panelComponent6.Y(panelComponent6.getChildren().stream().mapToDouble(GuiComponent::L).sum());
             panelComponent5.setExplicitHeight(-1.0);
             panelComponent5.Y(panelComponent6.L());
             panelComponent4.h(new SpacerComponent(0.0, 2.0), new Object[0]);
         }
         panelComponent4.setExplicitHeight(-1.0);
-        panelComponent4.Y(panelComponent4.f().stream().mapToDouble(GuiComponent::L).sum());
+        panelComponent4.Y(panelComponent4.getChildren().stream().mapToDouble(GuiComponent::L).sum());
         guiComponent.setExplicitHeight(-1.0);
-        guiComponent.Y(((FrameComponent)guiComponent).f().stream().mapToDouble(GuiComponent::L).sum());
-        double d5 = this.contentPanel.f().stream().mapToDouble(GuiComponent::L).sum();
+        guiComponent.Y(((FrameComponent)guiComponent).getChildren().stream().mapToDouble(GuiComponent::L).sum());
+        double d5 = this.contentPanel.getChildren().stream().mapToDouble(GuiComponent::L).sum();
         this.contentPanel.setExplicitHeight(-1.0);
         this.contentPanel.Y(d5);
     }
@@ -284,11 +284,11 @@ extends GuiComponent {
             if (publicProfileReviewReplyComposerComponent != null) {
                 publicProfileReviewReplyComposerComponent.getParentFrameComponent().K(this.G$src$D$1b2f02a());
                 publicProfileReviewReplyComposerComponent.getParentFrameComponent().S(this.n() + this.contentPanel.L());
-                publicProfileReviewReplyComposerComponent.getParentFrameComponent().P$src$V$i0cha4();
+                publicProfileReviewReplyComposerComponent.getParentFrameComponent().requestLayoutRefreshAfterStateChange();
             }
             GuiRenderPrimitives.V(this.metadataSeparator.G$src$D$1b2f02a() + 4.0, this.metadataSeparator.n() + 4.0, 1.0, 1.0, PublicProfileReviewComponent.J.h);
         }
-        this.contentPanel.l$src$V$1mibm4x();
+        this.contentPanel.refreshLayoutAfterChildrenChange();
     }
 
     private static void acceptComponent(Consumer consumer, GuiComponent guiComponent) {

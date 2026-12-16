@@ -28,11 +28,16 @@ extends SplitPanelComponent {
     @Deprecated protected PanelComponent gg;
     @Deprecated protected boolean gZ = true;
 
-    public void d$src$V$15t6q4y() {
+    public void cancelPendingRequest() {
         CompletableFuture<?> completableFuture = this.pendingRequest;
         if (completableFuture != null && !completableFuture.isCancelled() && !completableFuture.isCompletedExceptionally()) {
             completableFuture.cancel(true);
         }
+    }
+
+    @Deprecated
+    public void d$src$V$15t6q4y() {
+        this.cancelPendingRequest();
     }
 
     @Nullable
@@ -48,34 +53,59 @@ extends SplitPanelComponent {
         this.pendingRequest = completableFuture;
     }
 
-    public void n$src$V$s6msm2() {
-        this.getLeftPanel().l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("wrap");
+    public void resetLeftPanelLayout() {
+        this.getLeftPanel().getComponentLayout().setDefaultConstraints("wrap");
         this.getLeftPanel().setShowDisabledOverlay(false);
         this.getLeftPanel().removeMarkedChildren();
+    }
+
+    @Deprecated
+    public void n$src$V$s6msm2() {
+        this.resetLeftPanelLayout();
     }
 
     public static void r(int n) {
         staticState = n;
     }
 
-    public void s$src$V$1l7a8uk() {
-        this.headerPanel.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("wrap");
+    public void resetHeaderLayout() {
+        this.headerPanel.getComponentLayout().setDefaultConstraints("wrap");
         this.headerPanel.setShowDisabledOverlay(false);
         this.headerPanel.removeMarkedChildren();
     }
 
+    @Deprecated
+    public void s$src$V$1l7a8uk() {
+        this.resetHeaderLayout();
+    }
+
     @Nullable
-    public PublicProfileOverlayCloseButton s$src$Lgg_vape_ui_click_frame_impl_profile_PublicProfi$urrnyv() {
+    public PublicProfileOverlayCloseButton getCloseButton() {
         return this.closeButton;
     }
 
-    public static int S$src$I$rrsca4() {
+    @Deprecated
+    public PublicProfileOverlayCloseButton s$src$Lgg_vape_ui_click_frame_impl_profile_PublicProfi$urrnyv() {
+        return this.getCloseButton();
+    }
+
+    public static int getStaticState() {
         return staticState;
     }
 
-    public void b$src$V$s019hq() {
-        this.contentPanel.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("wrap");
+    @Deprecated
+    public static int S$src$I$rrsca4() {
+        return PublicProfileOverlayPanelBase.getStaticState();
+    }
+
+    public void resetContentLayout() {
+        this.contentPanel.getComponentLayout().setDefaultConstraints("wrap");
         this.contentPanel.removeMarkedChildren();
+    }
+
+    @Deprecated
+    public void b$src$V$s019hq() {
+        this.resetContentLayout();
     }
 
     public PublicProfileOverlayPanelBase(PublicProfilesFrame publicProfilesFrame) {
@@ -102,24 +132,24 @@ extends SplitPanelComponent {
 
     protected void e() {
         this.setShowDisabledOverlay(false);
-        this.getLeftPanel().t$src$V$zbu1jn();
+        this.getLeftPanel().removeAllChildren();
         this.getLeftPanel().setShowDisabledOverlay(false);
-        this.getRightPanel().t$src$V$zbu1jn();
+        this.getRightPanel().removeAllChildren();
         this.getRightPanel().setShowDisabledOverlay(false);
         this.getClass();
         double d = 5.0f * 4.0f;
         this.o(this.profilesFrame.A() - d);
-        double d2 = this.profilesFrame.L() - this.profilesFrame.j$src$Lgg_vape_ui_click_frame_FrameHeaderComponent_$175vsfc().L() - 2.0 - d;
+        double d2 = this.profilesFrame.L() - this.profilesFrame.getHeaderComponent().L() - 2.0 - d;
         this.getClass();
         this.Y(d2 - 5.0);
         PanelComponent panelComponent = this.getRightPanel();
         this.getRightPanel().N(false);
-        this.getRightPanel().l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("wrap");
+        this.getRightPanel().getComponentLayout().setDefaultConstraints("wrap");
         this.getRightPanel().t(this.getRightPanel().L());
         this.h(panelComponent, new Object[0]);
         this.headerPanel = new PanelComponent(panelComponent.A(), 30.0);
         this.gb = this.headerPanel;
-        this.headerPanel.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("widthwrap");
+        this.headerPanel.getComponentLayout().setDefaultConstraints("widthwrap");
         this.headerPanel.setShowDisabledOverlay(false);
         this.contentPanel = this.showHeader ? new PanelComponent(panelComponent.A() - 1.0, panelComponent.L() - this.headerPanel.L()) : new PanelComponent(panelComponent.A() - 1.0, panelComponent.L());
         this.gg = this.contentPanel;
@@ -135,8 +165,13 @@ extends SplitPanelComponent {
     }
 
     @Nullable
-    public CompletableFuture<?> R$src$Ljava_util_concurrent_CompletableFuture_$1ccqvok() {
+    public CompletableFuture<?> getPendingRequest() {
         return this.pendingRequest;
+    }
+
+    @Deprecated
+    public CompletableFuture<?> R$src$Ljava_util_concurrent_CompletableFuture_$1ccqvok() {
+        return this.getPendingRequest();
     }
 
 }

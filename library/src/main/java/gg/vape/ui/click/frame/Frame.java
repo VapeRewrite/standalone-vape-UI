@@ -28,389 +28,621 @@ import java.util.ArrayList;
 public abstract class Frame
 extends FrameComponent
 implements FrameStateSerializable {
-    private boolean Ir = true;
-    private ArrayList<PopupFrame> IO;
-    protected boolean IU;
-    private static GuiComponent[] I7;
-    private boolean IW;
-    protected MousePosition Io;
-    private boolean Iv;
-    protected boolean I2 = true;
-    private boolean IR;
-    private TextButton IS;
-    private boolean IC;
+    private boolean loadVisibilityFromConfig = true;
+    private ArrayList<PopupFrame> popups;
+    protected boolean dragging;
+    private static GuiComponent[] legacyComponents;
+    protected MousePosition dragOrigin;
+    private boolean centerOnNextOpen;
+    protected boolean movable = true;
+    private boolean defaultVisible;
+    private TextButton titleButton;
+    private boolean pinned;
+    /** Compatibility aliases for integrated subclasses compiled against the recovered hierarchy. */
+    @Deprecated protected boolean IU;
+    @Deprecated protected MousePosition Io;
+    @Deprecated protected boolean I2 = true;
 
-    public double a$src$D$1f30pmc() {
-        return -(this.A() * 0.75);
+    public double getMinimumXPosition() {
+        return -(this.getComponentWidth() * 0.75);
     }
 
+    @Deprecated
+    public double a$src$D$1f30pmc() {
+        return this.getMinimumXPosition();
+    }
+
+    public static void setLegacyFrameComponents(GuiComponent[] guiComponentArray) {
+        legacyComponents = guiComponentArray;
+    }
+
+    @Deprecated
     public static void J(GuiComponent[] guiComponentArray) {
-        I7 = guiComponentArray;
+        Frame.setLegacyFrameComponents(guiComponentArray);
     }
 
     @Override
-    public void S(double d) {
-        super.S(Math.floor(d));
+    public void setY(double y) {
+        super.S(Math.floor(y));
     }
 
+    @Override
+    @Deprecated
+    public void S(double y) {
+        this.setY(y);
+    }
+
+    public static GuiComponent[] getLegacyFrameComponents() {
+        return legacyComponents;
+    }
+
+    @Deprecated
     public static GuiComponent[] c$src$ALgg_vape_ui_click_component_GuiComponent_$19bazfq() {
-        return I7;
+        return Frame.getLegacyFrameComponents();
     }
 
-    public void j(boolean bl) {
-        int n = (int)((double)Minecraft.J() / 4.0 / Vape.INSTANCE.getClientSettings().getGuiScaleFactor() - this.A() / 2.0);
-        int n2 = (int)((double)Minecraft.h() / 4.0 / Vape.INSTANCE.getClientSettings().getGuiScaleFactor() - this.L() / 2.0);
-        if (bl || this.G$src$D$1b2f02a() != (double)n || this.n() != (double)n2) {
+    public void centerOnScreen(boolean force) {
+        int n = (int)((double)Minecraft.J() / 4.0 / Vape.INSTANCE.getClientSettings().getGuiScaleFactor() - this.getComponentWidth() / 2.0);
+        int n2 = (int)((double)Minecraft.h() / 4.0 / Vape.INSTANCE.getClientSettings().getGuiScaleFactor() - this.getRenderedHeight() / 2.0);
+        if (force || this.getX() != (double)n || this.getY() != (double)n2) {
             this.M(n, n2);
-            this.H(true);
+            this.refreshLayoutAndChildren(true);
         }
     }
 
-    public void g(boolean bl) {
-        this.Iv = bl;
+    @Deprecated
+    public void j(boolean force) {
+        this.centerOnScreen(force);
     }
 
+    public void setCenterOnNextOpen(boolean centerOnNextOpen) {
+        this.centerOnNextOpen = centerOnNextOpen;
+    }
 
+    @Deprecated
+    public void g(boolean centerOnNextOpen) {
+        this.setCenterOnNextOpen(centerOnNextOpen);
+    }
+
+    public boolean shouldCenterOnNextOpen() {
+        return this.centerOnNextOpen;
+    }
+
+    @Deprecated
     public boolean n$src$Z$1fa61uz() {
-        return this.Iv;
+        return this.shouldCenterOnNextOpen();
     }
 
     public abstract String getName();
 
-    public void a() {
-        ArrayList<PopupFrame> arrayList = new ArrayList<PopupFrame>(this.IO);
+    public void closePopups() {
+        ArrayList<PopupFrame> arrayList = new ArrayList<PopupFrame>(this.popups);
         for (PopupFrame popupFrame : arrayList) {
             ClientSettings.removePopup(popupFrame);
         }
     }
 
-    public double I$src$D$1eptndo() {
-        return -(this.j$src$Lgg_vape_ui_click_frame_FrameHeaderComponent_$175vsfc().L() * 0.75);
+    @Deprecated
+    public void a() {
+        this.closePopups();
     }
 
-    public Frame Y(double d, double d2) {
-        this.K(d);
-        this.S(d2);
+    public double getMinimumYPosition() {
+        return -(this.getHeaderComponent().L() * 0.75);
+    }
+
+    @Deprecated
+    public double I$src$D$1eptndo() {
+        return this.getMinimumYPosition();
+    }
+
+    @Deprecated
+    public Frame Y(double x, double y) {
+        this.setX(x);
+        this.setY(y);
         return this;
     }
 
-    public void q(boolean bl) {
-        this.IU = bl;
+    public void setDragging(boolean dragging) {
+        this.dragging = dragging;
+        this.IU = dragging;
     }
 
-    public double y$src$D$1fg7rv0() {
-        double d = this.T$src$D$1evvdwn();
-        double d2 = this.a$src$D$1f30pmc();
-        if (this.G$src$D$1b2f02a() < d2) {
+    @Deprecated
+    public void q(boolean dragging) {
+        this.setDragging(dragging);
+    }
+
+    public double getClampedXPosition() {
+        double d = this.getMaximumXPosition();
+        double d2 = this.getMinimumXPosition();
+        if (this.getX() < d2) {
             return d2;
         }
-        if (this.G$src$D$1b2f02a() > d) {
+        if (this.getX() > d) {
             return d;
         }
-        return this.G$src$D$1b2f02a();
+        return this.getX();
+    }
+
+    @Deprecated
+    public double y$src$D$1fg7rv0() {
+        return this.getClampedXPosition();
     }
 
     @Override
+    @Deprecated
     public void I() {
-        if (!this.y$src$Z$1f55jvh()) {
+        this.updateFrameIfPinned();
+    }
+
+    public void updateFrameIfPinned() {
+        if (!this.isPinned()) {
             return;
         }
         super.I();
     }
 
     @Override
-    public void V() {
+    public double getIntrinsicHeight() {
+        return this.getComponentLayout().getContentHeight();
     }
 
     @Override
+    @Deprecated
     public double C() {
-        return this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().y();
+        return this.getIntrinsicHeight();
     }
 
     @Override
-    public void t(JsonObject jsonObject) {
+    public void loadFrameState(JsonObject jsonObject) {
         Boolean bl;
         Double d;
         Double d2 = ConfigJsonUtils.getDouble(jsonObject, "x");
         if (d2 != null) {
-            this.K(d2);
-            this.P$src$V$i0cha4();
+            this.setX(d2);
+            this.requestLayoutRefreshAfterStateChange();
         }
         if ((d = ConfigJsonUtils.getDouble(jsonObject, "y")) != null) {
-            this.S(d);
-            this.P$src$V$i0cha4();
+            this.setY(d);
+            this.requestLayoutRefreshAfterStateChange();
         }
         if ((bl = ConfigJsonUtils.getBoolean(jsonObject, "pinned")) != null) {
-            this.c(bl);
+            this.setPinned(bl);
         }
-        if (this.Ir) {
+        if (this.loadVisibilityFromConfig) {
             Boolean bl2 = ConfigJsonUtils.getBoolean(jsonObject, "visible");
             if (bl2 != null) {
-                this.t(jsonObject.get("visible").getAsBoolean(), false);
+                this.setVisible(jsonObject.get("visible").getAsBoolean(), false);
                 ClientSettings.markFramePositioned(this);
             }
         } else {
-            this.t(this.IR, false);
+            this.setVisible(this.defaultVisible, false);
         }
     }
 
+    @Override
+    @Deprecated
+    public void t(JsonObject jsonObject) {
+        this.loadFrameState(jsonObject);
+    }
+
+    public ArrayList<PopupFrame> getPopups() {
+        return this.popups;
+    }
+
+    @Deprecated
     public ArrayList<PopupFrame> s$src$Ljava_util_ArrayList_$1a2240q() {
-        return this.IO;
+        return this.getPopups();
     }
 
     @Override
     public void J() {
-        if (!this.s$src$Ljava_util_ArrayList_$1a2240q().isEmpty()) {
-            for (PopupFrame popupFrame : this.s$src$Ljava_util_ArrayList_$1a2240q()) {
-                if (!popupFrame.w$src$Z$e457mb() && !(popupFrame instanceof PublicProfileOverlayPopupFrame) && !(popupFrame instanceof DimmedCenteredPopupFrame)) continue;
+        if (!this.getPopups().isEmpty()) {
+            for (PopupFrame popupFrame : this.getPopups()) {
+                if (!popupFrame.isHovered() && !(popupFrame instanceof PublicProfileOverlayPopupFrame) && !(popupFrame instanceof DimmedCenteredPopupFrame)) continue;
                 return;
             }
         }
         super.J();
     }
 
-    public double R$src$D$1eurspx() {
-        double d = this.I$src$D$1eptndo();
-        double d2 = this.g$src$D$1f6bh6i();
-        if (this.n() < d) {
+    public double getClampedYPosition() {
+        double d = this.getMinimumYPosition();
+        double d2 = this.getMaximumYPosition();
+        if (this.getY() < d) {
             return d;
         }
-        if (this.n() > d2) {
+        if (this.getY() > d2) {
             return d2;
         }
-        return this.n();
+        return this.getY();
     }
 
+    @Deprecated
+    public double R$src$D$1eurspx() {
+        return this.getClampedYPosition();
+    }
+
+    public void centerIfNeeded() {
+        this.centerOnScreen(false);
+    }
+
+    @Deprecated
     public void b$src$V$1f3kin7() {
-        this.j(false);
+        this.centerIfNeeded();
     }
 
+    public boolean isMovable() {
+        return this.movable && this.I2;
+    }
+
+    @Deprecated
     public boolean J$src$Z$1eqdghz() {
-        return this.I2;
+        return this.isMovable();
     }
 
-    public void M(double d, double d2) {
-        this.K(d);
-        this.S(d2);
-        this.l$src$V$1mibm4x();
+    public void setPosition(double x, double y) {
+        this.setX(x);
+        this.setY(y);
+        this.refreshLayoutAfterChildrenChange();
     }
 
+    @Deprecated
+    public void M(double x, double y) {
+        this.setPosition(x, y);
+    }
+
+    public boolean isVerticallyOutOfBounds() {
+        double d = this.getMinimumYPosition();
+        double d2 = this.getMaximumYPosition();
+        return this.getY() < d || this.getY() > d2;
+    }
+
+    @Deprecated
     public boolean E$src$Z$1enmhj6() {
-        double d = this.I$src$D$1eptndo();
-        double d2 = this.g$src$D$1f6bh6i();
-        return this.n() < d || this.n() > d2;
+        return this.isVerticallyOutOfBounds();
     }
 
     @Override
     public void setVisible(boolean bl) {
-        this.t(bl, true);
+        this.setVisible(bl, true);
     }
 
     static {
-        Frame.J(new GuiComponent[4]);
+        Frame.setLegacyFrameComponents(new GuiComponent[4]);
     }
 
+    public void clampVerticalPosition() {
+        if (this.getHeaderComponent() == null) {
+            return;
+        }
+        if (this.isVerticallyOutOfBounds()) {
+            this.setY(this.getClampedYPosition());
+        }
+    }
+
+    @Deprecated
     public void j$src$V$1f7yve3() {
-        if (this.j$src$Lgg_vape_ui_click_frame_FrameHeaderComponent_$175vsfc() == null) {
+        this.clampVerticalPosition();
+    }
+
+    public void clampHorizontalPosition() {
+        if (this.getHeaderComponent() == null) {
             return;
         }
-        if (this.E$src$Z$1enmhj6()) {
-            this.S(this.R$src$D$1eurspx());
+        if (this.isHorizontallyOutOfBounds()) {
+            this.setX(this.getClampedXPosition());
         }
     }
 
+    @Deprecated
     public void L$src$V$1erh1l9() {
-        if (this.j$src$Lgg_vape_ui_click_frame_FrameHeaderComponent_$175vsfc() == null) {
-            return;
-        }
-        if (this.G$src$Z$1eoq2pw()) {
-            this.K(this.y$src$D$1fg7rv0());
-        }
+        this.clampHorizontalPosition();
     }
 
-    public void t(boolean bl, boolean bl2) {
-        if (this.V$src$Z$1xhop3l() != bl && bl2) {
+    public void setVisible(boolean visible, boolean save) {
+        if (this.isVisible() != visible && save) {
             Vape.INSTANCE.saveAndStop();
         }
-        if (bl && bl2) {
+        if (visible && save) {
             ClientSettings.positionFrameIfNeeded(this);
         }
-        super.setVisible(bl);
+        super.setVisible(visible);
+        this.dragging = false;
         this.IU = false;
-        if (this.n$src$Z$1fa61uz()) {
-            this.b$src$V$1f3kin7();
+        if (this.shouldCenterOnNextOpen()) {
+            this.centerIfNeeded();
         }
     }
 
+    @Deprecated
+    public void t(boolean visible, boolean save) {
+        this.setVisible(visible, save);
+    }
+
+    public TextButton getTitleButton() {
+        return this.titleButton;
+    }
+
+    @Deprecated
     public TextButton t$src$Lgg_vape_ui_click_component_gui_TextButton_$p5ute3() {
-        return this.IS;
+        return this.getTitleButton();
     }
 
+    public boolean isPinned() {
+        return this.pinned;
+    }
+
+    @Deprecated
     public boolean y$src$Z$1f55jvh() {
-        return this.IC;
+        return this.isPinned();
     }
 
-    public double g$src$D$1f6bh6i() {
+    public double getMaximumYPosition() {
         double d = (double)Minecraft.h() / Vape.INSTANCE.getClientSettings().getGuiScaleFactor();
-        return d / 2.0 - this.j$src$Lgg_vape_ui_click_frame_FrameHeaderComponent_$175vsfc().L() * 0.5;
+        return d / 2.0 - this.getHeaderComponent().L() * 0.5;
+    }
+
+    @Deprecated
+    public double g$src$D$1f6bh6i() {
+        return this.getMaximumYPosition();
     }
 
     @Override
-    public void K(double d) {
-        super.K(Math.floor(d));
+    public void setX(double x) {
+        super.K(Math.floor(x));
     }
 
-    public void c(PopupFrame popupFrame) {
-        if (this.IO.contains(popupFrame)) {
-            this.IO.remove(popupFrame);
-            this.IO.add(popupFrame);
+    @Override
+    @Deprecated
+    public void K(double x) {
+        this.setX(x);
+    }
+
+    public void bringPopupToFront(PopupFrame popupFrame) {
+        if (this.popups.contains(popupFrame)) {
+            this.popups.remove(popupFrame);
+            this.popups.add(popupFrame);
         }
     }
 
+    @Deprecated
+    public void c(PopupFrame popupFrame) {
+        this.bringPopupToFront(popupFrame);
+    }
+
+    public void refreshPopupState() {
+    }
+
+    @Deprecated
     public void A$src$V$4ceaf0() {
+        this.refreshPopupState();
     }
 
+    public boolean isHorizontallyOutOfBounds() {
+        double d = this.getMaximumXPosition();
+        double d2 = this.getMinimumXPosition();
+        return this.getX() < d2 || this.getX() > d;
+    }
+
+    @Deprecated
     public boolean G$src$Z$1eoq2pw() {
-        double d = this.T$src$D$1evvdwn();
-        double d2 = this.a$src$D$1f30pmc();
-        return this.G$src$D$1b2f02a() < d2 || this.G$src$D$1b2f02a() > d;
+        return this.isHorizontallyOutOfBounds();
     }
 
-    public double T$src$D$1evvdwn() {
+    public double getMaximumXPosition() {
         double d = (double)Minecraft.J() / Vape.INSTANCE.getClientSettings().getGuiScaleFactor();
-        return d / 2.0 - this.A() * 0.25;
+        return d / 2.0 - this.getComponentWidth() * 0.25;
+    }
+
+    @Deprecated
+    public double T$src$D$1evvdwn() {
+        return this.getMaximumXPosition();
     }
 
     @Override
+    @Deprecated
     public void H() {
-        if (!this.V$src$Z$1xhop3l()) {
+        this.updateFramePositionAndTitle();
+    }
+
+    public void updateFramePositionAndTitle() {
+        if (!this.isVisible()) {
             return;
         }
-        if (this.n$src$Z$1fa61uz()) {
-            this.b$src$V$1f3kin7();
+        if (this.shouldCenterOnNextOpen()) {
+            this.centerIfNeeded();
         }
-        this.n$src$V$1fa61rj();
+        this.updateDragging();
         super.H();
-        if (this.j$src$Lgg_vape_ui_click_frame_FrameHeaderComponent_$175vsfc() != null && this.IS.V$src$Z$1xhop3l()) {
-            this.IS.setLabelText(this.getName());
-            this.IS.o(this.IS.A() + 10.0 + 6.0);
-            this.IS.Y(12.0);
-            this.IS.K(this.y$src$D$1fg7rv0() - this.IS.A() / 4.0);
-            this.IS.S(this.R$src$D$1eurspx());
+        if (this.getHeaderComponent() != null && this.titleButton.isVisible()) {
+            this.titleButton.setLabelText(this.getName());
+            this.titleButton.o(this.titleButton.A() + 10.0 + 6.0);
+            this.titleButton.Y(12.0);
+            this.titleButton.K(this.getClampedXPosition() - this.titleButton.A() / 4.0);
+            this.titleButton.S(this.getClampedYPosition());
         }
     }
 
     @Override
+    public double getIntrinsicWidth() {
+        return this.getComponentLayout().getContentWidth();
+    }
+
+    @Override
+    @Deprecated
     public double x() {
-        return this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().C();
+        return this.getIntrinsicWidth();
     }
 
-    public void L(boolean bl, boolean bl2) {
-        this.Ir = bl;
-        this.IR = bl2;
+    public void setVisibilityPolicy(boolean loadVisibilityFromConfig, boolean defaultVisible) {
+        this.loadVisibilityFromConfig = loadVisibilityFromConfig;
+        this.defaultVisible = defaultVisible;
     }
 
-    public void Y(boolean bl) {
-        this.I2 = bl;
+    @Deprecated
+    public void L(boolean loadVisibilityFromConfig, boolean defaultVisible) {
+        this.setVisibilityPolicy(loadVisibilityFromConfig, defaultVisible);
+    }
+
+    public void setMovable(boolean movable) {
+        this.movable = movable;
+        this.I2 = movable;
+    }
+
+    @Deprecated
+    public void Y(boolean movable) {
+        this.setMovable(movable);
     }
 
     public Frame() {
-        this.IS = new TextButton("Frame", Frame.J.i, Frame.J.i.brighter()).setBorderAndBackgroundColor(Frame.J.l, Frame.J.i);
-        this.IO = new ArrayList();
-        this.IS.addClickListener(new FrameCloseButtonClickHandler(this));
-        this.IS.Y(10.0);
+        this.titleButton = new TextButton("Frame", Frame.J.i, Frame.J.i.brighter()).setBorderAndBackgroundColor(Frame.J.l, Frame.J.i);
+        this.popups = new ArrayList();
+        this.titleButton.addClickListener(new FrameCloseButtonClickHandler(this));
+        this.titleButton.Y(10.0);
     }
 
-    public void c(boolean bl) {
-        if (this.IC != bl) {
+    public void setPinned(boolean pinned) {
+        if (this.pinned != pinned) {
             Vape.INSTANCE.saveAndStop();
         }
-        this.IC = bl;
+        this.pinned = pinned;
     }
 
+    @Deprecated
+    public void c(boolean pinned) {
+        this.setPinned(pinned);
+    }
+
+    public boolean isInActiveStack() {
+        return ClientSettings.INSTANCE.getActiveStack().getFrames().contains(this);
+    }
+
+    @Deprecated
     public boolean i$src$Z$1f7f2w6() {
-        return ClientSettings.INSTANCE.getActiveStack().Y().contains(this);
+        return this.isInActiveStack();
     }
 
+    public boolean isVisibilityLoadedFromConfiguration() {
+        return this.loadVisibilityFromConfig;
+    }
+
+    @Deprecated
     public boolean l$src$Z$193vdc5() {
-        return this.Ir;
+        return this.isVisibilityLoadedFromConfiguration();
     }
 
     public boolean d$src$Z$1lx9d06() {
         return true;
     }
 
-    protected void T(double d, double d2) {
-        this.K(this.G$src$D$1b2f02a() + d);
-        this.S(this.n() + d2);
-        for (GuiComponent guiComponent : this.f()) {
-            guiComponent.K(guiComponent.G$src$D$1b2f02a() + d);
-            guiComponent.S(guiComponent.n() + d2);
+    protected void translateFrameAndChildren(double xOffset, double yOffset) {
+        this.setX(this.getX() + xOffset);
+        this.setY(this.getY() + yOffset);
+        for (GuiComponent guiComponent : this.getChildren()) {
+            guiComponent.K(guiComponent.G$src$D$1b2f02a() + xOffset);
+            guiComponent.S(guiComponent.n() + yOffset);
             if (guiComponent instanceof Frame) {
-                ((Frame)guiComponent).T(d, d2);
+                ((Frame)guiComponent).translateFrameAndChildren(xOffset, yOffset);
             }
             if (guiComponent instanceof FrameComponent) {
-                ((FrameComponent)guiComponent).R(d, d2);
+                ((FrameComponent)guiComponent).translateChildren(xOffset, yOffset);
             }
             if (!(guiComponent instanceof FrameToolbarComponent)) continue;
-            ((FrameHeaderComponent)guiComponent).K(d, d2);
+            ((FrameHeaderComponent)guiComponent).K(xOffset, yOffset);
         }
     }
 
-    public boolean a$src$Z$1f30q5a() {
+    @Deprecated
+    protected void T(double xOffset, double yOffset) {
+        this.translateFrameAndChildren(xOffset, yOffset);
+    }
+
+    public boolean isOutOfBounds() {
         if (this instanceof ListValueDropdownLayer || this instanceof FrameValueDropdownLayer || this instanceof SearchBlockListDropdownLayer) {
             return false;
         }
-        if (this.j$src$Lgg_vape_ui_click_frame_FrameHeaderComponent_$175vsfc() == null) {
+        if (this.getHeaderComponent() == null) {
             return false;
         }
-        return this.G$src$Z$1eoq2pw() || this.E$src$Z$1enmhj6();
+        return this.isHorizontallyOutOfBounds() || this.isVerticallyOutOfBounds();
     }
 
-    private void n$src$V$1fa61rj() {
-        if (!this.IU || !this.I2) {
+    @Deprecated
+    public boolean a$src$Z$1f30q5a() {
+        return this.isOutOfBounds();
+    }
+
+    private void updateDragging() {
+        if (!this.dragging || !this.isMovable()) {
             return;
         }
         boolean bl = MouseInput.isButtonDown(MouseButton.LEFT_CLICK.ordinal());
         if (!bl) {
+            this.dragging = false;
             this.IU = false;
             this.N(true);
-            this.l$src$V$1mibm4x();
+            this.refreshLayoutAfterChildrenChange();
             Vape.INSTANCE.saveAndStop();
             return;
         }
         MousePosition mousePosition = RenderUtils.h();
-        double d = mousePosition.O - this.Io.O;
-        double d2 = mousePosition.H - this.Io.H;
+        double d = mousePosition.screenX - this.dragOrigin.screenX;
+        double d2 = mousePosition.screenY - this.dragOrigin.screenY;
+        this.dragOrigin = mousePosition;
         this.Io = mousePosition;
-        this.T(d, d2);
+        this.translateFrameAndChildren(d, d2);
     }
 
-    public void U() {
+    @Deprecated
+    private void n$src$V$1fa61rj() {
+        this.updateDragging();
+    }
+
+    public void open() {
         ClientSettings.queueFrameOpen(this);
     }
 
+    @Deprecated
+    public void U() {
+        this.open();
+    }
+
     @Override
+    @Deprecated
     public void g(GuiMouseEvent guiMouseEvent) {
-        if (this.j$src$Lgg_vape_ui_click_frame_FrameHeaderComponent_$175vsfc() == null || !this.V$src$Z$1xhop3l()) {
+        this.handleFrameDragStart(guiMouseEvent);
+    }
+
+    public void handleFrameDragStart(GuiMouseEvent guiMouseEvent) {
+        if (this.getHeaderComponent() == null || !this.isVisible()) {
             return;
         }
-        if (this.I2 && guiMouseEvent.getAction().equals((Object)MouseButton.LEFT_CLICK) && this.j$src$Lgg_vape_ui_click_frame_FrameHeaderComponent_$175vsfc().D(guiMouseEvent.getX(), guiMouseEvent.getY())) {
-            this.Io = RenderUtils.h();
+        if (this.isMovable() && guiMouseEvent.getAction().equals((Object)MouseButton.LEFT_CLICK) && this.getHeaderComponent().D(guiMouseEvent.getX(), guiMouseEvent.getY())) {
+            this.dragOrigin = RenderUtils.h();
+            this.Io = this.dragOrigin;
+            this.dragging = true;
             this.IU = true;
             this.D(true);
         }
     }
 
     @Override
-    public JsonObject Z() {
+    public JsonObject saveFrameState() {
         JsonObject jsonObject = new JsonObject();
         jsonObject.addProperty("title", this.getName());
-        jsonObject.addProperty("x", (Number)this.G$src$D$1b2f02a());
-        jsonObject.addProperty("y", (Number)this.n());
-        jsonObject.addProperty("visible", Boolean.valueOf(this.V$src$Z$1xhop3l()));
-        jsonObject.addProperty("pinned", Boolean.valueOf(this.y$src$Z$1f55jvh()));
+        jsonObject.addProperty("x", (Number)this.getX());
+        jsonObject.addProperty("y", (Number)this.getY());
+        jsonObject.addProperty("visible", Boolean.valueOf(this.isVisible()));
+        jsonObject.addProperty("pinned", Boolean.valueOf(this.isPinned()));
         return jsonObject;
+    }
+
+    @Override
+    @Deprecated
+    public JsonObject Z() {
+        return this.saveFrameState();
     }
 }
 

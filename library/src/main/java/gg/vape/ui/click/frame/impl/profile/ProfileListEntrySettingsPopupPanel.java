@@ -24,9 +24,9 @@ extends PanelComponent {
         this.renameButton.S(this.nameDisplay.n() + 1.0);
         this.renameInput.K(this.G$src$D$1b2f02a() + this.A() / 2.0 - this.renameInput.A() / 2.0);
         this.renameInput.S(this.nameDisplay.n() - 8.0);
-        boolean renaming = this.renameInput.V$src$Z$1xhop3l();
+        boolean renaming = this.renameInput.isVisible();
         this.nameDisplay.setVisible(!renaming);
-        this.renameButton.setVisible(!renaming && this.w$src$Z$e457mb());
+        this.renameButton.setVisible(!renaming && this.isHovered());
         if (this.publicProfileIcon != null) {
             this.publicProfileIcon.K(this.nameDisplay.G$src$D$1b2f02a() + this.nameDisplay.A() + 3.0);
             this.publicProfileIcon.S(this.nameDisplay.n() + 1.0);

@@ -74,7 +74,7 @@ extends GuiComponent {
 
     @Override
     public void u() {
-        this.w("Current team color: " + this.getFormattedTeamColor());
+        this.setToolTipText("Current team color: " + this.getFormattedTeamColor());
     }
 }
 

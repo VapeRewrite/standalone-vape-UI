@@ -13,8 +13,8 @@ implements GuiClickListener {
 
     @Override
     public void onPrimaryClick() {
-        if (SettingsFrameHeaderComponent.O(this.Q) != null) {
-            SettingsFrameHeaderComponent.O(this.Q).onPrimaryClick();
+        if (SettingsFrameHeaderComponent.getPrimaryClickListener(this.Q) != null) {
+            SettingsFrameHeaderComponent.getPrimaryClickListener(this.Q).onPrimaryClick();
         }
     }
 

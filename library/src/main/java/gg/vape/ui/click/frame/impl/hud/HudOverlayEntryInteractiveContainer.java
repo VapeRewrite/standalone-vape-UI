@@ -20,7 +20,7 @@ extends InteractiveComponent {
         double d = this.L();
         double d2 = this.G$src$D$1b2f02a();
         double d3 = this.n();
-        Color color = this.w$src$Z$e457mb() ? HudOverlayEntryInteractiveContainer.J.A : HudOverlayEntryInteractiveContainer.J.Z;
+        Color color = this.isHovered() ? HudOverlayEntryInteractiveContainer.J.A : HudOverlayEntryInteractiveContainer.J.Z;
         this.backIcon.setColor(color);
         this.backIcon.K(d2);
         this.backIcon.S(d3 + (d - ICON_SIZE) / 2.0);
@@ -49,7 +49,7 @@ extends InteractiveComponent {
         this.action = runnable;
         this.setShowDisabledOverlay(false);
         this.setPropagateMouseEvents(true);
-        this.w("Back");
+        this.setToolTipText("Back");
         this.backIcon.setSnapToPixels(true);
         this.backIcon.o(ICON_SIZE);
         this.backIcon.Y(ICON_SIZE);

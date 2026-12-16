@@ -10,7 +10,7 @@ implements GuiClickListener {
     @Override
     public void onPrimaryClick() {
         ClientSettingsColorValueEditorComponent.setCollapsedCompat(this.editor, !ClientSettingsColorValueEditorComponent.isCollapsedCompat(this.editor));
-        this.editor.getParentFrameComponent().l$src$V$1mibm4x();
+        this.editor.getParentFrameComponent().refreshLayoutAfterChildrenChange();
     }
 
     ColorValueEditorExpandToggleClickHandler(ClientSettingsColorValueEditorComponent clientSettingsColorValueEditorComponent) {

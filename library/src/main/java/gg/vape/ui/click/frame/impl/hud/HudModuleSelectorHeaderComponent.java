@@ -50,17 +50,17 @@ extends FrameHeaderComponent {
 
     @Override
     public double A() {
-        return this.w$src$Lgg_vape_ui_click_frame_Frame_$y4htd0().A();
+        return this.getContainingFrame().A();
     }
 
     @Override
     public void H() {
         float f = 8.0f * this.iconScale;
         GuiRenderPrimitives.h("legit_mode_icon", (int)(this.G$src$D$1b2f02a() + 5.0 + 8.0), (int)(this.n() + this.L() / 2.0), f, f, Color.white);
-        this.collapseButton.K(this.G$src$D$1b2f02a() + this.w$src$Lgg_vape_ui_click_frame_Frame_$y4htd0().A() - 10.0 - 8.0);
+        this.collapseButton.K(this.G$src$D$1b2f02a() + this.getContainingFrame().A() - 10.0 - 8.0);
         this.collapseButton.S(this.n());
         this.collapseButton.Y(this.L());
-        this.settingsButton.K(this.G$src$D$1b2f02a() + this.w$src$Lgg_vape_ui_click_frame_Frame_$y4htd0().A() - 30.0 - 8.0);
+        this.settingsButton.K(this.G$src$D$1b2f02a() + this.getContainingFrame().A() - 30.0 - 8.0);
         this.settingsButton.S(this.n());
         this.settingsButton.Y(this.L());
     }

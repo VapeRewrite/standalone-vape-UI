@@ -106,7 +106,7 @@ extends Frame {
 
     @Override
     public void dispatchMouseEvent(GuiMouseEvent guiMouseEvent) {
-        if (ClientSettings.getFrame(HudModuleConfigFrame.class).V$src$Z$1xhop3l()) {
+        if (ClientSettings.getFrame(HudModuleConfigFrame.class).isVisible()) {
             ClientSettings.getFrame(HudModuleConfigFrame.class).g(guiMouseEvent);
             return;
         }
@@ -115,7 +115,7 @@ extends Frame {
 
     @Override
     public double L() {
-        return (this.j$src$Lgg_vape_ui_click_frame_FrameHeaderComponent_$175vsfc().L() + 20.0) * 3.5 + 52.0;
+        return (this.getHeaderComponent().L() + 20.0) * 3.5 + 52.0;
     }
 
     public void setSearchQuery(String searchQuery) {
@@ -128,10 +128,10 @@ extends Frame {
         this.categoryLabels = new ArrayList();
         this.categoryBar = new PanelComponent(this.A(), 18.0);
         moduleListPanel = new HudModuleListPanel(this);
-        this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M(false);
-        this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().t(false);
-        this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().I(false);
-        this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().U(false);
+        this.getComponentLayout().setLayoutChildrenVertically(false);
+        this.getComponentLayout().t(false);
+        this.getComponentLayout().I(false);
+        this.getComponentLayout().U(false);
         this.setDisabledOverlayColor(HudModuleSelectorFrame.J.i);
         this.Y(new HudModuleSelectorHeaderComponent(this));
         this.setVisible(true);
@@ -139,7 +139,7 @@ extends Frame {
         this.g(true);
         this.Y(false);
         this.addChildren(new GuiComponent[0]);
-        this.categoryBar.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("widthwrap");
+        this.categoryBar.getComponentLayout().setDefaultConstraints("widthwrap");
         SpacerComponent spacerComponent = new SpacerComponent(12.5, 0.0);
         this.categoryBar.h(spacerComponent, new Object[0]);
         PanelComponent panelComponent = new PanelComponent((this.categoryBar.A() - spacerComponent.A()) / 2.0, this.categoryBar.L());
@@ -172,11 +172,11 @@ extends Frame {
         }
         this.categoryBar.setExplicitHeight(20.0);
         moduleListPanel.o(this.A());
-        moduleListPanel.Y(moduleListPanel.d$src$D$ibccpu());
-        moduleListPanel.M(this.G$src$D$1b2f02a(), this.n() + this.j$src$Lgg_vape_ui_click_frame_FrameHeaderComponent_$175vsfc().L() + this.searchBox.L());
+        moduleListPanel.Y(moduleListPanel.getViewportHeight());
+        moduleListPanel.M(this.G$src$D$1b2f02a(), this.n() + this.getHeaderComponent().L() + this.searchBox.L());
         moduleListPanel.c();
         this.updateSelectedGroupIndicator();
-        this.l$src$V$1mibm4x();
+        this.refreshLayoutAfterChildrenChange();
     }
 
     @Override
@@ -195,7 +195,7 @@ extends Frame {
 
     @Override
     public void J() {
-        if (ClientSettings.getFrame(HudModuleConfigFrame.class).V$src$Z$1xhop3l()) {
+        if (ClientSettings.getFrame(HudModuleConfigFrame.class).isVisible()) {
             return;
         }
         super.J();

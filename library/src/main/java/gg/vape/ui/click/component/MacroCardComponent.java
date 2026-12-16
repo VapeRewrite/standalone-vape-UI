@@ -91,7 +91,7 @@ extends GuiComponent {
             }
             return;
         }
-        if (this.bindInput.V$src$Z$1xhop3l() && this.bindInput.i(mouseEvent.getX(), mouseEvent.getY())) {
+        if (this.bindInput.isVisible() && this.bindInput.i(mouseEvent.getX(), mouseEvent.getY())) {
             return;
         }
         if (this.cardAction != null) {
@@ -202,7 +202,7 @@ extends GuiComponent {
 
         MousePosition mousePosition = RenderUtils.h();
         boolean settingsHovered = this.settingsHitbox.Z(mousePosition);
-        boolean cardHovered = this.w$src$Z$e457mb();
+        boolean cardHovered = this.isHovered();
         this.cardHoverAnimation.u(!settingsHovered && cardHovered);
         this.settingsHoverAnimation.u(settingsHovered);
 
@@ -248,7 +248,7 @@ extends GuiComponent {
         this.detailsLabel.setTextColor(this.selected ? this.applyDimmedAlpha(MacroCardComponent.J.A) : this.applyDimmedAlpha(MacroCardComponent.J.h));
         this.detailsLabel.K(cardX + halfWidth + 5.0);
         this.detailsLabel.S(cardY);
-        this.detailsLabel.o(halfWidth - (this.bindInput.V$src$Z$1xhop3l() ? this.bindInput.A() : 0.0) - this.settingsHitbox.e() - CONTENT_PADDING - LABEL_GAP - CONTENT_PADDING);
+        this.detailsLabel.o(halfWidth - (this.bindInput.isVisible() ? this.bindInput.A() : 0.0) - this.settingsHitbox.e() - CONTENT_PADDING - LABEL_GAP - CONTENT_PADDING);
         this.detailsLabel.setMaxWidth(this.detailsLabel.A());
         this.detailsLabel.Y(cardHeight);
     }

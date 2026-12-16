@@ -5,14 +5,14 @@ import gg.vape.ui.click.frame.SettingsSubpageFrame;
 
 public class SettingsSubpageFrameRefreshClickHandler
 implements GuiClickListener {
-    final SettingsSubpageFrame C;
+    private final SettingsSubpageFrame settingsFrame;
 
-    public SettingsSubpageFrameRefreshClickHandler(SettingsSubpageFrame settingsSubpageFrame) {
-        this.C = settingsSubpageFrame;
+    public SettingsSubpageFrameRefreshClickHandler(SettingsSubpageFrame settingsFrame) {
+        this.settingsFrame = settingsFrame;
     }
 
     @Override
     public void onPrimaryClick() {
-        this.C.w();
+        this.settingsFrame.toggleCollapseState();
     }
 }

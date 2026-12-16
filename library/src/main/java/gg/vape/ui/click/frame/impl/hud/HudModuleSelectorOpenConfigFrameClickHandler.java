@@ -28,7 +28,7 @@ implements GuiClickListener {
         hudModuleConfigFrame.U();
         hudModuleConfigFrame.t(hudModuleConfigFrame.L());
         hudModuleConfigFrame.beginOpening();
-        hudModuleConfigFrame.l$src$V$1mibm4x();
+        hudModuleConfigFrame.refreshLayoutAfterChildrenChange();
     }
 
 }

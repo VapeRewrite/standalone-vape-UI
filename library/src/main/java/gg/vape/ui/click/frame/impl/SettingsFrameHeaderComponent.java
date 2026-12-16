@@ -13,15 +13,20 @@ import java.awt.Color;
 
 public class SettingsFrameHeaderComponent
 extends FrameHeaderComponent {
-    private String i;
-    private GuiClickListener G;
-    private GuiClickListener I;
-    private IconButtonComponent K = new IconButtonComponent("moduleback");
-    private SquareIconButtonComponent R = new SquareIconButtonComponent("newclose", 1.5);
-    private float o;
+    private String title;
+    private GuiClickListener primaryClickListener;
+    private GuiClickListener secondaryClickListener;
+    private IconButtonComponent backButton = new IconButtonComponent("moduleback");
+    private SquareIconButtonComponent closeButton = new SquareIconButtonComponent("newclose", 1.5);
+    private float titleFontScale;
 
-    static GuiClickListener D(SettingsFrameHeaderComponent settingsFrameHeaderComponent) {
-        return settingsFrameHeaderComponent.I;
+    static GuiClickListener getSecondaryClickListener(SettingsFrameHeaderComponent header) {
+        return header.secondaryClickListener;
+    }
+
+    @Deprecated
+    static GuiClickListener D(SettingsFrameHeaderComponent header) {
+        return getSecondaryClickListener(header);
     }
 
     @Override
@@ -32,23 +37,33 @@ extends FrameHeaderComponent {
         this(frame, string, 1.0f);
     }
 
-    static GuiClickListener O(SettingsFrameHeaderComponent settingsFrameHeaderComponent) {
-        return settingsFrameHeaderComponent.G;
+    static GuiClickListener getPrimaryClickListener(SettingsFrameHeaderComponent header) {
+        return header.primaryClickListener;
+    }
+
+    @Deprecated
+    static GuiClickListener O(SettingsFrameHeaderComponent header) {
+        return getPrimaryClickListener(header);
     }
 
     public SettingsFrameHeaderComponent(Frame frame, String string, float f) {
         super(frame);
-        this.i = string;
-        this.o = f;
-        this.K.addClickListener(new SettingsFrameHeaderSecondaryButtonClickHandler(this));
-        this.addChildren(this.K);
-        this.R.addClickListener(new SettingsFrameHeaderPrimaryButtonClickHandler(this, frame));
-        this.addChildren(this.R);
+        this.title = string;
+        this.titleFontScale = f;
+        this.backButton.addClickListener(new SettingsFrameHeaderSecondaryButtonClickHandler(this));
+        this.addChildren(this.backButton);
+        this.closeButton.addClickListener(new SettingsFrameHeaderPrimaryButtonClickHandler(this, frame));
+        this.addChildren(this.closeButton);
     }
 
-    public SettingsFrameHeaderComponent n(GuiClickListener guiClickListener) {
-        this.G = guiClickListener;
+    public SettingsFrameHeaderComponent setPrimaryClickListener(GuiClickListener guiClickListener) {
+        this.primaryClickListener = guiClickListener;
         return this;
+    }
+
+    @Deprecated
+    public SettingsFrameHeaderComponent n(GuiClickListener guiClickListener) {
+        return this.setPrimaryClickListener(guiClickListener);
     }
 
     @Override
@@ -63,23 +78,28 @@ extends FrameHeaderComponent {
     public void H() {
         SmoothFontRenderer smoothFontRenderer = this.getFontRenderer(0.9);
         Color color = SettingsFrameHeaderComponent.J.A;
-        double d = smoothFontRenderer.d(this.i);
+        double d = smoothFontRenderer.d(this.title);
         double d2 = this.n() + this.L() / 2.0 - d / 2.0 + 1.0;
-        smoothFontRenderer.d(this.i, this.G$src$D$1b2f02a() + 10.0 + 8.0, d2, color);
-        this.K.K(this.G$src$D$1b2f02a() + 5.0 - 2.0);
-        this.K.S(this.n() + 1.0);
-        this.K.Y(this.L());
-        this.K.setImageDivisor(3.5);
-        this.R.K(this.G$src$D$1b2f02a() + this.A() - 13.0);
-        this.R.S(this.n() + 1.0);
-        this.R.Y(this.L());
-        this.R.setIconScale(1.2f);
-        this.R.setImageDivisor(3.5);
+        smoothFontRenderer.d(this.title, this.G$src$D$1b2f02a() + 10.0 + 8.0, d2, color);
+        this.backButton.K(this.G$src$D$1b2f02a() + 5.0 - 2.0);
+        this.backButton.S(this.n() + 1.0);
+        this.backButton.Y(this.L());
+        this.backButton.setImageDivisor(3.5);
+        this.closeButton.K(this.G$src$D$1b2f02a() + this.A() - 13.0);
+        this.closeButton.S(this.n() + 1.0);
+        this.closeButton.Y(this.L());
+        this.closeButton.setIconScale(1.2f);
+        this.closeButton.setImageDivisor(3.5);
     }
 
-    public SettingsFrameHeaderComponent f(GuiClickListener guiClickListener) {
-        this.I = guiClickListener;
+    public SettingsFrameHeaderComponent setSecondaryClickListener(GuiClickListener guiClickListener) {
+        this.secondaryClickListener = guiClickListener;
         return this;
+    }
+
+    @Deprecated
+    public SettingsFrameHeaderComponent f(GuiClickListener guiClickListener) {
+        return this.setSecondaryClickListener(guiClickListener);
     }
 
     @Override

@@ -12,7 +12,7 @@ extends PopupFrame {
     private final GuiComponent overlayContent;
     private int offsetY = 0;
     private int offsetX = 0;
-    private final PanelComponent overlayContainer = (PanelComponent)this.D$src$Lgg_vape_ui_click_component_GuiComponent_$srx612();
+    private final PanelComponent overlayContainer = (PanelComponent)this.getPopupContentComponent();
     private boolean closeOnOutsideClick = false;
 
     public boolean X$src$Z$n2tvta() {
@@ -25,9 +25,9 @@ extends PopupFrame {
         this.overlayContainer.h(guiComponent2, new Object[0]);
         this.overlayContainer.setDisabledOverlayColor(new Color(0, 0, 0, 130));
         this.overlayContainer.setShowDisabledOverlay(true);
-        this.overlayContainer.C$src$V$nadrmg();
-        this.overlayContainer.setExplicitWidth(this.X$src$Lgg_vape_ui_click_frame_Frame_$1aw5qf9().A());
-        this.overlayContainer.setExplicitHeight(this.X$src$Lgg_vape_ui_click_frame_Frame_$1aw5qf9().L() + 2.0);
+        this.overlayContainer.setViewportHeightToContent();
+        this.overlayContainer.setExplicitWidth(this.getRootFrame().getComponentWidth());
+        this.overlayContainer.setExplicitHeight(this.getRootFrame().getRenderedHeight() + 2.0);
         this.overlayContainer.addMouseListener(new PublicProfileOverlayCloseClickHandler(this));
         this.addGlobalMouseListener(new PublicProfileOverlayOutsideClickCloseHandler(this));
     }
@@ -50,10 +50,10 @@ extends PopupFrame {
 
     @Override
     public void c() {
-        this.K(this.X$src$Lgg_vape_ui_click_frame_Frame_$1aw5qf9().G$src$D$1b2f02a());
-        this.S(this.X$src$Lgg_vape_ui_click_frame_Frame_$1aw5qf9().n());
-        this.overlayContainer.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().z(this.overlayContent, "offsetx " + this.offsetX + ", offsety " + this.offsetY);
-        this.l$src$V$1mibm4x();
+        this.setX(this.getRootFrame().getX());
+        this.setY(this.getRootFrame().getY());
+        this.overlayContainer.getComponentLayout().z(this.overlayContent, "offsetx " + this.offsetX + ", offsety " + this.offsetY);
+        this.refreshLayoutAfterChildrenChange();
         super.c();
     }
 }

@@ -7,20 +7,20 @@ import gg.vape.ui.click.frame.SettingsFrameHeaderComponent;
 
 class SettingsFrameHeaderCollapseClickListener
 implements GuiClickListener {
-    final SettingsFrameHeaderComponent C;
-    final Frame V;
+    private final SettingsFrameHeaderComponent header;
+    private final Frame targetFrame;
 
 
     @Override
     public void onPrimaryClick() {
-        if (this.V instanceof CollapsibleFrame) {
-            ((CollapsibleFrame)((Object)this.V)).w();
+        if (this.targetFrame instanceof CollapsibleFrame) {
+            ((CollapsibleFrame)((Object)this.targetFrame)).toggleCollapseState();
         }
     }
 
     SettingsFrameHeaderCollapseClickListener(SettingsFrameHeaderComponent settingsFrameHeaderComponent, Frame frame) {
-        this.C = settingsFrameHeaderComponent;
-        this.V = frame;
+        this.header = settingsFrameHeaderComponent;
+        this.targetFrame = frame;
     }
 }
 

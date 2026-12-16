@@ -4,71 +4,122 @@ import func.skidline.RectData;
 import gg.vape.module.Mod;
 
 public class TextGuiModuleRenderState {
-    private float T;
-    private boolean W;
-    private Mod o;
-    private RectData k = null;
-    private boolean B;
+    private float opacity;
+    private boolean animationComplete;
+    private Mod module;
+    private RectData bounds;
+    private boolean enabled;
 
-    public static RectData H(TextGuiModuleRenderState textGuiModuleRenderState, RectData rectData) {
-        textGuiModuleRenderState.k = rectData;
-        return textGuiModuleRenderState.k;
+    public static RectData setBounds(TextGuiModuleRenderState state, RectData bounds) {
+        state.bounds = bounds;
+        return state.bounds;
     }
 
-    public void a(double d, double d2, double d3, double d4) {
-        if (this.k == null) {
-            this.k = new RectData(d, d2, d3, d4);
+    public void setBounds(double d, double d2, double d3, double d4) {
+        if (this.bounds == null) {
+            this.bounds = new RectData(d, d2, d3, d4);
         }
-        this.k.M(d);
-        this.k.O(d2);
-        this.k.A(d3);
-        this.k.U(d4);
+        this.bounds.M(d);
+        this.bounds.O(d2);
+        this.bounds.A(d3);
+        this.bounds.U(d4);
     }
 
-    public void T(boolean bl) {
-        this.W = bl;
+    public void setAnimationComplete(boolean animationComplete) {
+        this.animationComplete = animationComplete;
+    }
+
+    public void setEnabled(boolean enabled) {
+        this.enabled = enabled;
     }
 
     public TextGuiModuleRenderState(Mod mod) {
-        this.o = mod;
+        this.module = mod;
     }
 
-    public void w(boolean bl) {
-        this.B = bl;
+    public boolean isAnimationComplete() {
+        return this.animationComplete;
     }
 
+    public boolean isEnabled() {
+        return this.enabled;
+    }
 
+    public RectData getBounds() {
+        return this.bounds;
+    }
+
+    public float getOpacity() {
+        return this.opacity;
+    }
+
+    public void setOpacity(float opacity) {
+        this.opacity = opacity;
+    }
+
+    public Mod getModule() {
+        return this.module;
+    }
+
+    @Deprecated
+    public static RectData H(TextGuiModuleRenderState state, RectData bounds) {
+        return TextGuiModuleRenderState.setBounds(state, bounds);
+    }
+
+    @Deprecated
+    public void a(double x, double y, double width, double height) {
+        this.setBounds(x, y, width, height);
+    }
+
+    @Deprecated
+    public void T(boolean complete) {
+        this.setAnimationComplete(complete);
+    }
+
+    @Deprecated
+    public void w(boolean enabled) {
+        this.setEnabled(enabled);
+    }
+
+    @Deprecated
     public boolean W() {
-        return this.W;
+        return this.isAnimationComplete();
     }
 
-    public static boolean a(TextGuiModuleRenderState textGuiModuleRenderState) {
-        return textGuiModuleRenderState.B;
+    @Deprecated
+    public static boolean a(TextGuiModuleRenderState state) {
+        return state.isEnabled();
     }
 
-    public static RectData J(TextGuiModuleRenderState textGuiModuleRenderState) {
-        return textGuiModuleRenderState.k;
+    @Deprecated
+    public static RectData J(TextGuiModuleRenderState state) {
+        return state.getBounds();
     }
 
+    @Deprecated
     public float L() {
-        return this.T;
+        return this.getOpacity();
     }
 
-    public static float f(TextGuiModuleRenderState textGuiModuleRenderState, float f) {
-        textGuiModuleRenderState.T = f;
-        return textGuiModuleRenderState.T;
+    @Deprecated
+    public static float f(TextGuiModuleRenderState state, float opacity) {
+        state.setOpacity(opacity);
+        return state.getOpacity();
     }
 
-    public static float G(TextGuiModuleRenderState textGuiModuleRenderState) {
-        return textGuiModuleRenderState.T;
+    @Deprecated
+    public static float G(TextGuiModuleRenderState state) {
+        return state.getOpacity();
     }
 
-    public void f(float f) {
-        this.T = f;
+    @Deprecated
+    public void f(float opacity) {
+        this.setOpacity(opacity);
     }
 
-    public static boolean h(TextGuiModuleRenderState textGuiModuleRenderState) {
-        return textGuiModuleRenderState.W;
+    @Deprecated
+    public static boolean h(TextGuiModuleRenderState state) {
+        return state.isAnimationComplete();
     }
 }
 

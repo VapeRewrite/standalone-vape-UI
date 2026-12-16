@@ -7,7 +7,7 @@ import java.awt.Color;
 
 public class ProfileListEntryBackgroundComponent
 extends GuiComponent {
-    private static final String b = "private_profile@2x";
+    private static final String PRIVATE_PROFILE_ICON = "private_profile@2x";
 
     @Override
     public double C() {
@@ -28,7 +28,7 @@ extends GuiComponent {
 
     @Override
     public void H() {
-        GuiRenderPrimitives.F(b, this.G$src$D$1b2f02a() + this.A() / 2.0, this.n() + this.L() / 2.0, 10.0, 10.0, Color.WHITE);
+        GuiRenderPrimitives.F(PRIVATE_PROFILE_ICON, this.G$src$D$1b2f02a() + this.A() / 2.0, this.n() + this.L() / 2.0, 10.0, 10.0, Color.WHITE);
     }
 
     @Override

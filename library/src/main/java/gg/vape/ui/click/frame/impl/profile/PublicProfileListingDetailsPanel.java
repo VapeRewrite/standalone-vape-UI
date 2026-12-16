@@ -81,12 +81,12 @@ extends PublicProfileSnapshotPanelBase {
     private void showDetailsPanel() {
         PanelComponent panelComponent;
         assert this.publicProfile != null;
-        this.b$src$V$s019hq();
+        this.resetContentLayout();
         double d = this.gg.A();
         this.getClass();
         double d2 = d - 5.0;
         PanelComponent panelComponent2 = new PanelComponent(d2, 12.0);
-        panelComponent2.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("widthwrap");
+        panelComponent2.getComponentLayout().setDefaultConstraints("widthwrap");
         panelComponent2.setShowDisabledOverlay(false);
         this.gg.h(panelComponent2, new Object[0]);
         SimpleTextLabelComponent simpleTextLabelComponent = new SimpleTextLabelComponent("Details", 0.9);
@@ -98,14 +98,14 @@ extends PublicProfileSnapshotPanelBase {
         FlowLayoutComponent flowLayoutComponent = new FlowLayoutComponent(d2);
         flowLayoutComponent.setShowDisabledOverlay(false);
         CollapsiblePanelComponent collapsiblePanelComponent = new CollapsiblePanelComponent(this.publicProfile.getDescription(), d2);
-        SimpleTextLabelComponent simpleTextLabelComponent2 = new SimpleTextLabelComponent("Created: " + PublicProfileDateFormatUtil.H(this.publicProfile.getCreationDate()), 0.8);
+        SimpleTextLabelComponent simpleTextLabelComponent2 = new SimpleTextLabelComponent("Created: " + PublicProfileDateFormatUtil.formatDate(this.publicProfile.getCreationDate()), 0.8);
         simpleTextLabelComponent2.Y(8.0);
         simpleTextLabelComponent2.o(d2);
         simpleTextLabelComponent2.setOffsetX(0.0f);
         collapsiblePanelComponent.getContentLayout().h(new SpacerComponent(0.0, 6.0), new Object[0]);
         collapsiblePanelComponent.getContentLayout().h(simpleTextLabelComponent2, new Object[0]);
         PanelComponent panelComponent3 = new PanelComponent(d2, 10.0);
-        panelComponent3.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().Q(true);
+        panelComponent3.getComponentLayout().Q(true);
         panelComponent3.setShowDisabledOverlay(false);
         SimpleTextLabelComponent simpleTextLabelComponent3 = new SimpleTextLabelComponent("Share code: " + this.publicProfile.getUppercaseShareCode(), 0.8);
         simpleTextLabelComponent3.Y(8.0);
@@ -124,7 +124,7 @@ extends PublicProfileSnapshotPanelBase {
         this.gg.h(flowLayoutComponent, new Object[0]);
         if (!this.publicProfile.getTags().isEmpty()) {
             panelComponent = new PanelComponent(d2, 12.0);
-            panelComponent.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("widthwrap");
+            panelComponent.getComponentLayout().setDefaultConstraints("widthwrap");
             panelComponent.setShowDisabledOverlay(false);
             this.gg.h(panelComponent, new Object[0]);
             for (String stringArray2 : this.publicProfile.getTags()) {
@@ -134,11 +134,11 @@ extends PublicProfileSnapshotPanelBase {
         }
         this.gg.h(new SpacerComponent(0.0, 5.0), new Object[0]);
         panelComponent = new PanelComponent(d2, 40.0);
-        panelComponent.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("widthwrap");
+        panelComponent.getComponentLayout().setDefaultConstraints("widthwrap");
         panelComponent.setShowDisabledOverlay(false);
         this.gg.h(panelComponent, new Object[0]);
         String[] stringArray3 = new String[]{"Positive reviews", "Last updated", "Downloads"};
-        String[] stringArray = new String[]{String.valueOf(this.publicProfile.getLikes()), PublicProfileDateFormatUtil.i(this.publicProfile.getLatestDate()), String.valueOf(this.publicProfile.getDownloads())};
+        String[] stringArray = new String[]{String.valueOf(this.publicProfile.getLikes()), PublicProfileDateFormatUtil.formatRelativeTime(this.publicProfile.getLatestDate()), String.valueOf(this.publicProfile.getDownloads())};
         panelComponent.h(new SpacerComponent(0.0, 5.0), "wrap");
         for (int function = 0; function < stringArray3.length; ++function) {
             String string = stringArray3[function];
@@ -152,7 +152,7 @@ extends PublicProfileSnapshotPanelBase {
         this.reviewsList = new PagedResultListComponent(d2, 50.0, 2);
         this.reviewsList.setLoadThreshold(6);
         this.reviewsList.N(new WrappingFlowLayout(this.reviewsList));
-        this.reviewsList.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("wrap");
+        this.reviewsList.getComponentLayout().setDefaultConstraints("wrap");
         this.reviewsList.setShowDisabledOverlay(false);
         this.reviewsList.N(false);
         this.reviewsList.setScrollContainer(this.gg);
@@ -206,7 +206,7 @@ extends PublicProfileSnapshotPanelBase {
         this.getClass();
         PanelComponent panelComponent = new PanelComponent(d - (double)(5.0f * 2.0f), this.getRightPanel().L());
         panelComponent.setShowDisabledOverlay(false);
-        panelComponent.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("wrap");
+        panelComponent.getComponentLayout().setDefaultConstraints("wrap");
         this.getRightPanel().h(panelComponent, new Object[0]);
         panelComponent.h(new SkeletonPlaceholderComponent(30.0, 10.0), new Object[0]);
         panelComponent.h(new SpacerComponent(0.0, 2.0), new Object[0]);
@@ -235,8 +235,8 @@ extends PublicProfileSnapshotPanelBase {
 
     private void setupFooter() {
         Object object;
-        this.s$src$V$1l7a8uk();
-        this.gb.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("widthwrap");
+        this.resetHeaderLayout();
+        this.gb.getComponentLayout().setDefaultConstraints("widthwrap");
         this.gb.h(new SpacerComponent(0.0, 8.0), "wrap");
         this.gb.h(new SpacerComponent(5.0, 0.0), new Object[0]);
         if (OnlineConnectionManager.INSTANCE.isCurrentUser(this.publicProfile.getOwner())) {
@@ -399,14 +399,14 @@ extends PublicProfileSnapshotPanelBase {
         }
         if (this.publicProfile.getViewerReview() != null) {
             if (this.publicProfile.getViewerReview().isLiked() == positive) {
-                ConfirmationDialogComponent.showStandard(this.L$src$Lgg_vape_ui_click_frame_Frame_$1djx6sa(), "Are you sure you want to delete your review?", "Delete", "newtrash", this::deleteOwnReview);
+                ConfirmationDialogComponent.showStandard(this.getContainingFrame(), "Are you sure you want to delete your review?", "Delete", "newtrash", this::deleteOwnReview);
             } else {
-                ConfirmationDialogComponent.showStandard(this.L$src$Lgg_vape_ui_click_frame_Frame_$1djx6sa(), "Are you sure you want to change your review?", "Confirm", "reset_circle", () -> this.changeOwnReview(positive));
+                ConfirmationDialogComponent.showStandard(this.getContainingFrame(), "Are you sure you want to change your review?", "Confirm", "reset_circle", () -> this.changeOwnReview(positive));
             }
             return;
         }
-        this.s$src$V$1l7a8uk();
-        this.gb.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("widthwrap");
+        this.resetHeaderLayout();
+        this.gb.getComponentLayout().setDefaultConstraints("widthwrap");
         this.gb.h(new SpacerComponent(0.0, 8.0), "wrap");
         this.gb.h(new SpacerComponent(5.0, 0.0), new Object[0]);
         PublicProfileReviewComposerComponent publicProfileReviewComposerComponent = new PublicProfileReviewComposerComponent(this.publicProfile, positive, this.publicProfile.getViewerReview() != null, this::setupFooter, this::rebuildReviews);
@@ -435,12 +435,12 @@ extends PublicProfileSnapshotPanelBase {
     private void rebuildReviews() {
         this.reviewsList.removeMarkedChildren();
         PanelComponent panelComponent = new PanelComponent(this.reviewsList.A(), 8.0);
-        panelComponent.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("widthwrap");
+        panelComponent.getComponentLayout().setDefaultConstraints("widthwrap");
         panelComponent.setShowDisabledOverlay(false);
         this.reviewsList.h(panelComponent, new Object[0]);
         panelComponent.h(new DualTextLabelRowComponent("Reviews", String.valueOf(this.publicProfile.getReviewCount()), 8.0, 0.8), new Object[0]);
         PanelComponent panelComponent2 = new PanelComponent(65.0, panelComponent.L());
-        panelComponent2.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("widthwrap");
+        panelComponent2.getComponentLayout().setDefaultConstraints("widthwrap");
         panelComponent2.setShowDisabledOverlay(false);
         panelComponent.h(panelComponent2, "alignright");
         SimpleTextLabelComponent simpleTextLabelComponent = new SimpleTextLabelComponent(this.publicProfile.getApprovalPercentage() + "% positive reviews", 0.8, PublicProfileListingDetailsPanel.J.B);
@@ -456,7 +456,7 @@ extends PublicProfileSnapshotPanelBase {
             this.reviewsList.h(new PublicProfileReviewComponent(this.publicProfile, publicProfileReview2, this.reviewsList.A(), PublicProfileReviewDisplayType.OTHER), new Object[0]);
             this.reviewsList.h(new SpacerComponent(0.0, 2.0), new Object[0]);
         }
-        this.reviewsList.setExplicitHeight(this.reviewsList.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().y());
+        this.reviewsList.setExplicitHeight(this.reviewsList.getComponentLayout().getContentHeight());
         this.reviewsList.t(this.reviewsList.getExplicitHeight());
         this.updateVoteButtonColors();
     }

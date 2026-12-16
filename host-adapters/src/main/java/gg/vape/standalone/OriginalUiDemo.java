@@ -168,7 +168,7 @@ public final class OriginalUiDemo {
 
     private static Frame getActiveCentralLayer(ClickGuiFrameManager manager, ClickGuiMainFrame central) {
         HudOverlaySelectorFrame overlaySelector = manager.getOverlaySelector();
-        return overlaySelector != null && overlaySelector.V$src$Z$1xhop3l()
+        return overlaySelector != null && overlaySelector.isVisible()
                 ? overlaySelector
                 : central;
     }
@@ -194,7 +194,7 @@ public final class OriginalUiDemo {
     }
 
     private static GlyphIconComponent findSettingsIcon(ClickGuiMainFrame frame) {
-        for (GuiComponent component : frame.getHeader().f()) {
+        for (GuiComponent component : frame.getHeader().getChildren()) {
             if (component instanceof GlyphIconComponent
                     && "newsettings".equals(((GlyphIconComponent)component).getIconResource())) {
                 return (GlyphIconComponent)component;
@@ -219,13 +219,13 @@ public final class OriginalUiDemo {
                 windowWidth[0], windowHeight[0], framebufferWidth[0], framebufferHeight[0]);
         GL11.glViewport(0, 0, framebufferWidth[0], framebufferHeight[0]);
         if (resized) {
-            central.l$src$V$1mibm4x();
+            central.refreshLayoutAfterChildrenChange();
             for (Frame frame : frames) {
-                frame.l$src$V$1mibm4x();
+                frame.refreshLayoutAfterChildrenChange();
             }
             for (Frame frame : ClientSettings.INSTANCE.getActiveStack().Y()) {
                 if (!frames.contains(frame)) {
-                    frame.l$src$V$1mibm4x();
+                    frame.refreshLayoutAfterChildrenChange();
                 }
             }
         }

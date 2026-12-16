@@ -4,152 +4,284 @@ import gg.vape.ui.click.layout.LayoutAnchor;
 import gg.vape.ui.click.layout.LayoutDock;
 
 public class LayoutConstraints {
-    private int m;
-    private LayoutDock r = LayoutDock.NONE;
-    private boolean D;
-    private LayoutAnchor H = LayoutAnchor.NONE;
-    private int i;
-    private double j = 0.0;
-    private boolean U;
-    private boolean A = true;
-    private boolean S;
-    private static String g;
-    private int q;
-    private int x;
+    private int verticalOffset;
+    private LayoutDock dock = LayoutDock.NONE;
+    private boolean fillWidth;
+    private LayoutAnchor anchor = LayoutAnchor.NONE;
+    private int spanX;
+    private double weight = 0.0;
+    private boolean alignRight;
+    private boolean allowWrapping = true;
+    private boolean wrap;
+    private static String legacyState;
+    private int horizontalOffset;
+    private int spanY;
 
-    public void U(boolean bl) {
-        this.U = bl;
+    public void setAlignRight(boolean alignRight) {
+        this.alignRight = alignRight;
     }
 
-    public void X(int n) {
-        this.m = n;
-        this.H = LayoutAnchor.OFFSET;
+    @Deprecated
+    public void U(boolean alignRight) {
+        this.setAlignRight(alignRight);
     }
 
+    public void setVerticalOffset(int verticalOffset) {
+        this.verticalOffset = verticalOffset;
+        this.anchor = LayoutAnchor.OFFSET;
+    }
+
+    @Deprecated
+    public void X(int verticalOffset) {
+        this.setVerticalOffset(verticalOffset);
+    }
+
+    public int getSpanX() {
+        return this.spanX;
+    }
+
+    @Deprecated
     public int c() {
-        return this.i;
+        return this.getSpanX();
     }
 
-    public void v(LayoutAnchor g5) {
-        this.H = g5;
+    public void setAnchor(LayoutAnchor anchor) {
+        this.anchor = anchor;
     }
 
+    @Deprecated
+    public void v(LayoutAnchor anchor) {
+        this.setAnchor(anchor);
+    }
+
+    public int getHorizontalOffset() {
+        return this.horizontalOffset;
+    }
+
+    @Deprecated
     public int int_m() {
-        return this.q;
+        return this.getHorizontalOffset();
     }
 
-
+    @Deprecated
     public static String java_lang_String_m() {
-        return g;
+        return LayoutConstraints.getLegacyState();
     }
 
+    public static String getLegacyState() {
+        return LayoutConstraints.legacyState;
+    }
+
+    public double getWeight() {
+        return this.weight;
+    }
+
+    @Deprecated
     public double double_G() {
-        return this.j;
+        return this.getWeight();
     }
 
+    public LayoutAnchor getAnchor() {
+        return this.anchor;
+    }
+
+    @Deprecated
     public LayoutAnchor P() {
-        return this.H;
+        return this.getAnchor();
     }
 
-    public void M(int n) {
-        this.x = n;
+    public void setSpanY(int spanY) {
+        this.spanY = spanY;
     }
 
+    @Deprecated
+    public void M(int spanY) {
+        this.setSpanY(spanY);
+    }
+
+    public int getSpanY() {
+        return this.spanY;
+    }
+
+    @Deprecated
     public int L() {
-        return this.x;
+        return this.getSpanY();
     }
 
+    public LayoutDock getDock() {
+        return this.dock;
+    }
+
+    @Deprecated
     public LayoutDock t() {
-        return this.r;
+        return this.getDock();
     }
 
+    public boolean isAlignedRight() {
+        return this.alignRight;
+    }
+
+    @Deprecated
     public boolean boolean_G() {
-        return this.U;
+        return this.isAlignedRight();
     }
 
-    public boolean K() {
-        boolean bl = this.j > 0.0;
-        return bl;
+    public boolean hasWeight() {
+        return this.weight > 0.0;
     }
 
+    @Deprecated
     public static void f(String string) {
-        g = string;
+        LayoutConstraints.setLegacyState(string);
     }
 
-    public void Q(double d) {
-        this.j = d;
+    public static void setLegacyState(String legacyState) {
+        LayoutConstraints.legacyState = legacyState;
     }
 
-    public void b(boolean bl) {
-        this.D = bl;
+    public void setWeight(double weight) {
+        this.weight = weight;
     }
 
-    public void O(boolean bl) {
-        this.S = bl;
+    @Deprecated
+    public void Q(double weight) {
+        this.setWeight(weight);
     }
 
+    @Deprecated
+    public boolean K() {
+        return this.hasWeight();
+    }
+
+    public void setFillWidth(boolean fillWidth) {
+        this.fillWidth = fillWidth;
+    }
+
+    @Deprecated
+    public void b(boolean fillWidth) {
+        this.setFillWidth(fillWidth);
+    }
+
+    public void setWrap(boolean wrap) {
+        this.wrap = wrap;
+    }
+
+    @Deprecated
+    public void O(boolean wrap) {
+        this.setWrap(wrap);
+    }
+
+    public boolean hasAnchor() {
+        return this.anchor != LayoutAnchor.NONE;
+    }
+
+    @Deprecated
     public boolean boolean_a() {
-        boolean bl = this.H != LayoutAnchor.NONE;
-        return bl;
+        return this.hasAnchor();
     }
 
+    public boolean wrapsAfter() {
+        return this.wrap;
+    }
+
+    @Deprecated
     public boolean V() {
-        return this.S;
+        return this.wrapsAfter();
     }
 
-    public void Q(int n) {
-        this.q = n;
-        this.H = LayoutAnchor.OFFSET;
+    public void setHorizontalOffset(int horizontalOffset) {
+        this.horizontalOffset = horizontalOffset;
+        this.anchor = LayoutAnchor.OFFSET;
     }
 
+    @Deprecated
+    public void Q(int horizontalOffset) {
+        this.setHorizontalOffset(horizontalOffset);
+    }
+
+    public boolean isFillWidth() {
+        return this.fillWidth;
+    }
+
+    @Deprecated
     public boolean Y() {
-        return this.D;
+        return this.isFillWidth();
     }
 
-    public void s(LayoutDock va_22) {
-        this.r = va_22;
+    public void setDock(LayoutDock dock) {
+        this.dock = dock;
     }
 
-    public int int_a() {
-        return this.m;
+    @Deprecated
+    public void s(LayoutDock dock) {
+        this.setDock(dock);
     }
 
+    public boolean allowsWrapping() {
+        return this.allowWrapping;
+    }
+
+    @Deprecated
     public boolean h() {
-        return this.A;
+        return this.allowsWrapping();
     }
 
-    public void B(int n) {
-        this.i = n;
+    public void setSpanX(int spanX) {
+        this.spanX = spanX;
     }
 
-    public void N(boolean bl) {
-        this.A = bl;
+    @Deprecated
+    public void B(int spanX) {
+        this.setSpanX(spanX);
+    }
+
+    public void setAllowsWrapping(boolean allowWrapping) {
+        this.allowWrapping = allowWrapping;
+    }
+
+    @Deprecated
+    public void N(boolean allowWrapping) {
+        this.setAllowsWrapping(allowWrapping);
     }
 
     static {
-        if (LayoutConstraints.java_lang_String_m() == null) {
-            LayoutConstraints.f("S8QZvb");
+        if (LayoutConstraints.getLegacyState() == null) {
+            LayoutConstraints.setLegacyState("S8QZvb");
         }
     }
 
-    public /* synthetic */ double G() {
-        return this.double_G();
+    @Deprecated
+    public double G() {
+        return this.getWeight();
     }
 
+    @Deprecated
     public /* synthetic */ boolean G$src$Z$1xi35hg() {
-        return this.boolean_G();
+        return this.isAlignedRight();
     }
 
+    @Deprecated
     public /* synthetic */ int a() {
-        return this.int_a();
+        return this.getVerticalOffset();
     }
 
+    public int getVerticalOffset() {
+        return this.verticalOffset;
+    }
+
+    @Deprecated
     public /* synthetic */ boolean a$src$Z$1xwdswu() {
-        return this.boolean_a();
+        return this.hasAnchor();
     }
 
+    @Deprecated
     public /* synthetic */ int m() {
-        return this.int_m();
+        return this.getHorizontalOffset();
+    }
+
+    @Deprecated
+    public int int_a() {
+        return this.getVerticalOffset();
     }
 }
 

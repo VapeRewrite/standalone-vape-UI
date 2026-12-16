@@ -4,18 +4,53 @@ import gg.vape.ui.click.component.GuiComponent;
 import java.util.List;
 
 public interface LayoutManager {
-    public double y();
+    double getContentHeight();
 
-    public void F(GuiComponent var1);
+    void setParentComponent(GuiComponent parent);
 
-    public void p();
+    void layoutComponents();
 
-    public void o(GuiComponent var1, Object ... var2);
+    void addComponent(GuiComponent component, Object ... constraints);
 
-    public double C();
+    double getContentWidth();
 
-    public void g(GuiComponent var1);
+    void removeComponent(GuiComponent component);
 
-    public List<GuiComponent> c();
+    List<GuiComponent> getComponents();
+
+    @Deprecated
+    default double y() {
+        return this.getContentHeight();
+    }
+
+    @Deprecated
+    default void F(GuiComponent parent) {
+        this.setParentComponent(parent);
+    }
+
+    @Deprecated
+    default void p() {
+        this.layoutComponents();
+    }
+
+    @Deprecated
+    default void o(GuiComponent component, Object ... constraints) {
+        this.addComponent(component, constraints);
+    }
+
+    @Deprecated
+    default double C() {
+        return this.getContentWidth();
+    }
+
+    @Deprecated
+    default void g(GuiComponent component) {
+        this.removeComponent(component);
+    }
+
+    @Deprecated
+    default List<GuiComponent> c() {
+        return this.getComponents();
+    }
 }
 

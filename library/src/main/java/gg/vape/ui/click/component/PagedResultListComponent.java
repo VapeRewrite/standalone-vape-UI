@@ -44,8 +44,8 @@ extends PanelComponent {
         PanelComponent effectiveScrollContainer = this.getEffectiveScrollContainer();
         this.scrollToTopButton.K(this.G$src$D$1b2f02a() + (this.A() - 18.0));
         this.scrollToTopButton.S(effectiveScrollContainer.n() + 4.0);
-        this.scrollToTopButton.setVisible(effectiveScrollContainer.J$src$D$hx1pag() < -effectiveScrollContainer.L());
-        if (this.scrollToTopButton.V$src$Z$1xhop3l()) {
+        this.scrollToTopButton.setVisible(effectiveScrollContainer.getScrollOffset() < -effectiveScrollContainer.L());
+        if (this.scrollToTopButton.isVisible()) {
             this.scrollToTopButton.c();
         }
     }
@@ -62,7 +62,7 @@ extends PanelComponent {
     @Override
     public double x() {
         if (this.scrollContainer != null) {
-            return this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().C();
+            return this.getComponentLayout().getContentWidth();
         }
         return super.x();
     }
@@ -88,7 +88,7 @@ extends PanelComponent {
         super.h(component, wrapAfterComponent ? "wrap" : "");
         ++this.componentCount;
         if (this.scrollContainer != null) {
-            this.setExplicitHeight(this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().y());
+            this.setExplicitHeight(this.getComponentLayout().getContentHeight());
             this.t(this.getExplicitHeight());
         }
     }
@@ -132,7 +132,7 @@ extends PanelComponent {
 
     @Override
     public void F() {
-        if (this.scrollToTopButton.V$src$Z$1xhop3l() && this.scrollToTopButton.t()) {
+        if (this.scrollToTopButton.isVisible() && this.scrollToTopButton.t()) {
             this.scrollToTopButton.F();
         }
     }
@@ -144,7 +144,7 @@ extends PanelComponent {
     @Override
     public double C() {
         if (this.scrollContainer != null) {
-            return this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().y();
+            return this.getComponentLayout().getContentHeight();
         }
         return super.C();
     }
@@ -191,9 +191,15 @@ extends PanelComponent {
     }
 
     @Override
-    public void t$src$V$zbu1jn() {
-        super.t$src$V$zbu1jn();
+    public void removeAllChildren() {
+        super.removeAllChildren();
         this.resetPagination(true);
+    }
+
+    @Deprecated
+    @Override
+    public void t$src$V$zbu1jn() {
+        this.removeAllChildren();
     }
 
     public void setInitialPageIndex(long initialPageIndex) {
@@ -202,7 +208,7 @@ extends PanelComponent {
 
     @Override
     public void dispatchMouseEvent(GuiMouseEvent guiMouseEvent) {
-        if (this.scrollToTopButton.V$src$Z$1xhop3l() && this.scrollToTopButton.t()) {
+        if (this.scrollToTopButton.isVisible() && this.scrollToTopButton.t()) {
             this.scrollToTopButton.dispatchMouseEvent(guiMouseEvent);
             return;
         }
@@ -210,8 +216,8 @@ extends PanelComponent {
     }
 
     public void rebuildLayoutPreservingScroll() {
-        List<GuiComponent> children = this.f();
-        double scrollOffset = this.J$src$D$hx1pag();
+        List<GuiComponent> children = this.getChildren();
+        double scrollOffset = this.getScrollOffset();
         super.removeMarkedChildren();
         this.componentCount = 0;
         for (GuiComponent child : children) {
@@ -225,7 +231,7 @@ extends PanelComponent {
     }
 
     public void replaceComponents(List<GuiComponent> componentsToRemove, List<GuiComponent> componentsToAdd) {
-        double scrollOffset = this.J$src$D$hx1pag();
+        double scrollOffset = this.getScrollOffset();
         for (GuiComponent component : componentsToRemove) {
             this.removeChild(component);
         }
@@ -298,7 +304,7 @@ extends PanelComponent {
     @Override
     public void u() {
         super.u();
-        if (this.scrollToTopButton.V$src$Z$1xhop3l()) {
+        if (this.scrollToTopButton.isVisible()) {
             this.scrollToTopButton.u();
         }
     }
@@ -338,13 +344,13 @@ extends PanelComponent {
             this.contentUpdated = false;
             return;
         }
-        if (effectiveScrollContainer.J$src$D$hx1pag() == 0.0) {
+        if (effectiveScrollContainer.getScrollOffset() == 0.0) {
             return;
         }
-        int childCount = this.f().size();
+        int childCount = this.getChildren().size();
         int visibleChildCount = 0;
         double viewportBottom = effectiveScrollContainer.n() + effectiveScrollContainer.L();
-        for (GuiComponent child : this.f()) {
+        for (GuiComponent child : this.getChildren()) {
             if (!(child.n() + child.L() / 2.0 <= viewportBottom)) break;
             ++visibleChildCount;
         }

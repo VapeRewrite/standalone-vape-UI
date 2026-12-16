@@ -12,125 +12,161 @@ import java.util.Map;
 
 public class ClickGuiContentLayout
 extends ComponentLayout {
-    private double B = -1.0;
-    private boolean Q = false;
-    private final Map<GuiComponent, Double> j = new HashMap<GuiComponent, Double>();
-    private boolean R = false;
-    private double v = -1.0;
-    private double X = -1.0;
-    private static final double y = 1.0;
+    private double measuredRowWeight = -1.0;
+    private boolean requireExplicitWeights;
+    private final Map<GuiComponent, Double> responsiveWidthRatios = new HashMap<GuiComponent, Double>();
+    private boolean responsiveWidthEnabled;
+    private double cachedIntrinsicRowWidth = -1.0;
+    private double previousParentWidth = -1.0;
+    private static final double DEFAULT_COMPONENT_WEIGHT = 1.0;
 
-    public void G(double d) {
-        this.X = d;
+    public void setPreviousParentWidth(double previousParentWidth) {
+        this.previousParentWidth = previousParentWidth;
     }
 
+    @Deprecated
+    public void G(double previousParentWidth) {
+        this.setPreviousParentWidth(previousParentWidth);
+    }
+
+    public Map<GuiComponent, Double> getResponsiveWidthRatios() {
+        return this.responsiveWidthRatios;
+    }
+
+    @Deprecated
     public Map<GuiComponent, Double> f() {
-        return this.j;
+        return this.getResponsiveWidthRatios();
     }
 
-    public void C(boolean bl) {
-        this.R = bl;
+    public void setResponsiveWidthEnabled(boolean enabled) {
+        this.responsiveWidthEnabled = enabled;
     }
 
+    @Deprecated
+    public void C(boolean enabled) {
+        this.setResponsiveWidthEnabled(enabled);
+    }
+
+    public double getCachedIntrinsicRowWidth() {
+        return this.cachedIntrinsicRowWidth;
+    }
+
+    @Deprecated
     public double B() {
-        return this.v;
+        return this.getCachedIntrinsicRowWidth();
     }
 
     @Override
+    public void layoutComponents() {
+        super.layoutComponents();
+        this.updateResponsiveLayout();
+    }
+
+    @Override
+    @Deprecated
     public void p() {
-        super.p();
-        this.B$src$V$1tkcbk7();
+        this.layoutComponents();
     }
 
-    private boolean J(GuiComponent guiComponent) {
-        return guiComponent.V$src$Z$1xhop3l() && !this.d(guiComponent);
+    private boolean isResizableComponent(GuiComponent component) {
+        return component.isVisible() && !this.isDocked(component);
     }
 
+    public void resetResponsiveWidthMetrics() {
+        this.clearResponsiveWidthMetrics();
+    }
+
+    @Deprecated
     public void n() {
-        this.J();
+        this.resetResponsiveWidthMetrics();
     }
 
-    private static List lambda$groupNodesByRow$0(Double d) {
+    private static List lambda$groupComponentsByRow(Double d) {
         return new ArrayList();
     }
 
-    private void J() {
-        this.v = -1.0;
-        this.B = -1.0;
-        this.X = -1.0;
+    private void clearResponsiveWidthMetrics() {
+        this.cachedIntrinsicRowWidth = -1.0;
+        this.measuredRowWeight = -1.0;
+        this.previousParentWidth = -1.0;
     }
 
-    public void h(boolean bl) {
-        this.Q = bl;
+    public void setRequireExplicitWeights(boolean requireExplicitWeights) {
+        this.requireExplicitWeights = requireExplicitWeights;
     }
 
-    private void I(List<GuiComponent> list) {
+    @Deprecated
+    public void h(boolean requireExplicitWeights) {
+        this.setRequireExplicitWeights(requireExplicitWeights);
+    }
+
+    private void measureRowMetrics(List<GuiComponent> components) {
         double d = 0.0;
         double d2 = 0.0;
-        for (GuiComponent guiComponent : list) {
-            d += guiComponent.A();
-            LayoutConstraints layoutConstraints = this.Q().get(guiComponent);
-            if (layoutConstraints != null && layoutConstraints.K()) {
-                d2 += layoutConstraints.G();
+        for (GuiComponent guiComponent : components) {
+            d += guiComponent.getComponentWidth();
+            LayoutConstraints layoutConstraints = this.getConstraintsByComponent().get(guiComponent);
+            if (layoutConstraints != null && layoutConstraints.hasWeight()) {
+                d2 += layoutConstraints.getWeight();
                 continue;
             }
             d2 += 1.0;
         }
-        this.v = d;
-        this.B = d2;
-        GuiComponent guiComponent = this.O();
+        this.cachedIntrinsicRowWidth = d;
+        this.measuredRowWeight = d2;
+        GuiComponent guiComponent = this.getParentComponent();
         if (guiComponent != null) {
-            this.X = guiComponent.A();
+            this.previousParentWidth = guiComponent.getComponentWidth();
         }
     }
 
-    private void g(List<GuiComponent> list, double d, double d2) {
+    private void distributeRowWidth(List<GuiComponent> components, double availableWidth, double weightOverride) {
         Object object;
-        if (list.isEmpty()) {
+        if (components.isEmpty()) {
             return;
         }
         double d3 = 0.0;
         int n = 0;
-        for (GuiComponent guiComponent : list) {
-            object = this.Q().get(guiComponent);
-            if (object == null || !((LayoutConstraints)object).K()) continue;
-            d3 += ((LayoutConstraints)object).G();
+        for (GuiComponent guiComponent : components) {
+            object = this.getConstraintsByComponent().get(guiComponent);
+            if (object == null || !((LayoutConstraints)object).hasWeight()) continue;
+            d3 += ((LayoutConstraints)object).getWeight();
             ++n;
         }
-        if (this.Q && n == 0) {
+        if (this.requireExplicitWeights && n == 0) {
             return;
         }
-        for (GuiComponent guiComponent : list) {
-            object = this.Q().get(guiComponent);
-            if (object != null && ((LayoutConstraints)object).K()) continue;
+        for (GuiComponent guiComponent : components) {
+            object = this.getConstraintsByComponent().get(guiComponent);
+            if (object != null && ((LayoutConstraints)object).hasWeight()) continue;
             d3 += 1.0;
         }
-        if (this.R && d2 > 0.0) {
-            d3 = d2;
+        if (this.responsiveWidthEnabled && weightOverride > 0.0) {
+            d3 = weightOverride;
         }
-        double d4 = this.O().G$src$D$1b2f02a();
-        for (GuiComponent guiComponent : list) {
-            if (this.j.containsKey(guiComponent)) {
-                guiComponent.K(d4);
-                d4 += guiComponent.A();
+        double d4 = this.getParentComponent().getX();
+        for (GuiComponent guiComponent : components) {
+            if (this.responsiveWidthRatios.containsKey(guiComponent)) {
+                guiComponent.setX(d4);
+                d4 += guiComponent.getComponentWidth();
                 continue;
             }
-            LayoutConstraints layoutConstraints = this.Q().get(guiComponent);
-            double d5 = layoutConstraints != null && layoutConstraints.K() ? layoutConstraints.G() : 1.0;
-            double d6 = d5 / d3 * d;
-            guiComponent.K(d4);
+            LayoutConstraints layoutConstraints = this.getConstraintsByComponent().get(guiComponent);
+            double d5 = layoutConstraints != null && layoutConstraints.hasWeight() ? layoutConstraints.getWeight() : DEFAULT_COMPONENT_WEIGHT;
+            double d6 = d5 / d3 * availableWidth;
+            guiComponent.setX(d4);
             guiComponent.setUseExplicitWidth(true);
-            this.N(guiComponent, d6);
+            this.setComponentWidth(guiComponent, d6);
             d4 += d6;
         }
     }
 
-    private Map<Double, List<GuiComponent>> n$src$Ljava_util_Map_$15p85cu() {
+    private Map<Double, List<GuiComponent>> groupComponentsByRow() {
         LinkedHashMap<Double, List<GuiComponent>> linkedHashMap = new LinkedHashMap<Double, List<GuiComponent>>();
-        for (GuiComponent guiComponent : this.c()) {
-            if (!guiComponent.V$src$Z$1xhop3l() || this.d(guiComponent)) continue;
-            double d = guiComponent.n();
-            linkedHashMap.computeIfAbsent(d, ClickGuiContentLayout::lambda$groupNodesByRow$0).add(guiComponent);
+        for (GuiComponent guiComponent : this.getComponents()) {
+            if (!guiComponent.isVisible() || this.isDocked(guiComponent)) continue;
+            double d = guiComponent.getY();
+            linkedHashMap.computeIfAbsent(d, ClickGuiContentLayout::lambda$groupComponentsByRow).add(guiComponent);
         }
         return linkedHashMap;
     }
@@ -138,144 +174,178 @@ extends ComponentLayout {
     public ClickGuiContentLayout() {
     }
 
-    private void B$src$V$1tkcbk7() {
-        GuiComponent guiComponent = this.O();
+    private void updateResponsiveLayout() {
+        GuiComponent guiComponent = this.getParentComponent();
         if (guiComponent == null) {
             return;
         }
-        double d = guiComponent.A();
-        if (this.R && d > 0.0) {
-            this.D(d);
+        double d = guiComponent.getComponentWidth();
+        if (this.responsiveWidthEnabled && d > 0.0) {
+            this.captureResponsiveWidthRatios(d);
         }
-        if (this.R && !this.j.isEmpty()) {
-            this.l(d);
+        if (this.responsiveWidthEnabled && !this.responsiveWidthRatios.isEmpty()) {
+            this.applyResponsiveWidthRatios(d);
         }
-        this.t();
-        Map<Double, List<GuiComponent>> map = this.n$src$Ljava_util_Map_$15p85cu();
-        this.S(guiComponent, map);
-        double d2 = guiComponent.A();
+        this.captureRowWeights();
+        Map<Double, List<GuiComponent>> map = this.groupComponentsByRow();
+        this.refreshCachedRowMetrics(guiComponent, map);
+        double d2 = guiComponent.getComponentWidth();
         double d3 = -1.0;
-        if (this.R && this.v > 0.0) {
-            d2 = this.v;
-            d3 = this.B;
+        if (this.responsiveWidthEnabled && this.cachedIntrinsicRowWidth > 0.0) {
+            d2 = this.cachedIntrinsicRowWidth;
+            d3 = this.measuredRowWeight;
         }
         for (List<GuiComponent> list : map.values()) {
-            this.g(list, d2, d3);
+            this.distributeRowWidth(list, d2, d3);
         }
     }
 
-
-    private void l(double d) {
-        for (GuiComponent guiComponent : this.c()) {
+    private void applyResponsiveWidthRatios(double parentWidth) {
+        for (GuiComponent guiComponent : this.getComponents()) {
             Double d2;
-            if (!this.J(guiComponent) || (d2 = this.j.get(guiComponent)) == null || !(d > 0.0)) continue;
-            double d3 = d * d2;
-            this.N(guiComponent, d3);
+            if (!this.isResizableComponent(guiComponent) || (d2 = this.responsiveWidthRatios.get(guiComponent)) == null || !(parentWidth > 0.0)) continue;
+            double d3 = parentWidth * d2;
+            this.setComponentWidth(guiComponent, d3);
         }
     }
 
-    private void D(double d) {
-        for (GuiComponent guiComponent : this.c()) {
-            if (!this.J(guiComponent) || this.j.containsKey(guiComponent)) continue;
-            double d2 = guiComponent.A() / d;
-            this.j.put(guiComponent, d2);
+    private void captureResponsiveWidthRatios(double parentWidth) {
+        for (GuiComponent guiComponent : this.getComponents()) {
+            if (!this.isResizableComponent(guiComponent) || this.responsiveWidthRatios.containsKey(guiComponent)) continue;
+            double d2 = guiComponent.getComponentWidth() / parentWidth;
+            this.responsiveWidthRatios.put(guiComponent, d2);
         }
     }
 
-    private void t() {
-        Map<Double, List<GuiComponent>> map = this.n$src$Ljava_util_Map_$15p85cu();
+    private void captureRowWeights() {
+        Map<Double, List<GuiComponent>> map = this.groupComponentsByRow();
         for (Map.Entry<Double, List<GuiComponent>> entry : map.entrySet()) {
             List<GuiComponent> list = entry.getValue();
-            this.v(list);
+            this.assignRelativeWeights(list);
         }
     }
 
-    private void v(List<GuiComponent> list) {
-        if (list.isEmpty()) {
+    private void assignRelativeWeights(List<GuiComponent> components) {
+        if (components.isEmpty()) {
             return;
         }
         double d = 0.0;
         int n = 0;
-        for (GuiComponent guiComponent : list) {
-            if (!guiComponent.V$src$Z$1xhop3l()) continue;
-            d += guiComponent.A();
+        for (GuiComponent guiComponent : components) {
+            if (!guiComponent.isVisible()) continue;
+            d += guiComponent.getComponentWidth();
             ++n;
         }
         if (n == 0) {
             return;
         }
         double d2 = d / (double)n;
-        for (GuiComponent guiComponent : list) {
+        for (GuiComponent guiComponent : components) {
             LayoutConstraints layoutConstraints;
-            if (!guiComponent.V$src$Z$1xhop3l() || (layoutConstraints = this.Q().get(guiComponent)) == null || layoutConstraints.K()) continue;
-            double d3 = guiComponent.A();
+            if (!guiComponent.isVisible() || (layoutConstraints = this.getConstraintsByComponent().get(guiComponent)) == null || layoutConstraints.hasWeight()) continue;
+            double d3 = guiComponent.getComponentWidth();
             if (d2 > 0.0) {
                 double d4 = d3 / d2;
-                layoutConstraints.Q(d4);
+                layoutConstraints.setWeight(d4);
                 continue;
             }
-            layoutConstraints.Q(1.0);
+            layoutConstraints.setWeight(1.0);
         }
     }
 
-    public void E() {
-        this.j.clear();
+    public void clearResponsiveWidthRatios() {
+        this.responsiveWidthRatios.clear();
     }
 
+    @Deprecated
+    public void E() {
+        this.clearResponsiveWidthRatios();
+    }
+
+    public double getMeasuredRowWeight() {
+        return this.measuredRowWeight;
+    }
+
+    @Deprecated
     public double u() {
-        return this.B;
+        return this.getMeasuredRowWeight();
     }
 
     public ClickGuiContentLayout(GuiComponent guiComponent) {
         super(guiComponent);
     }
 
-    public void a(double d) {
-        this.v = d;
+    public void setCachedIntrinsicRowWidth(double width) {
+        this.cachedIntrinsicRowWidth = width;
     }
 
+    @Deprecated
+    public void a(double width) {
+        this.setCachedIntrinsicRowWidth(width);
+    }
+
+    public double getPreviousParentWidth() {
+        return this.previousParentWidth;
+    }
+
+    @Deprecated
     public double g() {
-        return this.X;
+        return this.getPreviousParentWidth();
     }
 
-    public void X(double d) {
-        this.B = d;
+    public void setMeasuredRowWeight(double measuredRowWeight) {
+        this.measuredRowWeight = measuredRowWeight;
     }
 
-    private void S(GuiComponent guiComponent, Map<Double, List<GuiComponent>> map) {
+    @Deprecated
+    public void X(double measuredRowWeight) {
+        this.setMeasuredRowWeight(measuredRowWeight);
+    }
+
+    private void refreshCachedRowMetrics(GuiComponent guiComponent, Map<Double, List<GuiComponent>> rows) {
         double d;
-        if (!this.R) {
+        if (!this.responsiveWidthEnabled) {
             return;
         }
         boolean bl = false;
-        if (this.X > 0.0 && Math.abs((d = guiComponent.A()) - this.X) > 1.0) {
+        if (this.previousParentWidth > 0.0 && Math.abs((d = guiComponent.getComponentWidth()) - this.previousParentWidth) > 1.0) {
             bl = true;
         }
         if (bl) {
-            this.J();
+            this.clearResponsiveWidthMetrics();
         }
-        if (this.v < 0.0 && !map.isEmpty()) {
-            List<GuiComponent> list = map.values().iterator().next();
-            this.I(list);
+        if (this.cachedIntrinsicRowWidth < 0.0 && !rows.isEmpty()) {
+            List<GuiComponent> list = rows.values().iterator().next();
+            this.measureRowMetrics(list);
         }
     }
 
+    public boolean isResponsiveWidthEnabled() {
+        return this.responsiveWidthEnabled;
+    }
+
+    @Deprecated
     public boolean K() {
-        return this.R;
+        return this.isResponsiveWidthEnabled();
     }
 
+    public boolean requiresExplicitWeights() {
+        return this.requireExplicitWeights;
+    }
+
+    @Deprecated
     public boolean g$src$Z$1u4opm0() {
-        return this.Q;
+        return this.requiresExplicitWeights();
     }
 
-    private void N(GuiComponent guiComponent, double d) {
+    private void setComponentWidth(GuiComponent guiComponent, double width) {
         PaddedComponent paddedComponent;
         GuiComponent guiComponent2;
-        guiComponent.o(d);
-        guiComponent.setExplicitWidth(d);
+        guiComponent.setComponentWidth(width);
+        guiComponent.setExplicitWidth(width);
         if (guiComponent instanceof PaddedComponent && (guiComponent2 = (paddedComponent = (PaddedComponent)guiComponent).t(GuiComponent.class)) != null) {
-            double d2 = d - paddedComponent.c$src$D$1nh5w89() - paddedComponent.o$src$D$1nnrfcl();
-            guiComponent2.o(d2);
+            double d2 = width - paddedComponent.getLeftPadding() - paddedComponent.getRightPadding();
+            guiComponent2.setComponentWidth(d2);
             guiComponent2.setExplicitWidth(d2);
         }
     }

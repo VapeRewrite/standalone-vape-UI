@@ -7,17 +7,17 @@ import gg.vape.ui.notification.NotificationType;
 
 class OnlineAccountLinkCodeInputComponent
 extends DebouncedTextInputComponent {
-    final OnlineAccountLinkCodePageComponent linkCodePage;
-    private static final String lb = "You are on cooldown!";
+    private final OnlineAccountLinkCodePageComponent registrationPage;
+    private static final String COOLDOWN_MESSAGE = "You are on cooldown!";
 
     @Override
     public void handleSubmitCooldown() {
-        OnlineFriendUiHelper.showNotification(NotificationType.WARNING, lb);
+        OnlineFriendUiHelper.showNotification(NotificationType.WARNING, COOLDOWN_MESSAGE);
     }
 
-    OnlineAccountLinkCodeInputComponent(OnlineAccountLinkCodePageComponent linkCodePage, String text, long cooldownMillis) {
+    OnlineAccountLinkCodeInputComponent(OnlineAccountLinkCodePageComponent registrationPage, String text, long cooldownMillis) {
         super(text, cooldownMillis);
-        this.linkCodePage = linkCodePage;
+        this.registrationPage = registrationPage;
     }
 
     @Override
@@ -32,6 +32,6 @@ extends DebouncedTextInputComponent {
 
     @Override
     public void handleSubmitReady() {
-        OnlineAccountLinkCodePageComponent.r(this.linkCodePage);
+        this.registrationPage.submitRegistration();
     }
 }

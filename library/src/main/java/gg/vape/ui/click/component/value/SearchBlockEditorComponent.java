@@ -41,7 +41,7 @@ extends GuiComponent {
             return;
         }
         this.expanded = !this.expanded;
-        this.getParentFrameComponent().l$src$V$1mibm4x();
+        this.getParentFrameComponent().refreshLayoutAfterChildrenChange();
     }
 
     public boolean isEnabledToggleOn() {
@@ -65,7 +65,7 @@ extends GuiComponent {
 
     @Override
     public void u() {
-        if (this.hovered && !this.w$src$Z$e457mb()) {
+        if (this.hovered && !this.isHovered()) {
             this.hovered = false;
         }
     }

@@ -14,7 +14,7 @@ extends FrameHeaderComponent {
     private final IconButtonComponent returnButton = new HalfScaleIconButtonComponent(ICON);
 
     @Override
-    public boolean V$src$Z$1xhop3l() {
+    public boolean isVisible() {
         return true;
     }
 
@@ -33,7 +33,7 @@ extends FrameHeaderComponent {
         this.returnButton.S(this.n() + 1.5);
         this.returnButton.o(this.A());
         this.returnButton.Y(this.L());
-        if (this.w$src$Z$e457mb()) {
+        if (this.isHovered()) {
             this.returnButton.setOverrideColor(J.z().brighter());
         } else {
             this.returnButton.setOverrideColor(J.z());

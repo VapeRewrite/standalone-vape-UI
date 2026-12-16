@@ -123,7 +123,7 @@ extends ClickGuiPageBase {
     }
 
     private void renderSidebar() {
-        GuiComponent guiComponent = (GuiComponent)this.getSidebarHeader().f().get(0);
+        GuiComponent guiComponent = (GuiComponent)this.getSidebarHeader().getChildren().get(0);
         this.getSidebarHeader().removeMarkedChildren();
         GlyphIconComponent glyphIconComponent = new GlyphIconComponent("newsettings", 6.0, 6.0, 10.0, 10.0, null, null, null);
         glyphIconComponent.setCenterVertically(true);
@@ -131,7 +131,7 @@ extends ClickGuiPageBase {
         glyphIconComponent.setShowDisabledOverlay(true);
         glyphIconComponent.addClickListener(this::openThemeSettings);
         this.getSidebarHeader().h(guiComponent, new Object[0]);
-        this.getSidebarHeader().h((GuiComponent)new SpacerComponent(this.getSidebarHeader().A() - this.getSidebarHeader().l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().C() - glyphIconComponent.A(), 0.0), new Object[0]);
+        this.getSidebarHeader().h((GuiComponent)new SpacerComponent(this.getSidebarHeader().A() - this.getSidebarHeader().getComponentLayout().getContentWidth() - glyphIconComponent.A(), 0.0), new Object[0]);
         this.getSidebarHeader().h((GuiComponent)new PaddedComponent(4.0, 0.0, 0.0, 0.0, (GuiComponent)glyphIconComponent), new Object[0]);
         this.getSidebarContent().removeMarkedChildren();
         FriendModuleInteractiveComponent friendModuleInteractiveComponent = new FriendModuleInteractiveComponent("Minecraft Friends", null, this::isMinecraftSource, null, "expandarrow");
@@ -152,7 +152,7 @@ extends ClickGuiPageBase {
         clickGuiFriendsFriendStatusComponent.setStatusText(string2);
         clickGuiFriendsFriendStatusComponent.setPartyVisible(bl);
         clickGuiFriendsFriendStatusComponent.setClickListener(this::openOnlineSettings);
-        this.getSidebarContent().h((GuiComponent)new SpacerComponent(0.0, this.getSidebarContent().L() - this.getSidebarContent().l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().y() - clickGuiFriendsFriendStatusComponent.L() - 1.0), new Object[]{"wrap"});
+        this.getSidebarContent().h((GuiComponent)new SpacerComponent(0.0, this.getSidebarContent().L() - this.getSidebarContent().getComponentLayout().getContentHeight() - clickGuiFriendsFriendStatusComponent.L() - 1.0), new Object[]{"wrap"});
         this.updateSidebarChildWidths();
     }
 
@@ -175,7 +175,7 @@ extends ClickGuiPageBase {
     }
 
     private void resizeChildRows(PanelComponent panelComponent, double d) {
-        for (GuiComponent guiComponent : panelComponent.f()) {
+        for (GuiComponent guiComponent : panelComponent.getChildren()) {
             if (guiComponent instanceof PaddedComponent) {
                 ClickGuiFriendsFriendRequestComponent clickGuiFriendsFriendRequestComponent = (ClickGuiFriendsFriendRequestComponent)((PaddedComponent)guiComponent).t(ClickGuiFriendsFriendRequestComponent.class);
                 if (clickGuiFriendsFriendRequestComponent != null) {
@@ -222,7 +222,7 @@ extends ClickGuiPageBase {
 
     private void updateMainChildWidths() {
         double d = this.getMainContent().A();
-        for (GuiComponent guiComponent : this.getMainContent().f()) {
+        for (GuiComponent guiComponent : this.getMainContent().getChildren()) {
             if (guiComponent instanceof PaddedComponent) {
                 ClickGuiFriendsFriendRequestComponent clickGuiFriendsFriendRequestComponent = (ClickGuiFriendsFriendRequestComponent)((PaddedComponent)guiComponent).t(ClickGuiFriendsFriendRequestComponent.class);
                 if (clickGuiFriendsFriendRequestComponent != null) {
@@ -322,7 +322,7 @@ extends ClickGuiPageBase {
                 friendComponent.setSettingsPrimaryClickListener(() -> this.openFriendSettings(friendEntry));
                 this.friendsPanel.h((GuiComponent)new PaddedComponent(0.0, 3.0, 0.0, 0.0, (GuiComponent)friendComponent), new Object[0]);
             }
-            if (this.friendsPanel.f().isEmpty()) {
+            if (this.friendsPanel.getChildren().isEmpty()) {
                 // empty if block
             }
             return;
@@ -334,7 +334,7 @@ extends ClickGuiPageBase {
             clickGuiFriendsFriendRequestComponent.setSettingsPrimaryClickListener(() -> this.openFriendSettings(friendEntry));
             this.friendsPanel.h((GuiComponent)new PaddedComponent(0.0, 3.0, 0.0, 0.0, (GuiComponent)clickGuiFriendsFriendRequestComponent), new Object[0]);
         }
-        if (this.friendsPanel.f().isEmpty()) {
+        if (this.friendsPanel.getChildren().isEmpty()) {
             MultilineTextBlockComponent multilineTextBlockComponent = new MultilineTextBlockComponent("INFO", "Enter a username in the search bar to add a friend.");
             multilineTextBlockComponent.setWidth(this.contentPanel.A());
             this.friendsPanel.h((GuiComponent)new PaddedComponent(3.0, 3.0, 0.0, 0.0, (GuiComponent)multilineTextBlockComponent), new Object[0]);
@@ -368,9 +368,9 @@ extends ClickGuiPageBase {
     private void createFriendsSection(String string) {
         this.contentPanel.h((GuiComponent)new PaddedComponent(0.0, 3.0, 0.0, 0.0, (GuiComponent)this.createSectionLabel("Your Friends")), new Object[]{"wrap"});
         this.friendsPanel = new PanelComponent(this.contentPanel.A(), 0.0);
-        this.friendsPanel.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("wrap");
+        this.friendsPanel.getComponentLayout().setDefaultConstraints("wrap");
         this.friendsPanel.setShowDisabledOverlay(false);
-        this.friendsPanel.F(FrameScrollbarPlacement.OUTSIDE);
+        this.friendsPanel.setScrollbarPlacement(FrameScrollbarPlacement.OUTSIDE);
         this.populateFriends(string);
         this.contentPanel.h((GuiComponent)this.friendsPanel, new Object[0]);
     }
@@ -384,7 +384,7 @@ extends ClickGuiPageBase {
         boolean bl2 = bl;
         if (bl) {
             double d2 = Math.max(0.0, d - 22.0);
-            double d3 = Math.min(this.searchResultsPanel.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().y() + 1.0, d2 * 0.5);
+            double d3 = Math.min(this.searchResultsPanel.getComponentLayout().getContentHeight() + 1.0, d2 * 0.5);
             this.searchResultsPanel.setExplicitHeight(d3);
             this.searchResultsPanel.Y(d3);
             this.searchResultsPanel.t(d3);
@@ -524,7 +524,7 @@ extends ClickGuiPageBase {
         friendAliasEditInputComponent.Y(20.0);
         friendAliasEditInputComponent.setBorderThickness(0.75f);
         friendAliasEditInputComponent.setCornerRadius(4.0f);
-        friendAliasEditInputComponent.setBorderAnimation(ColorAnimation.Y((Color)ClickGuiFriendsPage.J.s));
+        friendAliasEditInputComponent.setBorderAnimation(ColorAnimation.constantColor((Color)ClickGuiFriendsPage.J.s));
         friendAliasEditInputComponent.setBackgroundColorOrNull(null);
         friendAliasEditInputComponent.P(stringArray[0]);
         textButton.addClickListener(() -> this.saveFriendAlias(friendEntry, (TrailingActionTextInputComponent)friendAliasEditInputComponent, stringArray, textButton, textButton2));
@@ -554,9 +554,9 @@ extends ClickGuiPageBase {
         this.searchResultsHeader = new PaddedComponent(0.0, 3.0, 0.0, 0.0, (GuiComponent)this.createSectionLabel("Results"));
         this.contentPanel.h(this.searchResultsHeader, new Object[]{"wrap"});
         this.searchResultsPanel = new PanelComponent(this.contentPanel.A(), 30.0);
-        this.searchResultsPanel.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("wrap");
+        this.searchResultsPanel.getComponentLayout().setDefaultConstraints("wrap");
         this.searchResultsPanel.setShowDisabledOverlay(false);
-        this.searchResultsPanel.F(FrameScrollbarPlacement.OUTSIDE);
+        this.searchResultsPanel.setScrollbarPlacement(FrameScrollbarPlacement.OUTSIDE);
         this.contentPanel.h((GuiComponent)this.searchResultsPanel, new Object[0]);
         this.contentPanel.h((GuiComponent)new SpacerComponent(0.0, 6.0), new Object[0]);
     }
@@ -588,7 +588,7 @@ extends ClickGuiPageBase {
         this.searchInput.Y(16.0);
         this.searchInput.setBorderThickness(0.75f);
         this.searchInput.setCornerRadius(4.0f);
-        this.searchInput.setBorderAnimation(ColorAnimation.Y((Color)ClickGuiFriendsPage.J.s));
+        this.searchInput.setBorderAnimation(ColorAnimation.constantColor((Color)ClickGuiFriendsPage.J.s));
         this.searchInput.setBackgroundColorOrNull(null);
         this.getMainContent().h((GuiComponent)this.searchInput, new Object[0]);
         if (this.searchQuery != null && !this.searchQuery.isEmpty()) {
@@ -597,16 +597,16 @@ extends ClickGuiPageBase {
         this.getMainContent().h((GuiComponent)new SpacerComponent(0.0, 6.0), new Object[0]);
         String string = this.searchInput != null ? this.searchInput.getText() : "";
         String string2 = string == null ? "" : string.trim().toLowerCase();
-        double d = this.getMainContent().L() - this.getMainContent().l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().y() - 1.0;
+        double d = this.getMainContent().L() - this.getMainContent().getComponentLayout().getContentHeight() - 1.0;
         if (d < 0.0) {
             d = 0.0;
         }
         this.contentPanel = new PanelComponent(this.getMainContent().A(), d);
         this.contentPanel.N(false);
-        this.contentPanel.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("wrap");
+        this.contentPanel.getComponentLayout().setDefaultConstraints("wrap");
         this.contentPanel.setShowDisabledOverlay(false);
         this.contentPanel.t(this.contentPanel.L());
-        this.contentPanel.F(FrameScrollbarPlacement.OUTSIDE);
+        this.contentPanel.setScrollbarPlacement(FrameScrollbarPlacement.OUTSIDE);
         this.createSearchResultsSection(string2);
         this.createFriendsSection(string2);
         this.updatePanelHeights();
@@ -651,20 +651,20 @@ extends ClickGuiPageBase {
                 this.populateSearchResults(string2);
                 this.createFriendsSection(string2);
                 this.updatePanelHeights();
-                this.contentPanel.H(true);
+                this.contentPanel.refreshLayoutAndChildren(true);
                 this.updateMainChildWidths();
                 return;
             }
             if (this.searchResultsPanel != null) {
                 this.populateSearchResults(string2);
-                this.searchResultsPanel.H(true);
+                this.searchResultsPanel.refreshLayoutAndChildren(true);
             }
             if (this.friendsPanel != null) {
                 this.friendsPanel.removeMarkedChildren();
                 this.populateFriends(string2);
-                this.friendsPanel.H(true);
+                this.friendsPanel.refreshLayoutAndChildren(true);
             }
-            this.contentPanel.H(true);
+            this.contentPanel.refreshLayoutAndChildren(true);
             this.updatePanelHeights();
             this.updateMainChildWidths();
             return;
@@ -678,7 +678,7 @@ extends ClickGuiPageBase {
             this.searchResultsHeader = null;
             this.createFriendsSection(string2);
             this.updatePanelHeights();
-            this.contentPanel.H(true);
+            this.contentPanel.refreshLayoutAndChildren(true);
             this.updateMainChildWidths();
             return;
         }
@@ -688,9 +688,9 @@ extends ClickGuiPageBase {
         if (this.friendsPanel != null) {
             this.friendsPanel.removeMarkedChildren();
             this.populateFriends(string2);
-            this.friendsPanel.H(true);
+            this.friendsPanel.refreshLayoutAndChildren(true);
         }
-        this.contentPanel.H(true);
+        this.contentPanel.refreshLayoutAndChildren(true);
         this.updatePanelHeights();
         this.updateMainChildWidths();
     }
@@ -720,7 +720,7 @@ extends ClickGuiPageBase {
 
     private void updateSidebarChildWidths() {
         double d = this.getSidebarContent().A();
-        for (GuiComponent guiComponent : this.getSidebarContent().f()) {
+        for (GuiComponent guiComponent : this.getSidebarContent().getChildren()) {
             if (guiComponent instanceof PaddedComponent) {
                 FriendModuleInteractiveComponent friendModuleInteractiveComponent = (FriendModuleInteractiveComponent)((PaddedComponent)guiComponent).t(FriendModuleInteractiveComponent.class);
                 if (friendModuleInteractiveComponent == null) continue;

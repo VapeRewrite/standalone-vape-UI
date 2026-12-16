@@ -111,7 +111,7 @@ implements EventListener {
             return;
         }
         this.cardSelectionActive = profile != null;
-        for (GuiComponent guiComponent : this.profileList.f()) {
+        for (GuiComponent guiComponent : this.profileList.getChildren()) {
             ClickGuiProfileCardComponent clickGuiProfileCardComponent;
             if (!(guiComponent instanceof PaddedComponent) || (clickGuiProfileCardComponent = ((PaddedComponent)guiComponent).t(ClickGuiProfileCardComponent.class)) == null || clickGuiProfileCardComponent.getProfile() == null) continue;
             boolean bl = profile != null && clickGuiProfileCardComponent.getProfile() == profile;
@@ -128,7 +128,7 @@ implements EventListener {
         double d4 = 8.0;
         PanelComponent panelComponent2 = new PanelComponent(panelComponent.A() - d4 * 2.0, d);
         panelComponent2.setShowDisabledOverlay(false);
-        panelComponent2.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("widthwrap");
+        panelComponent2.getComponentLayout().setDefaultConstraints("widthwrap");
         double d5 = panelComponent.A() - d4 * 2.0 - d3 - d2;
         ProfileListEntryMetadataComponent profileListEntryMetadataComponent = new ProfileListEntryMetadataComponent(profile);
         profileListEntryMetadataComponent.setExplicitWidth(d5);
@@ -153,7 +153,7 @@ implements EventListener {
         this.profileHeader = new ClickGuiProfileHeaderComponent(profile, d2);
         this.mainPanel.h(new PaddedComponent(2.0, d, d, d, this.profileHeader), new Object[0]);
         double d3 = d * 2.0;
-        double d4 = this.mainPanel.L() - this.mainPanel.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().y() - d3;
+        double d4 = this.mainPanel.L() - this.mainPanel.getComponentLayout().getContentHeight() - d3;
         this.snapshotList = new ProfileModuleSnapshotListComponent(profile, this.mainPanel.A() - 6.0 - 3.0, d4);
         this.snapshotList.setStyle(ProfileModuleSnapshotListStyle.MODERN);
         this.mainPanel.h(new PaddedComponent(0.0, d, 3.0, 0.0, this.snapshotList), new Object[0]);
@@ -168,7 +168,7 @@ implements EventListener {
     }
 
     private Color applyCardSelectionState(Color color) {
-        return ProfileCardActionState.t(color, this.cardSelectionAnimation, this.cardSelectionActive);
+        return ProfileCardActionState.applyAnimatedAlpha(color, this.cardSelectionAnimation, this.cardSelectionActive);
     }
 
     private void handleProfileCardSettings(Profile profile) {
@@ -184,7 +184,7 @@ implements EventListener {
     }
 
     private void renderSidebar() {
-        GuiComponent guiComponent = this.getSidebarHeader().f().get(0);
+        GuiComponent guiComponent = this.getSidebarHeader().getChildren().get(0);
         this.getSidebarHeader().removeMarkedChildren();
         this.getSidebarHeader().h(guiComponent, "widthwrap");
         this.newProfileButton = new TextButton("NEW PROFILE", 0.625, J.z(), J.z().brighter(), null, 2.0f, 1.0f, 53.0, 16.0);
@@ -199,14 +199,14 @@ implements EventListener {
         ((GlyphIconComponent)object).setCenterVertically(true);
         ((GlyphIconComponent)object).setCenterHorizontally(true);
         ((InteractiveComponent)object).addClickListener(this::openProfileSettings);
-        this.getSidebarHeader().h(new SpacerComponent(this.getSidebarHeader().A() - this.getSidebarHeader().l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().C() - this.newProfileButton.A() - ((GuiComponent)object).A() - 8.0 - 1.0, 0.0), new Object[0]);
+        this.getSidebarHeader().h(new SpacerComponent(this.getSidebarHeader().A() - this.getSidebarHeader().getComponentLayout().getContentWidth() - this.newProfileButton.A() - ((GuiComponent)object).A() - 8.0 - 1.0, 0.0), new Object[0]);
         this.getSidebarHeader().h(new PaddedComponent(0.0, 0.0, 0.0, 8.0, this.newProfileButton), new Object[0]);
         this.getSidebarHeader().h(new PaddedComponent(4.0, 0.0, 0.0, 1.0, (GuiComponent)object), new Object[0]);
         this.getSidebarContent().removeMarkedChildren();
         this.getSidebarContent().h(new SpacerComponent(0.0, 3.0), new Object[0]);
-        this.profileList = this.createFlowLayout(this.getSidebarContent().A(), this.getSidebarContent().L() - this.getSidebarContent().l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().y() - 21.0);
-        this.profileList.F(FrameScrollbarPlacement.OUTSIDE);
-        this.profileList.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("wrap");
+        this.profileList = this.createFlowLayout(this.getSidebarContent().A(), this.getSidebarContent().L() - this.getSidebarContent().getComponentLayout().getContentHeight() - 21.0);
+        this.profileList.setScrollbarPlacement(FrameScrollbarPlacement.OUTSIDE);
+        this.profileList.getComponentLayout().setDefaultConstraints("wrap");
         this.profileList.t(this.profileList.L());
         this.profileList.setShowDisabledOverlay(false);
         this.profileList.E(true);
@@ -301,7 +301,7 @@ implements EventListener {
         this.mainPanel.h(new PaddedComponent(2.0, d, d, d, profilesPageEmptyStateComponent), new Object[0]);
         PanelComponent panelComponent = new PanelComponent(this.mainPanel.A(), 14.0);
         panelComponent.setShowDisabledOverlay(false);
-        panelComponent.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("widthwrap");
+        panelComponent.getComponentLayout().setDefaultConstraints("widthwrap");
         TextButton textButton = new TextButton("CANCEL", 0.625, ClickGuiProfilesPage.J.i, ClickGuiProfilesPage.J.i.brighter(), null, 2.0f, 1.0f, 35.5, 14.0);
         textButton.setUppercase(true);
         textButton.setUseAlternateFont(true);
@@ -318,7 +318,7 @@ implements EventListener {
         panelComponent.h(new SpacerComponent(this.mainPanel.A() - textButton.A() - 4.0 - this.createButton.A() - 8.0, 0.0), new Object[0]);
         panelComponent.h(new PaddedComponent(0.0, 0.0, 0.0, 4.0, textButton), new Object[0]);
         panelComponent.h(new PaddedComponent(0.0, 0.0, 0.0, 0.0, this.createButton), new Object[0]);
-        double d3 = this.mainPanel.L() - this.mainPanel.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().y() - panelComponent.L() - d * 5.0 + 1.0;
+        double d3 = this.mainPanel.L() - this.mainPanel.getComponentLayout().getContentHeight() - panelComponent.L() - d * 5.0 + 1.0;
         d3 = Math.max(0.0, d3);
         this.snapshotList = new ProfileModuleSnapshotListComponent(profile, this.mainPanel.A() - 6.0 - 3.0, d3);
         this.snapshotList.setStyle(ProfileModuleSnapshotListStyle.MODERN);
@@ -401,7 +401,7 @@ implements EventListener {
                     this.snapshotList.setProfile(profile);
                 }
             }
-            for (GuiComponent guiComponent : this.profileList.f()) {
+            for (GuiComponent guiComponent : this.profileList.getChildren()) {
                 ClickGuiProfileCardComponent clickGuiProfileCardComponent;
                 if (!(guiComponent instanceof PaddedComponent) || (clickGuiProfileCardComponent = ((PaddedComponent)guiComponent).t(ClickGuiProfileCardComponent.class)) == null || clickGuiProfileCardComponent.getProfile() == null || clickGuiProfileCardComponent == this.draftProfileCard) continue;
                 clickGuiProfileCardComponent.setActive(clickGuiProfileCardComponent.getProfile() == profile);
@@ -430,7 +430,7 @@ implements EventListener {
         this.mainPanel = new PanelComponent(this.getMainContainer().A(), this.getMainContent().L());
         this.mainPanel.setDisabledOverlayColor(ClickGuiProfilesPage.J.m);
         this.mainPanel.setCornerRadius(3.0f);
-        this.mainPanel.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("wrap");
+        this.mainPanel.getComponentLayout().setDefaultConstraints("wrap");
         double d = 8.0;
         double d2 = this.mainPanel.A() - d * 2.0;
         if (this.creatingProfile) {
@@ -491,7 +491,7 @@ implements EventListener {
             clickGuiProfileCardComponent.setSettingsAction(() -> this.handleProfileCardSettings(profile2));
             this.profileList.h(new PaddedComponent(0.0, 3.0, 0.0, 0.0, clickGuiProfileCardComponent), new Object[0]);
         }
-        this.profileList.l$src$V$1mibm4x();
+        this.profileList.refreshLayoutAfterChildrenChange();
     }
 
     @Override

@@ -15,15 +15,15 @@ import java.awt.Color;
 
 public class OnlineAccountConnectedPageComponent
 extends OnlineConnectionSettingsPageComponent {
-    private final SimpleTextLabelComponent Gj;
-    private TextButton Ge = new TextButton("Login", Color.RED);
-    private PanelComponent Gc = new PanelComponent(104.0, 65.0);
-    private PanelComponent Gz = new PanelComponent(104.0, 20.0);
-    private PublicProfileUserAvatarComponent Gm;
+    private final SimpleTextLabelComponent welcomeMessageLabel;
+    private final TextButton loginButton;
+    private final PanelComponent welcomePanel = new PanelComponent(104.0, 65.0);
+    private final PanelComponent actionsPanel = new PanelComponent(104.0, 20.0);
+    private final PublicProfileUserAvatarComponent userAvatar;
 
     @Override
-    public void s() {
-        this.Gm.W(currentUserId());
+    public void initializePage() {
+        this.userAvatar.W(currentUserId());
     }
 
     private static String currentUsername() {
@@ -37,28 +37,28 @@ extends OnlineConnectionSettingsPageComponent {
     }
 
     public OnlineAccountConnectedPageComponent() {
-        this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("wrap");
-        this.Gc.setShowDisabledOverlay(false);
-        this.Gc.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("wrap");
-        this.Gm = new PublicProfileUserAvatarComponent(null, 16.0, 16.0);
-        this.Gm.setShowBorder(true);
-        this.Gj = new WrappingTextLabelComponent("Welcome back,\n" + currentUsername(), 1.0, OnlineAccountConnectedPageComponent.J.A);
-        this.Gj.o(104.0);
-        this.Gj.Y(12.0);
-        this.Gj.setBold(true);
-        this.Gc.h(new PaddedComponent(6.0, 6.0, this.A() / 2.0 - this.Gm.A() / 2.0, 0.0, this.Gm), new Object[0]);
-        this.Gc.h(new PaddedComponent(2.0, 0.0, this.Gj), new Object[0]);
-        this.Gc.h(new SpacerComponent(0.0, 4.0), new Object[0]);
-        this.Gz.setShowDisabledOverlay(false);
-        this.Ge = new TextButton("Login", OnlineAccountConnectedPageComponent.J.B, OnlineAccountConnectedPageComponent.J.O);
-        this.Ge.o(50.0);
-        this.Ge.Y(14.0);
-        this.Ge.setDeriveTextColorFromBackground(false);
-        this.Ge.setNormalTextColor(OnlineAccountConnectedPageComponent.J.A);
-        this.Ge.setUseAlternateFont(true);
-        this.Gz.h(new SpacerComponent(27.0, 0.0), new Object[0]);
-        this.Gz.h(this.Ge, new Object[0]);
-        this.addChildren(new SpacerComponent(0.0, 10.0), this.Gc, this.Gz);
-        this.Ge.addClickListener(OnlineConnectionManager.INSTANCE::connect);
+        this.getComponentLayout().setDefaultConstraints("wrap");
+        this.welcomePanel.setShowDisabledOverlay(false);
+        this.welcomePanel.getComponentLayout().setDefaultConstraints("wrap");
+        this.userAvatar = new PublicProfileUserAvatarComponent(null, 16.0, 16.0);
+        this.userAvatar.setShowBorder(true);
+        this.welcomeMessageLabel = new WrappingTextLabelComponent("Welcome back,\n" + currentUsername(), 1.0, OnlineAccountConnectedPageComponent.J.A);
+        this.welcomeMessageLabel.setComponentWidth(104.0);
+        this.welcomeMessageLabel.setComponentHeight(12.0);
+        this.welcomeMessageLabel.setBold(true);
+        this.welcomePanel.h(new PaddedComponent(6.0, 6.0, this.A() / 2.0 - this.userAvatar.A() / 2.0, 0.0, this.userAvatar), new Object[0]);
+        this.welcomePanel.h(new PaddedComponent(2.0, 0.0, this.welcomeMessageLabel), new Object[0]);
+        this.welcomePanel.h(new SpacerComponent(0.0, 4.0), new Object[0]);
+        this.actionsPanel.setShowDisabledOverlay(false);
+        this.loginButton = new TextButton("Login", OnlineAccountConnectedPageComponent.J.B, OnlineAccountConnectedPageComponent.J.O);
+        this.loginButton.setComponentWidth(50.0);
+        this.loginButton.setComponentHeight(14.0);
+        this.loginButton.setDeriveTextColorFromBackground(false);
+        this.loginButton.setNormalTextColor(OnlineAccountConnectedPageComponent.J.A);
+        this.loginButton.setUseAlternateFont(true);
+        this.actionsPanel.h(new SpacerComponent(27.0, 0.0), new Object[0]);
+        this.actionsPanel.h(this.loginButton, new Object[0]);
+        this.addChildren(new SpacerComponent(0.0, 10.0), this.welcomePanel, this.actionsPanel);
+        this.loginButton.addClickListener(OnlineConnectionManager.INSTANCE::connect);
     }
 }

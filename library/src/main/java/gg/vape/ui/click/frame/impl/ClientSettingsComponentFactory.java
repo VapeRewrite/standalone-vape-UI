@@ -95,7 +95,7 @@ public final class ClientSettingsComponentFactory {
         ArrayList<GuiComponent> arrayList = new ArrayList<GuiComponent>();
         ClientSettingsColorValueEditorComponent clientSettingsColorValueEditorComponent = new ClientSettingsColorValueEditorComponent(clientSettings.guiColor);
         arrayList.add(clientSettingsColorValueEditorComponent);
-        arrayList.add(new BindValueRowComponent("Rebind GUI", clientSettings2.getBind()).w("Change the bind of the GUI"));
+        arrayList.add(new BindValueRowComponent("Rebind GUI", clientSettings2.getBind()).setToolTipText("Change the bind of the GUI"));
         arrayList.add(new ColorDividerComponent(themeColors.i));
         return arrayList;
     }
@@ -184,7 +184,7 @@ public final class ClientSettingsComponentFactory {
             if (!(frame instanceof ModuleCategoryFrame)) continue;
             ModuleCategoryFrame moduleCategoryFrame = (ModuleCategoryFrame)frame;
             moduleCategoryFrame.setVisible(true);
-            for (GuiComponent guiComponent : moduleCategoryFrame.f()) {
+            for (GuiComponent guiComponent : moduleCategoryFrame.getChildren()) {
                 if (!(guiComponent instanceof ModuleComponent)) continue;
                 ModuleComponent moduleComponent = (ModuleComponent)guiComponent;
                 moduleComponent.expandValueComponents();
@@ -204,7 +204,7 @@ public final class ClientSettingsComponentFactory {
     public static Map<ThemeComponentGroupKey, GuiComponent[]> d(ThemeColors themeColors, gg.vape.config.ClientSettings clientSettings, ClientSettings clientSettings2, boolean bl) {
         PublicProfileSettings publicProfileSettings = Vape.INSTANCE.getPublicProfileSettings();
         LinkedHashMap<ThemeComponentGroupKey, GuiComponent[]> linkedHashMap = new LinkedHashMap<ThemeComponentGroupKey, GuiComponent[]>();
-        linkedHashMap.put(new ThemeComponentGroupKey("General", null), new GuiComponent[]{new BooleanToggleComponent(clientSettings2.multiKeybinding), new BooleanToggleComponent(publicProfileSettings.autoSave), new BooleanToggleComponent(OnlineConnectionManager.INSTANCE.getGlobalSettingsController().getCacheData()), new PublicProfileModeDropdownComponent(publicProfileSettings.language), new ClientSettingsActionButtonRowComponent("Reset current profile", ClientSettingsComponentFactory::lambda$createSubmenuComponents$13).w("This will set your current profile to the default settings of Vape")});
+        linkedHashMap.put(new ThemeComponentGroupKey("General", null), new GuiComponent[]{new BooleanToggleComponent(clientSettings2.multiKeybinding), new BooleanToggleComponent(publicProfileSettings.autoSave), new BooleanToggleComponent(OnlineConnectionManager.INSTANCE.getGlobalSettingsController().getCacheData()), new PublicProfileModeDropdownComponent(publicProfileSettings.language), new ClientSettingsActionButtonRowComponent("Reset current profile", ClientSettingsComponentFactory::lambda$createSubmenuComponents$13).setToolTipText("This will set your current profile to the default settings of Vape")});
         linkedHashMap.put(new ThemeComponentGroupKey("Modules", null), new GuiComponent[]{new ColorDividerComponent(themeColors.l), new BooleanToggleComponent(clientSettings.lobbyCheck), new BooleanToggleComponent(clientSettings.sanityCheck), new BooleanToggleComponent(clientSettings.showNbtTags), new BooleanToggleComponent(clientSettings.healthPrediction), new ClientSettingsEntityCheckDependentToggleComponent(clientSettings.estimateFoodHealing, clientSettings), new ClientSettingsThemeBooleanToggle(clientSettings.estimateFallDamage, clientSettings)});
         linkedHashMap.put(new ThemeComponentGroupKey("Silent Aim", null), new GuiComponent[]{new DropdownSelectComponent(clientSettings.movementCorrection), new BooleanToggleComponent(clientSettings.thirdPersonAimView), new BooleanToggleComponent(clientSettings.aimIndicator), new BooleanToggleComponent(clientSettings.useReach), new BooleanToggleComponent(clientSettings.useHitboxes)});
         linkedHashMap.put(new ThemeComponentGroupKey("GUI", "newgui"), ClientSettingsComponentFactory.W(clientSettings2, bl));

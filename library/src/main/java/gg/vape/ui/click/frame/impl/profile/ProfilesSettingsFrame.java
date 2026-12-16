@@ -34,7 +34,7 @@ extends SettingsSubpageFrame {
 
     public void closePopupAndDiscardDraft() {
         if (this.activePopup != null) {
-            this.i$src$Lgg_vape_ui_click_frame_FrameToolbarComponent_$gnpgc6().restoreDefaultNavigation();
+            this.getToolbarComponent().restoreDefaultNavigation();
             ClientSettings.removePopup(this.activePopup);
             this.activePopup = null;
         }
@@ -50,7 +50,7 @@ extends SettingsSubpageFrame {
 
     public void removeProfile(Profile profile) {
         ProfileListEntryComponent matchingEntry = null;
-        for (GuiComponent component : this.profileList.f()) {
+        for (GuiComponent component : this.profileList.getChildren()) {
             if (component instanceof ProfileListEntryComponent) {
                 ProfileListEntryComponent entry = (ProfileListEntryComponent)component;
                 if (entry.getProfile().equals(profile)) {
@@ -62,17 +62,23 @@ extends SettingsSubpageFrame {
             return;
         }
         this.profileList.removeChild(matchingEntry);
-        this.profileList.l$src$V$1mibm4x();
-        this.contentLayout.l$src$V$1mibm4x();
+        this.profileList.refreshLayoutAfterChildrenChange();
+        this.contentLayout.refreshLayoutAfterChildrenChange();
     }
 
     @Override
-    public void w() {
-        super.w();
+    public void toggleCollapseState() {
+        super.toggleCollapseState();
         if (this.activePopup != null) {
             ClientSettings.removePopup(this.activePopup);
             this.activePopup = null;
         }
+    }
+
+    @Override
+    @Deprecated
+    public void w() {
+        this.toggleCollapseState();
     }
 
     public FlowLayoutComponent getContentLayout() {
@@ -93,14 +99,14 @@ extends SettingsSubpageFrame {
 
     public void addProfile(Profile profile) {
         this.profileList.addChildren(new ProfileListEntryComponent(this, profile));
-        this.profileList.l$src$V$1mibm4x();
-        this.contentLayout.l$src$V$1mibm4x();
+        this.profileList.refreshLayoutAfterChildrenChange();
+        this.contentLayout.refreshLayoutAfterChildrenChange();
     }
 
     @Override
     public void J() {
         if (this.forwardedEntry != null) {
-            if (this.forwardedEntry.w$src$Z$e457mb()) {
+            if (this.forwardedEntry.isHovered()) {
                 this.forwardedEntry.J();
             }
             return;
@@ -123,19 +129,19 @@ extends SettingsSubpageFrame {
             } else {
                 this.editHiddenProfilesButton.setIconResource("newedit");
             }
-            this.editHiddenProfilesButton.setVisible(this.w$src$Z$e457mb());
+            this.editHiddenProfilesButton.setVisible(this.isHovered());
         }
         for (int i = 0; i < 5; ++i) {
-            this.i$src$Lgg_vape_ui_click_frame_FrameToolbarComponent_$gnpgc6().updateLayout();
+            this.getToolbarComponent().updateLayout();
         }
         this.profileList.o(110.0);
         super.c();
-        if (!this.showingAllProfiles && !this.i$src$Lgg_vape_ui_click_frame_FrameToolbarComponent_$gnpgc6().isShowingBackNavigation() && hiddenProfileCount > 0 && this.w$src$Z$e457mb()) {
+        if (!this.showingAllProfiles && !this.getToolbarComponent().isShowingBackNavigation() && hiddenProfileCount > 0 && this.isHovered()) {
             SmoothFontRenderer font = this.getFontRenderer(0.9);
             String countText = Integer.toString(hiddenProfileCount);
             double textHeight = font.d(countText);
             double textWidth = font.N(countText);
-            font.d(countText, this.G$src$D$1b2f02a() + this.A() - 40.0 - textWidth, this.n() + this.i$src$Lgg_vape_ui_click_frame_FrameToolbarComponent_$gnpgc6().L() / 2.0 - textHeight / 2.0, ProfilesSettingsFrame.J.Z);
+            font.d(countText, this.G$src$D$1b2f02a() + this.A() - 40.0 - textWidth, this.n() + this.getToolbarComponent().getRenderedHeight() / 2.0 - textHeight / 2.0, ProfilesSettingsFrame.J.Z);
         }
     }
 
@@ -145,7 +151,7 @@ extends SettingsSubpageFrame {
 
     public void showAllProfileRows() {
         this.showingAllProfiles = true;
-        for (GuiComponent component : this.f()) {
+        for (GuiComponent component : this.getChildren()) {
             if (component instanceof ProfileListEntryComponent) {
                 component.setVisible(true);
             }
@@ -154,7 +160,7 @@ extends SettingsSubpageFrame {
 
     public void showActiveProfileRows() {
         this.showingAllProfiles = false;
-        for (GuiComponent component : this.f()) {
+        for (GuiComponent component : this.getChildren()) {
             if (component instanceof ProfileListEntryComponent
                 && !((ProfileListEntryComponent)component).getProfile().isVisible()) {
                 component.setVisible(false);
@@ -172,7 +178,7 @@ extends SettingsSubpageFrame {
         for (Profile profile : Vape.INSTANCE.getProfilesManager().getProfiles()) {
             frame.addProfile(profile);
         }
-        frame.contentLayout.l$src$V$1mibm4x();
+        frame.contentLayout.refreshLayoutAfterChildrenChange();
     }
 
     @Override
@@ -180,7 +186,7 @@ extends SettingsSubpageFrame {
         super.u();
         this.profileList.o(110.0);
         if (this.activePopup != null) {
-            this.activePopup.l$src$V$1mibm4x();
+            this.activePopup.refreshLayoutAfterChildrenChange();
         }
     }
 
@@ -195,7 +201,7 @@ extends SettingsSubpageFrame {
         this.o(103.0);
         this.N(false);
         this.D(true);
-        this.i$src$Lgg_vape_ui_click_frame_FrameToolbarComponent_$gnpgc6().setDefaultIconScale(0.5f);
+        this.getToolbarComponent().setDefaultIconScale(0.5f);
         for (GuiComponent guiComponent : ProfilesSettingsFrameState.F(false)) {
             BooleanToggleComponent booleanToggleComponent;
             this.n(guiComponent);
@@ -208,19 +214,19 @@ extends SettingsSubpageFrame {
         this.contentLayout.addChildren(this.createPanel);
         this.profileList = new PanelComponent(100.0, 125.0);
         this.contentLayout.addChildren(this.profileList);
-        this.contentLayout.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("wrap");
+        this.contentLayout.getComponentLayout().setDefaultConstraints("wrap");
         this.profileList.t(125.0);
         this.profileList.o(110.0);
-        this.profileList.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("wrap");
+        this.profileList.getComponentLayout().setDefaultConstraints("wrap");
         this.addChildren(this.contentLayout);
         this.doneButton.setVisible(false);
         this.doneButton.setExplicitWidth(20.0);
         this.doneButton.setExplicitHeight(14.0);
-        this.editHiddenProfilesButton.w("Edit hidden profiles");
+        this.editHiddenProfilesButton.setToolTipText("Edit hidden profiles");
         this.editHiddenProfilesButton.addClickListener(new ProfilesShowAllRowsClickHandler(this));
         this.doneButton.addClickListener(new ProfilesShowActiveRowsClickHandler(this));
-        this.i$src$Lgg_vape_ui_click_frame_FrameToolbarComponent_$gnpgc6().addAction(this.editHiddenProfilesButton);
-        this.i$src$Lgg_vape_ui_click_frame_FrameToolbarComponent_$gnpgc6().addAction(this.doneButton);
+        this.getToolbarComponent().addAction(this.editHiddenProfilesButton);
+        this.getToolbarComponent().addAction(this.doneButton);
     }
 
     public ProfileCreatePanelComponent getCreatePanel() {
@@ -237,9 +243,15 @@ extends SettingsSubpageFrame {
     }
 
     @Override
-    public void K$src$V$qg5iru() {
-        super.K$src$V$qg5iru();
+    public void handleSettingsBackNavigation() {
+        super.handleSettingsBackNavigation();
         this.closePopupAndDiscardDraft();
+    }
+
+    @Override
+    @Deprecated
+    public void K$src$V$qg5iru() {
+        this.handleSettingsBackNavigation();
     }
 
     public PanelComponent getProfileList() {

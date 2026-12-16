@@ -15,7 +15,7 @@ extends InteractiveComponent {
 
     @Override
     public void H() {
-        this.backgroundAnimation.u(this.w$src$Z$e457mb());
+        this.backgroundAnimation.u(this.isHovered());
         double d = this.G$src$D$1b2f02a();
         double d2 = this.n();
         double d3 = this.A();

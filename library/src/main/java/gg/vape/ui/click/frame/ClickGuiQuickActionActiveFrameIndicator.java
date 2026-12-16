@@ -3,14 +3,26 @@ package gg.vape.ui.click.frame;
 import gg.vape.ui.click.frame.Frame;
 
 public class ClickGuiQuickActionActiveFrameIndicator {
-    public String y;
-    public Frame F;
-    public int W;
+    private final String iconName;
+    private final Frame frame;
+    private final int iconSize;
 
-    public ClickGuiQuickActionActiveFrameIndicator(String string, Frame frame, int n) {
-        this.y = string;
-        this.F = frame;
-        this.W = n;
+    public ClickGuiQuickActionActiveFrameIndicator(String iconName, Frame frame, int iconSize) {
+        this.iconName = iconName;
+        this.frame = frame;
+        this.iconSize = iconSize;
+    }
+
+    public String getIconName() {
+        return this.iconName;
+    }
+
+    public Frame getFrame() {
+        return this.frame;
+    }
+
+    public int getIconSize() {
+        return this.iconSize;
     }
 }
 

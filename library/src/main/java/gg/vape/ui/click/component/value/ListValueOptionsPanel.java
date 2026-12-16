@@ -30,7 +30,7 @@ extends PanelComponent {
         this.listValue = listValue;
         this.blockedList = blockedList;
         this.sidecarStyle = sidecarStyle;
-        this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("wrap");
+        this.getComponentLayout().setDefaultConstraints("wrap");
         if (this.sidecarStyle) {
             this.setShowDisabledOverlay(false);
         }
@@ -44,7 +44,7 @@ extends PanelComponent {
         if (this.sidecarStyle) {
             listValueAddEntryInputComponent.setBorderThickness(0.75f);
             listValueAddEntryInputComponent.setCornerRadius(4.0f);
-            listValueAddEntryInputComponent.setBorderAnimation(ColorAnimation.Y(ListValueOptionsPanel.J.k));
+            listValueAddEntryInputComponent.setBorderAnimation(ColorAnimation.constantColor(ListValueOptionsPanel.J.k));
             listValueAddEntryInputComponent.setBackgroundColorOrNull(null);
             listValueAddEntryInputComponent.setTextColor(ListValueOptionsPanel.J.Z);
             listValueAddEntryInputComponent.setPlaceholderColor(ListValueOptionsPanel.J.h);

@@ -79,7 +79,7 @@ extends GuiComponent {
             .exceptionally(ProfileCreatePanelComponent::ignoreProfileIdFailure);
         Vape.INSTANCE.getProfilesManager().switchProfile(draftProfile);
         PanelComponent popupContent = new PanelComponent(this.settingsFrame.A(), this.settingsFrame.getContentLayout().L());
-        popupContent.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("wrap");
+        popupContent.getComponentLayout().setDefaultConstraints("wrap");
         ProfileCreateSubmitNameInputComponent submitNameInput = new ProfileCreateSubmitNameInputComponent(this, "Type name", draftProfile);
         submitNameInput.o(this.settingsFrame.A() - 2.0);
         submitNameInput.Y(22.5);
@@ -87,7 +87,7 @@ extends GuiComponent {
         popupContent.h(new ProfileModuleSnapshotListComponent(draftProfile, 105.0, 110.0), new Object[0]);
         CenteredPopupFrame popup = ClientSettings.createPopup(this.settingsFrame.getContentLayout(), popupContent, CenteredPopupFrame.class);
         this.settingsFrame.setActivePopup(popup);
-        this.settingsFrame.i$src$Lgg_vape_ui_click_frame_FrameToolbarComponent_$gnpgc6().showBackNavigation("New Profile", false);
+        this.settingsFrame.getToolbarComponent().showBackNavigation("New Profile", false);
     }
 
     public ProfileCreatePanelComponent(ProfilesSettingsFrame profilesSettingsFrame) {
@@ -97,9 +97,9 @@ extends GuiComponent {
         this.divider = new ProfileCreateDividerComponent();
         this.settingsFrame = profilesSettingsFrame;
         this.publicProfilesButton.addClickListener(ProfileCreatePanelComponent::openPublicProfiles);
-        this.publicProfilesButton.w("Browse public profiles");
+        this.publicProfilesButton.setToolTipText("Browse public profiles");
         this.createButton.addClickListener(this::startProfileCreation);
-        this.createButton.w("Create a new profile");
+        this.createButton.setToolTipText("Create a new profile");
         this.addChildren(this.createButton, this.publicProfilesButton, this.divider);
     }
 
@@ -136,7 +136,7 @@ extends GuiComponent {
     }
 
     private static void openPublicProfiles() {
-        PublicProfilesFrame.w$src$V$fyo9a0();
+        PublicProfilesFrame.openPublicProfiles();
     }
 
     @Override

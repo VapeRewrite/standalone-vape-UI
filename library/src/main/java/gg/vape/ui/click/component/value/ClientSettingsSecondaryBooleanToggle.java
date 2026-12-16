@@ -20,7 +20,7 @@ extends BooleanToggleComponent {
     }
 
     @Override
-    public boolean V$src$Z$1xhop3l() {
+    public boolean isVisible() {
         return this.publicProfileSettings.notifications.getEffectiveValue();
     }
 }

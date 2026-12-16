@@ -122,7 +122,7 @@ extends InteractiveComponent {
         }
         iconY += this.offsetY;
         if (this.backgroundAnimation != null) {
-            this.backgroundAnimation.u(this.w$src$Z$e457mb());
+            this.backgroundAnimation.u(this.isHovered());
             if ((double)this.cornerRadius == this.A() / 2.0 && (double)this.cornerRadius == this.L() / 2.0) {
                 GuiRenderPrimitives.V(this.G$src$D$1b2f02a(), this.n(), this.cornerRadius * 2.0f, 1.0, this.backgroundAnimation.getInterpolatedColor());
             } else {
@@ -130,12 +130,12 @@ extends InteractiveComponent {
             }
         }
         Color renderedColor = this.getNormalColor();
-        if (this.getHoverColor() != null && this.w$src$Z$e457mb()) {
+        if (this.getHoverColor() != null && this.isHovered()) {
             renderedColor = this.getHoverColor();
         }
         ImageRenderer.drawImage(renderedColor, (int)iconX, (int)iconY, this.iconResource, (float)this.iconWidth, (float)this.iconHeight, false);
         if (this.outlineColor != null) {
-            GuiRenderPrimitives.P(this.G$src$D$1b2f02a(), this.n(), this.A(), this.L(), this.w$src$Z$e457mb() ? this.outlineColor.brighter() : this.outlineColor, this.cornerRadius, this.outlineAlpha, 1.0f);
+            GuiRenderPrimitives.P(this.G$src$D$1b2f02a(), this.n(), this.A(), this.L(), this.isHovered() ? this.outlineColor.brighter() : this.outlineColor, this.cornerRadius, this.outlineAlpha, 1.0f);
         }
     }
 

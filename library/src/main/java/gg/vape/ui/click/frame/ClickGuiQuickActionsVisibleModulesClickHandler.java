@@ -7,7 +7,7 @@ import gg.vape.ui.click.frame.impl.VisibleModuleListFrame;
 
 public class ClickGuiQuickActionsVisibleModulesClickHandler
 implements GuiClickListener {
-    final ClickGuiQuickActionsComponent v;
+    private final ClickGuiQuickActionsComponent quickActionsComponent;
 
     @Override
     public void onPrimaryClick() {
@@ -15,6 +15,6 @@ implements GuiClickListener {
     }
 
     public ClickGuiQuickActionsVisibleModulesClickHandler(ClickGuiQuickActionsComponent clickGuiQuickActionsComponent) {
-        this.v = clickGuiQuickActionsComponent;
+        this.quickActionsComponent = clickGuiQuickActionsComponent;
     }
 }

@@ -30,7 +30,7 @@ public final class StandaloneUiModeController {
         this.frames = new ArrayList<>(frames);
         this.frameVisibility = new ArrayList<>(frames.size());
         for (Frame frame : this.frames) {
-            this.frameVisibility.add(frame.V$src$Z$1xhop3l());
+            this.frameVisibility.add(frame.isVisible());
         }
         this.input = input;
         this.window = window;
@@ -53,7 +53,7 @@ public final class StandaloneUiModeController {
         if (centralMode) {
             for (int i = 0; i < this.frames.size(); i++) {
                 Frame frame = this.frames.get(i);
-                this.frameVisibility.set(i, frame.V$src$Z$1xhop3l());
+                this.frameVisibility.set(i, frame.isVisible());
                 frame.t(false, false);
             }
             this.frameManager.showLayer(ClickGuiLayer.MAIN);

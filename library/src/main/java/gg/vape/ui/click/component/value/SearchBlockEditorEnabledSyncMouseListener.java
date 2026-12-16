@@ -17,7 +17,7 @@ implements GuiMouseListener {
     }
 
     @Override
-    public void g(Point point, MouseClickButton mouseClickButton) {
+    public void onMouseClick(Point point, MouseClickButton mouseClickButton) {
         this.searchBlock.M(SearchBlockEditorComponent.getEnabledValueCompat(this.editor).getEffectiveValueCompat());
     }
 }

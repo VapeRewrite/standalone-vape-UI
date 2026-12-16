@@ -62,7 +62,7 @@ extends TextLabel {
 
     @Override
     public void setHovered(boolean hovered) {
-        if (this.w$src$Z$e457mb() != hovered) {
+        if (this.isHovered() != hovered) {
             this.borderAnimation.J();
         }
         super.setHovered(hovered);

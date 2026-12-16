@@ -19,10 +19,6 @@ extends FrameComponent {
     public void v() {
     }
 
-    @Override
-    public void V() {
-    }
-
     static {
         FlowLayoutComponent.setLegacyState("cAcODb");
         DEFAULT_LAYOUT_OPTIONS = "wrap, widthwrap";
@@ -47,27 +43,27 @@ extends FrameComponent {
     public FlowLayoutComponent(double width, double height) {
         this.Y(height);
         this.flowLayout = new WrappingFlowLayout(this);
-        this.flowLayout.o(width);
-        this.flowLayout.M(DEFAULT_LAYOUT_OPTIONS);
+        this.flowLayout.setWrapWidth(width);
+        this.flowLayout.setDefaultConstraints(DEFAULT_LAYOUT_OPTIONS);
         this.N(this.flowLayout);
     }
 
     @Override
     public double x() {
-        return this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().C();
+        return this.getComponentLayout().getContentWidth();
     }
 
     public void setLayoutWidth(double width) {
-        this.flowLayout.o(width);
+        this.flowLayout.setWrapWidth(width);
     }
 
     public double getVisibleChildrenWidth() {
         double totalWidth = 0.0;
-        if (!this.V$src$Z$1xhop3l()) {
+        if (!this.isVisible()) {
             return totalWidth;
         }
-        for (GuiComponent child : this.f()) {
-            if (!child.V$src$Z$1xhop3l()) continue;
+        for (GuiComponent child : this.getChildren()) {
+            if (!child.isVisible()) continue;
             totalWidth += child.A();
         }
         return totalWidth;
@@ -75,7 +71,7 @@ extends FrameComponent {
 
     @Override
     public double C() {
-        return this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().y();
+        return this.getComponentLayout().getContentHeight();
     }
 
     public static void setLegacyState(String legacyState) {

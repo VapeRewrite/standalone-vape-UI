@@ -15,56 +15,62 @@ extends ComponentLayout {
 
 
     @Override
-    public void p() {
-        this.i();
-        double d = this.O().G$src$D$1b2f02a();
-        double d2 = this.O().n() + this.O().L();
+    public void layoutComponents() {
+        this.resetDockedComponents();
+        double d = this.getParentComponent().getX();
+        double d2 = this.getParentComponent().getY() + this.getParentComponent().getRenderedHeight();
         ArrayList<Double> arrayList = new ArrayList<Double>();
         double d3 = 0.0;
-        List<GuiComponent> list = this.c();
+        List<GuiComponent> list = this.getComponents();
         for (int i = list.size() - 1; i >= 0; --i) {
             GuiComponent guiComponent = list.get(i);
-            if (!guiComponent.V$src$Z$1xhop3l()) continue;
-            LayoutConstraints layoutConstraints = this.Q().get(guiComponent);
-            if (layoutConstraints.G$src$Z$1xi35hg()) {
-                d = this.O().G$src$D$1b2f02a() + this.O().A() - guiComponent.A();
+            if (!guiComponent.isVisible()) continue;
+            LayoutConstraints layoutConstraints = this.getConstraintsByComponent().get(guiComponent);
+            if (layoutConstraints.isAlignedRight()) {
+                d = this.getParentComponent().getX() + this.getParentComponent().getComponentWidth() - guiComponent.getComponentWidth();
             }
-            guiComponent.K(d);
-            guiComponent.S(d2 - guiComponent.t$src$D$1x9zexg());
+            guiComponent.setX(d);
+            guiComponent.setY(d2 - guiComponent.getVisibleHeight());
             if (!arrayList.contains(d2)) {
                 arrayList.add(d2);
             }
-            if (!this.Q().containsKey(guiComponent)) {
-                d += guiComponent.A();
+            if (!this.getConstraintsByComponent().containsKey(guiComponent)) {
+                d += guiComponent.getComponentWidth();
                 continue;
             }
-            boolean bl = layoutConstraints.V();
-            if (guiComponent.L() > d3) {
-                d3 = guiComponent.t$src$D$1x9zexg();
+            boolean bl = layoutConstraints.wrapsAfter();
+            if (guiComponent.getRenderedHeight() > d3) {
+                d3 = guiComponent.getVisibleHeight();
             }
-            if (bl || layoutConstraints.G$src$Z$1xi35hg()) {
+            if (bl || layoutConstraints.isAlignedRight()) {
                 d2 -= d3;
-                d = this.O().G$src$D$1b2f02a();
+                d = this.getParentComponent().getX();
                 d3 = 0.0;
                 continue;
             }
-            d += guiComponent.A();
+            d += guiComponent.getComponentWidth();
         }
-        for (GuiComponent guiComponent : this.c()) {
-            this.m().put(guiComponent, new RectData(guiComponent.G$src$D$1b2f02a(), guiComponent.n(), guiComponent.A(), guiComponent.L()));
-            if (!guiComponent.V$src$Z$1xhop3l()) continue;
-            double d4 = this.O().G$src$D$1b2f02a();
-            double d5 = this.O().n() + this.O().L();
-            double d6 = guiComponent.G$src$D$1b2f02a() + guiComponent.A() - d4;
-            double d7 = d5 - guiComponent.n();
-            if (d6 > this.C()) {
-                this.r(d6);
+        for (GuiComponent guiComponent : this.getComponents()) {
+            this.getComponentBounds().put(guiComponent, new RectData(guiComponent.getX(), guiComponent.getY(), guiComponent.getComponentWidth(), guiComponent.getRenderedHeight()));
+            if (!guiComponent.isVisible()) continue;
+            double d4 = this.getParentComponent().getX();
+            double d5 = this.getParentComponent().getY() + this.getParentComponent().getRenderedHeight();
+            double d6 = guiComponent.getX() + guiComponent.getComponentWidth() - d4;
+            double d7 = d5 - guiComponent.getY();
+            if (d6 > this.getContentWidth()) {
+                this.setContentWidth(d6);
             }
-            if (d7 > this.y()) {
-                this.B(d7);
+            if (d7 > this.getContentHeight()) {
+                this.setContentHeight(d7);
             }
-            guiComponent.i$src$V$c9opdk();
+            guiComponent.refreshState();
         }
+    }
+
+    @Override
+    @Deprecated
+    public void p() {
+        this.layoutComponents();
     }
 }
 

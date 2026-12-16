@@ -13,17 +13,17 @@ import java.awt.Color;
 
 public class FrameNavigationButtonComponent
 extends InteractiveComponent {
-    private boolean K;
-    private String _X;
-    private boolean b;
-    private double I;
-    private Color _J;
-    private String _o;
-    private Frame v;
-    private static final String db = "expandarrow";
-    private int _T;
-    private DoubleAnimation Q = new DoubleAnimation(0.15, 0.0, 3.0);
-    private float _V = 4.0f;
+    private boolean expanded;
+    private String iconName;
+    private boolean hoverHighlighted;
+    private double fontScale;
+    private Color backgroundColor;
+    private String frameName;
+    private Frame targetFrame;
+    private static final String EXPAND_ARROW_ICON = "expandarrow";
+    private int iconVerticalOffset;
+    private DoubleAnimation expansionAnimation = new DoubleAnimation(0.15, 0.0, 3.0);
+    private float iconSize = 4.0f;
 
     @Override
     public double C() {
@@ -34,8 +34,22 @@ extends InteractiveComponent {
         this(string, string2, 0.9);
     }
 
+    public String getFrameName() {
+        return this.frameName;
+    }
+
+    @Deprecated
+    public String N$src$Ljava_lang_String_$wy122q() {
+        return this.getFrameName();
+    }
+
+    static boolean isExpanded(FrameNavigationButtonComponent frameNavigationButtonComponent) {
+        return frameNavigationButtonComponent.expanded;
+    }
+
+    @Deprecated
     static boolean K(FrameNavigationButtonComponent frameNavigationButtonComponent) {
-        return frameNavigationButtonComponent.K;
+        return FrameNavigationButtonComponent.isExpanded(frameNavigationButtonComponent);
     }
 
     @Override
@@ -47,132 +61,163 @@ extends InteractiveComponent {
     public void I() {
     }
 
-    public String N$src$Ljava_lang_String_$wy122q() {
-        return this._o;
-    }
-
-
     public FrameNavigationButtonComponent(String string, String string2, Class clazz) {
         this(string, string2);
-        this.v = ClientSettings.getFrame(clazz);
-        this.D$src$V$16hz67e();
+        this.targetFrame = ClientSettings.getFrame(clazz);
+        this.refreshFrameState();
     }
 
     public FrameNavigationButtonComponent(String string, String string2, double d) {
-        this._J = FrameNavigationButtonComponent.J.W;
-        this._T = 0;
-        this._o = string;
-        this._X = string2;
-        this.I = d;
-        this.v = ClientSettings.findFrameByName(string);
+        this.backgroundColor = FrameNavigationButtonComponent.J.W;
+        this.iconVerticalOffset = 0;
+        this.frameName = string;
+        this.iconName = string2;
+        this.fontScale = d;
+        this.targetFrame = ClientSettings.findFrameByName(string);
         this.addClickListener(new FrameNavigationButtonClickListener(this, string));
-        this.D$src$V$16hz67e();
+        this.refreshFrameState();
     }
 
+    public DoubleAnimation getExpansionAnimation() {
+        return this.expansionAnimation;
+    }
+
+    @Deprecated
     public DoubleAnimation A$src$Lgg_vape_ui_click_animation_DoubleAnimation_$olnbbk() {
-        return this.Q;
+        return this.getExpansionAnimation();
     }
 
+    static boolean setExpandedState(FrameNavigationButtonComponent frameNavigationButtonComponent, boolean bl) {
+        frameNavigationButtonComponent.expanded = bl;
+        return frameNavigationButtonComponent.expanded;
+    }
+
+    @Deprecated
     static boolean u(FrameNavigationButtonComponent frameNavigationButtonComponent, boolean bl) {
-        frameNavigationButtonComponent.K = bl;
-        return frameNavigationButtonComponent.K;
+        return FrameNavigationButtonComponent.setExpandedState(frameNavigationButtonComponent, bl);
     }
 
+    static DoubleAnimation getExpansionAnimation(FrameNavigationButtonComponent frameNavigationButtonComponent) {
+        return frameNavigationButtonComponent.expansionAnimation;
+    }
+
+    @Deprecated
     static DoubleAnimation d(FrameNavigationButtonComponent frameNavigationButtonComponent) {
-        return frameNavigationButtonComponent.Q;
+        return FrameNavigationButtonComponent.getExpansionAnimation(frameNavigationButtonComponent);
     }
 
     @Override
-    public void i$src$V$c9opdk() {
-        this.D$src$V$16hz67e();
+    public void refreshState() {
+        this.refreshFrameState();
     }
 
-    private void v(Frame frame) {
+    @Deprecated
+    @Override
+    public void i$src$V$c9opdk() {
+        this.refreshState();
+    }
+
+    private void syncExpandedStateWithFrame(Frame frame) {
         if (frame != null) {
-            if (frame.V$src$Z$1xhop3l()) {
-                if (!this.Q.I$src$Z$c48gtw()) {
-                    this.Q.c();
-                    this.K = true;
+            if (frame.isVisible()) {
+                if (!this.expansionAnimation.I$src$Z$c48gtw()) {
+                    this.expansionAnimation.c();
+                    this.expanded = true;
                 }
-            } else if (this.Q.I$src$Z$c48gtw()) {
-                this.Q.Z();
-                this.K = false;
+            } else if (this.expansionAnimation.I$src$Z$c48gtw()) {
+                this.expansionAnimation.Z();
+                this.expanded = false;
             }
         }
     }
 
     @Override
     public void u() {
-        if (this.b && !this.w$src$Z$e457mb()) {
-            this.b = false;
+        if (this.hoverHighlighted && !this.isHovered()) {
+            this.hoverHighlighted = false;
         }
-        if (this.v == null) {
-            this.v = ClientSettings.findFrameByName(this._o);
+        if (this.targetFrame == null) {
+            this.targetFrame = ClientSettings.findFrameByName(this.frameName);
         }
-        if (this.v != null) {
-            this.v(this.v);
+        if (this.targetFrame != null) {
+            this.syncExpandedStateWithFrame(this.targetFrame);
         }
     }
 
     @Override
     public void F() {
-        this.b = true;
+        this.hoverHighlighted = true;
     }
 
+    public boolean isExpanded() {
+        return this.expanded;
+    }
+
+    @Deprecated
     public boolean d$src$Z$16zklae() {
-        return this.K;
+        return this.isExpanded();
     }
 
     @Override
     public void H() {
         float f = 6.72f;
-        SmoothFontRenderer smoothFontRenderer = this.getFontRenderer(this.I);
-        double d = smoothFontRenderer.d(this._o);
+        SmoothFontRenderer smoothFontRenderer = this.getFontRenderer(this.fontScale);
+        double d = smoothFontRenderer.d(this.frameName);
         double d2 = this.n() + this.L() / 2.0 - d / 2.0;
-        double d3 = this.n() + this.L() / 2.0 - (double)(this._V / 2.0f);
+        double d3 = this.n() + this.L() / 2.0 - (double)(this.iconSize / 2.0f);
         Color color = FrameNavigationButtonComponent.J.i;
         Color color2 = FrameNavigationButtonComponent.J.Z;
-        if (this.b) {
+        if (this.hoverHighlighted) {
             color = FrameNavigationButtonComponent.J.m;
             color2 = FrameNavigationButtonComponent.J.A;
         }
-        if (this.K) {
+        if (this.expanded) {
             color = FrameNavigationButtonComponent.J.m;
             color2 = J.z();
-            if (this.b) {
+            if (this.hoverHighlighted) {
                 color2 = ColorUtil.offsetRgb(color2, 30.0);
             }
         }
         GuiRenderPrimitives.C(this.G$src$D$1b2f02a(), this.n(), this.A(), this.L(), color);
-        ImageRenderer.drawImage(this._J, (float)this.G$src$D$1b2f02a() + (float)this.A() - 5.0f - 5.0f + this.Q.getInterpolatedValue().floatValue(), (float)d3, db, this._V, this._V, false);
-        if (this._X != null) {
-            smoothFontRenderer.d(this._o, this.G$src$D$1b2f02a() + 8.0 + (double)f + 5.0, (int)d2, color2);
-            int n = (int)(ImageRenderer.getImageWidth(this._X) / (double)3.1f);
-            int n2 = (int)(ImageRenderer.getImageHeight(this._X) / (double)3.1f);
-            int n3 = (int)(d2 + smoothFontRenderer.d(this._o) / 2.0 - (double)((float)n2 / 2.0f));
-            ImageRenderer.drawImage(color2, (int)this.G$src$D$1b2f02a() + 8, n3 += this._T, this._X, n, n2, false);
+        ImageRenderer.drawImage(this.backgroundColor, (float)this.G$src$D$1b2f02a() + (float)this.A() - 5.0f - 5.0f + this.expansionAnimation.getInterpolatedValue().floatValue(), (float)d3, EXPAND_ARROW_ICON, this.iconSize, this.iconSize, false);
+        if (this.iconName != null) {
+            smoothFontRenderer.d(this.frameName, this.G$src$D$1b2f02a() + 8.0 + (double)f + 5.0, (int)d2, color2);
+            int n = (int)(ImageRenderer.getImageWidth(this.iconName) / (double)3.1f);
+            int n2 = (int)(ImageRenderer.getImageHeight(this.iconName) / (double)3.1f);
+            int n3 = (int)(d2 + smoothFontRenderer.d(this.frameName) / 2.0 - (double)((float)n2 / 2.0f));
+            ImageRenderer.drawImage(color2, (int)this.G$src$D$1b2f02a() + 8, n3 += this.iconVerticalOffset, this.iconName, n, n2, false);
         } else {
-            smoothFontRenderer.d(this._o, this.G$src$D$1b2f02a() + 8.0, d2, color2);
+            smoothFontRenderer.d(this.frameName, this.G$src$D$1b2f02a() + 8.0, d2, color2);
         }
     }
 
-    public FrameNavigationButtonComponent Q(int n) {
-        this._T = n;
+    public FrameNavigationButtonComponent setIconVerticalOffset(int n) {
+        this.iconVerticalOffset = n;
         return this;
     }
 
-    public void D$src$V$16hz67e() {
-        if (this.v != null) {
-            if (this.v.V$src$Z$1xhop3l()) {
-                this.Q.C();
-                this.K = true;
-            } else if (this.Q.I$src$Z$c48gtw()) {
-                this.Q.O();
-                this.K = false;
+    @Deprecated
+    public FrameNavigationButtonComponent Q(int n) {
+        return this.setIconVerticalOffset(n);
+    }
+
+    public void refreshFrameState() {
+        if (this.targetFrame != null) {
+            if (this.targetFrame.isVisible()) {
+                this.expansionAnimation.C();
+                this.expanded = true;
+            } else if (this.expansionAnimation.I$src$Z$c48gtw()) {
+                this.expansionAnimation.O();
+                this.expanded = false;
             }
         } else {
-            this.v = ClientSettings.findFrameByName(this._o);
+            this.targetFrame = ClientSettings.findFrameByName(this.frameName);
         }
+    }
+
+    @Deprecated
+    public void D$src$V$16hz67e() {
+        this.refreshFrameState();
     }
 }
 

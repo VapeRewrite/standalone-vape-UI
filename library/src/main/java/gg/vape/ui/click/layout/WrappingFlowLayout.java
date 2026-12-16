@@ -9,89 +9,105 @@ import java.util.List;
 
 public class WrappingFlowLayout
 extends ComponentLayout {
-    private double I;
-    private double r;
+    private double wrapWidth;
+    private double parentWidth;
 
     @Override
-    public void p() {
-        this.i();
-        double d = this.O().G$src$D$1b2f02a();
-        double d2 = this.O().n();
+    public void layoutComponents() {
+        this.resetDockedComponents();
+        double d = this.getParentComponent().getX();
+        double d2 = this.getParentComponent().getY();
         ArrayList<Double> arrayList = new ArrayList<Double>();
         double d3 = 0.0;
         double d4 = 0.0;
-        List<GuiComponent> list = this.c();
+        List<GuiComponent> list = this.getComponents();
         for (int i = 0; i < list.size(); ++i) {
             GuiComponent guiComponent = list.get(i);
-            if (!guiComponent.V$src$Z$1xhop3l()) continue;
-            LayoutConstraints layoutConstraints = this.Q().get(guiComponent);
-            if (layoutConstraints.G$src$Z$1xi35hg()) {
-                d = this.O().G$src$D$1b2f02a() + this.r - guiComponent.A();
+            if (!guiComponent.isVisible()) continue;
+            LayoutConstraints layoutConstraints = this.getConstraintsByComponent().get(guiComponent);
+            if (layoutConstraints.isAlignedRight()) {
+                d = this.getParentComponent().getX() + this.parentWidth - guiComponent.getComponentWidth();
             }
-            guiComponent.K(d);
-            guiComponent.S(d2);
+            guiComponent.setX(d);
+            guiComponent.setY(d2);
             if (!arrayList.contains(d2)) {
                 arrayList.add(d2);
             }
-            if (!this.Q().containsKey(guiComponent)) {
-                d += guiComponent.A();
+            if (!this.getConstraintsByComponent().containsKey(guiComponent)) {
+                d += guiComponent.getComponentWidth();
                 continue;
             }
-            boolean bl = layoutConstraints.V();
-            if (!layoutConstraints.h() && i < list.size() - 1) {
+            boolean bl = layoutConstraints.wrapsAfter();
+            if (!layoutConstraints.allowsWrapping() && i < list.size() - 1) {
                 GuiComponent guiComponent2 = list.get(i + 1);
-                double d5 = d - this.O().G$src$D$1b2f02a();
-                if (d5 + guiComponent.A() + guiComponent2.A() < this.I) {
+                double d5 = d - this.getParentComponent().getX();
+                if (d5 + guiComponent.getComponentWidth() + guiComponent2.getComponentWidth() < this.wrapWidth) {
                     bl = false;
                 }
             }
-            if (guiComponent.t$src$D$1x9zexg() > d3) {
-                d3 = guiComponent.t$src$D$1x9zexg();
+            if (guiComponent.getVisibleHeight() > d3) {
+                d3 = guiComponent.getVisibleHeight();
             }
             if (bl) {
-                double d6 = d - this.O().G$src$D$1b2f02a();
+                double d6 = d - this.getParentComponent().getX();
                 if (d6 > d4) {
                     d4 = d6;
                 }
                 d2 += d3;
-                d = this.O().G$src$D$1b2f02a();
+                d = this.getParentComponent().getX();
                 d3 = 0.0;
                 continue;
             }
-            d += guiComponent.A();
+            d += guiComponent.getComponentWidth();
         }
-        for (GuiComponent guiComponent : this.c()) {
-            this.m().put(guiComponent, new RectData(guiComponent.G$src$D$1b2f02a(), guiComponent.n(), guiComponent.A(), guiComponent.t$src$D$1x9zexg()));
-            if (!guiComponent.V$src$Z$1xhop3l()) continue;
-            double d7 = this.O().G$src$D$1b2f02a();
-            double d8 = this.O().n();
-            double d9 = guiComponent.G$src$D$1b2f02a() + guiComponent.A() - d7;
-            double d10 = guiComponent.n() + guiComponent.t$src$D$1x9zexg() - d8;
-            if (d9 > this.C()) {
-                this.r(d9);
+        for (GuiComponent guiComponent : this.getComponents()) {
+            this.getComponentBounds().put(guiComponent, new RectData(guiComponent.getX(), guiComponent.getY(), guiComponent.getComponentWidth(), guiComponent.getVisibleHeight()));
+            if (!guiComponent.isVisible()) continue;
+            double d7 = this.getParentComponent().getX();
+            double d8 = this.getParentComponent().getY();
+            double d9 = guiComponent.getX() + guiComponent.getComponentWidth() - d7;
+            double d10 = guiComponent.getY() + guiComponent.getVisibleHeight() - d8;
+            if (d9 > this.getContentWidth()) {
+                this.setContentWidth(d9);
             }
-            if (d10 > this.y()) {
-                this.B(d10);
+            if (d10 > this.getContentHeight()) {
+                this.setContentHeight(d10);
             }
-            guiComponent.i$src$V$c9opdk();
+            guiComponent.refreshState();
         }
-        this.r = this.O().A();
-        if (this.C$src$Z$1jglhej()) {
-            this.T();
+        this.parentWidth = this.getParentComponent().getComponentWidth();
+        if (this.centersChildrenVertically()) {
+            this.centerChildrenVertically();
         }
     }
 
-    public void o(double d) {
-        this.I = d;
+    @Override
+    @Deprecated
+    public void p() {
+        this.layoutComponents();
+    }
+
+    public void setWrapWidth(double wrapWidth) {
+        this.wrapWidth = wrapWidth;
+    }
+
+    @Deprecated
+    public void o(double wrapWidth) {
+        this.setWrapWidth(wrapWidth);
     }
 
     public WrappingFlowLayout(GuiComponent guiComponent) {
         super(guiComponent);
-        this.I = guiComponent.A();
+        this.wrapWidth = guiComponent.getComponentWidth();
     }
 
+    public double getWrapWidth() {
+        return this.wrapWidth;
+    }
+
+    @Deprecated
     public double B() {
-        return this.I;
+        return this.getWrapWidth();
     }
 
 }

@@ -47,7 +47,7 @@ extends TextButton {
 
     @Override
     public void H() {
-        this.w(this.buildTooltip());
+        this.setToolTipText(this.buildTooltip());
         super.H();
     }
 

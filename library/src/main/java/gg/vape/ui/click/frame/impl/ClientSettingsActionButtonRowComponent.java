@@ -7,7 +7,7 @@ import gg.vape.ui.click.component.gui.AnimatedCenteredTextLabelComponent;
 
 public class ClientSettingsActionButtonRowComponent
 extends GuiComponent {
-    private AnimatedCenteredTextLabelComponent b;
+    private final AnimatedCenteredTextLabelComponent labelButton;
 
     @Override
     public void g(GuiMouseEvent guiMouseEvent) {
@@ -35,17 +35,17 @@ extends GuiComponent {
     public void F() {
     }
 
-    public ClientSettingsActionButtonRowComponent(String string, GuiClickListener guiClickListener) {
-        this.b = new AnimatedCenteredTextLabelComponent(string, ClientSettingsActionButtonRowComponent.J.l);
-        this.b.addClickListener(guiClickListener);
-        this.addChildren(this.b);
+    public ClientSettingsActionButtonRowComponent(String label, GuiClickListener clickListener) {
+        this.labelButton = new AnimatedCenteredTextLabelComponent(label, ClientSettingsActionButtonRowComponent.J.l);
+        this.labelButton.addClickListener(clickListener);
+        this.addChildren(this.labelButton);
     }
 
     @Override
     public void H() {
-        this.b.K(this.G$src$D$1b2f02a() + 5.0);
-        this.b.S(this.n() + 1.0);
-        this.b.o(this.A() - 10.0);
-        this.b.Y(this.L() - 2.0);
+        this.labelButton.setX(this.getX() + 5.0);
+        this.labelButton.setY(this.getY() + 1.0);
+        this.labelButton.setComponentWidth(this.getComponentWidth() - 10.0);
+        this.labelButton.setComponentHeight(this.getRenderedHeight() - 2.0);
     }
 }

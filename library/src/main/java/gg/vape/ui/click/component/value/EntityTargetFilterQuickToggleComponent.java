@@ -55,7 +55,7 @@ extends GuiComponent {
         toggleButton.o(width);
         toggleButton.Y(this.L() - 5.0);
         toggleButton.setSelected(targetEnabledValue.getEffectiveValue());
-        toggleButton.setOverrideColor(targetEnabledValue.getEffectiveValue() != false || toggleButton.w$src$Z$e457mb() ? J.B() : null);
+        toggleButton.setOverrideColor(targetEnabledValue.getEffectiveValue() != false || toggleButton.isHovered() ? J.B() : null);
         if (!toggleButton.getBackgroundAnimation().N() && !toggleButton.getBackgroundAnimation().l() && targetEnabledValue.getEffectiveValue().booleanValue()) {
             toggleButton.getBackgroundAnimation().J();
         }
@@ -66,13 +66,13 @@ extends GuiComponent {
         this.targetFilterValue = targetFilterValue;
         this.playersButton.addClickListener(() -> targetFilterValue.getPlayersValue().toggleIfValid());
         this.playersButton.setDimOnHover(true);
-        this.playersButton.w("Target players");
+        this.playersButton.setToolTipText("Target players");
         this.mobsButton.addClickListener(() -> targetFilterValue.getMobsValue().toggleIfValid());
         this.mobsButton.setDimOnHover(true);
-        this.mobsButton.w("Target mobs");
+        this.mobsButton.setToolTipText("Target mobs");
         this.peacefulButton.addClickListener(() -> targetFilterValue.getPeacefulValue().toggleIfValid());
         this.peacefulButton.setDimOnHover(true);
-        this.peacefulButton.w("Target peaceful");
+        this.peacefulButton.setToolTipText("Target peaceful");
         this.addChildren(this.playersButton, this.mobsButton, this.peacefulButton);
     }
 

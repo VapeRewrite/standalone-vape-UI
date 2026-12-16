@@ -129,7 +129,7 @@ extends SliderComponentBase {
 
     @Override
     public void u() {
-        if (this.hovered && !this.w$src$Z$e457mb()) {
+        if (this.hovered && !this.isHovered()) {
             this.handleHoverAnimation.J();
             this.hovered = false;
         }
@@ -285,7 +285,7 @@ extends SliderComponentBase {
             }
             double trackWidth = this.A() - 10.0;
             MousePosition mousePosition = RenderUtils.h();
-            double trackOffset = (double)mousePosition.O - this.G$src$D$1b2f02a() - 5.0 - this.handleBounds.e() / 2.0;
+            double trackOffset = (double)mousePosition.screenX - this.G$src$D$1b2f02a() - 5.0 - this.handleBounds.e() / 2.0;
             double trackStart = this.G$src$D$1b2f02a() + 5.0 + this.handleBounds.e() / 2.0;
             double trackEnd = this.G$src$D$1b2f02a() + this.A() - 5.0 - this.handleBounds.e() / 2.0;
             double paletteValue = this.mapTrackOffsetToValue(this.minimumPaletteValue, this.maximumPaletteValue, trackStart, trackEnd, this.step, trackOffset);

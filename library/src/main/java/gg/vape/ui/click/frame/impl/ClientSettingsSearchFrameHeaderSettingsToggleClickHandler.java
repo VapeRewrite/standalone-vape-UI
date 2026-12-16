@@ -18,13 +18,13 @@ implements GuiClickListener {
         if (clientSettingsFrame == null || clientSettingsSearchFrame == null) {
             return;
         }
-        clientSettingsFrame.t(!clientSettingsFrame.V$src$Z$1xhop3l(), false);
-        if (clientSettingsFrame.V$src$Z$1xhop3l()) {
+        clientSettingsFrame.t(!clientSettingsFrame.isVisible(), false);
+        if (clientSettingsFrame.isVisible()) {
             clientSettingsFrame.U();
         }
         clientSettingsFrame.K(clientSettingsSearchFrame.G$src$D$1b2f02a());
         clientSettingsFrame.S(clientSettingsSearchFrame.n());
-        clientSettingsFrame.l$src$V$1mibm4x();
+        clientSettingsFrame.refreshLayoutAfterChildrenChange();
         ((FrameComponent)clientSettingsFrame).u();
     }
 

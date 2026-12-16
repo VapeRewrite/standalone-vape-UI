@@ -14,7 +14,13 @@ extends PublicProfilesFrameHeaderActionComponent {
     }
 
     @Override
+    public double getIntrinsicWidth() {
+        return this.profilesFrame.getIntrinsicWidth();
+    }
+
+    @Override
+    @Deprecated
     public double x() {
-        return this.profilesFrame.x();
+        return this.getIntrinsicWidth();
     }
 }

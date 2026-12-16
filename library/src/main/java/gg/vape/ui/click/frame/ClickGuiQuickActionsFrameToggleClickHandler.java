@@ -8,7 +8,7 @@ import gg.vape.ui.click.frame.impl.quickactions.QuickActionsFrame;
 
 class ClickGuiQuickActionsFrameToggleClickHandler
 implements GuiClickListener {
-    final ClickGuiQuickActionsComponent z;
+    private final ClickGuiQuickActionsComponent quickActionsComponent;
 
 
     @Override
@@ -18,16 +18,16 @@ implements GuiClickListener {
         if (quickActionsFrame == null || clientSettingsSearchFrame == null) {
             return;
         }
-        quickActionsFrame.setVisible(!quickActionsFrame.V$src$Z$1xhop3l());
-        if (quickActionsFrame.V$src$Z$1xhop3l()) {
+        quickActionsFrame.setVisible(!quickActionsFrame.isVisible());
+        if (quickActionsFrame.isVisible()) {
             quickActionsFrame.U();
-            quickActionsFrame.w(1);
+            quickActionsFrame.setTransitionState(1);
         }
-        quickActionsFrame.l$src$V$1mibm4x();
+        quickActionsFrame.refreshLayoutAfterChildrenChange();
     }
 
     ClickGuiQuickActionsFrameToggleClickHandler(ClickGuiQuickActionsComponent clickGuiQuickActionsComponent) {
-        this.z = clickGuiQuickActionsComponent;
+        this.quickActionsComponent = clickGuiQuickActionsComponent;
     }
 }
 

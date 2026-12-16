@@ -7,7 +7,7 @@ public enum ClickGuiSection {
     MACROS("Macros");
 
     private static final /* synthetic */ ClickGuiSection[] R;
-    private final String a;
+    private final String displayName;
 
     static {
         String[] stringArray = new String[]{"FRIENDS", "PROFILES", "Profiles", "Modules", "Friends", "MODULES"};
@@ -18,11 +18,11 @@ public enum ClickGuiSection {
     }
 
     public String A() {
-        return this.a;
+        return this.displayName;
     }
 
     private ClickGuiSection(String string2) {
-        this.a = string2;
+        this.displayName = string2;
     }
 }
 

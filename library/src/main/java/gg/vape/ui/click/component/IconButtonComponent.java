@@ -95,10 +95,10 @@ extends InteractiveComponent {
         if (this.overrideColor != null) {
             GuiRenderPrimitives.F(this.iconResource, this.G$src$D$1b2f02a() + this.A() / 2.0, this.n() + this.L() / 2.0, imageWidth, imageHeight, this.overrideColor);
         } else {
-            GuiRenderPrimitives.F(this.iconResource, this.G$src$D$1b2f02a() + this.A() / 2.0, this.n() + this.L() / 2.0, imageWidth, imageHeight, this.w$src$Z$e457mb() ? this.getHoverColor() : this.getNormalColor());
+            GuiRenderPrimitives.F(this.iconResource, this.G$src$D$1b2f02a() + this.A() / 2.0, this.n() + this.L() / 2.0, imageWidth, imageHeight, this.isHovered() ? this.getHoverColor() : this.getNormalColor());
         }
         if (this.borderColor != null) {
-            GuiRenderPrimitives.P(this.G$src$D$1b2f02a(), this.n(), this.A(), this.L(), this.w$src$Z$e457mb() ? this.borderColor.brighter() : this.borderColor, 2.0f, 0.8f, 1.0f);
+            GuiRenderPrimitives.P(this.G$src$D$1b2f02a(), this.n(), this.A(), this.L(), this.isHovered() ? this.borderColor.brighter() : this.borderColor, 2.0f, 0.8f, 1.0f);
         }
     }
 

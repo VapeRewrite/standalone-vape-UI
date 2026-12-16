@@ -17,47 +17,60 @@ import java.awt.Color;
 
 public class SessionSpoofFrame
 extends Frame {
-    private MinecraftSessionWrapper nu;
-    private String n4;
-    private TextButton nR;
-    private TextInputComponentBase nZ;
-    private FrameComponent n8 = new FlowLayoutComponent(150.0);
+    private MinecraftSessionWrapper activeSession;
+    private String pendingUsername;
+    private TextButton applyButton;
+    private TextInputComponentBase usernameInput;
+    private FrameComponent contentPanel = new FlowLayoutComponent(150.0);
 
-    static TextButton i(SessionSpoofFrame sessionSpoofFrame) {
-        return sessionSpoofFrame.nR;
+    static TextButton getApplyButton(SessionSpoofFrame sessionSpoofFrame) {
+        return sessionSpoofFrame.applyButton;
     }
 
-    private void W() {
-        this.n4 = this.nZ.getText();
-        if (this.nu == null) {
-            this.nu = Minecraft.Q$src$Lgg_vape_account_MinecraftSessionWrapper_$1ftnn3u();
+    @Deprecated
+    static TextButton i(SessionSpoofFrame sessionSpoofFrame) {
+        return sessionSpoofFrame.applyButton;
+    }
+
+    private void applyOfflineSession() {
+        this.pendingUsername = this.usernameInput.getText();
+        if (this.activeSession == null) {
+            this.activeSession = Minecraft.Q$src$Lgg_vape_account_MinecraftSessionWrapper_$1ftnn3u();
         }
-        this.nR.setLabelText("Offline as " + this.n4 + "\nReset (" + this.nu.getUsername() + ")");
-        MinecraftSessionWrapper minecraftSessionWrapper = MinecraftSessionWrapper.createLegacy(this.n4, "00000000-0000-0000-0000-000000000000", "", "mojang");
+        this.applyButton.setLabelText("Offline as " + this.pendingUsername + "\nReset (" + this.activeSession.getUsername() + ")");
+        MinecraftSessionWrapper minecraftSessionWrapper = MinecraftSessionWrapper.createLegacy(this.pendingUsername, "00000000-0000-0000-0000-000000000000", "", "mojang");
         Minecraft.w(minecraftSessionWrapper);
     }
 
+    public void resetSession() {
+        if (this.activeSession != null) {
+            Minecraft.w(this.activeSession);
+            this.activeSession = null;
+        }
+    }
+
+    @Deprecated
     public static void M(SessionSpoofFrame sessionSpoofFrame) {
-        sessionSpoofFrame.p();
+        sessionSpoofFrame.resetSession();
     }
 
     public SessionSpoofFrame() {
-        this.nZ = new SessionSpoofUsernameInputComponent(this, "Username");
-        this.nR = new SessionSpoofApplyButtonComponent(this, "Reset", 0.9, SessionSpoofFrame.J.m, SessionSpoofFrame.J.l);
+        this.usernameInput = new SessionSpoofUsernameInputComponent(this, "Username");
+        this.applyButton = new SessionSpoofApplyButtonComponent(this, "Reset", 0.9, SessionSpoofFrame.J.m, SessionSpoofFrame.J.l);
         this.o(150.0);
         this.Y(56.0);
-        this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M(false);
-        this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().t(false);
-        this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().I(false);
-        this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().U(false);
+        this.getComponentLayout().setLayoutChildrenVertically(false);
+        this.getComponentLayout().t(false);
+        this.getComponentLayout().I(false);
+        this.getComponentLayout().U(false);
         this.Y(false);
         this.setVisible(true);
         this.L(false, true);
         this.g(true);
-        this.nZ.getActionButton().setIconResource("newnext");
-        this.nR.addClickListener(new SessionSpoofApplyClickHandler(this));
-        this.n8.addChildren(new SimpleTextLabelComponent("Offline account login"), this.nZ, new SpacerComponent(5.0, 10.0), this.nR);
-        this.h(this.n8, new Object[0]);
+        this.usernameInput.getActionButton().setIconResource("newnext");
+        this.applyButton.addClickListener(new SessionSpoofApplyClickHandler(this));
+        this.contentPanel.addChildren(new SimpleTextLabelComponent("Offline account login"), this.usernameInput, new SpacerComponent(5.0, 10.0), this.applyButton);
+        this.addChildWithLayout(this.contentPanel, new Object[0]);
     }
 
     @Override
@@ -65,15 +78,13 @@ extends Frame {
         return "alts";
     }
 
-    private void p() {
-        if (this.nu != null) {
-            Minecraft.w(this.nu);
-            this.nu = null;
-        }
+    public static MinecraftSessionWrapper getActiveSession(SessionSpoofFrame frame) {
+        return frame.activeSession;
     }
 
+    @Deprecated
     public static MinecraftSessionWrapper t(SessionSpoofFrame sessionSpoofFrame) {
-        return sessionSpoofFrame.nu;
+        return getActiveSession(sessionSpoofFrame);
     }
 
     @Override
@@ -86,7 +97,12 @@ extends Frame {
     }
 
 
+    @Deprecated
     static void W(SessionSpoofFrame sessionSpoofFrame) {
-        sessionSpoofFrame.W();
+        sessionSpoofFrame.applyOfflineSession();
+    }
+
+    static void applyOfflineSession(SessionSpoofFrame sessionSpoofFrame) {
+        sessionSpoofFrame.applyOfflineSession();
     }
 }

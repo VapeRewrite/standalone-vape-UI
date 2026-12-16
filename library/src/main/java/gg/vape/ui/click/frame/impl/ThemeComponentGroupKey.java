@@ -5,12 +5,17 @@ import org.jetbrains.annotations.Nullable;
 
 public final class ThemeComponentGroupKey {
     @Nullable
-    private final String h;
-    private final String Z;
+    private final String iconKey;
+    private final String groupName;
 
     @Nullable
+    public String getIconKey() {
+        return this.iconKey;
+    }
+
+    @Deprecated
     public String u() {
-        return this.h;
+        return this.getIconKey();
     }
 
     public boolean equals(Object object) {
@@ -20,22 +25,27 @@ public final class ThemeComponentGroupKey {
         if (object == null || this.getClass() != object.getClass()) {
             return false;
         }
-        ThemeComponentGroupKey he_12 = (ThemeComponentGroupKey)object;
-        boolean bl = Objects.equals(this.Z, he_12.Z) && Objects.equals(this.h, he_12.h);
-        return bl;
+        ThemeComponentGroupKey other = (ThemeComponentGroupKey)object;
+        return Objects.equals(this.groupName, other.groupName)
+                && Objects.equals(this.iconKey, other.iconKey);
     }
 
     public int hashCode() {
-        return Objects.hash(this.Z, this.h);
+        return Objects.hash(this.groupName, this.iconKey);
     }
 
+    public String getGroupName() {
+        return this.groupName;
+    }
+
+    @Deprecated
     public String h() {
-        return this.Z;
+        return this.getGroupName();
     }
 
-    public ThemeComponentGroupKey(String string, @Nullable String string2) {
-        this.Z = string;
-        this.h = string2;
+    public ThemeComponentGroupKey(String groupName, @Nullable String iconKey) {
+        this.groupName = groupName;
+        this.iconKey = iconKey;
     }
 
 }

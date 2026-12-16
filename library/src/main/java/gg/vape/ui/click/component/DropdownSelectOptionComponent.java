@@ -100,10 +100,10 @@ extends InteractiveComponent {
         String displayText = this.label;
         SmoothFontRenderer labelFontRenderer = this.useAlternateFont ? this.getAlternateFontRenderer(this.fontScale) : this.getFontRenderer(this.fontScale);
         double textY = this.getTextY();
-        if (this.w$src$Z$e457mb()) {
+        if (this.isHovered()) {
             GuiRenderPrimitives.C(this.G$src$D$1b2f02a() + 0.5, this.n(), this.A() - 0.5, this.L(), DropdownSelectOptionComponent.J.m);
         }
-        Color resolvedTextColor = this.textColor != null ? (this.w$src$Z$e457mb() ? this.textColor.brighter() : this.textColor) : (this.w$src$Z$e457mb() ? DropdownSelectOptionComponent.J.A : DropdownSelectOptionComponent.J.Z);
+        Color resolvedTextColor = this.textColor != null ? (this.isHovered() ? this.textColor.brighter() : this.textColor) : (this.isHovered() ? DropdownSelectOptionComponent.J.A : DropdownSelectOptionComponent.J.Z);
         double x = this.G$src$D$1b2f02a();
         this.getClass();
         labelFontRenderer.d(displayText, x + 5.0, textY, resolvedTextColor);

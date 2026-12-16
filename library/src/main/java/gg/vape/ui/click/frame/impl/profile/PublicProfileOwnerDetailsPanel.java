@@ -99,7 +99,7 @@ implements EventListener {
             this.showSettings();
         }
         this.selectedTab = string;
-        for (GuiComponent guiComponent : panelComponent.f()) {
+        for (GuiComponent guiComponent : panelComponent.getChildren()) {
             TextLabel textLabel;
             if (!(guiComponent instanceof TextLabel)) continue;
             textLabel = (TextLabel)guiComponent;
@@ -165,11 +165,11 @@ implements EventListener {
     }
 
     private CompletableFuture confirmDeleteProfile() {
-        return ConfirmationDialogComponent.showStandard(this.L$src$Lgg_vape_ui_click_frame_Frame_$1djx6sa(), "Are you sure you want to delete this public profile?", "Delete", "newtrash", this::deleteProfile);
+        return ConfirmationDialogComponent.showStandard(this.getContainingFrame(), "Are you sure you want to delete this public profile?", "Delete", "newtrash", this::deleteProfile);
     }
 
     private CompletableFuture confirmRegenerateShareCode() {
-        return ConfirmationDialogComponent.showStandard(this.L$src$Lgg_vape_ui_click_frame_Frame_$1djx6sa(), "Are you sure you want to regenerate this share code?", "Regenerate", "newsync", this::regenerateShareCode);
+        return ConfirmationDialogComponent.showStandard(this.getContainingFrame(), "Are you sure you want to regenerate this share code?", "Regenerate", "newsync", this::regenerateShareCode);
     }
 
     private void changeSourceProfile(Profile profile) {
@@ -277,7 +277,7 @@ implements EventListener {
         this.clearTabContent();
         double d = this.gg.A();
         PanelComponent panelComponent = new PanelComponent(d, 14.0);
-        panelComponent.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("widthwrap");
+        panelComponent.getComponentLayout().setDefaultConstraints("widthwrap");
         panelComponent.setShowDisabledOverlay(false);
         PanelComponent panelComponent2 = new PanelComponent(d, this.tabContent.L() - panelComponent.L() - 8.0);
         panelComponent2.t(panelComponent2.L() - 2.0);
@@ -287,7 +287,7 @@ implements EventListener {
         FlowLayoutComponent flowLayoutComponent = new FlowLayoutComponent(d);
         flowLayoutComponent.setShowDisabledOverlay(false);
         flowLayoutComponent.setDisabledOverlayColor(Color.YELLOW);
-        flowLayoutComponent.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("wrap");
+        flowLayoutComponent.getComponentLayout().setDefaultConstraints("wrap");
         panelComponent2.h(flowLayoutComponent, new Object[0]);
         this.tabContent.h(panelComponent2, new Object[0]);
         this.tabContent.h(new FilledSpacerComponent(d2, 0.5, PublicProfileOwnerDetailsPanel.J.l), new Object[0]);
@@ -347,13 +347,13 @@ implements EventListener {
         WrappingTextLabelComponent wrappingTextLabelComponent = new WrappingTextLabelComponent("Share Code: " + this.shareInfo.getUppercaseShareCode(), 0.8, PublicProfileOwnerDetailsPanel.J.B);
         wrappingTextLabelComponent.o(panelComponent3.A());
         wrappingTextLabelComponent.Y(panelComponent3.L());
-        wrappingTextLabelComponent.w("Click to copy to clipboard");
+        wrappingTextLabelComponent.setToolTipText("Click to copy to clipboard");
         wrappingTextLabelComponent.setBold(true);
         wrappingTextLabelComponent.addMouseListener(new PublicProfileOwnerShareCodeCopyClickHandler(this));
         panelComponent3.h(wrappingTextLabelComponent, new Object[0]);
         PublicProfileOwnerDetailsUnderlineIconComponent publicProfileOwnerDetailsUnderlineIconComponent = new PublicProfileOwnerDetailsUnderlineIconComponent("newsync", 6.0, 6.0, 8.0, 8.0, null, null, null);
         publicProfileOwnerDetailsUnderlineIconComponent.setPropagateMouseEvents(false);
-        publicProfileOwnerDetailsUnderlineIconComponent.w("Click to regenerate share code");
+        publicProfileOwnerDetailsUnderlineIconComponent.setToolTipText("Click to regenerate share code");
         publicProfileOwnerDetailsUnderlineIconComponent.setSingleFutureClickListener(this::confirmRegenerateShareCode);
         panelComponent3.h(publicProfileOwnerDetailsUnderlineIconComponent, "OffsetX 192, OffsetY 5");
         flowLayoutComponent.h(panelComponent3, new Object[0]);
@@ -372,7 +372,7 @@ implements EventListener {
         panelComponent.h(textLabel, new Object[0]);
         PanelComponent panelComponent4 = new PanelComponent(75.0, panelComponent.L());
         panelComponent4.setShowDisabledOverlay(false);
-        panelComponent4.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("widthwrap");
+        panelComponent4.getComponentLayout().setDefaultConstraints("widthwrap");
         panelComponent.h(panelComponent4, "alignright");
         TextLabel textLabel2 = new TextLabel("Cancel", 0.7, true);
         textLabel2.setTextColor(PublicProfileOwnerDetailsPanel.J.Z);
@@ -397,7 +397,7 @@ implements EventListener {
     private void showStats() {
         this.clearTabContent();
         String[] stringArray = new String[]{"Positive reviews", "Negative reviews", "Downloads", "Created", "Updated", "Reviews"};
-        String[] stringArray2 = new String[]{String.valueOf(this.publicProfile.getLikes()), String.valueOf(this.publicProfile.getDislikes()), String.valueOf(this.publicProfile.getDownloads()), PublicProfileDateFormatUtil.i(this.publicProfile.getCreationDate()), PublicProfileDateFormatUtil.i(this.publicProfile.getLatestDate()), String.valueOf(this.publicProfile.getReviews().getTotalElements())};
+        String[] stringArray2 = new String[]{String.valueOf(this.publicProfile.getLikes()), String.valueOf(this.publicProfile.getDislikes()), String.valueOf(this.publicProfile.getDownloads()), PublicProfileDateFormatUtil.formatRelativeTime(this.publicProfile.getCreationDate()), PublicProfileDateFormatUtil.formatRelativeTime(this.publicProfile.getLatestDate()), String.valueOf(this.publicProfile.getReviews().getTotalElements())};
         this.tabContent.h(new SpacerComponent(0.0, 5.0), "wrap");
         for (int i = 0; i < stringArray.length; ++i) {
             String string = stringArray[i];
@@ -415,8 +415,8 @@ implements EventListener {
     }
 
     @Override
-    public void d$src$V$15t6q4y() {
-        super.d$src$V$15t6q4y();
+    public void cancelPendingRequest() {
+        super.cancelPendingRequest();
         this.flushViewedReviews();
     }
 
@@ -444,7 +444,7 @@ implements EventListener {
     private void showReviews() {
         this.clearTabContent();
         PanelComponent panelComponent = new PanelComponent(this.tabContent.A(), 15.0);
-        panelComponent.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("widthwrap");
+        panelComponent.getComponentLayout().setDefaultConstraints("widthwrap");
         panelComponent.t(panelComponent.L());
         panelComponent.setShowDisabledOverlay(false);
         this.tabContent.h(panelComponent, new Object[0]);
@@ -454,10 +454,10 @@ implements EventListener {
         textLabel.setSingleFutureClickListener(this::markAllReviewsRead);
         panelComponent.h(textLabel, "alignright");
         double d = this.tabContent.A();
-        double d2 = this.tabContent.L() - this.tabContent.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().y();
+        double d2 = this.tabContent.L() - this.tabContent.getComponentLayout().getContentHeight();
         this.getClass();
         PagedResultListComponent pagedResultListComponent = new PagedResultListComponent(d, d2 - 5.0);
-        pagedResultListComponent.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("wrap");
+        pagedResultListComponent.getComponentLayout().setDefaultConstraints("wrap");
         pagedResultListComponent.t(pagedResultListComponent.L());
         pagedResultListComponent.setShowDisabledOverlay(false);
         Function<PublicProfileReview, PublicProfileReviewComponent> function = this::createReviewComponent;
@@ -559,17 +559,17 @@ implements EventListener {
     }
 
     private void showDetailsTabs() {
-        this.b$src$V$s019hq();
+        this.resetContentLayout();
         double d = this.gg.A();
         PanelComponent panelComponent = new PanelComponent(d, 15.0);
         panelComponent.setShowDisabledOverlay(false);
         this.gg.h(panelComponent, new Object[0]);
         this.tabContent = new PanelComponent(d, this.gg.L() - panelComponent.L() - 6.0);
         this.tabContent.setShowDisabledOverlay(false);
-        this.tabContent.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("wrap");
+        this.tabContent.getComponentLayout().setDefaultConstraints("wrap");
         this.clearTabContent();
         this.gg.h(this.tabContent, new Object[0]);
-        panelComponent.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("widthwrap");
+        panelComponent.getComponentLayout().setDefaultConstraints("widthwrap");
         panelComponent.setShowDisabledOverlay(false);
         for (String string : this.tabs) {
             TextLabel textLabel = new TextLabel(string, 0.75);
@@ -602,7 +602,7 @@ implements EventListener {
         this.getClass();
         PanelComponent panelComponent = new PanelComponent(d - (double)(5.0f * 2.0f), this.getRightPanel().L());
         panelComponent.setShowDisabledOverlay(false);
-        panelComponent.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("wrap");
+        panelComponent.getComponentLayout().setDefaultConstraints("wrap");
         this.getRightPanel().h(panelComponent, new Object[0]);
         panelComponent.h(new SkeletonPlaceholderComponent(80.0, 10.0), new Object[0]);
         panelComponent.h(new SpacerComponent(0.0, 2.0), new Object[0]);

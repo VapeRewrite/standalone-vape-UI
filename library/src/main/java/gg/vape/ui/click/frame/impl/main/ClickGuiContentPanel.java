@@ -19,29 +19,29 @@ extends PanelComponent {
     }
 
     public void setResponsiveWidthEnabled(boolean enabled) {
-        this.contentLayout.C(enabled);
+        this.contentLayout.setResponsiveWidthEnabled(enabled);
     }
 
     @Override
     public void Y(double d) {
         if (d != this.L()) {
             super.setExplicitHeight(d);
-            this.H(true);
+            this.refreshLayoutAndChildren(true);
         }
     }
 
     public void setLayoutMode(String layoutMode) {
-        this.contentLayout.M(layoutMode);
+        this.contentLayout.setDefaultConstraints(layoutMode);
     }
 
     @Override
     public void removeMarkedChildren() {
         super.removeMarkedChildren();
-        this.contentLayout.E();
+        this.contentLayout.clearResponsiveWidthRatios();
     }
 
     public boolean isResponsiveWidthEnabled() {
-        return this.contentLayout.K();
+        return this.contentLayout.isResponsiveWidthEnabled();
     }
 
     @Override
@@ -55,12 +55,12 @@ extends PanelComponent {
 
     public ClickGuiContentPanel(double d, double d2) {
         super(d, d2);
-        this.contentLayout.t(false);
-        this.contentLayout.M(false);
-        this.contentLayout.U(false);
-        this.contentLayout.I(false);
-        this.contentLayout.u(false);
-        this.contentLayout.M(DEFAULT_LAYOUT);
+        this.contentLayout.setNormalizeRowWidths(false);
+        this.contentLayout.setLayoutChildrenVertically(false);
+        this.contentLayout.setFitRowsToWidth(false);
+        this.contentLayout.setEqualizeRowHeights(false);
+        this.contentLayout.setScaleRowsToMatchWidestWidth(false);
+        this.contentLayout.setDefaultConstraints(DEFAULT_LAYOUT);
         this.N(this.contentLayout);
     }
 
@@ -77,12 +77,8 @@ extends PanelComponent {
     public void o(double d) {
         if (d != this.A()) {
             super.setExplicitWidth(d);
-            this.H(true);
+            this.refreshLayoutAndChildren(true);
         }
-    }
-
-    @Override
-    public void V() {
     }
 
     @Override

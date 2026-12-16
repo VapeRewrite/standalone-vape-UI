@@ -72,8 +72,10 @@ extends GuiComponent {
         this.indicatorIcon = indicatorIcon;
     }
 
-    public boolean isHovered() {
-        return this.w$src$Z$e457mb();
+    @Override
+    @Deprecated
+    public boolean w$src$Z$e457mb() {
+        return super.isHovered();
     }
 
     @Override

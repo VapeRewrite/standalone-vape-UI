@@ -25,10 +25,10 @@ extends IconButtonComponent {
     @Override
     public void H() {
         double alphaMultiplier = 1.0;
-        if (this.dimOnHover && this.w$src$Z$e457mb()) {
+        if (this.dimOnHover && this.isHovered()) {
             alphaMultiplier = this.selected ? 0.9 : 0.5;
         }
-        if (this.w$src$Z$e457mb() || this.selected) {
+        if (this.isHovered() || this.selected) {
             Color renderedBackgroundColor = this.backgroundAnimation.getInterpolatedColor();
             renderedBackgroundColor = ColorUtil.withAlpha(renderedBackgroundColor, (int)(alphaMultiplier * 255.0));
             GuiRenderPrimitives.d(this.G$src$D$1b2f02a() + 0.5, this.n() + 0.5, this.A() - 1.0, this.L() - 1.0, renderedBackgroundColor);
@@ -84,7 +84,7 @@ extends IconButtonComponent {
 
     @Override
     public void setHovered(boolean hovered) {
-        if (this.w$src$Z$e457mb() != hovered && !this.selected) {
+        if (this.isHovered() != hovered && !this.selected) {
             this.backgroundAnimation.J();
         }
         super.setHovered(hovered);

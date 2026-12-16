@@ -8,19 +8,19 @@ public abstract class InsetFrameBase
 extends Frame {
     @Override
     public void M() {
-        this.No = new RectData(this.No.o() + 5.0, this.No.W(), this.No.e(), this.No.R());
+        this.scrollbarThumbBounds = new RectData(this.scrollbarThumbBounds.o() + 5.0, this.scrollbarThumbBounds.W(), this.scrollbarThumbBounds.e(), this.scrollbarThumbBounds.R());
         super.M();
     }
 
     @Override
-    public void z(boolean bl) {
-        GuiRenderPrimitives.d(this.G$src$D$1b2f02a() - 5.0, this.n(), this.A() + 10.0, bl ? this.K + 2.0 : this.L() + 2.0, this.getDisabledOverlayColor());
+    public void renderFrameBackground(boolean useViewportHeight) {
+        GuiRenderPrimitives.d(this.G$src$D$1b2f02a() - 5.0, this.n(), this.A() + 10.0, useViewportHeight ? this.getViewportHeight() + 2.0 : this.L() + 2.0, this.getDisabledOverlayColor());
     }
 
     @Override
     public RectData getBounds() {
-        if (this.NS) {
-            return new RectData(this.G$src$D$1b2f02a() - 5.0, this.n(), this.A() + 10.0, this.d$src$D$ibccpu());
+        if (this.isScrollable()) {
+            return new RectData(this.G$src$D$1b2f02a() - 5.0, this.n(), this.A() + 10.0, this.getViewportHeight());
         }
         return new RectData(this.G$src$D$1b2f02a() - 5.0, this.n(), this.A() + 10.0, this.L());
     }

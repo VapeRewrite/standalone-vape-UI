@@ -40,10 +40,10 @@ public final class ClickGuiFriendsFriendCardFactory {
         GlyphIconComponent glyphIconComponent = new GlyphIconComponent("chat", 6.0, 6.0, 40.0, 14.0, ThemeColors.J.W, ThemeColors.J.f, ThemeColors.J.l);
         GlyphIconComponent glyphIconComponent2 = new GlyphIconComponent("add friends@2x", 6.0, 6.0, 40.0, 14.0, ThemeColors.J.B, ThemeColors.J.B, ThemeColors.J.l);
         PanelComponent panelComponent2 = new PanelComponent(panelComponent.A(), 0.0);
-        panelComponent2.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("wrap");
+        panelComponent2.getComponentLayout().setDefaultConstraints("wrap");
         panelComponent2.addChildren(paddedComponent, simpleTextLabelComponent, simpleTextLabelComponent2);
         PanelComponent panelComponent3 = new PanelComponent(panelComponent.A(), 0.0);
-        panelComponent3.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("wrap");
+        panelComponent3.getComponentLayout().setDefaultConstraints("wrap");
         panelComponent3.addChildren(new PaddedComponent(2.0, glyphIconComponent), new PaddedComponent(2.0, glyphIconComponent2));
         panelComponent.addChildren(new PaddedComponent(6.0, panelComponent2), new PaddedComponent(8.0, panelComponent3));
     }

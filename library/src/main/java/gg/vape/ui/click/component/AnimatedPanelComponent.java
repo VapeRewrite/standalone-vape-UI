@@ -22,7 +22,7 @@ extends PanelComponent {
     private GuiComponent findHoveredInteractiveDescendant(GuiComponent component) {
         ArrayList<GuiComponent> descendants = this.X(new ArrayList<GuiComponent>(Arrays.asList(component)), 0);
         for (GuiComponent descendant : descendants) {
-            if (!descendant.V$src$Z$1xhop3l() || !descendant.w$src$Z$e457mb() || !(descendant instanceof InteractiveComponent) && !(descendant instanceof TextInputComponentBase)) continue;
+            if (!descendant.isVisible() || !descendant.isHovered() || !(descendant instanceof InteractiveComponent) && !(descendant instanceof TextInputComponentBase)) continue;
             return descendant;
         }
         return null;
@@ -47,7 +47,7 @@ extends PanelComponent {
         if (!this.isShowDisabledOverlay()) {
             return;
         }
-        GuiRenderPrimitives.e(this.G$src$D$1b2f02a(), this.n(), this.A(), useAlternateHeight ? this.K : this.L(), this.useStaticBorderColor ? AnimatedPanelComponent.J.K : this.borderAnimation.getInterpolatedColor(), this.j$src$Lgg_vape_ui_click_frame_FrameHeaderComponent_$175vsfc() != null, 2.0f, 1.0f);
+        GuiRenderPrimitives.e(this.G$src$D$1b2f02a(), this.n(), this.A(), useAlternateHeight ? this.getViewportHeight() : this.L(), this.useStaticBorderColor ? AnimatedPanelComponent.J.K : this.borderAnimation.getInterpolatedColor(), this.getHeaderComponent() != null, 2.0f, 1.0f);
     }
 
     public void toggleStaticBorderColor() {
@@ -66,7 +66,7 @@ extends PanelComponent {
 
     @Override
     public void F() {
-        if (!this.w$src$Z$e457mb()) {
+        if (!this.isHovered()) {
             // empty if block
         }
         super.F();

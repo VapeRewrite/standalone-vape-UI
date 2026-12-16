@@ -10,7 +10,7 @@ implements GuiMouseListener {
     private final Runnable action;
 
     @Override
-    public void g(Point point, MouseClickButton button) {
+    public void onMouseClick(Point point, MouseClickButton button) {
         this.action.run();
     }
 

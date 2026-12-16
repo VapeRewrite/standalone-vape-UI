@@ -10,8 +10,8 @@ public class OnlineAccountSettingsTextInputComponent
 extends DebouncedTextInputComponent {
     final OnlineAccountSettingsPageComponent settingsPage;
 
-    private static void lambda$enterEvent$1(String string) {
-        Vape.INSTANCE.getNotificationManager().show("Username Change", string, NotificationType.WARNING, 5000L);
+    private static void showUsernameChangeError(String message) {
+        Vape.INSTANCE.getNotificationManager().show("Username Change", message, NotificationType.WARNING, 5000L);
     }
 
     public OnlineAccountSettingsTextInputComponent(OnlineAccountSettingsPageComponent settingsPage, String text, long cooldownMillis) {
@@ -34,9 +34,9 @@ extends DebouncedTextInputComponent {
         return 0.0f;
     }
 
-    private void lambda$enterEvent$0(String string) {
-        OnlineAccountSettingsPageComponent.H(this.settingsPage);
-        Vape.INSTANCE.getNotificationManager().show("Username Change", "Username changed to " + string, NotificationType.INFO, 5000L);
+    private void onUsernameChanged(String username) {
+        this.settingsPage.toggleUsernameEditor();
+        Vape.INSTANCE.getNotificationManager().show("Username Change", "Username changed to " + username, NotificationType.INFO, 5000L);
     }
 
     @Override
@@ -46,7 +46,7 @@ extends DebouncedTextInputComponent {
 
     @Override
     public void handleSubmitReady() {
-        UsernameEditorPanel.submitNameChange(this.settingsPage.fe, this.getText(), this::lambda$enterEvent$0, OnlineAccountSettingsTextInputComponent::lambda$enterEvent$1);
+        UsernameEditorPanel.submitNameChange(this.settingsPage.usernameChangeInProgress, this.getText(), this::onUsernameChanged, OnlineAccountSettingsTextInputComponent::showUsernameChangeError);
     }
 
     @Override

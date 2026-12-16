@@ -4,61 +4,61 @@ import gg.vape.ui.click.animation.Animation;
 
 public class DoubleAnimation
 extends Animation<Double> {
-    private double f;
-    private double A;
-    private double S;
+    private double startValue;
+    private double valueDelta;
+    private double endValue;
 
     public Double getInterpolatedValue() {
-        if (this.f() == 0L) {
-            return this.S;
+        if (this.getDurationMillis() == 0L) {
+            return this.endValue;
         }
-        double d = this.q();
+        double d = this.getProgressPercent();
         if (d == 0.0) {
-            return this.f;
+            return this.startValue;
         }
         if (d == 100.0) {
-            return this.S;
+            return this.endValue;
         }
-        return this.f + this.q() * this.A / 100.0;
+        return this.startValue + this.getProgressPercent() * this.valueDelta / 100.0;
     }
 
-    @Override
+    @Deprecated
     public Double R() {
         return this.getInterpolatedValue();
     }
 
     public double getEndValue() {
-        return this.S;
+        return this.endValue;
     }
 
     public DoubleAnimation(double d, double d2, double d3, double d4) {
         super(d, d2);
-        this.f = d3;
-        this.S = d4;
-        this.A = d4 - d3;
+        this.startValue = d3;
+        this.endValue = d4;
+        this.valueDelta = d4 - d3;
     }
 
     public DoubleAnimation(double d, double d2, double d3) {
         super(d);
-        this.f = d2;
-        this.S = d3;
-        this.A = d3 - d2;
+        this.startValue = d2;
+        this.endValue = d3;
+        this.valueDelta = d3 - d2;
     }
 
     public DoubleAnimation(double d, double d2, double d3, double d4, double d5) {
         super(d, d2, d3);
-        this.f = d4;
-        this.S = d5;
-        this.A = d5 - d4;
+        this.startValue = d4;
+        this.endValue = d5;
+        this.valueDelta = d5 - d4;
     }
 
     public void setEndValue(double d) {
-        this.S = d;
-        this.A = d - this.f;
+        this.endValue = d;
+        this.valueDelta = d - this.startValue;
     }
 
     public double getStartValue() {
-        return this.f;
+        return this.startValue;
     }
 
 }

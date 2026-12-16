@@ -13,27 +13,34 @@ import gg.vape.wrapper.impl.Minecraft;
 
 public class ModuleSearchFrame
 extends ModuleCategoryFrame {
-    private ModuleSearchFrameHeader Rt;
+    private ModuleSearchFrameHeader header;
 
-    public void D(String string) {
+    public void searchModules(String searchQuery) {
         this.removeMarkedChildren();
         ClientSettings.activeTooltips = null;
-        if (string == null || string.length() < 1) {
+        if (searchQuery == null || searchQuery.length() < 1) {
             return;
         }
         for (Mod mod : Vape.INSTANCE.getModManager().collectMods()) {
             if (mod.getCategory().equals(Category.NONE)) continue;
-            String string2 = StringUtils.y(mod.getName());
-            String string3 = StringUtils.y(string);
-            if (mod.getCategory().equals(Category.OTHER) ? !string2.equals(string3) : !string2.contains(string3)) continue;
+            String normalizedModuleName = StringUtils.y(mod.getName());
+            String normalizedQuery = StringUtils.y(searchQuery);
+            if (mod.getCategory().equals(Category.OTHER)
+                    ? !normalizedModuleName.equals(normalizedQuery)
+                    : !normalizedModuleName.contains(normalizedQuery)) continue;
             ModuleComponent moduleComponent = new ModuleComponent(this, mod);
             this.h(moduleComponent, new Object[0]);
             moduleComponent.buildValueComponents();
         }
     }
 
+    @Deprecated
+    public void D(String searchQuery) {
+        this.searchModules(searchQuery);
+    }
+
     @Override
-    public boolean V$src$Z$1xhop3l() {
+    public boolean isVisible() {
         return ((ModeSelection)ClientSettings.INSTANCE.searchBarStyle.getValue())
                 .equals(ClientSettings.INSTANCE.floatingSearchBarMode)
                 || this.shouldShowCenteredLegitButton();
@@ -60,23 +67,32 @@ extends ModuleCategoryFrame {
     public ModuleSearchFrame() {
         super(Category.NONE);
         this.setDisabledOverlayColor(ModuleSearchFrame.J.r);
-        this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M(false);
-        this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("wrap");
-        this.I2 = false;
-        this.Rt = new ModuleSearchFrameHeader(this);
-        this.Y(this.Rt);
+        this.getComponentLayout().setLayoutChildrenVertically(false);
+        this.getComponentLayout().setDefaultConstraints("wrap");
+        this.movable = false;
+        this.header = new ModuleSearchFrameHeader(this);
+        this.Y(this.header);
     }
 
+    public ModuleSearchFrameHeader getHeader() {
+        return this.header;
+    }
+
+    @Deprecated
     public ModuleSearchFrameHeader n$src$Lgg_vape_ui_click_frame_impl_ModuleSearchFrameHe$xia8v2() {
-        return this.Rt;
+        return this.getHeader();
     }
 
-    public void p() {
+    public void positionSearchFrame() {
         double centerX = (double)Minecraft.J() / (4.0 * Vape.INSTANCE.getClientSettings().getGuiScaleFactor());
         double frameWidth = this.shouldShowCenteredLegitButton() ? 22.0 : this.A();
         this.M(centerX - frameWidth / 2.0, 7.0);
     }
 
+    @Deprecated
+    public void p() {
+        this.positionSearchFrame();
+    }
 
     @Override
     public void v() {
@@ -85,12 +101,9 @@ extends ModuleCategoryFrame {
     @Override
     public void Y() {
         if (this.n() != 7.0) {
-            this.p();
+            this.positionSearchFrame();
         }
     }
 
-    @Override
-    public void V() {
-    }
 }
 

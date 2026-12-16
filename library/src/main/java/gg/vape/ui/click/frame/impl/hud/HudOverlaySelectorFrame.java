@@ -36,8 +36,8 @@ extends Frame {
     }
 
     @Override
-    public void z(boolean bl) {
-        double d = bl ? this.K : this.L();
+    public void renderFrameBackground(boolean useViewportHeight) {
+        double d = useViewportHeight ? this.getViewportHeight() : this.L();
         double d2 = this.G$src$D$1b2f02a();
         double d3 = this.n();
         double d4 = this.A();
@@ -104,7 +104,7 @@ extends Frame {
         }
         double d = 18.0 + (double)n * 22.0 + (double)(n - 1) * 2.0 + 6.0;
         this.Y(d);
-        this.K = d;
+        this.setViewportHeight(d);
     }
 
     private void layoutHeader() {

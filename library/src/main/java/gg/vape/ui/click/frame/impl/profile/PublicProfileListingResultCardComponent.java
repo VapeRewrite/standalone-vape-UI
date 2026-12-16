@@ -30,8 +30,8 @@ extends GuiComponent {
 
     @Override
     public void H() {
-        this.fillAnimation.u(this.w$src$Z$e457mb());
-        this.borderAnimation.u(this.w$src$Z$e457mb());
+        this.fillAnimation.u(this.isHovered());
+        this.borderAnimation.u(this.isHovered());
         GuiRenderPrimitives.B(this.G$src$D$1b2f02a(), this.n(), this.A(), this.L(), PublicProfileListingResultCardComponent.J.m, 2.0f);
         GuiRenderPrimitives.B(this.G$src$D$1b2f02a(), this.n(), this.A(), this.L(), this.fillAnimation.getInterpolatedColor(), 2.0f);
         GuiRenderPrimitives.P(this.G$src$D$1b2f02a(), this.n(), this.A(), this.L(), this.borderAnimation.getInterpolatedColor(), 2.0f, 1.0f, 1.0f);
@@ -74,8 +74,13 @@ extends GuiComponent {
     }
 
     @Nullable
-    public PublicProfileSummary r$src$Lgg_vape_config_PublicProfileSummary_$1fdzurr() {
+    public PublicProfileSummary getProfileSummary() {
         return this.profileSummary;
+    }
+
+    @Deprecated
+    public PublicProfileSummary r$src$Lgg_vape_config_PublicProfileSummary_$1fdzurr() {
+        return this.getProfileSummary();
     }
 
 
@@ -103,7 +108,7 @@ extends GuiComponent {
             this.likesLabel.setBold(true);
             this.likeIcon = new IconGlyphComponent("like active@2x", 6.0f, 5.0f);
             this.setPropagateMouseEvents(true);
-            if (publicProfileSummary.getUppercaseShareCode() != null && publicProfileSummary.getUppercaseShareCode().equalsIgnoreCase(ClientSettings.getFrame(PublicProfilesFrame.class).o$src$Ljava_lang_String_$ububnq())) {
+            if (publicProfileSummary.getUppercaseShareCode() != null && publicProfileSummary.getUppercaseShareCode().equalsIgnoreCase(ClientSettings.getFrame(PublicProfilesFrame.class).getLastSearchQuery())) {
                 this.ownedByCurrentUser = true;
             }
             this.addChildren(this.profileTitle, this.authorLabel, this.likeIcon, this.likesLabel);

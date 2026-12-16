@@ -33,7 +33,7 @@ extends FlowLayoutComponent {
         this.snapshot = snapshot;
         this.refreshModuleCount();
         this.actionLabel.setVisible(snapshot != null);
-        this.l$src$V$1mibm4x();
+        this.refreshLayoutAfterChildrenChange();
     }
 
     @Nullable
@@ -71,7 +71,7 @@ extends FlowLayoutComponent {
         this.actionLabel.addClickListener(() -> {
             ProfileSnapshotFrame profileSnapshotFrame = ClientSettings.getFrame(ProfileSnapshotFrame.class);
             if (resetAction) {
-                ConfirmationDialogComponent.showStandard(this.L$src$Lgg_vape_ui_click_frame_Frame_$1djx6sa(), "Are you sure you want to reset all settings?", "Reset", "reset_circle", () -> this.handleResetConfirmed(profileSnapshotFrame));
+                ConfirmationDialogComponent.showStandard(this.getContainingFrame(), "Are you sure you want to reset all settings?", "Reset", "reset_circle", () -> this.handleResetConfirmed(profileSnapshotFrame));
             } else {
                 Profile profile = Vape.INSTANCE.getProfilesManager().getActiveProfileOrNull();
                 Profile snapshotProfile = this.getSnapshot().getProfile();

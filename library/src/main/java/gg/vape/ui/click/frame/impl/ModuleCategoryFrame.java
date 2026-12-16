@@ -18,51 +18,69 @@ import java.util.Collections;
 public class ModuleCategoryFrame
 extends OutlinedFrameBase
 implements CollapsibleFrame {
-    protected ModuleCategoryFrameHeader HF;
-    private Category Hp;
-    private static final String fb = "wrap";
-    private boolean HU;
-    private String HK;
-    private Mod HI;
+    protected ModuleCategoryFrameHeader categoryHeader;
+    private Category category;
+    private static final String DEFAULT_LAYOUT_CONSTRAINTS = "wrap";
+    private boolean categoryCollapsed;
+    private String categoryName;
+    private Mod selectedModule;
 
     @Override
     public String getName() {
-        return this.Hp.getName();
+        return this.category.getName();
     }
 
+    public Mod getSelectedModule() {
+        return this.selectedModule;
+    }
+
+    @Deprecated
     public Mod N$src$Lgg_vape_module_Mod_$1rbaf6a() {
-        return this.HI;
+        return this.getSelectedModule();
     }
 
-    public void s$src$V$1a2f6mi() {
-        this.HF = new ModuleCategoryFrameHeader(this, this.Hp.getIconKey(), this.HK);
-        this.Y(this.HF);
+    public void initializeCategoryComponents() {
+        this.categoryHeader = new ModuleCategoryFrameHeader(this, this.category.getIconKey(), this.categoryName);
+        this.setHeaderComponent(this.categoryHeader);
         ArrayList<Mod> arrayList = new ArrayList<Mod>(Vape.INSTANCE.getModManager().collectMods());
         Collections.sort(arrayList, new NameComparator());
         for (Mod mod : arrayList) {
-            if (!mod.getCategory().equals(this.Hp) || mod.getModuleDisplayScope() == ModuleDisplayScope.STANDALONE_ONLY) continue;
+            if (!mod.getCategory().equals(this.category) || mod.getModuleDisplayScope() == ModuleDisplayScope.STANDALONE_ONLY) continue;
             ModuleComponent moduleComponent = new ModuleComponent(this, mod);
-            this.h(moduleComponent, new Object[0]);
+            this.addChildWithLayout(moduleComponent);
             moduleComponent.buildValueComponents();
         }
     }
 
+    @Deprecated
+    public void s$src$V$1a2f6mi() {
+        this.initializeCategoryComponents();
+    }
+
+    @Deprecated
     public void G(Mod mod) {
+        this.onModuleSelectionChanged(mod);
     }
 
 
     @Override
-    public void w() {
-        if (this.HF == null) {
+    public void toggleCollapseState() {
+        if (this.categoryHeader == null) {
             return;
         }
-        this.HU = !this.HU;
-        this.HF.h();
+        this.categoryCollapsed = !this.categoryCollapsed;
+        this.categoryHeader.refreshCategoryContent();
     }
 
-    public int A$src$I$wwnvku() {
+    @Deprecated
+    @Override
+    public void w() {
+        this.toggleCollapseState();
+    }
+
+    public int hideInactiveModuleComponentsAndCountHiddenModules() {
         int n = 0;
-        for (GuiComponent guiComponent : this.f()) {
+        for (GuiComponent guiComponent : this.getChildren()) {
             if (guiComponent instanceof ModuleComponent) {
                 boolean bl = ((ModuleComponent)guiComponent).getModule().isVisible();
                 ((ModuleComponent)guiComponent).setExpanded(false);
@@ -79,18 +97,34 @@ implements CollapsibleFrame {
             if (guiComponent instanceof FrameHeaderComponent) continue;
             guiComponent.setVisible(false);
         }
-        this.P$src$V$i0cha4();
+        this.requestLayoutRefreshAfterStateChange();
         return n;
     }
 
-    @Override
-    public void t(JsonObject jsonObject) {
-        super.t(jsonObject);
-        this.G(null);
+    @Deprecated
+    public int A$src$I$wwnvku() {
+        return this.hideInactiveModuleComponentsAndCountHiddenModules();
     }
 
+    @Override
+    public void loadFrameState(JsonObject jsonObject) {
+        super.loadFrameState(jsonObject);
+        this.onModuleSelectionChanged(null);
+    }
+
+    @Override
+    @Deprecated
+    public void t(JsonObject jsonObject) {
+        this.loadFrameState(jsonObject);
+    }
+
+    public String getCategoryName() {
+        return this.categoryName;
+    }
+
+    @Deprecated
     public String L$src$Ljava_lang_String_$ahld16() {
-        return this.HK;
+        return this.getCategoryName();
     }
 
     @Override
@@ -98,35 +132,54 @@ implements CollapsibleFrame {
         super.c();
     }
 
-    public ModuleComponent W(Mod mod) {
-        for (GuiComponent guiComponent : this.f()) {
+    public ModuleComponent getModuleComponent(Mod mod) {
+        for (GuiComponent guiComponent : this.getChildren()) {
             if (!(guiComponent instanceof ModuleComponent) || !((ModuleComponent)guiComponent).getModule().equals(mod)) continue;
             return (ModuleComponent)guiComponent;
         }
         return null;
     }
 
+    @Deprecated
+    public ModuleComponent W(Mod mod) {
+        return this.getModuleComponent(mod);
+    }
+
+    @Override
+    public boolean isCollapseStateActive() {
+        return this.categoryCollapsed;
+    }
+
+    @Deprecated
     @Override
     public boolean q() {
-        return this.HU;
+        return this.isCollapseStateActive();
     }
 
     public ModuleCategoryFrame(Category category) {
-        this.HK = category.getName();
-        this.Hp = category;
+        this.categoryName = category.getName();
+        this.category = category;
         if (category.equals(Category.NONE)) {
             return;
         }
         this.setDisabledOverlayColor(ModuleCategoryFrame.J.i);
-        this.K(200.0);
-        this.S(100.0);
-        this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M(false);
-        this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M(fb);
-        this.s$src$V$1a2f6mi();
+        this.setX(200.0);
+        this.setY(100.0);
+        this.getComponentLayout().setLayoutChildrenVertically(false);
+        this.getComponentLayout().setDefaultConstraints(DEFAULT_LAYOUT_CONSTRAINTS);
+        this.initializeCategoryComponents();
         this.setVisible(false);
     }
 
+    public Category getCategory() {
+        return this.category;
+    }
+
+    @Deprecated
     public Category G$src$Lgg_vape_module_Category_$qyt4o7() {
-        return this.Hp;
+        return this.getCategory();
+    }
+
+    public void onModuleSelectionChanged(Mod mod) {
     }
 }

@@ -9,23 +9,23 @@ import java.awt.Point;
 
 class AnchoredPopupFrameOutsideCloseMouseListener
 implements GuiMouseListener {
-    final GuiComponent J;
-    final AnchoredPopupFrame q;
+    private final GuiComponent anchorComponent;
+    private final AnchoredPopupFrame popupFrame;
 
     @Override
-    public void g(Point point, MouseClickButton mouseClickButton) {
-        if (!this.q.w$src$Z$e457mb() && !this.J.w$src$Z$e457mb()) {
-            ClientSettings.removePopup(this.q);
-            Runnable runnable = AnchoredPopupFrame.b(this.q);
-            if (runnable != null) {
-                runnable.run();
+    public void onMouseClick(Point point, MouseClickButton mouseClickButton) {
+        if (!this.popupFrame.isHovered() && !this.anchorComponent.isHovered()) {
+            ClientSettings.removePopup(this.popupFrame);
+            Runnable closeCallback = this.popupFrame.getCloseCallback();
+            if (closeCallback != null) {
+                closeCallback.run();
             }
         }
     }
 
     AnchoredPopupFrameOutsideCloseMouseListener(AnchoredPopupFrame anchoredPopupFrame, GuiComponent guiComponent) {
-        this.q = anchoredPopupFrame;
-        this.J = guiComponent;
+        this.popupFrame = anchoredPopupFrame;
+        this.anchorComponent = guiComponent;
     }
 
 }

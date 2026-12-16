@@ -32,9 +32,9 @@ extends UnderlinedTextLabel {
         double width = this.A();
         double x = this.G$src$D$1b2f02a();
         double textY = this.n() + this.L() / 2.0 - textHeight / 2.0;
-        Color renderedTextColor = this.w$src$Z$e457mb() ? this.getTextColor().brighter() : this.getTextColor();
-        Color renderedUnderlineColor = this.w$src$Z$e457mb() ? this.getUnderlineColor().brighter() : this.getUnderlineColor();
-        if (this.w$src$Z$e457mb()) {
+        Color renderedTextColor = this.isHovered() ? this.getTextColor().brighter() : this.getTextColor();
+        Color renderedUnderlineColor = this.isHovered() ? this.getUnderlineColor().brighter() : this.getUnderlineColor();
+        if (this.isHovered()) {
             if (!this.hoverAnimation.I$src$Z$c48gtw()) {
                 this.hoverAnimation.c();
             }

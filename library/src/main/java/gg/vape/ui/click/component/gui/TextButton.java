@@ -140,7 +140,7 @@ extends TextLabel {
         }
         if (this.isShowDisabledOverlay()) {
             GuiRenderPrimitives.B(this.G$src$D$1b2f02a(), this.n(), this.A(), this.L(), this.backgroundAnimation.getInterpolatedColor(), this.cornerRadius);
-        } else if (this.w$src$Z$e457mb()) {
+        } else if (this.isHovered()) {
             GuiRenderPrimitives.B(this.G$src$D$1b2f02a(), this.n(), this.A(), this.L(), new Color(100, 100, 100, 10), this.cornerRadius);
         }
         if (this.borderColor != null) {
@@ -168,7 +168,7 @@ extends TextLabel {
 
     @Override
     public void setHovered(boolean hovered) {
-        if (this.w$src$Z$e457mb() != hovered) {
+        if (this.isHovered() != hovered) {
             this.backgroundAnimation.J();
             this.textAnimation.J();
         }

@@ -14,7 +14,7 @@ extends InteractiveComponent {
 
     @Override
     public void F() {
-        if (!this.w$src$Z$e457mb()) {
+        if (!this.isHovered()) {
             this.backgroundAnimation.J();
         }
         super.F();

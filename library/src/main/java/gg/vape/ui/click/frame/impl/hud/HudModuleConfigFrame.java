@@ -92,7 +92,7 @@ extends Frame {
         if (hudModuleSelectorFrame == null) {
             return;
         }
-        if (!hudModuleSelectorFrame.V$src$Z$1xhop3l()) {
+        if (!hudModuleSelectorFrame.isVisible()) {
             this.setVisible(false);
             return;
         }
@@ -104,7 +104,7 @@ extends Frame {
             this.h(new RectData(hudModuleSelectorFrame.G$src$D$1b2f02a(), hudModuleSelectorFrame.n(), hudModuleSelectorFrame.A(), this.L()));
             this.K(hudModuleSelectorFrame.G$src$D$1b2f02a() + hudModuleSelectorFrame.A() - this.A() * this.slideProgress.getInterpolatedValue());
             this.S(hudModuleSelectorFrame.n());
-            this.l$src$V$1mibm4x();
+            this.refreshLayoutAfterChildrenChange();
         }
         if (this.G$src$D$1b2f02a() != hudModuleSelectorFrame.G$src$D$1b2f02a() || this.n() != hudModuleSelectorFrame.n()) {
             this.M(hudModuleSelectorFrame.G$src$D$1b2f02a() + hudModuleSelectorFrame.A() - this.A() * this.slideProgress.getInterpolatedValue(), hudModuleSelectorFrame.n());
@@ -123,11 +123,11 @@ extends Frame {
     }
 
     public HudModuleConfigFrame() {
-        this.I2 = false;
+        this.movable = false;
         this.D(false);
         this.setDisabledOverlayColor(HudModuleConfigFrame.J.i);
-        this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M(false);
-        this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("wrap");
+        this.getComponentLayout().setLayoutChildrenVertically(false);
+        this.getComponentLayout().setDefaultConstraints("wrap");
         HudModuleConfigFrameHeaderComponent hudModuleConfigFrameHeaderComponent = new HudModuleConfigFrameHeaderComponent(this);
         hudModuleConfigFrameHeaderComponent.getBackButton().addClickListener(new HudModuleConfigFrameCloseClickHandler(this));
         this.Y(hudModuleConfigFrameHeaderComponent);
@@ -138,7 +138,7 @@ extends Frame {
 
     @Override
     public void g(GuiMouseEvent guiMouseEvent) {
-        if (!this.w$src$Z$e457mb()) {
+        if (!this.isHovered()) {
             this.beginClosing();
             this.U();
         }

@@ -11,8 +11,8 @@ public class GuiScreenNativeCallbackBridge {
     public static void keyTyped(Object screen, char typedChar, int keyCode) {
     }
 
-    public static void h(long timestamp) {
-        InputEventDispatcher.getInstance().setWindowHandle(timestamp);
+    public static void setWindowHandle(long windowHandle) {
+        InputEventDispatcher.getInstance().setWindowHandle(windowHandle);
     }
 
     public static void updateScreen(Object screen) {

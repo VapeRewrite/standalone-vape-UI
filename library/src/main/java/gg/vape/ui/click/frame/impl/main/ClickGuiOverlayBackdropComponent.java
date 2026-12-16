@@ -78,7 +78,7 @@ extends GuiComponent {
 
     @Override
     public void g(GuiMouseEvent guiMouseEvent) {
-        if (guiMouseEvent.getAction() == MouseButton.LEFT_CLICK && this.w$src$Z$e457mb() && this.closeAction != null) {
+        if (guiMouseEvent.getAction() == MouseButton.LEFT_CLICK && this.isHovered() && this.closeAction != null) {
             this.closeAction.run();
         }
     }

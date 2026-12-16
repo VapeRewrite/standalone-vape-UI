@@ -68,7 +68,7 @@ extends PanelComponent {
                 this.actionButtonsSpacer.setVisible(bl5);
                 this.actionButtonsWrapper.setVisible(bl5);
                 this.startSecondaryBindCapture();
-                this.H(true);
+                this.refreshLayoutAndChildren(true);
                 return;
             }
             if (this.creatingNew) {
@@ -84,7 +84,7 @@ extends PanelComponent {
             this.actionButtonsSpacer.setVisible(bl5);
             this.actionButtonsWrapper.setVisible(bl5);
             this.startSecondaryBindCapture();
-            this.H(true);
+            this.refreshLayoutAndChildren(true);
             return;
         }
         boolean bl7 = bl = this.viewMode == ClickGuiMacrosSettingsViewMode.FULL_SETTINGS;
@@ -101,7 +101,7 @@ extends PanelComponent {
             this.doubleClickDelaySlider.setVisible(this.macro.getDoubleClick().getEffectiveValue() != false);
             this.actionButtonsSpacer.setVisible(bl);
             this.actionButtonsWrapper.setVisible(bl);
-            this.H(true);
+            this.refreshLayoutAndChildren(true);
             return;
         }
         if (this.creatingNew) {
@@ -116,7 +116,7 @@ extends PanelComponent {
         this.doubleClickDelaySlider.setVisible(false);
         this.actionButtonsSpacer.setVisible(bl);
         this.actionButtonsWrapper.setVisible(bl);
-        this.H(true);
+        this.refreshLayoutAndChildren(true);
     }
 
     void submitName(String string) {
@@ -200,15 +200,15 @@ extends PanelComponent {
             return;
         }
         this.actionButtonsSpacer.Y(0.0);
-        this.H(true);
-        double d = this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().y();
+        this.refreshLayoutAndChildren(true);
+        double d = this.getComponentLayout().getContentHeight();
         double d2 = this.L();
         double d3 = d2 - d;
         if (d3 < 0.0) {
             d3 = 0.0;
         }
         this.actionButtonsSpacer.Y(d3);
-        this.H(true);
+        this.refreshLayoutAndChildren(true);
     }
 
     private void cancelChanges() {
@@ -258,7 +258,7 @@ extends PanelComponent {
         this.saveAction = runnable2;
         this.viewMode = bl ? ClickGuiMacrosSettingsViewMode.NAME_INPUT : ClickGuiMacrosSettingsViewMode.FULL_SETTINGS;
         this.setShowDisabledOverlay(false);
-        this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("wrap");
+        this.getComponentLayout().setDefaultConstraints("wrap");
         this.buildContent();
         this.updateViewVisibility();
     }
@@ -279,7 +279,7 @@ extends PanelComponent {
         boolean bl;
         boolean bl2 = this.viewMode == ClickGuiMacrosSettingsViewMode.FULL_SETTINGS;
         boolean bl3 = bl = bl2 && this.macro.getDoubleClick().getEffectiveValue() != false;
-        if (this.doubleClickDelaySlider.V$src$Z$1xhop3l() != bl) {
+        if (this.doubleClickDelaySlider.isVisible() != bl) {
             this.doubleClickDelaySlider.setVisible(bl);
         }
     }
@@ -308,7 +308,7 @@ extends PanelComponent {
     private void buildActionButtons() {
         double d = this.A() - 12.0;
         this.actionButtonsPanel = new PanelComponent(d, 14.0);
-        this.actionButtonsPanel.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("widthwrap");
+        this.actionButtonsPanel.getComponentLayout().setDefaultConstraints("widthwrap");
         this.actionButtonsPanel.setShowDisabledOverlay(false);
         TextButton textButton = new TextButton("CANCEL", 0.625, this.theme.i, this.theme.i.brighter(), null, 2.0f, 1.0f, 35.5, 14.0);
         textButton.setUppercase(true);
@@ -356,7 +356,7 @@ extends PanelComponent {
         }
         this.settingsControlPanel = new ClickGuiMacrosSettingsControlPanel(this, d, 43.5);
         this.settingsControlPanel.setShowDisabledOverlay(false);
-        this.settingsControlPanel.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("wrap");
+        this.settingsControlPanel.getComponentLayout().setDefaultConstraints("wrap");
         this.settingsControlPanel.h(new SpacerComponent(d, 12.0), new Object[0]);
         this.settingsControlPanel.h(this.nameInput, new Object[0]);
         this.controlPanelWrapper = new PaddedComponent(6.0, 0.0, 6.0, 0.0, this.settingsControlPanel);

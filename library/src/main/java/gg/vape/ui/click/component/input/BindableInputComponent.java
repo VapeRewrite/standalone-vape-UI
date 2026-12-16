@@ -53,7 +53,7 @@ extends InteractiveComponent {
 
     @Override
     public void H() {
-        this.bindLabel.setVisible(!this.w$src$Z$e457mb() && !this.captureTask.isCapturing());
+        this.bindLabel.setVisible(!this.isHovered() && !this.captureTask.isCapturing());
         if (this.bendable == null) {
             return;
         }
@@ -68,7 +68,7 @@ extends InteractiveComponent {
         if (this.captureTask.isCapturing()) {
             this.setExplicitWidth(10.0);
             this.o(this.getExplicitWidth());
-            this.w("Click to remove bind");
+            this.setToolTipText("Click to remove bind");
         } else {
             if (this.bindLabel.getText() == null || this.bindLabel.getText().isEmpty()) {
                 this.setExplicitWidth(10.0);
@@ -78,7 +78,7 @@ extends InteractiveComponent {
             ToolTips toolTips = this.bindLabel.getToolTips() != null ? new ToolTips(this, tooltipText, 0.7, BindableInputComponent.J.h, false, this.bindLabel.getToolTips().getText(), 0.8, BindableInputComponent.J.Z, true) : new ToolTips(this, tooltipText, 0.7, BindableInputComponent.J.h, false);
             this.setToolTips(toolTips);
         }
-        if (this.w$src$Z$e457mb() || this.captureTask.isCapturing()) {
+        if (this.isHovered() || this.captureTask.isCapturing()) {
             Color hoverBackgroundColor = new Color(255, 255, 255, this.isActive() ? this.activeAlpha : 17);
             GuiRenderPrimitives.d(this.G$src$D$1b2f02a(), this.n(), this.A(), this.L(), this.applyAlphaMultiplier(hoverBackgroundColor));
             ImageRenderer.drawImage(this.applyAlphaMultiplier(this.isActive() ? effectiveAccentColor : BindableInputComponent.J.Z), (float)this.G$src$D$1b2f02a() + iconOffset / 2.0f, (float)this.n() + iconSize / 2.0f - 0.5f, this.captureTask.isCapturing() ? "newclose" : "newedit", iconSize, iconSize, false);

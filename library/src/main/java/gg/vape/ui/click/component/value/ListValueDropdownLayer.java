@@ -28,7 +28,7 @@ extends FloatingValueDropdownLayer<ListValueComponent> {
         FrameComponent frameComponent;
         super.u();
         ListValueComponent listValueComponent = (ListValueComponent)this.getSourceComponent();
-        if (listValueComponent != null && (frameComponent = listValueComponent.getParentFrameComponent()).equals(frame = frameComponent.L$src$Lgg_vape_ui_click_frame_Frame_$1djx6sa()) && !frame.f().contains(listValueComponent)) {
+        if (listValueComponent != null && (frameComponent = listValueComponent.getParentFrameComponent()).equals(frame = frameComponent.getContainingFrame()) && !frame.getChildren().contains(listValueComponent)) {
             ((ListValueComponent)this.getSourceComponent()).setExpanded(false);
         }
     }

@@ -186,7 +186,7 @@ public final class IntegratedHostRuntimeProbe {
                     (gg.vape.ui.click.frame.impl.main.ClickGuiMacrosPage)findComponent(
                             central, gg.vape.ui.click.frame.impl.main.ClickGuiMacrosPage.class);
             if (central.getActiveSection() != ClickGuiSection.MACROS
-                    || macrosPage == null || macrosPage.getMainContent().f().isEmpty()) {
+                    || macrosPage == null || macrosPage.getMainContent().getChildren().isEmpty()) {
                 throw new IllegalStateException("The Macros tab did not open its standalone page");
             }
             System.out.println("Macros tab and reload control passed.");
@@ -238,11 +238,11 @@ public final class IntegratedHostRuntimeProbe {
             long visibleCategories = framesStack.stream()
                     .filter(frame -> frame instanceof ModuleCategoryFrame
                             && !(frame instanceof ClientSettingsSearchFrame)
-                            && frame.V$src$Z$1xhop3l())
+                            && frame.isVisible())
                     .count();
             if (!framesStack.contains(ClientSettings.getFrame(ClientSettingsFrame.class))
-                    || ClientSettings.getFrame(ClientSettingsFrame.class).V$src$Z$1xhop3l()
-                    || !ClientSettings.getFrame(ClientSettingsSearchFrame.class).V$src$Z$1xhop3l()
+                    || ClientSettings.getFrame(ClientSettingsFrame.class).isVisible()
+                    || !ClientSettings.getFrame(ClientSettingsSearchFrame.class).isVisible()
                     || visibleCategories < 5) {
                 throw new IllegalStateException("Frames mode did not show the main menu without opening Settings");
             }
@@ -258,7 +258,7 @@ public final class IntegratedHostRuntimeProbe {
                 throw new IllegalStateException("Sample module has no setting to expand in Frames mode");
             }
             GuiComponent sampleSetting = sample.getValueComponents().get(0);
-            if (sampleSetting.V$src$Z$1xhop3l()) {
+            if (sampleSetting.isVisible()) {
                 throw new IllegalStateException("Sample setting was expanded before the Frames control was clicked");
             }
             boolean wasEnabled = sample.getModule().isEnabled();
@@ -279,7 +279,7 @@ public final class IntegratedHostRuntimeProbe {
             input.onMouseButton(1, org.lwjgl.glfw.GLFW.GLFW_PRESS);
             input.onMouseButton(1, org.lwjgl.glfw.GLFW.GLFW_RELEASE);
             input.renderFrame(frames);
-            if (!sampleSetting.V$src$Z$1xhop3l() || sample.getModule().isEnabled() != wasEnabled
+            if (!sampleSetting.isVisible() || sample.getModule().isEnabled() != wasEnabled
                     || sample.getModule().isFavorite() != wasFavorite) {
                 throw new IllegalStateException("Right-clicking a Frames module did not expand its settings");
             }
@@ -287,18 +287,18 @@ public final class IntegratedHostRuntimeProbe {
             input.onMouseButton(1, org.lwjgl.glfw.GLFW.GLFW_PRESS);
             input.onMouseButton(1, org.lwjgl.glfw.GLFW.GLFW_RELEASE);
             input.renderFrame(frames);
-            if (sampleSetting.V$src$Z$1xhop3l()) {
+            if (sampleSetting.isVisible()) {
                 throw new IllegalStateException("Right-clicking an expanded Frames module did not collapse its settings");
             }
             moveToComponent(input, sample.getSettingsButton(), 960, 600, 960, 600);
             frames.J();
-            if (!sample.getSettingsButton().w$src$Z$e457mb()) {
+            if (!sample.getSettingsButton().isHovered()) {
                 throw new IllegalStateException("Pointer did not reach the Frames settings control");
             }
             input.onMouseButton(0, org.lwjgl.glfw.GLFW.GLFW_PRESS);
             input.onMouseButton(0, org.lwjgl.glfw.GLFW.GLFW_RELEASE);
             input.renderFrame(frames);
-            if (!sampleSetting.V$src$Z$1xhop3l() || sample.getModule().isEnabled() != wasEnabled
+            if (!sampleSetting.isVisible() || sample.getModule().isEnabled() != wasEnabled
                     || sample.getModule().isFavorite() != wasFavorite) {
                 throw new IllegalStateException("Expanding Frames settings toggled the module instead of opening its setting");
             }
@@ -311,7 +311,7 @@ public final class IntegratedHostRuntimeProbe {
                 Thread.sleep(16L);
             }
             ToolTips activeTooltip = ClientSettings.activeTooltips;
-            if (activeTooltip == null || !activeTooltip.V$src$Z$1xhop3l()
+            if (activeTooltip == null || !activeTooltip.isVisible()
                     || !Objects.equals(activeTooltip.getText(), "Standalone UI sample data")) {
                 throw new IllegalStateException("Original tooltip did not appear after hovering the sample module");
             }
@@ -343,7 +343,7 @@ public final class IntegratedHostRuntimeProbe {
                 return button;
             }
         }
-        for (GuiComponent child : component.f()) {
+        for (GuiComponent child : component.getChildren()) {
             FriendModuleInteractiveComponent match = findCategoryButton(child, label);
             if (match != null) {
                 return match;
@@ -357,7 +357,7 @@ public final class IntegratedHostRuntimeProbe {
                 && ((ClickGuiSectionTabComponent)component).getSection() == section) {
             return (ClickGuiSectionTabComponent)component;
         }
-        for (GuiComponent child : component.f()) {
+        for (GuiComponent child : component.getChildren()) {
             ClickGuiSectionTabComponent match = findSectionTab(child, section);
             if (match != null) {
                 return match;
@@ -395,7 +395,7 @@ public final class IntegratedHostRuntimeProbe {
             input.updateWindowMetrics(metrics[0], metrics[1], metrics[2], metrics[3]);
             GL11.glViewport(0, 0, metrics[2], metrics[3]);
             GuiRenderPrimitives.Y();
-            frame.l$src$V$1mibm4x();
+            frame.refreshLayoutAfterChildrenChange();
             input.renderFrame(frame);
             if (frame.getActiveOverlayNavigation() != navigation || frame.getActiveSidecar() != sidecar
                     || !frame.getActiveOverlaySpec().getTitle().equals("Settings")) {
@@ -412,7 +412,7 @@ public final class IntegratedHostRuntimeProbe {
         GuiRenderPrimitives.Y();
         GL11.glClearColor(0.08f, 0.08f, 0.10f, 1.0f);
         GL11.glClear(GL11.GL_COLOR_BUFFER_BIT | GL11.GL_DEPTH_BUFFER_BIT);
-        frame.l$src$V$1mibm4x();
+        frame.refreshLayoutAfterChildrenChange();
         input.renderFrame(frame);
         if (countDirectChildren(frame, ClickGuiOverlayNavigationPanel.class) != 2
                 || countDirectChildren(frame, ClickGuiOverlayBackdropComponent.class) != 2) {
@@ -428,7 +428,7 @@ public final class IntegratedHostRuntimeProbe {
             throw new IllegalStateException("Settings side panel is not anchored to the Central frame");
         }
         ClickGuiOverlayBackdropComponent backdrop = findVisibleDirectChild(frame, ClickGuiOverlayBackdropComponent.class);
-        if (backdrop == null || !backdrop.V$src$Z$1xhop3l()) {
+        if (backdrop == null || !backdrop.isVisible()) {
             throw new IllegalStateException("Settings backdrop is not visible");
         }
 
@@ -446,12 +446,12 @@ public final class IntegratedHostRuntimeProbe {
                     + ", nav=" + navigation.G$src$D$1b2f02a() + "," + navigation.n() + ","
                     + navigation.A() + "x" + navigation.L() + ")");
         }
-        if (!sidecar.getCloseButton().V$src$Z$1xhop3l()) {
+        if (!sidecar.getCloseButton().isVisible()) {
             throw new IllegalStateException("Settings close control is not visible");
         }
         input.onCursorPosition(849.0, 106.0);
         frame.J();
-        if (!sidecar.getCloseButton().w$src$Z$e457mb()) {
+        if (!sidecar.getCloseButton().isHovered()) {
             throw new IllegalStateException("Pointer at the reported Central Settings X position missed its close control");
         }
         ClickGuiMainFrameHeader mainHeader = findVisibleDirectChild(frame, ClickGuiMainFrameHeader.class);
@@ -491,15 +491,15 @@ public final class IntegratedHostRuntimeProbe {
         }
         moveToComponent(input, overlays, 960, 600, 960, 600);
         central.J();
-        boolean overlaysHovered = overlays.w$src$Z$e457mb();
+        boolean overlaysHovered = overlays.isHovered();
         input.onMouseButton(0, org.lwjgl.glfw.GLFW.GLFW_PRESS);
         input.onMouseButton(0, org.lwjgl.glfw.GLFW.GLFW_RELEASE);
-        if (central.V$src$Z$1xhop3l() || manager.getOverlaySelector() == null
-                || !manager.getOverlaySelector().V$src$Z$1xhop3l()) {
+        if (central.isVisible() || manager.getOverlaySelector() == null
+                || !manager.getOverlaySelector().isVisible()) {
             throw new IllegalStateException("Clicking the original Overlays control did not switch layers"
-                    + " (hovered=" + overlaysHovered + ", centralVisible=" + central.V$src$Z$1xhop3l()
+                    + " (hovered=" + overlaysHovered + ", centralVisible=" + central.isVisible()
                     + ", selectorVisible=" + (manager.getOverlaySelector() != null
-                    && manager.getOverlaySelector().V$src$Z$1xhop3l())
+                    && manager.getOverlaySelector().isVisible())
                     + ", activeStackMatches=" + (ClientSettings.INSTANCE.getActiveStack() == manager) + ")");
         }
         manager.A();
@@ -510,7 +510,7 @@ public final class IntegratedHostRuntimeProbe {
         headerField.setAccessible(true);
         GuiComponent headerPanel = (GuiComponent)headerField.get(selector);
         GuiComponent backControl = null;
-        for (GuiComponent child : headerPanel.f()) {
+        for (GuiComponent child : headerPanel.getChildren()) {
             if (child instanceof InteractiveComponent) {
                 backControl = child;
                 break;
@@ -522,12 +522,12 @@ public final class IntegratedHostRuntimeProbe {
         verifyMockOverlayEntries(input, manager, selector);
         moveToComponent(input, backControl, 960, 600, 960, 600);
         selector.J();
-        if (!backControl.w$src$Z$e457mb()) {
+        if (!backControl.isHovered()) {
             throw new IllegalStateException("Pointer did not reach the original Overlays back control");
         }
         input.onMouseButton(0, org.lwjgl.glfw.GLFW.GLFW_PRESS);
         input.onMouseButton(0, org.lwjgl.glfw.GLFW.GLFW_RELEASE);
-        if (!central.V$src$Z$1xhop3l() || manager.getOverlaySelector().V$src$Z$1xhop3l()) {
+        if (!central.isVisible() || manager.getOverlaySelector().isVisible()) {
             throw new IllegalStateException("The original Overlays header did not return to Central");
         }
         manager.A();
@@ -563,7 +563,7 @@ public final class IntegratedHostRuntimeProbe {
             }
             entry.dispatchPrimaryClick();
             Frame overlay = ClientSettings.getFrame(overlayClasses.get(i));
-            if (overlay == null || !overlay.V$src$Z$1xhop3l() || !overlay.y$src$Z$1f55jvh()) {
+            if (overlay == null || !overlay.isVisible() || !overlay.y$src$Z$1f55jvh()) {
                 throw new IllegalStateException("The original " + overlayLabels[i] + " toggle did not enable its frame");
             }
         }
@@ -620,7 +620,7 @@ public final class IntegratedHostRuntimeProbe {
         input.renderFrames(activeFrames);
         for (int i = 0; i < overlayClasses.size(); i++) {
             Frame overlay = ClientSettings.getFrame(overlayClasses.get(i));
-            if (overlay != null && (overlay.V$src$Z$1xhop3l() || overlay.y$src$Z$1f55jvh())) {
+            if (overlay != null && (overlay.isVisible() || overlay.y$src$Z$1f55jvh())) {
                 throw new IllegalStateException("The original " + overlayLabels[i] + " toggle did not disable its frame");
             }
         }
@@ -697,12 +697,12 @@ public final class IntegratedHostRuntimeProbe {
         Field previewField = targetInfo.getClass().getDeclaredField("preview");
         previewField.setAccessible(true);
         GuiComponent targetPreview = (GuiComponent)previewField.get(targetInfo);
-        if (targetPreview == null || !targetPreview.V$src$Z$1xhop3l()) {
+        if (targetPreview == null || !targetPreview.isVisible()) {
             throw new IllegalStateException("The original Target Info preview is not visible");
         }
         verifyTargetInfoSettingsAffectPreview(targetInfo, targetPreview);
         long partyPanels = gg.vape.friend.ui.OnlineActivitySettingsFrame.getActivityListPanel(
-                ClientSettings.getFrame(gg.vape.friend.ui.OnlineActivitySettingsFrame.class)).f().stream()
+                ClientSettings.getFrame(gg.vape.friend.ui.OnlineActivitySettingsFrame.class)).getChildren().stream()
                 .filter(gg.vape.friend.ui.OnlineFriendActivityPanel.class::isInstance)
                 .count();
         if (partyPanels != 2) {
@@ -748,14 +748,14 @@ public final class IntegratedHostRuntimeProbe {
             settings.hitsComparator.setValue(false);
             settings.potsUsedComparator.setValue(false);
             preview.H();
-            if (damage.V$src$Z$1xhop3l() || combo.V$src$Z$1xhop3l()
-                    || hits.V$src$Z$1xhop3l() || pots.V$src$Z$1xhop3l()) {
+            if (damage.isVisible() || combo.isVisible()
+                    || hits.isVisible() || pots.isVisible()) {
                 throw new IllegalStateException("Disabling Target Info stats did not hide them in the preview");
             }
             settings.hitsComparator.setValue(true);
             preview.H();
-            if (!hits.V$src$Z$1xhop3l() || damage.V$src$Z$1xhop3l()
-                    || combo.V$src$Z$1xhop3l() || pots.V$src$Z$1xhop3l()) {
+            if (!hits.isVisible() || damage.isVisible()
+                    || combo.isVisible() || pots.isVisible()) {
                 throw new IllegalStateException("Enabling the Hits Comparator did not update only its preview strip");
             }
             assertTargetInfoStripsInsideBackground(preview, damage, combo, hits, pots);
@@ -780,7 +780,7 @@ public final class IntegratedHostRuntimeProbe {
         double right = left + preview.A();
         double bottom = top + preview.L();
         for (GuiComponent strip : strips) {
-            if (!strip.V$src$Z$1xhop3l()) {
+            if (!strip.isVisible()) {
                 continue;
             }
             double stripLeft = strip.G$src$D$1b2f02a();
@@ -802,8 +802,8 @@ public final class IntegratedHostRuntimeProbe {
         int originalFramebufferHeight = Minecraft.h();
         double originalX = textGui.G$src$D$1b2f02a();
         double originalY = textGui.n();
-        boolean wasVisible = textGui.V$src$Z$1xhop3l();
-        boolean anchoredSettingsWasVisible = anchoredSettings.V$src$Z$1xhop3l();
+        boolean wasVisible = textGui.isVisible();
+        boolean anchoredSettingsWasVisible = anchoredSettings.isVisible();
         boolean anchoredSettingsWasActive = ClientSettings.INSTANCE.getActiveStack().Y().contains(anchoredSettings);
         try {
             Minecraft.setDemoFramebufferSize(1920, 900);
@@ -821,7 +821,7 @@ public final class IntegratedHostRuntimeProbe {
                     .getDeclaredMethod("updateEditorControls");
             updateEditorControls.setAccessible(true);
             updateEditorControls.invoke(textGui);
-            if (!anchoredSettings.V$src$Z$1xhop3l()) {
+            if (!anchoredSettings.isVisible()) {
                 throw new IllegalStateException("Clicking Text GUI editor settings did not open its settings panel");
             }
             java.util.List<Frame> activeFrames = ClientSettings.INSTANCE.getActiveStack().Y();
@@ -844,7 +844,7 @@ public final class IntegratedHostRuntimeProbe {
     }
 
     private static boolean hasDirectChild(Frame frame, Class<?> componentType) {
-        return frame.f().stream().anyMatch(componentType::isInstance);
+        return frame.getChildren().stream().anyMatch(componentType::isInstance);
     }
 
     private static void verifyDropdownPopupLayout(OriginalUiInputAdapter input, ClickGuiMainFrame central)
@@ -895,7 +895,7 @@ public final class IntegratedHostRuntimeProbe {
             throw new IllegalStateException("Mode options panel did not follow its popup position");
         }
         DropdownSelectOptionComponent slowOption = null;
-        for (GuiComponent child : optionsPanel.f()) {
+        for (GuiComponent child : optionsPanel.getChildren()) {
             if (child instanceof DropdownSelectOptionComponent
                     && "Slow".equals(((DropdownSelectOptionComponent)child).getLabel())) {
                 slowOption = (DropdownSelectOptionComponent)child;
@@ -908,7 +908,7 @@ public final class IntegratedHostRuntimeProbe {
         moveToComponent(input, slowOption, 960, 600, 960, 600);
         input.renderFrame(central);
         boolean popupHovered = dropdown.getPopupFrame().t();
-        boolean optionHovered = slowOption.w$src$Z$e457mb();
+        boolean optionHovered = slowOption.isHovered();
         input.onMouseButton(0, org.lwjgl.glfw.GLFW.GLFW_PRESS);
         input.onMouseButton(0, org.lwjgl.glfw.GLFW.GLFW_RELEASE);
         if (dropdown.isExpanded() || !"Slow".equals(dropdown.getSelectedValue())
@@ -929,7 +929,7 @@ public final class IntegratedHostRuntimeProbe {
         if (openedPopup == null || ClientSettings.INSTANCE.getActiveStack().Y().contains(openedPopup)) {
             throw new IllegalStateException("Closing the mode dropdown left its popup in the active frame stack");
         }
-        central.l$src$V$1mibm4x();
+        central.refreshLayoutAfterChildrenChange();
         input.renderFrame(central);
         if (dropdown.L() != collapsedHeight) {
             throw new IllegalStateException("Closing the mode dropdown left its expanded layout height behind");
@@ -940,7 +940,7 @@ public final class IntegratedHostRuntimeProbe {
             ClickGuiMainFrame frame, GlyphIconComponent settings) throws InterruptedException {
         input.updateWindowMetrics(1200, 800, 1500, 1000);
         GL11.glViewport(0, 0, 1500, 1000);
-        frame.l$src$V$1mibm4x();
+        frame.refreshLayoutAfterChildrenChange();
         input.renderFrame(frame);
         if (frame.getActiveOverlaySpec() != null) {
             throw new IllegalStateException("Resizing alone unexpectedly opened the Settings overlay");
@@ -950,7 +950,7 @@ public final class IntegratedHostRuntimeProbe {
         settings.addClickListener(() -> settingsClickCount[0]++);
         moveToComponent(input, settings, 1200, 800, 1500, 1000);
         frame.J();
-        if (!settings.w$src$Z$e457mb()) {
+        if (!settings.isHovered()) {
             throw new IllegalStateException("Settings cog was not hovered after resizing");
         }
         input.onMouseButton(0, org.lwjgl.glfw.GLFW.GLFW_PRESS);
@@ -979,7 +979,7 @@ public final class IntegratedHostRuntimeProbe {
                 && iconResource.equals(((GlyphIconComponent)component).getIconResource())) {
             return (GlyphIconComponent)component;
         }
-        for (GuiComponent child : component.f()) {
+        for (GuiComponent child : component.getChildren()) {
             GlyphIconComponent match = findGlyph(child, iconResource);
             if (match != null) {
                 return match;
@@ -990,7 +990,7 @@ public final class IntegratedHostRuntimeProbe {
 
     private static int countDirectChildren(GuiComponent component, Class<?> type) {
         int count = 0;
-        for (GuiComponent child : component.f()) {
+        for (GuiComponent child : component.getChildren()) {
             if (type.isInstance(child)) {
                 count++;
             }
@@ -999,8 +999,8 @@ public final class IntegratedHostRuntimeProbe {
     }
 
     private static <T extends GuiComponent> T findVisibleDirectChild(GuiComponent component, Class<T> type) {
-        for (GuiComponent child : component.f()) {
-            if (type.isInstance(child) && child.V$src$Z$1xhop3l()) {
+        for (GuiComponent child : component.getChildren()) {
+            if (type.isInstance(child) && child.isVisible()) {
                 return type.cast(child);
             }
         }
@@ -1029,7 +1029,7 @@ public final class IntegratedHostRuntimeProbe {
                 && name.equals(((ModuleComponent)component).getModule().getName())) {
             return (ModuleComponent)component;
         }
-        for (GuiComponent child : component.f()) {
+        for (GuiComponent child : component.getChildren()) {
             ModuleComponent match = findModule(child, name);
             if (match != null) {
                 return match;
@@ -1189,7 +1189,7 @@ public final class IntegratedHostRuntimeProbe {
         ClickGuiSidecarPanelBase sidecar = frame.getActiveSidecar();
         moveToComponent(input, sidecar.getCloseButton(), 960, 600, 960, 600);
         frame.J();
-        if (!sidecar.getCloseButton().w$src$Z$e457mb()) {
+        if (!sidecar.getCloseButton().isHovered()) {
             throw new IllegalStateException("Pointer did not reach the Profiles Settings close control");
         }
         boolean[] closeListenerReached = {false};
@@ -1226,15 +1226,15 @@ public final class IntegratedHostRuntimeProbe {
         settings.guiStyle.setValue(settings.framesGuiStyle);
         if (modeController.isShowingCentral()
                 || ClientSettings.INSTANCE.getActiveStack() != ClientSettings.mainStack
-                || central.V$src$Z$1xhop3l() || !frames.V$src$Z$1xhop3l()
-                || ClientSettings.getFrame(ClientSettingsFrame.class).V$src$Z$1xhop3l()
-                || !ClientSettings.getFrame(ClientSettingsSearchFrame.class).V$src$Z$1xhop3l()) {
+                || central.isVisible() || !frames.isVisible()
+                || ClientSettings.getFrame(ClientSettingsFrame.class).isVisible()
+                || !ClientSettings.getFrame(ClientSettingsSearchFrame.class).isVisible()) {
             throw new IllegalStateException("Selecting Frames did not switch to the Frames UI stack");
         }
         settings.guiStyle.setValue(settings.centralGuiStyle);
         if (!modeController.isShowingCentral()
                 || ClientSettings.INSTANCE.getActiveStack() != frameManager
-                || !central.V$src$Z$1xhop3l() || frames.V$src$Z$1xhop3l()) {
+                || !central.isVisible() || frames.isVisible()) {
             throw new IllegalStateException("Selecting Central did not restore the Central UI stack");
         }
         System.out.println("GUI mode switching passed.");
@@ -1258,7 +1258,7 @@ public final class IntegratedHostRuntimeProbe {
             verifyFramesMiscPanel(profiles, frames, searchFrame, input, "Profiles");
             verifyProfileCreation(profiles, input);
             verifyFramesMiscPanel(macros, frames, searchFrame, input, "Macros");
-            if (profiles.getProfileList().f().isEmpty()) {
+            if (profiles.getProfileList().getChildren().isEmpty()) {
                 throw new IllegalStateException("The standalone Profiles frame has no demo profile rows");
             }
             System.out.println("Frames Friends, Profiles, and Macros panels rendered.");
@@ -1318,7 +1318,7 @@ public final class IntegratedHostRuntimeProbe {
         if (frame == null || !frames.contains(frame) || !ClientSettings.mainStack.Y().contains(frame)) {
             throw new IllegalStateException("The Frames " + name + " panel was not registered");
         }
-        if (frame.f().size() < 2) {
+        if (frame.getChildren().size() < 2) {
             throw new IllegalStateException("The Frames " + name + " panel has no visible UI content");
         }
         FrameNavigationButtonComponent button = findFrameNavigationButton(searchFrame, name);
@@ -1326,11 +1326,11 @@ public final class IntegratedHostRuntimeProbe {
             throw new IllegalStateException("The Frames Misc menu is missing its " + name + " control");
         }
         button.dispatchPrimaryClick();
-        if (!frame.V$src$Z$1xhop3l()) {
+        if (!frame.isVisible()) {
             throw new IllegalStateException("The Frames " + name + " control did not open its panel");
         }
         input.renderFrame(frame);
-        if (!frame.V$src$Z$1xhop3l() || frame.A() <= 0.0 || frame.L() <= 0.0) {
+        if (!frame.isVisible() || frame.A() <= 0.0 || frame.L() <= 0.0) {
             throw new IllegalStateException("The Frames " + name + " panel did not render");
         }
         frame.t(false, false);
@@ -1369,13 +1369,13 @@ public final class IntegratedHostRuntimeProbe {
         frame.t(true, false);
         input.setActiveFrame(frame);
         input.renderFrames(ClientSettings.mainStack.Y());
-        GuiComponent rightModeButton = frame.getModeToggle().f().get(1);
+        GuiComponent rightModeButton = frame.getModeToggle().getChildren().get(1);
         moveToComponent(input, rightModeButton, 960, 600, 960, 600);
         input.onMouseButton(0, org.lwjgl.glfw.GLFW.GLFW_PRESS);
         input.onMouseButton(0, org.lwjgl.glfw.GLFW.GLFW_RELEASE);
         if (frame.getModeToggle().isLeftSelected()) {
             throw new IllegalStateException("Frames Friends toggle did not select Minecraft Friends (hovered="
-                    + rightModeButton.w$src$Z$e457mb() + ", activeStack="
+                    + rightModeButton.isHovered() + ", activeStack="
                     + ClientSettings.INSTANCE.getActiveStack().getClass().getSimpleName()
                     + ", activeComponent=" + (ClientSettings.activeComponent == null
                             ? "null" : ClientSettings.activeComponent.getClass().getSimpleName()) + ")");
@@ -1386,15 +1386,15 @@ public final class IntegratedHostRuntimeProbe {
         popupField.setAccessible(true);
         gg.vape.ui.click.frame.PopupFrame popup =
                 (gg.vape.ui.click.frame.PopupFrame) popupField.get(frame);
-        if (popup == null || !popup.V$src$Z$1xhop3l()) {
+        if (popup == null || !popup.isVisible()) {
             throw new IllegalStateException("Selecting Minecraft Friends did not open the add-friend panel");
         }
         GuiComponent usernameComponent = findComponent(
-                popup.D$src$Lgg_vape_ui_click_component_GuiComponent_$srx612(),
+                popup.getPopupContentComponent(),
                 CompactTextInputComponent.class);
         CompactTextInputComponent usernameInput = usernameComponent instanceof CompactTextInputComponent
                 ? (CompactTextInputComponent) usernameComponent : null;
-        if (usernameInput == null || !usernameInput.V$src$Z$1xhop3l()) {
+        if (usernameInput == null || !usernameInput.isVisible()) {
             throw new IllegalStateException("Minecraft Friends popup has no visible username input");
         }
         moveToComponent(input, usernameInput, 960, 600, 960, 600);
@@ -1418,7 +1418,7 @@ public final class IntegratedHostRuntimeProbe {
     private static void verifyProfileCreation(ProfilesSettingsFrame profiles,
             OriginalUiInputAdapter input) {
         ProfileCreateActionButtonComponent createButton =
-                (ProfileCreateActionButtonComponent) profiles.getCreatePanel().f().get(0);
+                (ProfileCreateActionButtonComponent) profiles.getCreatePanel().getChildren().get(0);
         gg.vape.config.Profile originalProfile = Vape.INSTANCE.getProfilesManager().getActiveProfile();
         profiles.t(true, false);
         input.renderFrame(profiles);
@@ -1442,7 +1442,7 @@ public final class IntegratedHostRuntimeProbe {
                 return button;
             }
         }
-        for (GuiComponent child : component.f()) {
+        for (GuiComponent child : component.getChildren()) {
             FrameNavigationButtonComponent button = findFrameNavigationButton(child, name);
             if (button != null) {
                 return button;
@@ -1458,13 +1458,13 @@ public final class IntegratedHostRuntimeProbe {
         double searchHomeX = searchFrame.G$src$D$1b2f02a();
         double searchHomeY = searchFrame.n();
         new ClientSettingsSearchFrameHeaderSettingsToggleClickHandler(searchFrame.getHeader()).onPrimaryClick();
-        if (!settingsFrame.V$src$Z$1xhop3l()) {
+        if (!settingsFrame.isVisible()) {
             throw new IllegalStateException("The Frames menu Settings button did not open Settings");
         }
         input.renderFrames(frames);
         getSettingsHeaderButton(settingsFrame, "R").dispatchPrimaryClick();
         input.renderFrames(frames);
-        if (settingsFrame.V$src$Z$1xhop3l() || !searchFrame.V$src$Z$1xhop3l()) {
+        if (settingsFrame.isVisible() || !searchFrame.isVisible()) {
             throw new IllegalStateException("Closing Frames Settings with X did not return to the main menu");
         }
         if (Math.abs(searchFrame.G$src$D$1b2f02a() - searchHomeX) > 0.5
@@ -1476,7 +1476,7 @@ public final class IntegratedHostRuntimeProbe {
         input.renderFrames(frames);
         getSettingsHeaderButton(settingsFrame, "K").dispatchPrimaryClick();
         input.renderFrames(frames);
-        if (settingsFrame.V$src$Z$1xhop3l() || !searchFrame.V$src$Z$1xhop3l()) {
+        if (settingsFrame.isVisible() || !searchFrame.isVisible()) {
             throw new IllegalStateException("Closing Frames Settings with Back did not return to the main menu");
         }
         if (Math.abs(searchFrame.G$src$D$1b2f02a() - searchHomeX) > 0.5
@@ -1509,19 +1509,19 @@ public final class IntegratedHostRuntimeProbe {
             input.renderFrames(activeFrames);
             Thread.sleep(16L);
         }
-        long rowCount = overlaysFrame.f().stream()
+        long rowCount = overlaysFrame.getChildren().stream()
                 .filter(component -> component instanceof QuickActionRowComponent)
                 .count();
-        if (!overlaysFrame.V$src$Z$1xhop3l() || rowCount != 6
-                || overlaysFrame.f().stream().filter(component -> component instanceof QuickActionRowComponent)
-                        .anyMatch(component -> !component.V$src$Z$1xhop3l()
+        if (!overlaysFrame.isVisible() || rowCount != 6
+                || overlaysFrame.getChildren().stream().filter(component -> component instanceof QuickActionRowComponent)
+                        .anyMatch(component -> !component.isVisible()
                                 || component.A() <= 0.0 || component.L() <= 0.0)) {
             throw new IllegalStateException("Frames Overlays popup did not render all six toggle rows");
         }
         GuiRenderPrimitives.D();
         capture("original-ui-frames-overlays.png");
         overlaysFrame.setVisible(false);
-        overlaysFrame.w(0);
+        overlaysFrame.setTransitionState(0);
         input.renderFrames(activeFrames);
         input.setActiveFrames(frames);
         System.out.println("Frames Overlays popup rows rendered.");
@@ -1549,14 +1549,14 @@ public final class IntegratedHostRuntimeProbe {
             OriginalUiInputAdapter input) throws IOException, InterruptedException, ReflectiveOperationException {
         ModuleSearchFrame searchFrame = ClientSettings.moduleSearchFrame;
         if (searchFrame == null || !frames.contains(searchFrame)
-                || !searchFrame.V$src$Z$1xhop3l()) {
+                || !searchFrame.isVisible()) {
             throw new IllegalStateException("The Frames floating search menu was not initialized");
         }
         ModuleSearchFrameHeader header =
-                searchFrame.n$src$Lgg_vape_ui_click_frame_impl_ModuleSearchFrameHe$xia8v2();
-        IconButtonComponent legitButton = header.G$src$Lgg_vape_ui_click_component_IconButtonComponent_$1pnwa51();
+                searchFrame.getHeader();
+        IconButtonComponent legitButton = header.getLegitModeButton();
         input.renderFrames(frames);
-        if (!legitButton.V$src$Z$1xhop3l()) {
+        if (!legitButton.isVisible()) {
             throw new IllegalStateException("The floating search menu is missing its Legit switch");
         }
         moveToComponent(input, legitButton, 960, 600, 960, 600);
@@ -1570,12 +1570,12 @@ public final class IntegratedHostRuntimeProbe {
         input.renderFrames(legitFrames);
         HudModuleSelectorFrame selector = ClientSettings.getFrame(HudModuleSelectorFrame.class);
         HudModuleListPanel moduleList = ClientSettings.getFrame(HudModuleListPanel.class);
-        if (selector == null || moduleList == null || !selector.V$src$Z$1xhop3l()
-                || !moduleList.V$src$Z$1xhop3l()) {
+        if (selector == null || moduleList == null || !selector.isVisible()
+                || !moduleList.isVisible()) {
             throw new IllegalStateException("The Legit modules UI did not render its selector and module list");
         }
         boolean foundSampleHud = false;
-        for (GuiComponent child : moduleList.f()) {
+        for (GuiComponent child : moduleList.getChildren()) {
             if (child instanceof gg.vape.ui.click.frame.impl.hud.HudModuleListEntry
                     && ((gg.vape.ui.click.frame.impl.hud.HudModuleListEntry)child).getModule()
                             instanceof InertSampleHudModule) {
@@ -1611,7 +1611,7 @@ public final class IntegratedHostRuntimeProbe {
         GuiRenderPrimitives.Y();
         GuiComponent emptySettingsLabel = findComponent(legitSettings,
                 gg.vape.ui.click.component.SimpleTextLabelComponent.class);
-        if (!legitSettings.V$src$Z$1xhop3l()
+        if (!legitSettings.isVisible()
                 || legitFrames.indexOf(legitSettings) != legitFrames.size() - 1
                 || !"Settings".equals(legitSettings.getName())
                 || emptySettingsLabel == null
@@ -1635,23 +1635,23 @@ public final class IntegratedHostRuntimeProbe {
             ClientSettingsSearchFrameHeader integratedHeader = integratedSearchMenu.getHeader();
             IconButtonComponent integratedLegitButton = integratedHeader.getLegitButton();
             ModuleSearchFrameHeader searchHeader =
-                    searchFrame.n$src$Lgg_vape_ui_click_frame_impl_ModuleSearchFrameHe$xia8v2();
+                    searchFrame.getHeader();
             IconButtonComponent centeredLegitButton =
-                    searchHeader.G$src$Lgg_vape_ui_click_component_IconButtonComponent_$1pnwa51();
+                    searchHeader.getLegitModeButton();
             double screenCenterX =
                     Minecraft.J() / (4.0 * Vape.INSTANCE.getClientSettings().getGuiScaleFactor());
             ClientSettings.INSTANCE.searchBarStyle.setValue(ClientSettings.INSTANCE.noSearchBarMode);
-            integratedHeader.a(false);
+            integratedHeader.setSearchFocused(false);
             integratedHeader.getSearchInput().clearFocus();
             input.setActiveFrames(frames);
             input.renderFrames(frames);
-            if (!searchFrame.V$src$Z$1xhop3l() || !centeredLegitButton.V$src$Z$1xhop3l()
-                    || integratedLegitButton.V$src$Z$1xhop3l()
+            if (!searchFrame.isVisible() || !centeredLegitButton.isVisible()
+                    || integratedLegitButton.isVisible()
                     || Math.abs(searchFrame.G$src$D$1b2f02a() + searchFrame.A() / 2.0 - screenCenterX) > 0.5) {
                 throw new IllegalStateException("The no-search Legit control did not use the centered original search frame: frame="
-                        + searchFrame.V$src$Z$1xhop3l() + " at " + searchFrame.G$src$D$1b2f02a() + " width="
-                        + searchFrame.A() + ", button=" + centeredLegitButton.V$src$Z$1xhop3l()
-                        + ", inline=" + integratedLegitButton.V$src$Z$1xhop3l() + ", center=" + screenCenterX);
+                        + searchFrame.isVisible() + " at " + searchFrame.G$src$D$1b2f02a() + " width="
+                        + searchFrame.A() + ", button=" + centeredLegitButton.isVisible()
+                        + ", inline=" + integratedLegitButton.isVisible() + ", center=" + screenCenterX);
             }
             moveToComponent(input, centeredLegitButton, 960, 600, 960, 600);
             input.onMouseButton(0, org.lwjgl.glfw.GLFW.GLFW_PRESS);
@@ -1669,12 +1669,12 @@ public final class IntegratedHostRuntimeProbe {
             }
 
             ClientSettings.INSTANCE.searchBarStyle.setValue(ClientSettings.INSTANCE.integratedSearchBarMode);
-            integratedHeader.a(false);
+            integratedHeader.setSearchFocused(false);
             integratedHeader.getSearchInput().clearFocus();
             input.setActiveFrames(frames);
             input.renderFrames(frames);
-            if (!searchFrame.V$src$Z$1xhop3l() || !centeredLegitButton.V$src$Z$1xhop3l()
-                    || integratedLegitButton.V$src$Z$1xhop3l()
+            if (!searchFrame.isVisible() || !centeredLegitButton.isVisible()
+                    || integratedLegitButton.isVisible()
                     || Math.abs(searchFrame.G$src$D$1b2f02a() + searchFrame.A() / 2.0 - screenCenterX) > 0.5) {
                 throw new IllegalStateException("Integrated search without an open field did not use the centered original search frame");
             }
@@ -1688,13 +1688,13 @@ public final class IntegratedHostRuntimeProbe {
             if (!integratedHeader.isSearchFocused()) {
                 throw new IllegalStateException("Clicking Integrated search did not focus its input");
             }
-            if (!searchFrame.V$src$Z$1xhop3l() || !centeredLegitButton.V$src$Z$1xhop3l()
-                    || integratedLegitButton.V$src$Z$1xhop3l()
+            if (!searchFrame.isVisible() || !centeredLegitButton.isVisible()
+                    || integratedLegitButton.isVisible()
                     || Math.abs(searchFrame.G$src$D$1b2f02a() + searchFrame.A() / 2.0 - screenCenterX) > 0.5) {
                 throw new IllegalStateException("Focused integrated search moved the centered Legit control: "
-                        + "moduleFrame=" + searchFrame.V$src$Z$1xhop3l() + ", inline="
-                        + integratedLegitButton.V$src$Z$1xhop3l() + ", centered="
-                        + centeredLegitButton.V$src$Z$1xhop3l());
+                        + "moduleFrame=" + searchFrame.isVisible() + ", inline="
+                        + integratedLegitButton.isVisible() + ", centered="
+                        + centeredLegitButton.isVisible());
             }
             GuiComponent integratedSearchInput = integratedHeader.getSearchInput();
             double searchInputX = integratedSearchInput.G$src$D$1b2f02a();
@@ -1707,15 +1707,15 @@ public final class IntegratedHostRuntimeProbe {
                 input.renderFrames(frames);
             }
             if (!integratedHeader.isSearchFocused()
-                    || !integratedSearchInput.V$src$Z$1xhop3l()
+                    || !integratedSearchInput.isVisible()
                     || !"s".equals(integratedHeader.getSearchInput().getText())
                     || Math.abs(integratedSearchInput.G$src$D$1b2f02a() - searchInputX) > 0.5
                     || Math.abs(integratedSearchInput.n() - searchInputY) > 0.5
                     || Math.abs(integratedSearchInput.A() - searchInputWidth) > 0.5
                     || Math.abs(integratedSearchMenu.G$src$D$1b2f02a() - searchFrameX) > 0.5
                     || Math.abs(integratedSearchMenu.n() - searchFrameY) > 0.5
-                    || !searchFrame.V$src$Z$1xhop3l()
-                    || !centeredLegitButton.V$src$Z$1xhop3l()) {
+                    || !searchFrame.isVisible()
+                    || !centeredLegitButton.isVisible()) {
                 throw new IllegalStateException("Typing in integrated search changed its focused field or moved the centered Legit control");
             }
             integratedHeader.getSearchInput().clearFocus();
@@ -1736,7 +1736,7 @@ public final class IntegratedHostRuntimeProbe {
                 throw new IllegalStateException("The integrated Legit return control did not restore the Frames menu");
             }
             integratedHeader.getSearchInput().clearFocus();
-            integratedHeader.a(false);
+            integratedHeader.setSearchFocused(false);
         } finally {
             ClientSettings.INSTANCE.searchBarStyle.setValue(originalSearchStyle);
             ClientSettings.INSTANCE.switchFrameStack(ClientSettings.mainStack);
@@ -1761,7 +1761,7 @@ public final class IntegratedHostRuntimeProbe {
         if (componentType.isInstance(component)) {
             return component;
         }
-        for (GuiComponent child : component.f()) {
+        for (GuiComponent child : component.getChildren()) {
             GuiComponent match = findComponent(child, componentType);
             if (match != null) {
                 return match;
@@ -1873,7 +1873,7 @@ public final class IntegratedHostRuntimeProbe {
             input.setActiveFrames(frameManager.Y());
             input.renderFrames(frameManager.Y());
             gg.vape.ui.click.component.value.SliderInputHandle inputHandle =
-                    (gg.vape.ui.click.component.value.SliderInputHandle)slider.f().stream()
+                    (gg.vape.ui.click.component.value.SliderInputHandle)slider.getChildren().stream()
                             .filter(gg.vape.ui.click.component.value.SliderInputHandle.class::isInstance)
                             .findFirst()
                             .orElseThrow(() -> new IllegalStateException("Number slider has no text input handle"));
@@ -1989,7 +1989,7 @@ public final class IntegratedHostRuntimeProbe {
         input.updateWindowMetrics(windowWidth, windowHeight, framebufferWidth, framebufferHeight);
         moveToComponent(input, component, windowWidth, windowHeight, framebufferWidth, framebufferHeight);
         frame.J();
-        if (!component.w$src$Z$e457mb()) {
+        if (!component.isHovered()) {
             throw new IllegalStateException("Pointer did not hover the component at the supplied display scale");
         }
     }

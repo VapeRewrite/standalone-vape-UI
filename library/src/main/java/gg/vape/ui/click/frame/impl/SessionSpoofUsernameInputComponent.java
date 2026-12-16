@@ -19,7 +19,7 @@ extends TextInputComponentBase {
 
     @Override
     public void submit() {
-        SessionSpoofFrame.W(this.rf);
+        SessionSpoofFrame.applyOfflineSession(this.rf);
         this.setText("");
     }
 

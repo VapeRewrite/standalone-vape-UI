@@ -13,49 +13,65 @@ import gg.vape.ui.click.layout.ComponentLayout;
 
 public class OnlineConnectionSettingsFrame
 extends SettingsSubpageFrame {
-    private FlowLayoutComponent xN = new FlowLayoutComponent(104.0);
-    private boolean x0 = false;
-    private static OnlineConnectionBackdropFrame xp;
-    private final OnlineConnectionRetryPageComponent xq;
-    private final OnlineAccountSettingsPageComponent xS = new OnlineAccountSettingsPageComponent();
-    private final OnlineAccountConnectedPageComponent x2 = new OnlineAccountConnectedPageComponent();
-    private final OnlineAccountUnavailablePageComponent xb;
-    private boolean xy = false;
-    private final OnlineConnectionConnectingPageComponent xE = new OnlineConnectionConnectingPageComponent();
-    private final OnlineAccountLinkCodePageComponent xK;
+    private FlowLayoutComponent settingsPageContainer = new FlowLayoutComponent(104.0);
+    private boolean closeSettingsAfterConnection = false;
+    private static OnlineConnectionBackdropFrame backdropFrame;
+    private final OnlineConnectionRetryPageComponent retryPage;
+    private final OnlineAccountSettingsPageComponent accountSettingsPage = new OnlineAccountSettingsPageComponent();
+    private final OnlineAccountConnectedPageComponent connectedAccountPage = new OnlineAccountConnectedPageComponent();
+    private final OnlineAccountUnavailablePageComponent unavailableAccountPage;
+    private boolean openingSettings;
+    private final OnlineConnectionConnectingPageComponent connectingPage = new OnlineConnectionConnectingPageComponent();
+    private final OnlineAccountLinkCodePageComponent accountLinkCodePage;
     public static OnlineConnectionSettingsFrame x4;
-    private OnlineConnectionState xx = null;
+    private OnlineConnectionState lastConnectionState = null;
 
-    public void F(OnlineAccountState onlineAccountState, OnlineConnectionState onlineConnectionState) {
-        if (onlineConnectionState == OnlineConnectionState.OFFLINE) {
-            this.x(onlineConnectionState);
+    public void handleAccountStateChange(OnlineAccountState accountState, OnlineConnectionState connectionState) {
+        if (connectionState == OnlineConnectionState.OFFLINE) {
+            this.showPageForConnectionState(connectionState);
         }
     }
 
-    public void x(OnlineConnectionState onlineConnectionState) {
-        OnlineConnectionSettingsPageComponent onlineConnectionSettingsPageComponent = null;
-        if (onlineConnectionState == OnlineConnectionState.ONLINE) {
-            onlineConnectionSettingsPageComponent = this.xS;
-            if (this.x0) {
-                this.d$src$V$bbt7r8();
+    @Deprecated
+    public void F(OnlineAccountState accountState, OnlineConnectionState connectionState) {
+        this.handleAccountStateChange(accountState, connectionState);
+    }
+
+    public void showPageForConnectionState(OnlineConnectionState connectionState) {
+        OnlineConnectionSettingsPageComponent page = null;
+        if (connectionState == OnlineConnectionState.ONLINE) {
+            page = this.accountSettingsPage;
+            if (this.closeSettingsAfterConnection) {
+                this.closeSettings();
             }
         }
-        if (onlineConnectionState == OnlineConnectionState.OFFLINE) {
-            onlineConnectionSettingsPageComponent = OnlineConnectionManager.INSTANCE.getNextReconnectAt() == -1L ? (OnlineConnectionManager.INSTANCE.getAccountState() == OnlineAccountState.REGISTERED ? this.x2 : (OnlineConnectionManager.INSTANCE.getAccountState() == OnlineAccountState.UNREGISTERED ? this.xK : this.xb)) : this.xq;
+        if (connectionState == OnlineConnectionState.OFFLINE) {
+            page = OnlineConnectionManager.INSTANCE.getNextReconnectAt() == -1L
+                    ? (OnlineConnectionManager.INSTANCE.getAccountState() == OnlineAccountState.REGISTERED
+                    ? this.connectedAccountPage
+                    : (OnlineConnectionManager.INSTANCE.getAccountState() == OnlineAccountState.UNREGISTERED
+                    ? this.accountLinkCodePage : this.unavailableAccountPage))
+                    : this.retryPage;
         }
-        if (onlineConnectionState == OnlineConnectionState.CONNECTING) {
-            onlineConnectionSettingsPageComponent = OnlineConnectionManager.INSTANCE.getNextReconnectAt() == -1L ? this.xE : this.xq;
+        if (connectionState == OnlineConnectionState.CONNECTING) {
+            page = OnlineConnectionManager.INSTANCE.getNextReconnectAt() == -1L
+                    ? this.connectingPage : this.retryPage;
         }
-        if (onlineConnectionSettingsPageComponent != null) {
-            ((OnlineConnectionSettingsPageComponent)onlineConnectionSettingsPageComponent).s();
-            this.xN.removeMarkedChildren();
-            this.xN.h(onlineConnectionSettingsPageComponent, new Object[0]);
+        if (page != null) {
+            page.initializePage();
+            this.settingsPageContainer.removeMarkedChildren();
+            this.settingsPageContainer.h(page, new Object[0]);
         }
+    }
+
+    @Deprecated
+    public void x(OnlineConnectionState connectionState) {
+        this.showPageForConnectionState(connectionState);
     }
 
     public static synchronized OnlineConnectionSettingsFrame getInstance() {
         if (x4 == null) {
-            xp = new OnlineConnectionBackdropFrame();
+            backdropFrame = new OnlineConnectionBackdropFrame();
             x4 = new OnlineConnectionSettingsFrame();
         }
         return x4;
@@ -64,7 +80,7 @@ extends SettingsSubpageFrame {
     public static void updateConnectionStateIfCreated(OnlineConnectionState connectionState) {
         OnlineConnectionSettingsFrame frame = x4;
         if (frame != null) {
-            frame.x(connectionState);
+            frame.showPageForConnectionState(connectionState);
         }
     }
 
@@ -72,7 +88,7 @@ extends SettingsSubpageFrame {
                                                     OnlineConnectionState connectionState) {
         OnlineConnectionSettingsFrame frame = x4;
         if (frame != null) {
-            frame.F(accountState, connectionState);
+            frame.handleAccountStateChange(accountState, connectionState);
         }
     }
 
@@ -83,65 +99,74 @@ extends SettingsSubpageFrame {
     @Override
     public void H() {
         super.H();
-        ClientSettings.INSTANCE.getActiveStack().v(xp);
-        ClientSettings.INSTANCE.getActiveStack().v(this);
-        if (this.H$src$Lgg_vape_ui_click_frame_CenteredPopupFrame_$1qmombx() != null) {
-            ClientSettings.INSTANCE.getActiveStack().R(this, this.H$src$Lgg_vape_ui_click_frame_CenteredPopupFrame_$1qmombx());
+        ClientSettings.INSTANCE.getActiveStack().bringToFront(backdropFrame);
+        ClientSettings.INSTANCE.getActiveStack().bringToFront(this);
+        if (this.getSettingsNavigationPopup() != null) {
+            ClientSettings.INSTANCE.getActiveStack().insertFrameAfter(this, this.getSettingsNavigationPopup());
         }
-        this.H(true);
-        this.i$src$Lgg_vape_ui_click_frame_FrameToolbarComponent_$gnpgc6().updateLayout();
+        this.refreshLayoutAndChildren(true);
+        this.getToolbarComponent().updateLayout();
     }
 
-    public void e(boolean bl) {
-        this.x0 = bl;
-        this.xy = true;
-        ClientSettings.INSTANCE.getActiveStack().q(xp);
-        ClientSettings.INSTANCE.getActiveStack().q(this);
-        ClientSettings.INSTANCE.getActiveStack().v(xp);
-        ClientSettings.INSTANCE.getActiveStack().v(this);
+    public void openSettings(boolean closeWhenConnected) {
+        this.closeSettingsAfterConnection = closeWhenConnected;
+        this.openingSettings = true;
+        ClientSettings.INSTANCE.getActiveStack().addFrame(backdropFrame);
+        ClientSettings.INSTANCE.getActiveStack().addFrame(this);
+        ClientSettings.INSTANCE.getActiveStack().bringToFront(backdropFrame);
+        ClientSettings.INSTANCE.getActiveStack().bringToFront(this);
+    }
+
+    @Deprecated
+    public void e(boolean closeWhenConnected) {
+        this.openSettings(closeWhenConnected);
     }
 
     public OnlineConnectionSettingsFrame() {
         super("vape_online", "Vape Online", false, false);
-        this.xq = new OnlineConnectionRetryPageComponent();
-        this.xK = new OnlineAccountLinkCodePageComponent();
-        this.xb = new OnlineAccountUnavailablePageComponent();
+        this.retryPage = new OnlineConnectionRetryPageComponent();
+        this.accountLinkCodePage = new OnlineAccountLinkCodePageComponent();
+        this.unavailableAccountPage = new OnlineAccountUnavailablePageComponent();
         try {
             this.o(104.0);
             this.Y(160.0);
-            this.xN.setShowDisabledOverlay(false);
-            ComponentLayout componentLayout = this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij();
-            componentLayout.t(false);
-            componentLayout.M(false);
-            componentLayout.U(false);
-            componentLayout.I(false);
-            componentLayout.u(false);
+            this.settingsPageContainer.setShowDisabledOverlay(false);
+            ComponentLayout componentLayout = this.getComponentLayout();
+            componentLayout.setNormalizeRowWidths(false);
+            componentLayout.setLayoutChildrenVertically(false);
+            componentLayout.setFitRowsToWidth(false);
+            componentLayout.setEqualizeRowHeights(false);
+            componentLayout.setScaleRowsToMatchWidestWidth(false);
             this.g(true);
-            this.i$src$Lgg_vape_ui_click_frame_FrameToolbarComponent_$gnpgc6().setDefaultCloseActionVisible(true);
-            this.i$src$Lgg_vape_ui_click_frame_FrameToolbarComponent_$gnpgc6().setToolbarWidth(104.0);
-            this.i$src$Lgg_vape_ui_click_frame_FrameToolbarComponent_$gnpgc6().setDefaultIconScale(0.75f);
-            this.i$src$Lgg_vape_ui_click_frame_FrameToolbarComponent_$gnpgc6().getCloseButton().addClickListener(this::d$src$V$bbt7r8);
+            this.getToolbarComponent().setDefaultCloseActionVisible(true);
+            this.getToolbarComponent().setToolbarWidth(104.0);
+            this.getToolbarComponent().setDefaultIconScale(0.75f);
+            this.getToolbarComponent().getCloseButton().addClickListener(this::closeSettings);
             GuiComponent[] guiComponentArray = ThemeComponentGroupFactory.k(J);
             this.n(guiComponentArray);
-            this.i$src$Lgg_vape_ui_click_frame_FrameToolbarComponent_$gnpgc6().setUseExplicitWidth(true);
-            this.i$src$Lgg_vape_ui_click_frame_FrameToolbarComponent_$gnpgc6().o(104.0);
+            this.getToolbarComponent().setUseExplicitWidth(true);
+            this.getToolbarComponent().setComponentWidth(104.0);
             this.addGlobalMouseListener(new OnlineConnectionBackdropMouseListener(this));
-            this.h(this.xN, new Object[0]);
-            this.x(OnlineConnectionManager.INSTANCE.getConnectionState());
+            this.h(this.settingsPageContainer, new Object[0]);
+            this.showPageForConnectionState(OnlineConnectionManager.INSTANCE.getConnectionState());
         }
         catch (Exception exception) {
             Vape.logThrowable(exception);
         }
     }
 
-    public void d$src$V$bbt7r8() {
-        this.xy = false;
-        if (this.H$src$Lgg_vape_ui_click_frame_CenteredPopupFrame_$1qmombx() != null) {
-            this.p();
+    public void closeSettings() {
+        this.openingSettings = false;
+        if (this.getSettingsNavigationPopup() != null) {
+            this.toggleSettingsNavigation();
         }
-        ClientSettings.INSTANCE.getActiveStack().m(xp);
-        ClientSettings.INSTANCE.getActiveStack().m(this);
+        ClientSettings.INSTANCE.getActiveStack().removeFrame(backdropFrame);
+        ClientSettings.INSTANCE.getActiveStack().removeFrame(this);
     }
 
+    @Deprecated
+    public void d$src$V$bbt7r8() {
+        this.closeSettings();
+    }
 }
 

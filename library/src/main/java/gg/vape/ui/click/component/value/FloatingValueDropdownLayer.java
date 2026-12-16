@@ -15,14 +15,14 @@ extends Frame {
     private double lastSourceY;
 
     @Override
-    public boolean V$src$Z$1xhop3l() {
-        return this.sourceComponent != null && ((GuiComponent)this.sourceComponent).V$src$Z$1xhop3l() && ((GuiComponent)this.sourceComponent).getParentFrameComponent() != null && ((GuiComponent)this.sourceComponent).getParentFrameComponent().V$src$Z$1xhop3l() && ((AbstractListValueComponent)this.sourceComponent).isExpanded();
+    public boolean isVisible() {
+        return this.sourceComponent != null && ((GuiComponent)this.sourceComponent).isVisible() && ((GuiComponent)this.sourceComponent).getParentFrameComponent() != null && ((GuiComponent)this.sourceComponent).getParentFrameComponent().isVisible() && ((AbstractListValueComponent)this.sourceComponent).isExpanded();
     }
 
     @Override
     public void u() {
         super.u();
-        boolean visible = this.V$src$Z$1xhop3l();
+        boolean visible = this.isVisible();
         if (visible && !this.visibleLastTick) {
             this.refreshContents();
         }
@@ -37,17 +37,17 @@ extends Frame {
         if (this.sourceComponent == null || ((GuiComponent)this.sourceComponent).getParentFrameComponent() == null) {
             return;
         }
-        double preferredX = ((GuiComponent)this.sourceComponent).L$src$Lgg_vape_ui_click_frame_Frame_$1djx6sa().G$src$D$1b2f02a() + ((GuiComponent)this.sourceComponent).L$src$Lgg_vape_ui_click_frame_Frame_$1djx6sa().A() + 1.0;
+        double preferredX = ((GuiComponent)this.sourceComponent).getContainingFrame().G$src$D$1b2f02a() + ((GuiComponent)this.sourceComponent).getContainingFrame().A() + 1.0;
         if (preferredX != this.lastSourceX || ((GuiComponent)this.sourceComponent).n() != this.lastSourceY) {
             double targetY = ((GuiComponent)this.sourceComponent).n();
             FrameComponent frameComponent = ((GuiComponent)this.sourceComponent).getParentFrameComponent();
             if (frameComponent.k$src$Z$if6xeb()) {
-                targetY = Math.min(targetY, frameComponent.n() + frameComponent.d$src$D$ibccpu() - ((GuiComponent)this.sourceComponent).L());
-                targetY = Math.max(targetY, frameComponent.n() + (frameComponent.j$src$Lgg_vape_ui_click_frame_FrameHeaderComponent_$175vsfc() != null ? frameComponent.j$src$Lgg_vape_ui_click_frame_FrameHeaderComponent_$175vsfc().L() : 0.0));
+                targetY = Math.min(targetY, frameComponent.n() + frameComponent.getViewportHeight() - ((GuiComponent)this.sourceComponent).L());
+                targetY = Math.max(targetY, frameComponent.n() + (frameComponent.getHeaderComponent() != null ? frameComponent.getHeaderComponent().L() : 0.0));
             }
             double screenCenterX = Minecraft.J() / 2;
             if (preferredX + this.A() / 2.0 > screenCenterX) {
-                this.M(preferredX - ((GuiComponent)this.sourceComponent).L$src$Lgg_vape_ui_click_frame_Frame_$1djx6sa().A() - this.A() - 2.0, targetY);
+                this.M(preferredX - ((GuiComponent)this.sourceComponent).getContainingFrame().A() - this.A() - 2.0, targetY);
             } else {
                 this.M(preferredX, targetY);
             }
@@ -61,7 +61,7 @@ extends Frame {
         if (this.sourceComponent == null || ((GuiComponent)this.sourceComponent).getParentFrameComponent() == null) {
             return;
         }
-        ClientSettings.INSTANCE.replaceFrame(((GuiComponent)this.sourceComponent).getParentFrameComponent().L$src$Lgg_vape_ui_click_frame_Frame_$1djx6sa(), this);
+        ClientSettings.INSTANCE.replaceFrame(((GuiComponent)this.sourceComponent).getParentFrameComponent().getContainingFrame(), this);
     }
 
 
@@ -81,8 +81,8 @@ extends Frame {
 
     public FloatingValueDropdownLayer(T sourceComponent) {
         this.setDisabledOverlayColor(FloatingValueDropdownLayer.J.i);
-        this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M(false);
-        this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("wrap");
+        this.getComponentLayout().setLayoutChildrenVertically(false);
+        this.getComponentLayout().setDefaultConstraints("wrap");
         this.K(300.0);
         this.S(100.0);
         this.sourceComponent = sourceComponent;

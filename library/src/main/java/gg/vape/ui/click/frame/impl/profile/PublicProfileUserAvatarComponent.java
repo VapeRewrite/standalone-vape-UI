@@ -16,7 +16,7 @@ extends ImageTextureComponent {
 
     @Override
     public void H() {
-        GlImageTexture glImageTexture = PublicProfileUserAvatarTextureCache.q().s(this.userId);
+        GlImageTexture glImageTexture = PublicProfileUserAvatarTextureCache.getInstance().s(this.userId);
         this.setTint(Color.white);
         if (glImageTexture != null) {
             this.setTexture(glImageTexture);

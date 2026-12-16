@@ -18,7 +18,7 @@ extends ListValueComponent {
 
     public CompactListValueComponent(ListValue listValue) {
         super(listValue);
-        this.w("Open " + listValue.getName());
+        this.setToolTipText("Open " + listValue.getName());
         this.listValue = listValue;
         this.blockedList = listValue.getName().contains("blacklist") || listValue.getName().contains("blocked");
     }

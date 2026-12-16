@@ -30,8 +30,8 @@ extends Frame {
             double anchoredY = anchor.n();
             FrameComponent frameComponent = anchor.getParentFrameComponent();
             if (frameComponent.k$src$Z$if6xeb()) {
-                anchoredY = Math.min(anchoredY, frameComponent.n() + frameComponent.d$src$D$ibccpu() - anchor.L());
-                anchoredY = Math.max(anchoredY, frameComponent.n() + frameComponent.j$src$Lgg_vape_ui_click_frame_FrameHeaderComponent_$175vsfc().L());
+                anchoredY = Math.min(anchoredY, frameComponent.n() + frameComponent.getViewportHeight() - anchor.L());
+                anchoredY = Math.max(anchoredY, frameComponent.n() + frameComponent.getHeaderComponent().L());
             }
             if (anchor.G$src$D$1b2f02a() + anchor.A() + this.A() > (double)Minecraft.G().getScaledWidth()) {
                 this.M(anchor.G$src$D$1b2f02a() - this.A() + 13.0, anchoredY);
@@ -49,18 +49,18 @@ extends Frame {
 
     @Override
     public void Y() {
-        PublicProfilesFrameHeaderActionComponent publicProfilesFrameHeaderActionComponent = (PublicProfilesFrameHeaderActionComponent)this.j$src$Lgg_vape_ui_click_frame_FrameHeaderComponent_$175vsfc();
+        PublicProfilesFrameHeaderActionComponent publicProfilesFrameHeaderActionComponent = (PublicProfilesFrameHeaderActionComponent)this.getHeaderComponent();
         if (!publicProfilesFrameHeaderActionComponent.K$src$Ljava_lang_String_$bvh3j6().equalsIgnoreCase(this.getName())) {
             publicProfilesFrameHeaderActionComponent.j(this.getName());
         }
         boolean bl = false;
-        for (GuiComponent guiComponent : this.f()) {
-            if (guiComponent == this.j$src$Lgg_vape_ui_click_frame_FrameHeaderComponent_$175vsfc() || guiComponent == this.noSettingsLabel) continue;
+        for (GuiComponent guiComponent : this.getChildren()) {
+            if (guiComponent == this.getHeaderComponent() || guiComponent == this.noSettingsLabel) continue;
             bl = true;
             break;
         }
         this.noSettingsLabel.setVisible(!bl);
-        this.l$src$V$1mibm4x();
+        this.refreshLayoutAfterChildrenChange();
     }
 
     @Override
@@ -74,8 +74,8 @@ extends Frame {
 
     public AnchoredHudModuleConfigFrame(T t) {
         this.setDisabledOverlayColor(AnchoredHudModuleConfigFrame.J.i);
-        this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M(false);
-        this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("wrap");
+        this.getComponentLayout().setLayoutChildrenVertically(false);
+        this.getComponentLayout().setDefaultConstraints("wrap");
         this.anchorComponent = t;
         this.Y(false);
         this.N(true);
@@ -99,8 +99,8 @@ extends Frame {
     @Override
     public double L() {
         double d = 0.0;
-        for (GuiComponent guiComponent : this.f()) {
-            if (!guiComponent.V$src$Z$1xhop3l()) continue;
+        for (GuiComponent guiComponent : this.getChildren()) {
+            if (!guiComponent.isVisible()) continue;
             d += guiComponent.L();
         }
         return d;

@@ -63,7 +63,7 @@ extends GuiComponent {
         double d2 = this.G$src$D$1b2f02a();
         this.getClass();
         GuiRenderPrimitives.d(d2 + 5.0, this.n() + 1.0, this.A() - 11.0, this.L() - 2.0, this.backgroundColor);
-        if (this.w$src$Z$e457mb()) {
+        if (this.isHovered()) {
             double d3 = this.G$src$D$1b2f02a();
             this.getClass();
             GuiRenderPrimitives.P(d3 + 5.0, this.n() + 1.0, this.A() - 11.0, this.L() - 2.0, this.hoverBorderColor, 2.0f, 0.8f, 1.0f);

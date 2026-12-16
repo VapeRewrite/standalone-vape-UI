@@ -5,14 +5,14 @@ import gg.vape.ui.click.frame.impl.ModuleCategoryFrameHeader;
 
 public class ModuleCategoryFrameHeaderClearModuleSelectionClickHandler
 implements GuiClickListener {
-    final ModuleCategoryFrameHeader q;
+    private final ModuleCategoryFrameHeader header;
 
     public ModuleCategoryFrameHeaderClearModuleSelectionClickHandler(ModuleCategoryFrameHeader yy_22) {
-        this.q = yy_22;
+        this.header = yy_22;
     }
 
     @Override
     public void onPrimaryClick() {
-        this.q.h();
+        this.header.refreshCategoryContent();
     }
 }

@@ -13,7 +13,7 @@ public final class ClickGuiOverlaySpecFactoryC {
 
     private static void D(PanelComponent panelComponent) {
         OnlineConnectionConnectingPageComponent onlineConnectionConnectingPageComponent = new OnlineConnectionConnectingPageComponent();
-        for (GuiComponent guiComponent : onlineConnectionConnectingPageComponent.f()) {
+        for (GuiComponent guiComponent : onlineConnectionConnectingPageComponent.getChildren()) {
             panelComponent.h(guiComponent, new Object[0]);
         }
     }

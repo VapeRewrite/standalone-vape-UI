@@ -6,15 +6,15 @@ import gg.vape.ui.click.frame.impl.ClientSettingsSearchFrameHeader;
 
 class ClientSettingsSearchFrameHeaderManualSyncClickHandler
 implements GuiClickListener {
-    final ClientSettingsSearchFrameHeader z;
+    private final ClientSettingsSearchFrameHeader searchHeader;
 
     @Override
     public void onPrimaryClick() {
         Vape.INSTANCE.getSyncThread().requestSave();
-        ClientSettingsSearchFrameHeader.F(this.z).setVisible(false);
+        this.searchHeader.getManualSyncButton().setVisible(false);
     }
 
     ClientSettingsSearchFrameHeaderManualSyncClickHandler(ClientSettingsSearchFrameHeader clientSettingsSearchFrameHeader) {
-        this.z = clientSettingsSearchFrameHeader;
+        this.searchHeader = clientSettingsSearchFrameHeader;
     }
 }

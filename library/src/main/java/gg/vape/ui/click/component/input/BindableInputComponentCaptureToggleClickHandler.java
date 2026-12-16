@@ -16,7 +16,7 @@ implements GuiClickListener {
     public void onPrimaryClick() {
         if (this.owner.getCaptureTask().isCapturing()) {
             this.owner.getBindLabel().setToolTips(null);
-            this.owner.w(this.owner.buildTooltipText());
+            this.owner.setToolTipText(this.owner.buildTooltipText());
             return;
         }
         if (this.owner.supportsActivationModeConfiguration() && this.owner.isShiftPressed()) {

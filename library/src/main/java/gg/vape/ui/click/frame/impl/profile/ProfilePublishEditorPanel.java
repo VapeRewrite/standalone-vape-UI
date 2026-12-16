@@ -55,7 +55,7 @@ extends PublicProfileOverlayPanelBase {
     private TextButton publishButton;
 
     private void showDetailsForm() {
-        this.b$src$V$s019hq();
+        this.resetContentLayout();
         double d = this.gg.A() - 3.0;
         SimpleTextLabelComponent simpleTextLabelComponent = new SimpleTextLabelComponent("NAME", 0.7, ProfilePublishEditorPanel.J.C, true);
         simpleTextLabelComponent.setOffsetX(0.0f);
@@ -161,16 +161,16 @@ extends PublicProfileOverlayPanelBase {
     }
 
     void toggleFriendsOnlyVisibility() {
-        this.friendsOnlyToggle.setVisible(!this.friendsOnlyToggle.V$src$Z$1xhop3l());
+        this.friendsOnlyToggle.setVisible(!this.friendsOnlyToggle.isVisible());
     }
 
     private void showModuleDetails(ProfileModuleSnapshot moduleSnapshot) {
-        this.b$src$V$s019hq();
+        this.resetContentLayout();
         double d = this.gg.A();
         this.getClass();
         double d2 = d - 5.0;
         PanelComponent panelComponent = new PanelComponent(d2, 12.0);
-        panelComponent.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("widthwrap");
+        panelComponent.getComponentLayout().setDefaultConstraints("widthwrap");
         panelComponent.setShowDisabledOverlay(false);
         this.gg.h(panelComponent, new Object[0]);
         SimpleTextLabelComponent simpleTextLabelComponent = new SimpleTextLabelComponent(moduleSnapshot.getName(), 1.0);
@@ -187,8 +187,8 @@ extends PublicProfileOverlayPanelBase {
     }
 
     private void setupFooter() {
-        this.s$src$V$1l7a8uk();
-        this.gb.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("widthwrap");
+        this.resetHeaderLayout();
+        this.gb.getComponentLayout().setDefaultConstraints("widthwrap");
         this.gb.h(new SpacerComponent(0.0, 10.0), "wrap");
         this.gb.h(new SpacerComponent(105.0, 0.0), new Object[0]);
         TextLabel textLabel = new TextLabel("CANCEL", 0.7, true);
@@ -279,18 +279,18 @@ extends PublicProfileOverlayPanelBase {
         this.getClass();
         double d = 5.0f * 4.0f;
         this.o(this.profilesFrame.A() - d);
-        double d2 = this.profilesFrame.L() - this.profilesFrame.j$src$Lgg_vape_ui_click_frame_FrameHeaderComponent_$175vsfc().L() - 2.0 - d;
+        double d2 = this.profilesFrame.L() - this.profilesFrame.getHeaderComponent().L() - 2.0 - d;
         this.getClass();
         this.Y(d2 - 5.0);
         PanelComponent panelComponent = this.getLeftPanel();
         this.getLeftPanel().setShowDisabledOverlay(false);
-        this.getLeftPanel().l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("wrap");
+        this.getLeftPanel().getComponentLayout().setDefaultConstraints("wrap");
         this.h(panelComponent, new Object[0]);
         double d3 = panelComponent.A();
         this.getClass();
         PanelComponent panelComponent2 = new PanelComponent(d3 - (double)(5.0f * 2.0f), 25.0);
         panelComponent2.setShowDisabledOverlay(false);
-        panelComponent2.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("wrap");
+        panelComponent2.getComponentLayout().setDefaultConstraints("wrap");
         PanelComponent panelComponent3 = this.getLeftPanel();
         this.getClass();
         panelComponent3.h(new SpacerComponent(5.0, 0.0), "widthwrap");
@@ -301,7 +301,7 @@ extends PublicProfileOverlayPanelBase {
         this.titleLabel.Y(0.0);
         this.titleLabel.setExplicitHeight(0.0);
         PanelComponent panelComponent4 = new PanelComponent(panelComponent2.A(), 8.0);
-        panelComponent4.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("widthwrap");
+        panelComponent4.getComponentLayout().setDefaultConstraints("widthwrap");
         panelComponent4.setShowDisabledOverlay(false);
         this.getClass();
         panelComponent4.h(new SpacerComponent(5.0, 0.0), "widthwrap");
@@ -321,7 +321,7 @@ extends PublicProfileOverlayPanelBase {
         PanelComponent panelComponent5 = new PanelComponent(panelComponent.A(), panelComponent.L() - panelComponent2.L() - 6.0);
         panelComponent.h(panelComponent5, new Object[0]);
         panelComponent5.setShowDisabledOverlay(false);
-        panelComponent5.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("wrap");
+        panelComponent5.getComponentLayout().setDefaultConstraints("wrap");
         PublicProfileOverlayCloseButton publicProfileOverlayCloseButton = new PublicProfileOverlayCloseButton("Details", 0.8, true, this, this::showDetailsForm);
         publicProfileOverlayCloseButton.setUseExplicitWidth(true);
         publicProfileOverlayCloseButton.o(panelComponent5.A());
@@ -334,7 +334,7 @@ extends PublicProfileOverlayPanelBase {
         panelComponent6.setShowDisabledOverlay(false);
         panelComponent6.t(panelComponent6.L());
         panelComponent5.h(panelComponent6, new Object[0]);
-        panelComponent6.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("wrap");
+        panelComponent6.getComponentLayout().setDefaultConstraints("wrap");
         for (ProfileModuleSnapshot profileModuleSnapshot : list2) {
             PublicProfileOverlayCloseButton publicProfileOverlayCloseButton2 = new PublicProfileOverlayCloseButton(profileModuleSnapshot.getName(), 0.8, this, () -> this.openModuleDetails(profileModuleSnapshot));
             publicProfileOverlayCloseButton2.setUseExplicitWidth(true);

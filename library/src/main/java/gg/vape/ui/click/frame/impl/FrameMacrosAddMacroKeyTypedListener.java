@@ -10,32 +10,33 @@ import gg.vape.ui.click.frame.impl.FrameMacrosEditor;
 
 class FrameMacrosAddMacroKeyTypedListener
 implements GuiKeyTypedListener {
-    final FrameMacros C;
-    final FrameMacrosAddMacroInputComponent d;
+    final FrameMacros frameMacros;
+    final FrameMacrosAddMacroInputComponent inputComponent;
 
 
     FrameMacrosAddMacroKeyTypedListener(FrameMacrosAddMacroInputComponent frameMacrosAddMacroInputComponent, FrameMacros frameMacros) {
-        this.d = frameMacrosAddMacroInputComponent;
-        this.C = frameMacros;
+        this.inputComponent = frameMacrosAddMacroInputComponent;
+        this.frameMacros = frameMacros;
     }
 
     @Override
     public void onKeyTyped(char c, int n) {
-        if (FrameMacrosAddMacroInputComponent.p$src$Z$xrofzd(this.d)) {
-            this.d.submit();
-            if (FrameMacrosAddMacroInputComponent.j(this.d) != null) {
-                Macro macro = Macro.create(FrameMacrosAddMacroInputComponent.j(this.d));
-                if (Vape.INSTANCE.getMacrosManager().getMacro(FrameMacrosAddMacroInputComponent.j(this.d)) != null) {
-                    this.d.setText("");
+        if (FrameMacrosAddMacroInputComponent.isWaitingForKeybind(this.inputComponent)) {
+            this.inputComponent.submit();
+            if (FrameMacrosAddMacroInputComponent.getPendingMacroName(this.inputComponent) != null) {
+                String macroName = FrameMacrosAddMacroInputComponent.getPendingMacroName(this.inputComponent);
+                Macro macro = Macro.create(macroName);
+                if (Vape.INSTANCE.getMacrosManager().getMacro(macroName) != null) {
+                    this.inputComponent.setText("");
                     ClientSettings.activeComponent = null;
                     return;
                 }
                 ClientSettings.activeComponent = null;
-                FrameMacrosAddMacroInputComponent.w(this.d, new FrameMacrosEditor(this.C, macro));
-                FrameMacrosAddMacroInputComponent.p(this.d).N$src$V$13y6z98();
-                this.d.addChildren(FrameMacrosAddMacroInputComponent.p(this.d));
+                FrameMacrosAddMacroInputComponent.setEditor(this.inputComponent, new FrameMacrosEditor(this.frameMacros, macro));
+                FrameMacrosAddMacroInputComponent.getEditor(this.inputComponent).configureAsInitialMacroEditor();
+                this.inputComponent.addChildren(FrameMacrosAddMacroInputComponent.getEditor(this.inputComponent));
             }
-            this.d.setText("");
+            this.inputComponent.setText("");
         }
     }
 }

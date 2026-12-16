@@ -107,7 +107,7 @@ implements EventListener {
         this.potsUsedStrip = new TargetInfoCombatStatStripComponent();
         this.comboStrip = new TargetInfoResettingCombatStatStripComponent();
         this.settingsFrame = targetInfoSettingsFrame;
-        this.rootLayout = (FlowLayoutComponent)super.H$src$Lgg_vape_ui_click_component_GuiComponent_$kfnvup();
+        this.rootLayout = (FlowLayoutComponent)super.getContent();
         this.rootLayout.h(new SpacerComponent(1.0, 2.0), new Object[0]);
         this.statsPanel.h(this.statsRow, "wrap, alignright");
         this.rootLayout.h(this.statsPanel, new Object[0]);
@@ -125,8 +125,8 @@ implements EventListener {
         this.nameRow.setShowDisabledOverlay(false);
         this.healthRow.setShowDisabledOverlay(false);
         this.statsPanel.setShowDisabledOverlay(false);
-        this.nameRow.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().Q(true);
-        this.entityHeaderPanel.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().Q(true);
+        this.nameRow.getComponentLayout().Q(true);
+        this.entityHeaderPanel.getComponentLayout().Q(true);
         this.statsRow.setShowDisabledOverlay(false);
         this.hitsStrip.setFrame(targetInfoSettingsFrame);
         this.potsUsedStrip.setFrame(targetInfoSettingsFrame);
@@ -145,18 +145,18 @@ implements EventListener {
         changed |= this.setStatVisible(this.comboStrip, this.settingsFrame.getSettings().comboCounter.getEffectiveValue());
         changed |= this.setStatVisible(this.damageStrip, this.settingsFrame.getSettings().damageComparator.getEffectiveValue());
         boolean bl = false;
-        for (GuiComponent guiComponent : this.statsRow.f()) {
-            if (!guiComponent.V$src$Z$1xhop3l()) continue;
+        for (GuiComponent guiComponent : this.statsRow.getChildren()) {
+            if (!guiComponent.isVisible()) continue;
             bl = true;
             break;
         }
-        changed |= this.statsPanel.V$src$Z$1xhop3l() != bl;
+        changed |= this.statsPanel.isVisible() != bl;
         this.statsPanel.setVisible(bl);
         return changed;
     }
 
     private boolean setStatVisible(GuiComponent component, boolean visible) {
-        boolean changed = component.V$src$Z$1xhop3l() != visible;
+        boolean changed = component.isVisible() != visible;
         component.setVisible(visible);
         return changed;
     }
@@ -207,7 +207,7 @@ implements EventListener {
             this.comboStrip.setCombo(0);
         }
         this.lastTargetEntityId = n;
-        this.H(true);
+        this.refreshLayoutAndChildren(true);
     }
 
     @EventHandler
@@ -248,18 +248,18 @@ implements EventListener {
     private void renderPreview() {
         boolean statsChanged = this.updateStatVisibility();
         this.rootLayout.setVisible(this.getTarget() != null || this.isPreviewMode());
-        if (!this.rootLayout.V$src$Z$1xhop3l()) {
+        if (!this.rootLayout.isVisible()) {
             return;
         }
         this.entityPreview.setVisible(this.getTarget().isInstance(MappedClasses.Yl));
-        if (this.statsPanel.V$src$Z$1xhop3l()) {
+        if (this.statsPanel.isVisible()) {
             this.N(5.0);
         } else {
             this.N(10.0);
         }
-        this.H(true);
+        this.refreshLayoutAndChildren(true);
         if (statsChanged) {
-            this.H(true);
+            this.refreshLayoutAndChildren(true);
         }
         float f = this.settingsFrame.getEditorOpacity();
         this.backgroundBlur.setDimensions((int)this.A() * 2, (int)this.L() * 2);
@@ -273,8 +273,8 @@ implements EventListener {
             string = "\u00a77(Empty Name)";
         }
         TruncatedTextComponent truncatedTextComponent = new TruncatedTextComponent(string, "...", 80.0, 1.3, this.settingsFrame.getEditorForegroundColor(), false);
-        double d = this.entityPreview.V$src$Z$1xhop3l() ? this.entityPreview.n() + this.entityPreview.L() / 2.0 - truncatedTextComponent.getTextHeight() / 2.0 : this.entityHeaderPanel.n() + this.entityHeaderPanel.L() / 2.0 - truncatedTextComponent.getTextHeight() / 2.0;
-        truncatedTextComponent.renderAt(this.nameSpacer.G$src$D$1b2f02a() + (double)(this.entityPreview.V$src$Z$1xhop3l() ? 5 : 2), d);
+        double d = this.entityPreview.isVisible() ? this.entityPreview.n() + this.entityPreview.L() / 2.0 - truncatedTextComponent.getTextHeight() / 2.0 : this.entityHeaderPanel.n() + this.entityHeaderPanel.L() / 2.0 - truncatedTextComponent.getTextHeight() / 2.0;
+        truncatedTextComponent.renderAt(this.nameSpacer.G$src$D$1b2f02a() + (double)(this.entityPreview.isVisible() ? 5 : 2), d);
     }
 
     @EventHandler

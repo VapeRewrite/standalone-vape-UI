@@ -29,7 +29,7 @@ extends InteractiveComponent {
 
     private void openPopup() {
         this.popupFrame = ClientSettings.createPopup(this, this.popupContent, AnchoredPopupFrame.class);
-        this.popupFrame.t(true);
+        this.popupFrame.setPopupStateEnabled(true);
     }
 
     @Nullable

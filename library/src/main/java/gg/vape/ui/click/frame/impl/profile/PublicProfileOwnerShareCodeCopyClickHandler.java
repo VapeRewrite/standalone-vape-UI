@@ -17,7 +17,7 @@ implements GuiMouseListener {
     }
 
     @Override
-    public void g(Point point, MouseClickButton mouseClickButton) {
+    public void onMouseClick(Point point, MouseClickButton mouseClickButton) {
         NativeBridge.cpy(this.ownerDetailsPanel.getShareCode());
         PublicProfileManager.showInfo(SUCCESS_MESSAGE);
     }

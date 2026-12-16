@@ -24,16 +24,16 @@ implements GuiMouseListener {
 
 
     @Override
-    public void g(Point point, MouseClickButton mouseClickButton) {
+    public void onMouseClick(Point point, MouseClickButton mouseClickButton) {
         if (this.selector.isOverflowed()) {
-            if (this.selector.getOverflowSummary().w$src$Z$e457mb()) {
+            if (this.selector.getOverflowSummary().isHovered()) {
                 this.clickPending.set(true);
                 ClientSettings.UI_EXECUTOR.execute(() -> this.removeLastToken(this.clickPending));
             }
             return;
         }
         for (PublicProfileFilterTokenComponent publicProfileFilterTokenComponent : this.selector.getTokens()) {
-            if (!publicProfileFilterTokenComponent.w$src$Z$e457mb()) continue;
+            if (!publicProfileFilterTokenComponent.isHovered()) continue;
             if (this.clickPending.get()) {
                 return;
             }

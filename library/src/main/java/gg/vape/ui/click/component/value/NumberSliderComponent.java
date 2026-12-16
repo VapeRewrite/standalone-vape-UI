@@ -79,7 +79,7 @@ extends SliderComponentBase {
 
     @Override
     public void u() {
-        if (this.hovered && !this.w$src$Z$e457mb()) {
+        if (this.hovered && !this.isHovered()) {
             this.handleHoverAnimation.J();
             this.hovered = false;
         }
@@ -152,7 +152,7 @@ extends SliderComponentBase {
                 this.dragging = false;
                 return;
             }
-            double trackOffset = (double)this.dragStartMousePosition.O - this.G$src$D$1b2f02a() + this.getMouseDeltaX() - this.getHorizontalInset() - this.handleBounds.e() / 2.0;
+            double trackOffset = (double)this.dragStartMousePosition.screenX - this.G$src$D$1b2f02a() + this.getMouseDeltaX() - this.getHorizontalInset() - this.handleBounds.e() / 2.0;
             double trackStart = this.G$src$D$1b2f02a() + this.getHorizontalInset() + this.handleBounds.e() / 2.0;
             double trackEnd = this.G$src$D$1b2f02a() + this.A() - 5.0 - this.handleBounds.e() / 2.0;
             double updatedValue = this.mapTrackOffsetToValue(this.minimum, this.maximum, trackStart, trackEnd, this.step, trackOffset);
@@ -204,7 +204,7 @@ extends SliderComponentBase {
         this.unitSuffix = numberValue.getUnitSuffix();
         this.numberValue = numberValue;
         if (numberValue.getDescription() != null) {
-            this.w(numberValue.getDescription());
+            this.setToolTipText(numberValue.getDescription());
         }
         this.bindValue(numberValue);
         numberValue.addChangeListener(this::handleValueChanged);

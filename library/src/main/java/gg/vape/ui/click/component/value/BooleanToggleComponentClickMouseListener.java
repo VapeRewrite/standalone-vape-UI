@@ -14,7 +14,7 @@ implements GuiMouseListener {
     }
 
     @Override
-    public void g(Point clickPoint, MouseClickButton clickButton) {
+    public void onMouseClick(Point clickPoint, MouseClickButton clickButton) {
         this.toggleComponent.toggleIfInteractive();
     }
 }

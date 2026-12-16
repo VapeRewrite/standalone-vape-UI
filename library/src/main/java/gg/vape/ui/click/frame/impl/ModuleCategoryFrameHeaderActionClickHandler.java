@@ -6,18 +6,19 @@ import gg.vape.ui.click.frame.impl.ModuleCategoryFrameHeader;
 
 public class ModuleCategoryFrameHeaderActionClickHandler
 implements GuiClickListener {
-    final ModuleCategoryFrameHeader d;
-    final Mod E;
+    private final ModuleCategoryFrameHeader header;
+    private final Mod module;
 
     public ModuleCategoryFrameHeaderActionClickHandler(ModuleCategoryFrameHeader moduleCategoryFrameHeader, Mod mod) {
-        this.d = moduleCategoryFrameHeader;
-        this.E = mod;
+        this.header = moduleCategoryFrameHeader;
+        this.module = mod;
     }
 
     @Override
     public void onPrimaryClick() {
-        ModuleCategoryFrameHeader.e(this.d).G(this.E);
-        ModuleCategoryFrameHeader.e(this.d).W(this.E).expandValueComponents();
-        ModuleCategoryFrameHeader.e(this.d).l$src$V$1mibm4x();
+        ModuleCategoryFrame categoryFrame = ModuleCategoryFrameHeader.getCategoryFrame(this.header);
+        categoryFrame.onModuleSelectionChanged(this.module);
+        categoryFrame.getModuleComponent(this.module).expandValueComponents();
+        categoryFrame.refreshLayoutAfterChildrenChange();
     }
 }

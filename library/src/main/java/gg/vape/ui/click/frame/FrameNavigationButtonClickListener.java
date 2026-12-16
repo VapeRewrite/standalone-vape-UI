@@ -6,22 +6,21 @@ import gg.vape.ui.click.frame.FrameNavigationButtonComponent;
 
 class FrameNavigationButtonClickListener
 implements GuiClickListener {
-    final String d;
-    final FrameNavigationButtonComponent D;
+    private final String frameName;
+    private final FrameNavigationButtonComponent navigationButton;
 
     FrameNavigationButtonClickListener(FrameNavigationButtonComponent frameNavigationButtonComponent, String string) {
-        this.D = frameNavigationButtonComponent;
-        this.d = string;
+        this.navigationButton = frameNavigationButtonComponent;
+        this.frameName = string;
     }
 
 
     @Override
     public void onPrimaryClick() {
-        FrameNavigationButtonComponent frameNavigationButtonComponent = this.D;
-        boolean bl = !FrameNavigationButtonComponent.K(this.D);
-        FrameNavigationButtonComponent.u(frameNavigationButtonComponent, bl);
-        FrameNavigationButtonComponent.d(this.D).J();
-        ClientSettings.toggleCategoryFrame(this.d);
+        boolean expanded = !FrameNavigationButtonComponent.isExpanded(this.navigationButton);
+        FrameNavigationButtonComponent.setExpandedState(this.navigationButton, expanded);
+        FrameNavigationButtonComponent.getExpansionAnimation(this.navigationButton).J();
+        ClientSettings.toggleCategoryFrame(this.frameName);
     }
 }
 

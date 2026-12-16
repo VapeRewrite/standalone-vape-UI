@@ -41,7 +41,7 @@ extends GuiComponent {
     public void H() {
         this.input.K(this.G$src$D$1b2f02a());
         this.input.S(this.n());
-        this.input.o(this.x());
+        this.input.o(this.getIntrinsicWidth());
         this.input.Y(this.L());
     }
 

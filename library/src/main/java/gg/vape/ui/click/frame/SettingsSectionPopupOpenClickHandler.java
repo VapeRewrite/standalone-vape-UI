@@ -13,45 +13,49 @@ import gg.vape.ui.click.frame.SettingsSubpageFrame;
 
 public class SettingsSectionPopupOpenClickHandler
 implements GuiClickListener {
-    final SettingsSectionComponent a;
-    final SettingsSubpageFrame P;
-    private static final String c = "wrap";
+    private final SettingsSectionComponent settingsSection;
+    private final SettingsSubpageFrame settingsFrame;
+    private static final String WRAP_CONSTRAINT = "wrap";
 
 
     @Override
     public void onPrimaryClick() {
-        double d = this.P.A();
-        PanelComponent panelComponent = new PanelComponent(d, this.P.L() - this.P.i$src$Lgg_vape_ui_click_frame_FrameToolbarComponent_$gnpgc6().L());
-        SettingsSubpageFrame.j(this.P, ClientSettings.createPopup(this.P, panelComponent, CenteredPopupFrame.class));
-        SettingsSubpageFrame.q(this.P).s(false);
-        SettingsSubpageFrame.q(this.P).n(18.0);
-        SettingsSubpageFrame.q(this.P).o(d);
-        panelComponent.t(this.P.L() - this.P.i$src$Lgg_vape_ui_click_frame_FrameToolbarComponent_$gnpgc6().L());
-        panelComponent.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M(c);
-        panelComponent.h(new ColorDividerComponent(GuiComponentContract.J.l, 0.5, d), new Object[0]);
+        double popupWidth = this.settingsFrame.A();
+        PanelComponent panelComponent = new PanelComponent(
+                popupWidth,
+                this.settingsFrame.L() - this.settingsFrame.getToolbarComponent().L());
+        CenteredPopupFrame sectionPopup =
+                ClientSettings.createPopup(this.settingsFrame, panelComponent, CenteredPopupFrame.class);
+        this.settingsFrame.setActiveSectionPopup(sectionPopup);
+        sectionPopup.setHeaderBackgroundEnabled(false);
+        sectionPopup.n(18.0);
+        sectionPopup.o(popupWidth);
+        panelComponent.t(this.settingsFrame.L() - this.settingsFrame.getToolbarComponent().L());
+        panelComponent.getComponentLayout().setDefaultConstraints(WRAP_CONSTRAINT);
+        panelComponent.h(new ColorDividerComponent(GuiComponentContract.J.l, 0.5, popupWidth), new Object[0]);
         panelComponent.h(new SpacerComponent(0.0, 0.5), new Object[0]);
-        for (GuiComponent guiComponent : this.a.n$src$ALgg_vape_ui_click_component_GuiComponent_$ay9kg5()) {
+        for (GuiComponent guiComponent : this.settingsSection.getComponents()) {
             panelComponent.addChildren(guiComponent);
             guiComponent.setDisabledOverlayColor(GuiComponentContract.J.r);
             if (guiComponent.getBoundValue() != null && guiComponent.getBoundValue().getParent() != null) {
                 guiComponent.setDisabledOverlayColor(GuiComponentContract.J.i);
             }
-            this.O(guiComponent, d);
+            this.setComponentWidthRecursively(guiComponent, popupWidth);
         }
         panelComponent.setDisabledOverlayColor(GuiComponentContract.J.r);
     }
 
-    public SettingsSectionPopupOpenClickHandler(SettingsSubpageFrame settingsSubpageFrame, SettingsSectionComponent settingsSectionComponent) {
-        this.P = settingsSubpageFrame;
-        this.a = settingsSectionComponent;
+    public SettingsSectionPopupOpenClickHandler(SettingsSubpageFrame settingsFrame, SettingsSectionComponent settingsSectionComponent) {
+        this.settingsFrame = settingsFrame;
+        this.settingsSection = settingsSectionComponent;
     }
 
-    private void O(GuiComponent guiComponent, double d) {
-        guiComponent.setUseExplicitWidth(true);
-        guiComponent.o(d);
-        guiComponent.setExplicitWidth(d);
-        for (GuiComponent guiComponent2 : guiComponent.f()) {
-            this.O(guiComponent2, d);
+    private void setComponentWidthRecursively(GuiComponent component, double width) {
+        component.setUseExplicitWidth(true);
+        component.setComponentWidth(width);
+        component.setExplicitWidth(width);
+        for (GuiComponent child : component.getChildren()) {
+            this.setComponentWidthRecursively(child, width);
         }
     }
 }

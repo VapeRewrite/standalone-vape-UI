@@ -47,7 +47,7 @@ extends PopupSelectorComponent {
         super(new PanelComponent(108.0, 135.0));
         this.dropdownArrow = new CenteredGlyphComponent("arrow down active@2x", 2.0f, 2.0f, Color.GRAY);
         this.selectedProfile = selectedProfile;
-        this.popupContent.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("wrap");
+        this.popupContent.getComponentLayout().setDefaultConstraints("wrap");
         this.popupContent.setShowDisabledOverlay(true);
         this.popupContent.I(true);
         this.popupContent.setDisabledOverlayColor(ProfileSelectionPopupComponent.J.B);
@@ -62,7 +62,7 @@ extends PopupSelectorComponent {
         panelComponent.setShowDisabledOverlay(false);
         panelComponent.setDisabledOverlayColor(this.popupContent.getDisabledOverlayColor());
         panelComponent.I(true);
-        panelComponent.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("wrap");
+        panelComponent.getComponentLayout().setDefaultConstraints("wrap");
         panelComponent.t(panelComponent.L());
         this.popupContent.h(panelComponent, "widthwrap");
         for (Profile profile : profiles) {
@@ -76,7 +76,7 @@ extends PopupSelectorComponent {
         this.derivedFromLabel = new SimpleTextLabelComponent("DERIVED FROM", 0.65f, ProfileSelectionPopupComponent.J.h);
         this.selectedProfileLabel = new TruncatedTextComponent("", "...", 58.0, 0.65f, ProfileSelectionPopupComponent.J.A, false);
         this.selectedProfileLabel.o(this.selectedProfileLabel.getMaxWidth());
-        this.missingProfileWarning.w("The original profile that this profile was derived from no longer exists.");
+        this.missingProfileWarning.setToolTipText("The original profile that this profile was derived from no longer exists.");
         this.addChildren(this.derivedFromLabel, this.selectedProfileLabel, this.missingProfileWarning, this.dropdownArrow);
         this.setPropagateMouseEvents(true);
     }
@@ -99,7 +99,7 @@ extends PopupSelectorComponent {
     }
 
     private void requestProfileSelectionConfirmation(Profile profile) {
-        ConfirmationDialogComponent.show(this.L$src$Lgg_vape_ui_click_frame_Frame_$1djx6sa(), "Are you sure you want to change the derived profile?\n \nProfile settings will be swapped to other profile", "Confirm", "newtrash", () -> this.selectProfile(profile), 100.0, null, null);
+        ConfirmationDialogComponent.show(this.getContainingFrame(), "Are you sure you want to change the derived profile?\n \nProfile settings will be swapped to other profile", "Confirm", "newtrash", () -> this.selectProfile(profile), 100.0, null, null);
     }
 
     @Override
@@ -112,7 +112,7 @@ extends PopupSelectorComponent {
         this.selectedProfileLabel.K(this.derivedFromLabel.G$src$D$1b2f02a() + this.derivedFromLabel.getTextWidth() + 8.0);
         this.selectedProfileLabel.S(this.n() + 2.0);
         this.selectedProfileLabel.setText(this.selectedProfile != null ? this.selectedProfile.getName() : "");
-        this.dropdownArrow.K(this.missingProfileWarning.V$src$Z$1xhop3l() ? this.missingProfileWarning.G$src$D$1b2f02a() + this.missingProfileWarning.A() + 4.0 : this.selectedProfileLabel.G$src$D$1b2f02a() + this.selectedProfileLabel.getRenderedWidth() + 2.0);
+        this.dropdownArrow.K(this.missingProfileWarning.isVisible() ? this.missingProfileWarning.G$src$D$1b2f02a() + this.missingProfileWarning.A() + 4.0 : this.selectedProfileLabel.G$src$D$1b2f02a() + this.selectedProfileLabel.getRenderedWidth() + 2.0);
         this.dropdownArrow.S(this.n() + 2.0);
     }
 }

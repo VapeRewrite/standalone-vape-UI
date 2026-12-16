@@ -5,14 +5,14 @@ import gg.vape.ui.click.frame.impl.ClientSettingsFrame;
 
 public class ClientSettingsFrameSortGuiClickHandler
 implements GuiClickListener {
-    final ClientSettingsFrame c;
+    private final ClientSettingsFrame settingsFrame;
 
-    public ClientSettingsFrameSortGuiClickHandler(ClientSettingsFrame sG2) {
-        this.c = sG2;
+    public ClientSettingsFrameSortGuiClickHandler(ClientSettingsFrame settingsFrame) {
+        this.settingsFrame = settingsFrame;
     }
 
     @Override
     public void onPrimaryClick() {
-        ClientSettingsFrame.a(this.c);
+        ClientSettingsFrame.sortActiveFrames(this.settingsFrame);
     }
 }

@@ -167,10 +167,10 @@ extends GuiComponent {
         this.nameLabel = new TruncatedTextComponent(mod.getName(), 50.0, 0.75);
         this.nameLabel.setHorizontalInset(0.0);
         String string = mod.getToolTip();
-        this.w(string);
+        this.setToolTipText(string);
         this.detailComponent = new ClickGuiModuleCardDetailComponent();
-        this.detailComponent.Y(this.module.S());
-        this.detailComponent.O$src$V$wbyi9r(0.7);
+        this.detailComponent.setRenderStates(this.module.S());
+        this.detailComponent.setFontScale(0.7);
         this.detailComponent.setUseExplicitWidth(true);
         this.settingsIcon = new IconGlyphComponent("settingdots", 6.0f, 6.0f);
         this.settingsIcon.setColor(ClickGuiModuleCardComponent.J.W);
@@ -197,17 +197,17 @@ extends GuiComponent {
 
     private void updateDraggedPosition() {
         MousePosition mousePosition = RenderUtils.h();
-        double d = (double)mousePosition.H - this.dragOffsetY;
+        double d = (double)mousePosition.screenY - this.dragOffsetY;
         GuiComponent guiComponent = this.getCardsContainer();
         if (guiComponent instanceof FrameComponent) {
             FrameComponent frameComponent = (FrameComponent)guiComponent;
             double d2 = frameComponent.n();
-            double d3 = d2 + frameComponent.d$src$D$ibccpu();
+            double d3 = d2 + frameComponent.getViewportHeight();
             if (frameComponent.k$src$Z$if6xeb()) {
-                if ((double)mousePosition.H < d2 + this.L()) {
-                    frameComponent.b(frameComponent.J$src$D$hx1pag() + 3.0);
-                } else if ((double)mousePosition.H > d3 - this.L()) {
-                    frameComponent.b(frameComponent.J$src$D$hx1pag() - 3.0);
+                if ((double)mousePosition.screenY < d2 + this.L()) {
+                    frameComponent.applyScrollOffset(frameComponent.getScrollOffset() + 3.0);
+                } else if ((double)mousePosition.screenY > d3 - this.L()) {
+                    frameComponent.applyScrollOffset(frameComponent.getScrollOffset() - 3.0);
                 }
                 d = Math.max(d2, Math.min(d, d3 - this.L()));
             } else {
@@ -336,7 +336,7 @@ extends GuiComponent {
             this.settingsHitbox.U(d12 + 16.0);
             bl = this.settingsHitbox.Z(mousePosition);
         }
-        boolean bl4 = this.w$src$Z$e457mb() && !bl;
+        boolean bl4 = this.isHovered() && !bl;
         this.hoverAnimation.u(bl4);
         this.settingsHoverAnimation.u(bl);
         this.enabledFillAnimation.u(this.module.isEnabled());
@@ -381,15 +381,15 @@ extends GuiComponent {
         this.bindInput.setActiveAlpha(15);
         this.bindInput.setAccentColor(ClickGuiModuleCardComponent.J.Z);
         this.bindInput.setAlphaMultiplier(this.getDimmedAlpha());
-        double d22 = d20 + (double)(this.bindInput.V$src$Z$1xhop3l() ? 0 : 20) - 6.0;
+        double d22 = d20 + (double)(this.bindInput.isVisible() ? 0 : 20) - 6.0;
         double d23 = d5 + 84.0;
         double d24 = Math.max(0.0, d22 - d23);
-        boolean bl8 = this.detailComponent.V$src$Z$1xhop3l();
+        boolean bl8 = this.detailComponent.isVisible();
         Color color10 = this.module.isEnabled() ? ClickGuiModuleCardComponent.J.A : ClickGuiModuleCardComponent.J.C;
-        this.detailComponent.n(bl2 ? ClickGuiModuleCardComponent.J.I : this.r(color10));
-        this.detailComponent.K(this.getDimmedAlpha());
-        this.detailComponent.S(d6);
-        this.detailComponent.Y(d8);
+        this.detailComponent.setDetailColor(bl2 ? ClickGuiModuleCardComponent.J.I : this.r(color10));
+        this.detailComponent.setDetailOpacity(this.getDimmedAlpha());
+        this.detailComponent.setY(d6);
+        this.detailComponent.setComponentHeight(d8);
         boolean bl9 = bl2 && this.module.isRequiresBind();
         boolean bl10 = this.module.L() && !this.module.isEnabled();
         boolean bl11 = this.module.getCategory() == Category.OTHER && this.unsafeBadgeEnabled;
@@ -430,9 +430,9 @@ extends GuiComponent {
         }
         double d26 = d23 + d25;
         d4 = Math.max(0.0, d24 - d25);
-        this.detailComponent.K(d26);
-        this.detailComponent.o(d4);
-        this.detailComponent.J(d4);
+        this.detailComponent.setX(d26);
+        this.detailComponent.setComponentWidth(d4);
+        this.detailComponent.setMaximumDetailWidth(d4);
         d3 = d5 + 10.0;
         d2 = this.reorderIcon.A();
         this.reorderIcon.setVisible(this.reordering);
@@ -481,7 +481,7 @@ extends GuiComponent {
             return new ArrayList<ClickGuiModuleCardComponent>();
         }
         ArrayList<ClickGuiModuleCardComponent> arrayList = new ArrayList<ClickGuiModuleCardComponent>();
-        for (GuiComponent guiComponent2 : guiComponent.f()) {
+        for (GuiComponent guiComponent2 : guiComponent.getChildren()) {
             ClickGuiModuleCardComponent clickGuiModuleCardComponent;
             if (!(guiComponent2 instanceof PaddedComponent) || (clickGuiModuleCardComponent = ((PaddedComponent)guiComponent2).t(ClickGuiModuleCardComponent.class)) == null) continue;
             arrayList.add(clickGuiModuleCardComponent);
@@ -493,8 +493,8 @@ extends GuiComponent {
     @Override
     public void g(GuiMouseEvent guiMouseEvent) {
         if (guiMouseEvent.getAction() == MouseButton.LEFT_CLICK) {
-            if (this.reordering && this.reorderIcon.V$src$Z$1xhop3l()) {
-                if (this.removeButton.V$src$Z$1xhop3l() && this.removeButton.i(guiMouseEvent.getX(), guiMouseEvent.getY())) {
+            if (this.reordering && this.reorderIcon.isVisible()) {
+                if (this.removeButton.isVisible() && this.removeButton.i(guiMouseEvent.getX(), guiMouseEvent.getY())) {
                     this.module.K(false);
                     if (this.reorderAction != null) {
                         this.reorderAction.run();
@@ -502,7 +502,7 @@ extends GuiComponent {
                     return;
                 }
                 MousePosition mousePosition = RenderUtils.h();
-                this.dragOffsetY = (double)mousePosition.H - this.n();
+                this.dragOffsetY = (double)mousePosition.screenY - this.n();
                 this.dragging = true;
                 this.draggedY = Double.NaN;
                 this.setIgnoreFrameClipping(true);
@@ -513,7 +513,7 @@ extends GuiComponent {
                 ClientSettings.activeComponent = this;
                 return;
             }
-            if (this.favoriteIcon.V$src$Z$1xhop3l() && this.favoriteControlVisible && this.favoriteHitbox.J(guiMouseEvent.getX(), guiMouseEvent.getY())) {
+            if (this.favoriteIcon.isVisible() && this.favoriteControlVisible && this.favoriteHitbox.J(guiMouseEvent.getX(), guiMouseEvent.getY())) {
                 this.module.K(!this.module.isFavorite());
                 return;
             }
@@ -523,7 +523,7 @@ extends GuiComponent {
                 }
                 return;
             }
-            if (this.bindInput.V$src$Z$1xhop3l() && this.bindInput.i(guiMouseEvent.getX(), guiMouseEvent.getY())) {
+            if (this.bindInput.isVisible() && this.bindInput.i(guiMouseEvent.getX(), guiMouseEvent.getY())) {
                 return;
             }
             if (this.module.isRequiresBind()) {
@@ -565,13 +565,13 @@ extends GuiComponent {
     private void updateDetailText() {
         if (System.currentTimeMillis() - this.bindWarningTimestamp < 2000L) {
             if (this.module.isRequiresBind() && this.module.getBind().hasValidBinding()) {
-                this.detailComponent.Y(Collections.singletonList(ClickGuiModuleCardRenderState.j("Use via keybind while in game")));
+                this.detailComponent.setRenderStates(Collections.singletonList(ClickGuiModuleCardRenderState.withText("Use via keybind while in game")));
             } else {
-                this.detailComponent.Y(Collections.singletonList(ClickGuiModuleCardRenderState.j("Must be bound to use")));
+                this.detailComponent.setRenderStates(Collections.singletonList(ClickGuiModuleCardRenderState.withText("Must be bound to use")));
             }
             return;
         }
-        this.detailComponent.Y(this.module.S());
+        this.detailComponent.setRenderStates(this.module.S());
     }
 
 

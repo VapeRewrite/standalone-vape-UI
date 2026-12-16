@@ -13,18 +13,23 @@ import java.util.List;
 
 public class ClickGuiModuleCardDetailComponent
 extends GuiComponent {
-    private static final double o = 3.0;
-    private Color Q;
-    private static final double v = 1.0;
-    private double O = 50.0;
-    private float a;
-    private List<ClickGuiModuleCardRenderState> i = Collections.emptyList();
-    private static final double b = 2.5;
-    private double K = 0.7;
-    private static final String R = "...";
+    private static final double ELLIPSIS_CHARACTER_WIDTH = 3.0;
+    private Color detailColor;
+    private static final double MINIMUM_DETAIL_WIDTH = 1.0;
+    private double maximumDetailWidth = 50.0;
+    private float detailOpacity;
+    private List<ClickGuiModuleCardRenderState> renderStates = Collections.emptyList();
+    private static final double COLOR_MARKER_WIDTH = 2.5;
+    private double fontScale = 0.7;
+    private static final String ELLIPSIS = "...";
 
-    public void O$src$V$wbyi9r(double d) {
-        this.K = d;
+    public void setFontScale(double fontScale) {
+        this.fontScale = fontScale;
+    }
+
+    @Deprecated
+    public void O$src$V$wbyi9r(double fontScale) {
+        this.setFontScale(fontScale);
     }
 
     @Override
@@ -34,53 +39,53 @@ extends GuiComponent {
 
     @Override
     public void H() {
-        if (this.i.isEmpty()) {
+        if (this.renderStates.isEmpty()) {
             return;
         }
-        SmoothFontRenderer smoothFontRenderer = this.getFontRenderer(this.K);
-        double d = smoothFontRenderer.N("...");
-        double d2 = smoothFontRenderer.d("A");
-        double d3 = this.G$src$D$1b2f02a();
-        double d4 = this.n();
-        double d5 = this.L();
-        double d6 = d4 + d5 / 2.0 - d2 / 2.0;
-        double d7 = d3;
-        double d8 = this.O;
-        for (int i = 0; i < this.i.size(); ++i) {
-            String string;
-            String string2;
-            double d9;
-            ClickGuiModuleCardRenderState clickGuiModuleCardRenderState = this.i.get(i);
-            if (clickGuiModuleCardRenderState.R()) {
-                double d10 = 5.5;
-                if (d10 <= d8) {
-                    d9 = d7 + 1.5;
-                    double d11 = d4 + d5 / 2.0 - 1.25;
-                    Color color = this.m(clickGuiModuleCardRenderState.u());
-                    GuiRenderPrimitives.V(d9, d11, 2.5, 1.0 / Vape.INSTANCE.getClientSettings().getGuiScaleFactor(), color);
-                    d7 += d10;
-                    d8 -= d10;
+        SmoothFontRenderer smoothFontRenderer = this.getFontRenderer(this.fontScale);
+        double ellipsisWidth = smoothFontRenderer.N(ELLIPSIS);
+        double lineHeight = smoothFontRenderer.d("A");
+        double componentX = this.getX();
+        double componentY = this.getY();
+        double componentHeight = this.getRenderedHeight();
+        double textY = componentY + componentHeight / 2.0 - lineHeight / 2.0;
+        double textX = componentX;
+        double remainingWidth = this.maximumDetailWidth;
+        for (int stateIndex = 0; stateIndex < this.renderStates.size(); ++stateIndex) {
+            ClickGuiModuleCardRenderState renderState = this.renderStates.get(stateIndex);
+            if (renderState.hasColor()) {
+                double markerWidth = 5.5;
+                if (markerWidth <= remainingWidth) {
+                    double markerX = textX + 1.5;
+                    double markerY = componentY + componentHeight / 2.0 - 1.25;
+                    Color color = this.applyDetailOpacity(renderState.getColor());
+                    GuiRenderPrimitives.V(markerX, markerY, COLOR_MARKER_WIDTH, 1.0 / Vape.INSTANCE.getClientSettings().getGuiScaleFactor(), color);
+                    textX += markerWidth;
+                    remainingWidth -= markerWidth;
                     continue;
                 }
-                if (d <= d8) {
-                    smoothFontRenderer.d("...", d7, d6, this.Q);
+                if (ellipsisWidth <= remainingWidth) {
+                    smoothFontRenderer.d(ELLIPSIS, textX, textY, this.detailColor);
                 }
                 return;
             }
-            if (!clickGuiModuleCardRenderState.n$src$Z$1c2q0zn() || (string2 = clickGuiModuleCardRenderState.n()).isEmpty() || (string = StringUtils.l(string2)).isEmpty()) continue;
-            string2 = string;
-            d9 = smoothFontRenderer.N(string2);
-            if (d9 <= d8) {
-                smoothFontRenderer.d(string2, d7, d6, this.Q);
-                d7 += d9;
-                d8 -= d9;
+            if (!renderState.hasText()) continue;
+            String text = renderState.getText();
+            if (text.isEmpty()) continue;
+            String displayText = StringUtils.l(text);
+            if (displayText.isEmpty()) continue;
+            double displayTextWidth = smoothFontRenderer.N(displayText);
+            if (displayTextWidth <= remainingWidth) {
+                smoothFontRenderer.d(displayText, textX, textY, this.detailColor);
+                textX += displayTextWidth;
+                remainingWidth -= displayTextWidth;
                 continue;
             }
-            String string3 = ClickGuiModuleCardDetailComponent.z(smoothFontRenderer, string2, d8, d);
-            if (string3 != null) {
-                smoothFontRenderer.d(string3 + "...", d7, d6, this.Q);
-            } else if (d <= d8) {
-                smoothFontRenderer.d("...", d7, d6, this.Q);
+            String truncatedText = truncateTextToWidth(smoothFontRenderer, displayText, remainingWidth, ellipsisWidth);
+            if (truncatedText != null) {
+                smoothFontRenderer.d(truncatedText + ELLIPSIS, textX, textY, this.detailColor);
+            } else if (ellipsisWidth <= remainingWidth) {
+                smoothFontRenderer.d(ELLIPSIS, textX, textY, this.detailColor);
             }
             return;
         }
@@ -90,34 +95,37 @@ extends GuiComponent {
     public void g(GuiMouseEvent guiMouseEvent) {
     }
 
-    private static String z(SmoothFontRenderer smoothFontRenderer, String string, double d, double d2) {
-        if (d2 > d) {
+    private static String truncateTextToWidth(
+            SmoothFontRenderer fontRenderer,
+            String text,
+            double availableWidth,
+            double ellipsisWidth) {
+        if (ellipsisWidth > availableWidth) {
             return null;
         }
-        double d3 = d - d2;
-        int n = 0;
-        int n2 = string.length();
-        int n3 = -1;
-        while (n <= n2) {
-            double d4;
-            int n4 = n + n2 >>> 1;
-            double d5 = d4 = n4 == 0 ? 0.0 : smoothFontRenderer.N(string.substring(0, n4));
-            if (d4 <= d3) {
-                n3 = n4;
-                n = n4 + 1;
+        double textWidth = availableWidth - ellipsisWidth;
+        int lowerBound = 0;
+        int upperBound = text.length();
+        int fittingCharacterCount = -1;
+        while (lowerBound <= upperBound) {
+            int midpoint = lowerBound + upperBound >>> 1;
+            double candidateWidth = midpoint == 0 ? 0.0 : fontRenderer.N(text.substring(0, midpoint));
+            if (candidateWidth <= textWidth) {
+                fittingCharacterCount = midpoint;
+                lowerBound = midpoint + 1;
                 continue;
             }
-            n2 = n4 - 1;
+            upperBound = midpoint - 1;
         }
-        if (n3 <= 0) {
+        if (fittingCharacterCount <= 0) {
             return null;
         }
-        return string.substring(0, n3);
+        return text.substring(0, fittingCharacterCount);
     }
 
     public ClickGuiModuleCardDetailComponent() {
-        this.Q = ClickGuiModuleCardDetailComponent.J.A;
-        this.a = 1.0f;
+        this.detailColor = ClickGuiModuleCardDetailComponent.J.A;
+        this.detailOpacity = 1.0f;
     }
 
     @Override
@@ -125,35 +133,55 @@ extends GuiComponent {
         return 0.0;
     }
 
-    public boolean a$src$Z$86w47b() {
-        if (this.i.isEmpty()) {
+    public boolean hasNoVisibleDetails() {
+        if (this.renderStates.isEmpty()) {
             return true;
         }
-        for (ClickGuiModuleCardRenderState clickGuiModuleCardRenderState : this.i) {
-            if (clickGuiModuleCardRenderState.R()) {
+        for (ClickGuiModuleCardRenderState renderState : this.renderStates) {
+            if (renderState.hasColor()) {
                 return false;
             }
-            if (!clickGuiModuleCardRenderState.n$src$Z$1c2q0zn() || clickGuiModuleCardRenderState.n().isEmpty()) continue;
+            if (!renderState.hasText() || renderState.getText().isEmpty()) continue;
             return false;
         }
         return true;
     }
 
-    public void Y(List<ClickGuiModuleCardRenderState> list) {
-        this.i = list != null ? list : Collections.emptyList();
+    @Deprecated
+    public boolean a$src$Z$86w47b() {
+        return this.hasNoVisibleDetails();
+    }
+
+    public void setRenderStates(List<ClickGuiModuleCardRenderState> renderStates) {
+        this.renderStates = renderStates != null ? renderStates : Collections.emptyList();
+    }
+
+    @Deprecated
+    public void Y(List<ClickGuiModuleCardRenderState> renderStates) {
+        this.setRenderStates(renderStates);
     }
 
 
-    public void n(Color color) {
-        this.Q = color;
+    public void setDetailColor(Color detailColor) {
+        this.detailColor = detailColor;
+    }
+
+    @Deprecated
+    public void n(Color detailColor) {
+        this.setDetailColor(detailColor);
     }
 
     @Override
     public void F() {
     }
 
-    public void J(double d) {
-        this.O = d;
+    public void setMaximumDetailWidth(double maximumDetailWidth) {
+        this.maximumDetailWidth = maximumDetailWidth;
+    }
+
+    @Deprecated
+    public void J(double maximumDetailWidth) {
+        this.setMaximumDetailWidth(maximumDetailWidth);
     }
 
     @Override
@@ -164,33 +192,49 @@ extends GuiComponent {
     public void u() {
     }
 
-    private Color m(Color color) {
-        if (this.a >= 1.0f) {
+    private Color applyDetailOpacity(Color color) {
+        if (this.detailOpacity >= 1.0f) {
             return color;
         }
-        int n = Math.max(0, Math.round((float)color.getAlpha() * this.a));
-        return new Color(color.getRed(), color.getGreen(), color.getBlue(), n);
+        int alpha = Math.max(0, Math.round((float)color.getAlpha() * this.detailOpacity));
+        return new Color(color.getRed(), color.getGreen(), color.getBlue(), alpha);
     }
 
+    public List<ClickGuiModuleCardRenderState> getRenderStates() {
+        return this.renderStates;
+    }
+
+    @Deprecated
     public List<ClickGuiModuleCardRenderState> l$src$Ljava_util_List_$1f3xl5l() {
-        return this.i;
+        return this.getRenderStates();
     }
 
-    public String I$src$Ljava_lang_String_$q2yz37() {
+    public String getPlainText() {
         StringBuilder stringBuilder = new StringBuilder();
-        for (ClickGuiModuleCardRenderState clickGuiModuleCardRenderState : this.i) {
-            if (clickGuiModuleCardRenderState.n$src$Z$1c2q0zn()) {
-                stringBuilder.append(clickGuiModuleCardRenderState.n());
+        for (ClickGuiModuleCardRenderState renderState : this.renderStates) {
+            if (renderState.hasText()) {
+                stringBuilder.append(renderState.getText());
                 continue;
             }
-            if (!clickGuiModuleCardRenderState.R()) continue;
+            if (!renderState.hasColor()) continue;
             stringBuilder.append("\u25cf");
         }
         return stringBuilder.toString();
     }
 
-    public void K(float f) {
-        this.a = f;
+    @Deprecated
+    public String I$src$Ljava_lang_String_$q2yz37() {
+        return this.getPlainText();
     }
+
+    public void setDetailOpacity(float detailOpacity) {
+        this.detailOpacity = detailOpacity;
+    }
+
+    @Deprecated
+    public void K(float detailOpacity) {
+        this.setDetailOpacity(detailOpacity);
+    }
+
 }
 

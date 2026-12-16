@@ -75,7 +75,7 @@ extends InteractiveComponent {
         int currentIndex = -1;
         double entryArea = this.L() * this.A();
         ArrayList<ProfileListEntryComponent> entries = new ArrayList<ProfileListEntryComponent>();
-        for (GuiComponent component : this.profilesFrame.getProfileList().f()) {
+        for (GuiComponent component : this.profilesFrame.getProfileList().getChildren()) {
             if (component instanceof ProfileListEntryComponent) {
                 entries.add((ProfileListEntryComponent)component);
             }
@@ -103,8 +103,8 @@ extends InteractiveComponent {
     }
 
     @Override
-    public boolean V$src$Z$1xhop3l() {
-        return super.V$src$Z$1xhop3l() && (this.profilesFrame.isShowingAllProfiles() || this.profile.isVisible());
+    public boolean isVisible() {
+        return super.isVisible() && (this.profilesFrame.isShowingAllProfiles() || this.profile.isVisible());
     }
 
     public boolean isActiveProfile() {
@@ -136,7 +136,7 @@ extends InteractiveComponent {
 
     private void startDrag() {
         MousePosition mousePosition = RenderUtils.h();
-        this.dragMouseY = mousePosition.H;
+        this.dragMouseY = mousePosition.screenY;
         this.setIgnoreFrameClipping(true);
         this.dragging = true;
         ClientSettings.activeComponent = this;
@@ -167,21 +167,21 @@ extends InteractiveComponent {
 
     private void updateDragPosition() {
         MousePosition mousePosition = RenderUtils.h();
-        double mouseDeltaY = (double)mousePosition.H - this.dragMouseY;
+        double mouseDeltaY = (double)mousePosition.screenY - this.dragMouseY;
         this.S(this.n() + mouseDeltaY);
         FrameComponent parentFrame = this.getParentFrameComponent();
         if (this.n() < parentFrame.n()) {
             if (parentFrame.k$src$Z$if6xeb()) {
-                parentFrame.b(parentFrame.J$src$D$hx1pag() + 1.0);
+                parentFrame.applyScrollOffset(parentFrame.getScrollOffset() + 1.0);
             }
             this.S(parentFrame.n());
-        } else if (parentFrame.k$src$Z$if6xeb() && this.n() > parentFrame.n() + parentFrame.d$src$D$ibccpu() - this.L()) {
-            parentFrame.b(parentFrame.J$src$D$hx1pag() - 1.0);
-            this.S(parentFrame.n() + parentFrame.d$src$D$ibccpu() - this.L());
+        } else if (parentFrame.k$src$Z$if6xeb() && this.n() > parentFrame.n() + parentFrame.getViewportHeight() - this.L()) {
+            parentFrame.applyScrollOffset(parentFrame.getScrollOffset() - 1.0);
+            this.S(parentFrame.n() + parentFrame.getViewportHeight() - this.L());
         } else if (this.n() > parentFrame.n() + parentFrame.L() - this.L()) {
             this.S(parentFrame.n() + parentFrame.L() - this.L());
         } else {
-            this.dragMouseY = mousePosition.H;
+            this.dragMouseY = mousePosition.screenY;
         }
     }
 
@@ -202,11 +202,11 @@ extends InteractiveComponent {
         this.nameLabel.S(labelY);
         this.nameLabel.setMaxWidth(this.profilesFrame.isShowingAllProfiles()
             ? 66.0
-            : 68.0 - (this.bindComponent.V$src$Z$1xhop3l() ? Math.min(this.bindComponent.A(), 25.0) : 0.0));
+            : 68.0 - (this.bindComponent.isVisible() ? Math.min(this.bindComponent.A(), 25.0) : 0.0));
 
         boolean activeProfile = this.isActiveProfile();
         Color rowColor = activeProfile ? J.z() : ProfileListEntryComponent.J.m;
-        boolean rowHovered = this.w$src$Z$e457mb() && this.profilesFrame.getForwardedEntry() == null
+        boolean rowHovered = this.isHovered() && this.profilesFrame.getForwardedEntry() == null
             || this.profilesFrame.getForwardedEntry() != null && this.profilesFrame.getForwardedEntry().equals(this);
         Color activeTextColor = activeProfile ? J.B() : ProfileListEntryComponent.J.h;
         this.nameLabel.setTextColor(!this.profilesFrame.isShowingAllProfiles() && rowHovered && !activeProfile ? ProfileListEntryComponent.J.Z : activeTextColor);
@@ -255,7 +255,7 @@ extends InteractiveComponent {
         this.reorderButton.setVisible(false);
         this.settingsButton.setVisible(true);
         double x = this.G$src$D$1b2f02a();
-        if (rowHovered && !this.settingsButton.w$src$Z$e457mb()) {
+        if (rowHovered && !this.settingsButton.isHovered()) {
             GuiRenderPrimitives.d(x + 4.5, this.n() + 0.5, this.A() - 9.0, this.L() - 1.0, ProfileListEntryComponent.J.l);
         }
         GuiRenderPrimitives.d(x + 5.0, this.n() + 1.0, this.A() - 10.0, this.L() - 2.0, rowColor);
@@ -277,7 +277,7 @@ extends InteractiveComponent {
         this.settingsButton.setBackgroundAnimationColors(ProfileListEntryComponent.J.t, ColorUtil.calculatePerceivedBrightness(rowColor) > 100 ? new Color(0, 0, 0, 70) : new Color(255, 255, 255, 40));
 
         boolean showBind = this.profile.hasValidBinding()
-            || this.w$src$Z$e457mb() && !this.settingsButton.w$src$Z$e457mb()
+            || this.isHovered() && !this.settingsButton.isHovered()
             || this.bindComponent.getCaptureTask().isCapturing();
         if (showBind) {
             TruncatedTextComponent bindLabel = this.bindComponent.getBindLabel();
@@ -302,10 +302,10 @@ extends InteractiveComponent {
     }
 
     private void previewDropAt(int index) {
-        double listStartY = this.profilesFrame.i$src$Lgg_vape_ui_click_frame_FrameToolbarComponent_$gnpgc6().n()
-            + this.profilesFrame.i$src$Lgg_vape_ui_click_frame_FrameToolbarComponent_$gnpgc6().L() * 2.0;
+        double listStartY = this.profilesFrame.getToolbarComponent().getY()
+            + this.profilesFrame.getToolbarComponent().getRenderedHeight() * 2.0;
         ArrayList<ProfileListEntryComponent> entries = new ArrayList<ProfileListEntryComponent>();
-        for (GuiComponent component : this.profilesFrame.getProfileList().f()) {
+        for (GuiComponent component : this.profilesFrame.getProfileList().getChildren()) {
             if (component instanceof ProfileListEntryComponent) {
                 entries.add((ProfileListEntryComponent)component);
             }
@@ -343,7 +343,7 @@ extends InteractiveComponent {
     }
 
     private void toggleRenameInput(TextInputComponentBase textInputComponentBase) {
-        textInputComponentBase.setVisible(!textInputComponentBase.V$src$Z$1xhop3l());
+        textInputComponentBase.setVisible(!textInputComponentBase.isVisible());
         textInputComponentBase.setText(this.profile.getName());
     }
 
@@ -376,14 +376,14 @@ extends InteractiveComponent {
         glyphIconComponent.addClickListener(() -> this.toggleRenameInput(profileRenameInputComponent));
         glyphIconComponent.setHoverColor(ProfileListEntryComponent.J.W);
         PanelComponent panelComponent = new PanelComponent(this.profilesFrame.A(), this.profilesFrame.getContentLayout().L());
-        panelComponent.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("wrap");
+        panelComponent.getComponentLayout().setDefaultConstraints("wrap");
         ProfileGlyphIconPanel profileGlyphIconPanel = null;
         if (this.profile.getRemoteMetadata() != null) {
             profileGlyphIconPanel = new ProfileGlyphIconPanel(this.profile, 5.0, 5.0);
         }
         ProfileGlyphIconPanel profileGlyphIconPanel2 = profileGlyphIconPanel;
         ProfileListEntrySettingsPopupPanel profileListEntrySettingsPopupPanel = new ProfileListEntrySettingsPopupPanel(this.profilesFrame.A(), 26.0, nameDisplay, glyphIconComponent, profileRenameInputComponent, profileGlyphIconPanel2);
-        profileListEntrySettingsPopupPanel.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("wrap");
+        profileListEntrySettingsPopupPanel.getComponentLayout().setDefaultConstraints("wrap");
         ProfileListEntryBackgroundComponent profileListEntryBackgroundComponent = new ProfileListEntryBackgroundComponent();
         profileListEntryBackgroundComponent.o(panelComponent.A());
         profileListEntryBackgroundComponent.Y(18.0);
@@ -401,10 +401,10 @@ extends InteractiveComponent {
         panelComponent.h(profileListEntryContainer, new Object[0]);
         panelComponent.h(new SpacerComponent(0.0, 2.0), new Object[0]);
         panelComponent.h(new ProfileModuleSnapshotListComponent(this.profile, 105.0, 86.0), new Object[0]);
-        panelComponent.l$src$V$1mibm4x();
+        panelComponent.refreshLayoutAfterChildrenChange();
         CenteredPopupFrame centeredPopupFrame = ClientSettings.createPopup(this.profilesFrame.getContentLayout(), panelComponent, CenteredPopupFrame.class);
         this.profilesFrame.setActivePopup(centeredPopupFrame);
-        this.profilesFrame.i$src$Lgg_vape_ui_click_frame_FrameToolbarComponent_$gnpgc6().showBackNavigation("Profiles", false);
+        this.profilesFrame.getToolbarComponent().showBackNavigation("Profiles", false);
     }
 
     public void setStatusText(String text) {

@@ -5,17 +5,22 @@ import java.awt.Color;
 
 public class ProfileCardActionState {
 
-    public static Color t(Color color, DoubleAnimation doubleAnimation, boolean bl) {
-        if (color == null) {
+    public static Color applyAnimatedAlpha(Color baseColor, DoubleAnimation alphaAnimation, boolean alphaEnabled) {
+        if (baseColor == null) {
             return null;
         }
-        double d = Math.min(1.0, Math.max(0.0, doubleAnimation.getInterpolatedValue()));
-        if (bl || d > 0.0) {
-            float f = (float)(1.0 - 0.8 * d);
-            int n = Math.max(0, Math.round((float)color.getAlpha() * f));
-            return new Color(color.getRed(), color.getGreen(), color.getBlue(), n);
+        double animationProgress = Math.min(1.0, Math.max(0.0, alphaAnimation.getInterpolatedValue()));
+        if (alphaEnabled || animationProgress > 0.0) {
+            float alphaScale = (float)(1.0 - 0.8 * animationProgress);
+            int alpha = Math.max(0, Math.round((float)baseColor.getAlpha() * alphaScale));
+            return new Color(baseColor.getRed(), baseColor.getGreen(), baseColor.getBlue(), alpha);
         }
-        return color;
+        return baseColor;
+    }
+
+    @Deprecated
+    public static Color t(Color color, DoubleAnimation doubleAnimation, boolean bl) {
+        return applyAnimatedAlpha(color, doubleAnimation, bl);
     }
 }
 

@@ -20,11 +20,11 @@ implements Comparator<Mod> {
 
     public int W(Mod mod, Mod mod2) {
         String string = mod.getName();
-        String string2 = mod.getSuffixForMode(TextGuiOverlayComponent.F(this.j).getSuffixModeIndex());
-        double d = this.j.b.Y(string, TextGuiOverlayComponent.G(this.j)) + this.j.K.Y(string2.isEmpty() ? "" : string2 + " ", TextGuiOverlayComponent.G(this.j));
+        String string2 = mod.getSuffixForMode(TextGuiOverlayComponent.getSettings(this.j).getSuffixModeIndex());
+        double d = this.j.regularFontRenderer.Y(string, TextGuiOverlayComponent.usesSmoothFontRendering(this.j)) + this.j.boldFontRenderer.Y(string2.isEmpty() ? "" : string2 + " ", TextGuiOverlayComponent.usesSmoothFontRendering(this.j));
         String string3 = mod2.getName();
-        String string4 = mod2.getSuffixForMode(TextGuiOverlayComponent.F(this.j).getSuffixModeIndex());
-        double d2 = this.j.b.Y(string3, TextGuiOverlayComponent.G(this.j)) + this.j.K.Y(string4.isEmpty() ? "" : string4 + " ", TextGuiOverlayComponent.G(this.j));
+        String string4 = mod2.getSuffixForMode(TextGuiOverlayComponent.getSettings(this.j).getSuffixModeIndex());
+        double d2 = this.j.regularFontRenderer.Y(string3, TextGuiOverlayComponent.usesSmoothFontRendering(this.j)) + this.j.boldFontRenderer.Y(string4.isEmpty() ? "" : string4 + " ", TextGuiOverlayComponent.usesSmoothFontRendering(this.j));
         return Double.compare(d2, d);
     }
 }

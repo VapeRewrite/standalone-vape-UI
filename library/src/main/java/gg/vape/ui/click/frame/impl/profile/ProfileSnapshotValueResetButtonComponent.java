@@ -20,7 +20,7 @@ extends AnimatedRingIconButtonComponent {
     @Override
     public void u() {
         super.u();
-        this.setVisible(this.valueComponent.V$src$Z$1xhop3l() && !this.valueSnapshot.isDefault());
+        this.setVisible(this.valueComponent.isVisible() && !this.valueSnapshot.isDefault());
     }
 
 }

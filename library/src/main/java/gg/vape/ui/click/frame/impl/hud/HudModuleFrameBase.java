@@ -64,10 +64,10 @@ extends Frame {
     public void hideEditorControls() {
         this.closeButton.setVisible(false);
         this.settingsButton.setVisible(false);
-        if (this.anchoredSettingsFrame.V$src$Z$1xhop3l()) {
+        if (this.anchoredSettingsFrame.isVisible()) {
             this.anchoredSettingsFrame.setVisible(false);
         }
-        for (GuiComponent guiComponent : this.anchoredSettingsFrame.f()) {
+        for (GuiComponent guiComponent : this.anchoredSettingsFrame.getChildren()) {
             if (!(guiComponent instanceof DropdownSelectComponent) || !((DropdownSelectComponent)guiComponent).isExpanded()) continue;
             guiComponent.setVisible(false);
         }
@@ -91,13 +91,13 @@ extends Frame {
                 HudModuleConfigFrameBase.closeAllHudSettings();
                 this.setHudEditorSelected(true);
             }
-            this.Io = RenderUtils.h();
+            this.dragOrigin = RenderUtils.h();
             double d = this.A();
-            if (this.isHudEditorSelected() && this.closeButton.V$src$Z$1xhop3l()) {
+            if (this.isHudEditorSelected() && this.closeButton.isVisible()) {
                 d += 2.0 + this.closeButton.A() + 2.0;
             }
-            if ((rectData = new RectData(this.G$src$D$1b2f02a(), this.n(), d, this.getEditorHeight())).J(this.Io.O, this.Io.H)) {
-                this.IU = true;
+            if ((rectData = new RectData(this.G$src$D$1b2f02a(), this.n(), d, this.getEditorHeight())).J(this.dragOrigin.screenX, this.dragOrigin.screenY)) {
+                this.dragging = true;
                 this.N(false);
             }
         }
@@ -154,12 +154,12 @@ extends Frame {
         this.settingsButton.o(13.0);
         if (this.closeButton.t()) {
             this.closeButton.J();
-        } else if (this.closeButton.w$src$Z$e457mb()) {
+        } else if (this.closeButton.isHovered()) {
             this.closeButton.deactivate();
         }
         if (this.settingsButton.t()) {
             this.settingsButton.J();
-        } else if (this.settingsButton.w$src$Z$e457mb()) {
+        } else if (this.settingsButton.isHovered()) {
             this.settingsButton.deactivate();
         }
         this.closeButton.c();
@@ -177,7 +177,7 @@ extends Frame {
     protected void updateEditorControls() {
         if (this.isHudEditorSelected()) {
             this.renderEditorControls();
-            if (this.V$src$Z$1xhop3l() && this.anchoredSettingsFrame.V$src$Z$1xhop3l()) {
+            if (this.isVisible() && this.anchoredSettingsFrame.isVisible()) {
                 this.repositionAnchoredSettings();
                 this.anchoredSettingsFrame.U();
             }
@@ -214,9 +214,9 @@ extends Frame {
     }
 
     @Override
-    public void t(JsonObject jsonObject) {
+    public void loadFrameState(JsonObject jsonObject) {
         Double d;
-        super.t(jsonObject);
+        super.loadFrameState(jsonObject);
         Double d2 = ConfigJsonUtils.getDouble(jsonObject, "width");
         if (d2 != null) {
             this.o(d2);
@@ -224,6 +224,12 @@ extends Frame {
         if ((d = ConfigJsonUtils.getDouble(jsonObject, "height")) != null) {
             this.Y(d);
         }
+    }
+
+    @Override
+    @Deprecated
+    public void t(JsonObject jsonObject) {
+        this.loadFrameState(jsonObject);
     }
 
     public Color getEditorForegroundColor() {
@@ -266,11 +272,11 @@ extends Frame {
 
     protected void dispatchEditorMouseEvent(GuiMouseEvent guiMouseEvent) {
         if (this.isHudEditorSelected()) {
-            if (this.closeButton.V$src$Z$1xhop3l() && this.closeButton.t()) {
+            if (this.closeButton.isVisible() && this.closeButton.t()) {
                 this.closeButton.dispatchMouseEvent(guiMouseEvent);
                 return;
             }
-            if (this.settingsButton.V$src$Z$1xhop3l() && this.settingsButton.t()) {
+            if (this.settingsButton.isVisible() && this.settingsButton.t()) {
                 this.settingsButton.dispatchMouseEvent(guiMouseEvent);
                 return;
             }
@@ -310,11 +316,17 @@ extends Frame {
     }
 
     @Override
-    public JsonObject Z() {
-        JsonObject jsonObject = super.Z();
+    public JsonObject saveFrameState() {
+        JsonObject jsonObject = super.saveFrameState();
         jsonObject.addProperty("width", (Number)this.A());
         jsonObject.addProperty("height", (Number)this.L());
         return jsonObject;
+    }
+
+    @Override
+    @Deprecated
+    public JsonObject Z() {
+        return this.saveFrameState();
     }
 }
 

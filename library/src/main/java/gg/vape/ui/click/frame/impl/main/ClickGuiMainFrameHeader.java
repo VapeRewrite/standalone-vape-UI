@@ -85,9 +85,9 @@ extends FrameHeaderComponent {
         } else {
             this.syncIcon.setVisible(false);
         }
-        double d2 = this.w$src$Lgg_vape_ui_click_frame_Frame_$y4htd0() != null ? this.w$src$Lgg_vape_ui_click_frame_Frame_$y4htd0().G$src$D$1b2f02a() : this.G$src$D$1b2f02a();
-        double d3 = this.w$src$Lgg_vape_ui_click_frame_Frame_$y4htd0() != null ? this.w$src$Lgg_vape_ui_click_frame_Frame_$y4htd0().n() : this.n();
-        double d4 = this.w$src$Lgg_vape_ui_click_frame_Frame_$y4htd0() != null ? this.w$src$Lgg_vape_ui_click_frame_Frame_$y4htd0().A() : this.A();
+        double d2 = this.getContainingFrame() != null ? this.getContainingFrame().G$src$D$1b2f02a() : this.G$src$D$1b2f02a();
+        double d3 = this.getContainingFrame() != null ? this.getContainingFrame().n() : this.n();
+        double d4 = this.getContainingFrame() != null ? this.getContainingFrame().A() : this.A();
         this.K(d2);
         this.S(d3);
         this.o(d4);
@@ -104,7 +104,7 @@ extends FrameHeaderComponent {
         int n = 0;
         for (int i = this.actionIcons.size() - 1; i >= 0; --i) {
             GlyphIconComponent glyphIconComponent = this.actionIcons.get(i);
-            if (!glyphIconComponent.V$src$Z$1xhop3l()) continue;
+            if (!glyphIconComponent.isVisible()) continue;
             d = d5 + d7 - 10.0 - 5.0 - (double)n * ACTION_ICON_SPACING;
             glyphIconComponent.K(d);
             glyphIconComponent.S(d9);
@@ -136,8 +136,8 @@ extends FrameHeaderComponent {
         for (Map.Entry<ThemeComponentGroupKey, GuiComponent[]> object22 : map.entrySet()) {
             object = object22.getKey();
             ThemeComponentGroupKey groupKey = (ThemeComponentGroupKey)object;
-            String string = groupKey.h();
-            String string2 = groupKey.u();
+            String string = groupKey.getGroupName();
+            String string2 = groupKey.getIconKey();
             ClientSettingsFrameSectionLabelComponent clientSettingsFrameSectionLabelComponent = new ClientSettingsFrameSectionLabelComponent(string);
             double d = Math.max(0.0, panelComponent.A());
             clientSettingsFrameSectionLabelComponent.o(d);
@@ -169,11 +169,11 @@ extends FrameHeaderComponent {
         this.setShowDisabledOverlay(false);
         this.refreshIcon.setCenterHorizontally(true);
         this.refreshIcon.setCenterVertically(true);
-        this.refreshIcon.w("Reload the GUI");
+        this.refreshIcon.setToolTipText("Reload the GUI");
         this.refreshIcon.setClickListener(ClickGuiMainFrameHeader::lambda$new$0);
         this.syncIcon.setCenterHorizontally(true);
         this.syncIcon.setCenterVertically(true);
-        this.syncIcon.w("Save your profiles to the cloud");
+        this.syncIcon.setToolTipText("Save your profiles to the cloud");
         this.syncIcon.setClickListener(this::lambda$new$1);
         this.overlaysIcon.setCenterHorizontally(true);
         this.overlaysIcon.setCenterVertically(true);

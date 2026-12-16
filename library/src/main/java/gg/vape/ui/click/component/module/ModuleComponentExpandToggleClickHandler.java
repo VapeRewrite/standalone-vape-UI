@@ -25,7 +25,7 @@ implements GuiClickListener {
             this.categoryFrame.G(null);
             this.owner.collapseValueComponents();
         }
-        this.categoryFrame.l$src$V$1mibm4x();
+        this.categoryFrame.refreshLayoutAfterChildrenChange();
     }
 
     ModuleComponentExpandToggleClickHandler(ModuleComponent moduleComponent, ModuleCategoryFrame moduleCategoryFrame) {

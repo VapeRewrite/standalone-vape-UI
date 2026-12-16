@@ -170,7 +170,7 @@ extends TextInputComponentBase {
 
     @Override
     public float getRightInset() {
-        return 5.0f + (this.searchIcon.V$src$Z$1xhop3l() ? (this.searchIconTrailing ? 0.0f : 12.0f) : 0.0f);
+        return 5.0f + (this.searchIcon.isVisible() ? (this.searchIconTrailing ? 0.0f : 12.0f) : 0.0f);
     }
 
     public boolean isEditingFavorites() {
@@ -181,7 +181,7 @@ extends TextInputComponentBase {
     public double getAvailableTextWidth() {
         boolean hasText = this.getText() != null && !this.getText().isEmpty();
         double trailingControlWidth = this.editingFavorites ? this.doneLabel.getTextWidth() + 8.0 : (hasText ? this.clearButton.A() + 8.0 : (this.showEditButton ? 12.0 : 0.0));
-        return this.getComponentWidth() - (double)(this.searchIcon.V$src$Z$1xhop3l() ? (this.searchIconTrailing ? 16.0f : 4.0f) : 0.0f) - (double)this.getRightInset() - (double)(this.getLeftInset() * 2.0f) - trailingControlWidth;
+        return this.getComponentWidth() - (double)(this.searchIcon.isVisible() ? (this.searchIconTrailing ? 16.0f : 4.0f) : 0.0f) - (double)this.getRightInset() - (double)(this.getLeftInset() * 2.0f) - trailingControlWidth;
     }
 
     @Override

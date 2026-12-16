@@ -5,14 +5,14 @@ import gg.vape.ui.click.frame.impl.quickactions.QuickActionsFrame;
 
 public class QuickActionsHeaderCloseCallback
 implements GuiClickListener {
-    final QuickActionsFrame u;
+    private final QuickActionsFrame quickActionsFrame;
 
     @Override
     public void onPrimaryClick() {
-        QuickActionsFrame.Y(this.u, 3);
+        this.quickActionsFrame.setTransitionState(3);
     }
 
     public QuickActionsHeaderCloseCallback(QuickActionsFrame sz_02) {
-        this.u = sz_02;
+        this.quickActionsFrame = sz_02;
     }
 }

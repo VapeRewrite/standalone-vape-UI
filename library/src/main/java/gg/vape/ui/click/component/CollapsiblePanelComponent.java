@@ -42,7 +42,7 @@ extends PanelComponent {
         this.setShowDisabledOverlay(false);
         this.togglePanel.setShowDisabledOverlay(false);
         this.contentLayout.setShowDisabledOverlay(false);
-        this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("wrap");
+        this.getComponentLayout().setDefaultConstraints("wrap");
         this.togglePanel.h(this.toggleLabel, new Object[0]);
         this.addChildren(this.togglePanel, this.contentLayout);
         this.toggleLabel.setFontScale(0.8);

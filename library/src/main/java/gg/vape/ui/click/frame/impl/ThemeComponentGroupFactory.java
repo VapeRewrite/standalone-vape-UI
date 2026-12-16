@@ -22,10 +22,6 @@ public final class ThemeComponentGroupFactory {
         return new GuiComponent[]{new BooleanToggleComponent(OnlineConnectionManager.INSTANCE.getSettings().getAutoLogin()), new BooleanToggleComponent(OnlineConnectionManager.INSTANCE.getSettings().getShareServer()), new BooleanToggleComponent(OnlineConnectionManager.INSTANCE.getSettings().getShareUsername()), new BooleanToggleComponent(OnlineConnectionManager.INSTANCE.getSettings().getShareInventory()), new ColorDividerComponent(themeColors.i)};
     }
 
-    private static Throwable a(Throwable throwable) {
-        return throwable;
-    }
-
     public static GuiComponent[] E(ThemeColors themeColors) {
         BindValueRowComponent bindValueRowComponent = new BindValueRowComponent("Ping Keybind", OnlineConnectionManager.INSTANCE.getSettings().getPingBind(), themeColors.Z);
         bindValueRowComponent.getBindInput().setActiveAlpha(20);

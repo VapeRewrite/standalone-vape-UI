@@ -63,7 +63,7 @@ extends GuiComponent {
         double textWidth = fontRenderer.N(text);
         double textHeight = fontRenderer.d(text);
         RectData clipBounds = new RectData(x, y, width, textHeight);
-        if (this.hoverTrigger != null && this.hoverTrigger.w$src$Z$e457mb() && textWidth > clipBounds.e()) {
+        if (this.hoverTrigger != null && this.hoverTrigger.isHovered() && textWidth > clipBounds.e()) {
             RenderUtils.m(clipBounds.o() - 1.0, clipBounds.W(), clipBounds.e() + 1.0, clipBounds.R());
             fontRenderer.d(text + " " + text, clipBounds.o() - this.scrollOffset, clipBounds.W(), textColor);
             RenderUtils.T();

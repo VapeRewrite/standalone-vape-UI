@@ -55,7 +55,7 @@ extends GuiComponent {
 
     @Override
     public void H() {
-        this.renderAt(this.G$src$D$1b2f02a(), this.n() + this.C() / 2.0);
+        this.renderAt(this.G$src$D$1b2f02a(), this.n() + this.getIntrinsicHeight() / 2.0);
     }
 
     @Override

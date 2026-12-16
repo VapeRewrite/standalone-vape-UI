@@ -33,7 +33,7 @@ extends PopupSelectorComponent {
     @Override
     public void H() {
         SmoothFontRenderer fontRenderer = this.getFontRenderer(0.8);
-        GuiRenderPrimitives.P(this.G$src$D$1b2f02a(), this.n() + 2.5, this.A() - 5.0, this.L() - 5.0, this.w$src$Z$e457mb() ? EntityTargetFilterPopupComponent.J.y : EntityTargetFilterPopupComponent.J.l, 2.0f, 0.75f, 1.0f);
+        GuiRenderPrimitives.P(this.G$src$D$1b2f02a(), this.n() + 2.5, this.A() - 5.0, this.L() - 5.0, this.isHovered() ? EntityTargetFilterPopupComponent.J.y : EntityTargetFilterPopupComponent.J.l, 2.0f, 0.75f, 1.0f);
         ImageRenderer.drawImage(EntityTargetFilterPopupComponent.J.W, (float)(this.G$src$D$1b2f02a() + 8.0), (float)(this.n() + 7.0), "target_single", 6.0f, 6.0f, false);
         fontRenderer.d("Targets", this.G$src$D$1b2f02a() + 18.0, this.n() + 7.0, EntityTargetFilterPopupComponent.J.A);
         GuiRenderPrimitives.d(this.G$src$D$1b2f02a() + 44.0, this.n() + 8.0, 5.0, 1.0f, EntityTargetFilterPopupComponent.J.l);

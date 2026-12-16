@@ -8,12 +8,17 @@ import gg.vape.ui.click.frame.impl.FrameMacrosEditor;
 
 public class FrameMacrosAddMacroInputComponent
 extends TextInputComponentBase {
-    private FrameMacrosEditor Xa;
-    private String XX;
-    private boolean X1 = false;
+    private FrameMacrosEditor editor;
+    private String pendingMacroName;
+    private boolean waitingForKeybind;
 
-    static boolean p$src$Z$xrofzd(FrameMacrosAddMacroInputComponent frameMacrosAddMacroInputComponent) {
-        return frameMacrosAddMacroInputComponent.X1;
+    static boolean isWaitingForKeybind(FrameMacrosAddMacroInputComponent input) {
+        return input.waitingForKeybind;
+    }
+
+    @Deprecated
+    static boolean p$src$Z$xrofzd(FrameMacrosAddMacroInputComponent input) {
+        return FrameMacrosAddMacroInputComponent.isWaitingForKeybind(input);
     }
 
     public FrameMacrosAddMacroInputComponent(FrameMacros frameMacros) {
@@ -25,51 +30,65 @@ extends TextInputComponentBase {
 
     @Override
     public void submit() {
-        if (!this.X1) {
+        if (!this.waitingForKeybind) {
             if (!this.hasNonBlankText()) {
                 this.setText("");
                 return;
             }
-            this.XX = this.getText();
+            this.pendingMacroName = this.getText();
         }
-        this.X1 = !this.X1;
-        this.actionButtonColor = this.X1 ? FrameMacrosAddMacroInputComponent.J.K : null;
+        this.waitingForKeybind = !this.waitingForKeybind;
+        this.actionButtonColor = this.waitingForKeybind ? FrameMacrosAddMacroInputComponent.J.K : null;
     }
 
-    static String j(FrameMacrosAddMacroInputComponent frameMacrosAddMacroInputComponent) {
-        return frameMacrosAddMacroInputComponent.XX;
+    static String getPendingMacroName(FrameMacrosAddMacroInputComponent input) {
+        return input.pendingMacroName;
     }
 
-    static FrameMacrosEditor p(FrameMacrosAddMacroInputComponent frameMacrosAddMacroInputComponent) {
-        return frameMacrosAddMacroInputComponent.Xa;
+    @Deprecated
+    static String j(FrameMacrosAddMacroInputComponent input) {
+        return FrameMacrosAddMacroInputComponent.getPendingMacroName(input);
     }
 
+    static FrameMacrosEditor getEditor(FrameMacrosAddMacroInputComponent input) {
+        return input.editor;
+    }
+
+    @Deprecated
+    static FrameMacrosEditor p(FrameMacrosAddMacroInputComponent input) {
+        return FrameMacrosAddMacroInputComponent.getEditor(input);
+    }
 
     @Override
     public double C() {
-        return this.Xa != null ? this.Xa.L() : 20.0;
+        return this.editor != null ? this.editor.L() : 20.0;
     }
 
-    static FrameMacrosEditor w(FrameMacrosAddMacroInputComponent frameMacrosAddMacroInputComponent, FrameMacrosEditor frameMacrosEditor) {
-        frameMacrosAddMacroInputComponent.Xa = frameMacrosEditor;
-        return frameMacrosAddMacroInputComponent.Xa;
+    static FrameMacrosEditor setEditor(FrameMacrosAddMacroInputComponent input, FrameMacrosEditor editor) {
+        input.editor = editor;
+        return input.editor;
+    }
+
+    @Deprecated
+    static FrameMacrosEditor w(FrameMacrosAddMacroInputComponent input, FrameMacrosEditor editor) {
+        return FrameMacrosAddMacroInputComponent.setEditor(input, editor);
     }
 
     @Override
     public void H() {
-        if (this.Xa != null) {
-            if (!this.Xa.V$src$Z$1xhop3l()) {
-                this.Xa = null;
-                this.getParentFrameComponent().l$src$V$1mibm4x();
+        if (this.editor != null) {
+            if (!this.editor.isVisible()) {
+                this.editor = null;
+                this.getParentFrameComponent().refreshLayoutAfterChildrenChange();
             } else {
                 this.actionButton.setVisible(false);
-                this.Xa.K(this.G$src$D$1b2f02a());
-                this.Xa.S(this.n());
+                this.editor.setX(this.getX());
+                this.editor.setY(this.getY());
                 return;
             }
         }
         this.actionButton.setVisible(true);
-        if (this.X1) {
+        if (this.waitingForKeybind) {
             this.setText("");
             this.setBackgroundColor(FrameMacrosAddMacroInputComponent.J.m);
             this.setPlaceholderText("Press a key to bind");

@@ -114,8 +114,8 @@ extends GuiComponent {
         this.getClass();
         double d2 = d - (double)(6.0f * 2.0f) - 17.5;
         double d3 = this.n() + 10.0 - 3.0;
-        Color color2 = color = this.enabledColorAnimation.q() > 0.0 ? this.enabledColorAnimation.getInterpolatedColor() : this.toggleColorAnimation.getInterpolatedColor();
-        if (this.hovered && this.enabledColorAnimation.q() > 0.0) {
+        Color color2 = color = this.enabledColorAnimation.getProgressPercent() > 0.0 ? this.enabledColorAnimation.getInterpolatedColor() : this.toggleColorAnimation.getInterpolatedColor();
+        if (this.hovered && this.enabledColorAnimation.getProgressPercent() > 0.0) {
             color = ColorUtil.offsetRgb(color, 30.0);
         }
         Color color3 = this.applyDimmedAlpha(color);
@@ -139,7 +139,7 @@ extends GuiComponent {
         this.enabled = hudModule.isEnabled();
         this.iconScale = f;
         if (hudModule.getToolTip() != null) {
-            this.w(hudModule.getToolTip());
+            this.setToolTipText(hudModule.getToolTip());
         }
         this.settingsButton = new IconButtonComponent("settingdots", 0.8);
         this.settingsButton.addClickListener(this::runSettingsAction);
@@ -173,7 +173,7 @@ extends GuiComponent {
 
     @Override
     public void u() {
-        if (this.hovered && !this.w$src$Z$e457mb()) {
+        if (this.hovered && !this.isHovered()) {
             this.hovered = false;
         }
         this.syncEnabledState();

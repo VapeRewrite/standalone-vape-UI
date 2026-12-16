@@ -29,7 +29,7 @@ extends FrameStackManager {
         }
         for (HudModuleFrameBase hudModuleFrameBase : this.mainLayerHudFrames) {
             hudModuleFrameBase.setFrontmostOverlay(false);
-            this.m(hudModuleFrameBase);
+            this.removeFrame(hudModuleFrameBase);
         }
         this.mainLayerHudFrames.clear();
     }
@@ -46,18 +46,18 @@ extends FrameStackManager {
     public void setSidecarFrame(@Nullable Frame frame) {
         if (frame != null) {
             if (this.sidecarFrame != null && this.sidecarFrame != frame) {
-                this.m(this.sidecarFrame);
+                this.removeFrame(this.sidecarFrame);
             }
             this.sidecarFrame = frame;
-            if (!this.Y().contains(frame)) {
-                this.q(frame);
+            if (!this.getFrames().contains(frame)) {
+                this.addFrame(frame);
             }
-            this.R(this.mainFrame, frame);
+            this.insertFrameAfter(this.mainFrame, frame);
             frame.t(true, false);
             this.mainFrame.getTransitionOverlay().setActive(true);
         } else {
             if (this.sidecarFrame != null) {
-                this.m(this.sidecarFrame);
+                this.removeFrame(this.sidecarFrame);
             }
             this.sidecarFrame = null;
             this.mainFrame.getTransitionOverlay().setActive(false);
@@ -65,15 +65,15 @@ extends FrameStackManager {
     }
 
     @Override
-    public void A() {
+    public void update() {
         if (this.mainFrame == null) {
             this.mainFrame = new ClickGuiMainFrame();
-            this.q(this.mainFrame);
+            this.addFrame(this.mainFrame);
             this.overlaySelector = new HudOverlaySelectorFrame();
-            this.q(this.overlaySelector);
+            this.addFrame(this.overlaySelector);
             this.showLayer(ClickGuiLayer.MAIN);
         }
-        if (this.overlaySelector.V$src$Z$1xhop3l()) {
+        if (this.overlaySelector.isVisible()) {
             this.clearMainLayerHudFrames();
             this.overlaySelector.K((double)Minecraft.J() / 4.0 / Vape.INSTANCE.getClientSettings().getGuiScaleFactor() - this.overlaySelector.A() / 2.0);
             this.overlaySelector.S((double)Minecraft.h() / 2.0 / Vape.INSTANCE.getClientSettings().getGuiScaleFactor() - this.overlaySelector.L() - 5.0);
@@ -93,7 +93,7 @@ extends FrameStackManager {
             return;
         }
         for (HudModuleFrameBase hudModuleFrameBase : this.overlayLayerHudFrames) {
-            this.m(hudModuleFrameBase);
+            this.removeFrame(hudModuleFrameBase);
         }
         this.overlayLayerHudFrames.clear();
     }
@@ -117,21 +117,21 @@ extends FrameStackManager {
         HashSet<HudModuleFrameBase> visibleFrames = new HashSet<HudModuleFrameBase>();
         for (Frame frame : ClientSettings.getAllFrames()) {
             HudModuleFrameBase hudModuleFrameBase;
-            if (!(frame instanceof HudModuleFrameBase) || !(hudModuleFrameBase = (HudModuleFrameBase)frame).V$src$Z$1xhop3l()) continue;
+            if (!(frame instanceof HudModuleFrameBase) || !(hudModuleFrameBase = (HudModuleFrameBase)frame).isVisible()) continue;
             visibleFrames.add(hudModuleFrameBase);
-            if (this.Y().contains(hudModuleFrameBase)) continue;
-            int n = this.Y().indexOf(this.mainFrame);
+            if (this.getFrames().contains(hudModuleFrameBase)) continue;
+            int n = this.getFrames().indexOf(this.mainFrame);
             if (n >= 0) {
-                this.Y().add(n, hudModuleFrameBase);
+                this.getFrames().add(n, hudModuleFrameBase);
                 continue;
             }
-            this.q(hudModuleFrameBase);
+            this.addFrame(hudModuleFrameBase);
         }
         Iterator<HudModuleFrameBase> iterator = this.mainLayerHudFrames.iterator();
         while (iterator.hasNext()) {
             HudModuleFrameBase frame = iterator.next();
-            if (visibleFrames.contains(frame) && frame.V$src$Z$1xhop3l()) continue;
-            this.m(frame);
+            if (visibleFrames.contains(frame) && frame.isVisible()) continue;
+            this.removeFrame(frame);
             iterator.remove();
         }
         this.mainLayerHudFrames.addAll(visibleFrames);
@@ -149,19 +149,19 @@ extends FrameStackManager {
         HashSet<HudModuleFrameBase> visibleFrames = new HashSet<HudModuleFrameBase>();
         for (Frame frame : ClientSettings.getAllFrames()) {
             HudModuleFrameBase hudModuleFrameBase;
-            if (!(frame instanceof HudModuleFrameBase) || !(hudModuleFrameBase = (HudModuleFrameBase)frame).V$src$Z$1xhop3l()) continue;
+            if (!(frame instanceof HudModuleFrameBase) || !(hudModuleFrameBase = (HudModuleFrameBase)frame).isVisible()) continue;
             visibleFrames.add(hudModuleFrameBase);
-            if (this.Y().contains(hudModuleFrameBase)) continue;
-            this.q(hudModuleFrameBase);
+            if (this.getFrames().contains(hudModuleFrameBase)) continue;
+            this.addFrame(hudModuleFrameBase);
         }
         Iterator<HudModuleFrameBase> iterator = this.overlayLayerHudFrames.iterator();
         while (iterator.hasNext()) {
             HudModuleFrameBase frame = iterator.next();
-            if (visibleFrames.contains(frame) && frame.V$src$Z$1xhop3l()) continue;
-            this.m(frame);
+            if (visibleFrames.contains(frame) && frame.isVisible()) continue;
+            this.removeFrame(frame);
             iterator.remove();
         }
         this.overlayLayerHudFrames.addAll(visibleFrames);
-        this.v(this.overlaySelector);
+        this.bringToFront(this.overlaySelector);
     }
 }

@@ -117,7 +117,7 @@ extends InteractiveComponent {
     @Override
     public void H() {
         boolean selected = Boolean.TRUE.equals(this.selectedSupplier.get());
-        boolean hovered = this.w$src$Z$e457mb();
+        boolean hovered = this.isHovered();
         this.hoverBackgroundAnimation.u(hovered && !selected);
         this.selectionBackgroundAnimation.u(selected);
         double componentX = this.G$src$D$1b2f02a();
@@ -139,14 +139,14 @@ extends InteractiveComponent {
             contentColor = this.hoverContentColor;
         }
         double contentLeftX = componentX + HORIZONTAL_PADDING;
-        if (this.leadingIcon.V$src$Z$1xhop3l()) {
+        if (this.leadingIcon.isVisible()) {
             this.leadingIcon.setColor(primaryColor);
             this.leadingIcon.K(contentLeftX);
             this.leadingIcon.S(componentY + (componentHeight - ICON_SIZE) / 2.0);
             contentLeftX += ICON_SIZE + ITEM_GAP;
         }
         double contentRightX = componentX + componentWidth - HORIZONTAL_PADDING;
-        if (this.trailingIcon.V$src$Z$1xhop3l()) {
+        if (this.trailingIcon.isVisible()) {
             double trailingIconX = contentRightX - this.trailingIconHeight;
             this.trailingIcon.setColor(contentColor);
             this.trailingIcon.K(trailingIconX);

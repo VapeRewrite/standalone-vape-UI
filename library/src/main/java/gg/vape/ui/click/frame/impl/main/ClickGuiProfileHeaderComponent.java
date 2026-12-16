@@ -45,7 +45,7 @@ extends GuiComponent {
         this.bindInput.K(d7);
         this.bindInput.S(d8);
         d5 = d7;
-        if (this.glyphPanel.V$src$Z$1xhop3l()) {
+        if (this.glyphPanel.isVisible()) {
             d = d5 - this.glyphPanel.A();
             double d9 = d3 + (this.L() - this.glyphPanel.L()) / 2.0;
             this.glyphPanel.K(d);

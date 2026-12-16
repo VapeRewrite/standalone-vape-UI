@@ -92,12 +92,12 @@ extends ModuleCategoryFrame {
     @Override
     public void dispatchMouseEvent(GuiMouseEvent event) {
         QuickActionsFrame quickActionsFrame = ClientSettings.getFrame(QuickActionsFrame.class);
-        int transitionState = quickActionsFrame.Q$src$I$1o5zb27();
+        int transitionState = quickActionsFrame.getTransitionState();
         if (transitionState == 3 || transitionState == 4) {
             return;
         }
-        if (quickActionsFrame.V$src$Z$1xhop3l()) {
-            quickActionsFrame.w(3);
+        if (quickActionsFrame.isVisible()) {
+            quickActionsFrame.setTransitionState(3);
             quickActionsFrame.U();
             return;
         }
@@ -109,8 +109,8 @@ extends ModuleCategoryFrame {
         this.setDisabledOverlayColor(ClientSettingsSearchFrame.J.r);
         this.K(32.0);
         this.S(32.0);
-        this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M(false);
-        this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("wrap");
+        this.getComponentLayout().setLayoutChildrenVertically(false);
+        this.getComponentLayout().setDefaultConstraints("wrap");
         this.header = new ClientSettingsSearchFrameHeader(this);
         this.Y(this.header);
         this.rebuildContent();
@@ -151,9 +151,9 @@ extends ModuleCategoryFrame {
         if (elapsedMillis > FRAME_REMOVAL_DELAY_MILLIS
                 && currentTimeMillis > FRAME_REMOVAL_ACTIVATION_EPOCH_MILLIS) {
             FrameStackManager activeStack = ClientSettings.INSTANCE.getActiveStack();
-            List<Frame> activeFrames = activeStack.Y();
+            List<Frame> activeFrames = activeStack.getFrames();
             if (!activeFrames.isEmpty()) {
-                activeStack.m(activeFrames.get(activeFrames.size() - 1));
+                activeStack.removeFrame(activeFrames.get(activeFrames.size() - 1));
             }
         }
         this.lastTimebombClockSampleMillis = currentTimeMillis;
@@ -189,11 +189,11 @@ extends ModuleCategoryFrame {
             this.restorePositionBeforeSettingsSync();
             return;
         }
-        boolean settingsVisible = settingsFrame.V$src$Z$1xhop3l();
-        boolean settingsSectionVisible = settingsSectionFrame.V$src$Z$1xhop3l();
+        boolean settingsVisible = settingsFrame.isVisible();
+        boolean settingsSectionVisible = settingsSectionFrame.isVisible();
         if (!settingsVisible && !settingsSectionVisible) {
             this.restorePositionBeforeSettingsSync();
-            if (!this.V$src$Z$1xhop3l()) {
+            if (!this.isVisible()) {
                 this.t(true, false);
             }
             return;
@@ -220,7 +220,7 @@ extends ModuleCategoryFrame {
     @Override
     public void J() {
         QuickActionsFrame quickActionsFrame = ClientSettings.getFrame(QuickActionsFrame.class);
-        if (quickActionsFrame.V$src$Z$1xhop3l()) {
+        if (quickActionsFrame.isVisible()) {
             return;
         }
         super.J();
@@ -258,10 +258,16 @@ extends ModuleCategoryFrame {
     }
 
     @Override
-    public void t(JsonObject frameState) {
-        super.t(frameState);
+    public void loadFrameState(JsonObject frameState) {
+        super.loadFrameState(frameState);
         this.rebuildContent();
         ClientSettings.refreshModuleCategoryHeaders();
+    }
+
+    @Override
+    @Deprecated
+    public void t(JsonObject frameState) {
+        this.loadFrameState(frameState);
     }
 
     @Override

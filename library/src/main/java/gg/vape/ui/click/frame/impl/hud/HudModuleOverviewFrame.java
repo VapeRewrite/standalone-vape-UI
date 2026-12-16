@@ -19,7 +19,7 @@ extends Frame {
         }
         this.moduleList.o(this.A());
         this.moduleList.Y(this.L());
-        this.moduleList.M(this.G$src$D$1b2f02a(), this.n() + this.j$src$Lgg_vape_ui_click_frame_FrameHeaderComponent_$175vsfc().L());
+        this.moduleList.M(this.G$src$D$1b2f02a(), this.n() + this.getHeaderComponent().L());
     }
 
     @Override
@@ -44,11 +44,11 @@ extends Frame {
     }
 
     public HudModuleOverviewFrame() {
-        this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M(false);
-        this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().t(false);
-        this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().I(false);
-        this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().U(false);
-        this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().u(false);
+        this.getComponentLayout().setLayoutChildrenVertically(false);
+        this.getComponentLayout().t(false);
+        this.getComponentLayout().I(false);
+        this.getComponentLayout().U(false);
+        this.getComponentLayout().u(false);
         this.setDisabledOverlayColor(HudModuleOverviewFrame.J.i);
         this.Y(new HudModuleOverviewHeaderComponent(this));
         this.setVisible(false);

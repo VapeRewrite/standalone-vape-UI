@@ -66,7 +66,7 @@ implements BooleanStateAdapter<BooleanToggleComponent> {
                 this.booleanValue.setValue(this.booleanValue.getEffectiveValue() == false);
             }
             if (this.booleanValue.getDependentValues().size() > 0 && this.getParentFrameComponent() != null) {
-                this.getParentFrameComponent().l$src$V$1mibm4x();
+                this.getParentFrameComponent().refreshLayoutAfterChildrenChange();
             }
         }
         this.enabledColorAnimation.J();
@@ -74,7 +74,7 @@ implements BooleanStateAdapter<BooleanToggleComponent> {
     }
 
     private boolean hasSingleListChildInMainGui() {
-        if (!(this.L$src$Lgg_vape_ui_click_frame_Frame_$1djx6sa() instanceof ClickGuiMainFrame) || this.booleanValue == null) {
+        if (!(this.getContainingFrame() instanceof ClickGuiMainFrame) || this.booleanValue == null) {
             return false;
         }
         List<Value> childValues = this.booleanValue.getDependentValues();
@@ -97,12 +97,12 @@ implements BooleanStateAdapter<BooleanToggleComponent> {
             fontRenderer.d(stateText, this.G$src$D$1b2f02a() + this.A() - 4.0 - fontRenderer.N(stateText), this.n() + this.L() / 2.0 - fontRenderer.d(stateText) / 2.0, this.isOn() ? ClientSettings.INSTANCE.getAccentColor() : BooleanToggleComponent.J.Z);
             return;
         }
-        this.l$src$V$1mibm4x();
+        this.refreshLayoutAfterChildrenChange();
         this.switchOffset = 5.0f;
         double switchX = this.G$src$D$1b2f02a() + this.A() - 10.0 - (double)this.switchOffset;
         double switchY = this.n() + this.L() / 2.0 - 3.0;
-        Color colorSnapshot = switchColor = this.enabledColorAnimation.q() > 0.0 ? this.enabledColorAnimation.getInterpolatedColor() : this.hoverColorAnimation.getInterpolatedColor();
-        if (this.w$src$Z$e457mb() && this.brightenOnHover && this.enabledColorAnimation.q() > 0.0) {
+        Color colorSnapshot = switchColor = this.enabledColorAnimation.getProgressPercent() > 0.0 ? this.enabledColorAnimation.getInterpolatedColor() : this.hoverColorAnimation.getInterpolatedColor();
+        if (this.isHovered() && this.brightenOnHover && this.enabledColorAnimation.getProgressPercent() > 0.0) {
             switchColor = ColorUtil.offsetRgb(switchColor, 30.0);
         }
         this.renderLabel();
@@ -113,7 +113,7 @@ implements BooleanStateAdapter<BooleanToggleComponent> {
             List<Value> childValues = ((ConditionalValue)this.getBoundValue()).getDependentValues();
             GuiComponent nextChildComponent = null;
             boolean foundThisComponent = false;
-            for (GuiComponent frameComponent : parentFrame.f()) {
+            for (GuiComponent frameComponent : parentFrame.getChildren()) {
                 if (frameComponent.equals(this)) {
                     foundThisComponent = true;
                     continue;
@@ -147,7 +147,7 @@ implements BooleanStateAdapter<BooleanToggleComponent> {
 
     @Override
     public void F() {
-        if (!this.w$src$Z$e457mb()) {
+        if (!this.isHovered()) {
             this.hoverColorAnimation.J();
         }
     }
@@ -189,7 +189,7 @@ implements BooleanStateAdapter<BooleanToggleComponent> {
         if (booleanValue != null) {
             this.bindValue(booleanValue);
             this.initializeCompactListComponent();
-            this.w(booleanValue.getDescription());
+            this.setToolTipText(booleanValue.getDescription());
         }
         this.S(0);
         this.addMouseListener(new BooleanToggleComponentClickMouseListener(this));
@@ -268,7 +268,7 @@ implements BooleanStateAdapter<BooleanToggleComponent> {
         if (this.booleanValue != null) {
             this.booleanValue.setValue(enabled);
             if (this.booleanValue.getDependentValues().size() > 0 && this.getParentFrameComponent() != null) {
-                this.getParentFrameComponent().l$src$V$1mibm4x();
+                this.getParentFrameComponent().refreshLayoutAfterChildrenChange();
             }
         }
         if (enabled) {
@@ -288,7 +288,7 @@ implements BooleanStateAdapter<BooleanToggleComponent> {
         if (this.booleanValue.getTerminalDependentValue() != null) {
             this.compactListComponent = new CompactListValueComponent(this.booleanValue.getTerminalDependentValue());
             this.h(this.compactListComponent, "alignright, offsetX 19, offsetY 3");
-            this.l$src$V$1mibm4x();
+            this.refreshLayoutAfterChildrenChange();
         }
     }
 

@@ -4,57 +4,57 @@ import gg.vape.ui.notification.NotificationType;
 import java.awt.Color;
 
 public class NotificationMessage {
-    int Q;
-    Color I;
-    Color s;
-    String p;
+    int durationMillis;
+    Color backgroundColor;
+    Color outlineColor;
+    String message;
 
-    public Color t() {
-        return this.I;
+    public Color getBackgroundColor() {
+        return this.backgroundColor;
     }
 
-    public void D(Color color) {
-        this.I = color;
+    public void setBackgroundColor(Color color) {
+        this.backgroundColor = color;
     }
 
-    public void P(Color color) {
-        this.s = color;
+    public void setOutlineColor(Color color) {
+        this.outlineColor = color;
     }
 
-    public void c(String string) {
-        this.p = string;
+    public void setMessage(String message) {
+        this.message = message;
     }
 
-    public void T(int n) {
-        this.Q = n;
+    public void setDurationMillis(int durationMillis) {
+        this.durationMillis = durationMillis;
     }
 
-    public String S() {
-        return this.p;
+    public String getMessage() {
+        return this.message;
     }
 
-    public Color Y() {
-        return this.s;
+    public Color getOutlineColor() {
+        return this.outlineColor;
     }
 
     public NotificationMessage(NotificationType yh_02, String string) {
         this(yh_02);
-        this.c(string);
+        this.setMessage(string);
     }
 
     public NotificationMessage(String string, Color color, Color color2, int n) {
-        this.p = string;
-        this.I = color;
-        this.s = color2;
-        this.Q = n;
+        this.message = string;
+        this.backgroundColor = color;
+        this.outlineColor = color2;
+        this.durationMillis = n;
     }
 
-    public int c() {
-        return this.Q;
+    public int getDurationMillis() {
+        return this.durationMillis;
     }
 
     public NotificationMessage(NotificationType yh_02) {
-        this(yh_02.K(), yh_02.s(), yh_02.S(), yh_02.G());
+        this(yh_02.getDescription(), yh_02.getBackgroundColor(), yh_02.getOutlineColor(), yh_02.getDurationMillis());
     }
 }
 

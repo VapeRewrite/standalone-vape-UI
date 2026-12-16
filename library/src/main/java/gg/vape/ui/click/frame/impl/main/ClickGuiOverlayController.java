@@ -95,7 +95,7 @@ final class ClickGuiOverlayController {
     }
 
     boolean capturesInput() {
-        return this.backdrop.V$src$Z$1xhop3l() && this.backdrop.isInteractive();
+        return this.backdrop.isVisible() && this.backdrop.isInteractive();
     }
 
     private ClickGuiOverlayPlacement getPlacement() {
@@ -156,7 +156,7 @@ final class ClickGuiOverlayController {
         this.backdrop.S(this.frame.n());
         this.navigationPanel.K(this.frame.G$src$D$1b2f02a());
         this.navigationPanel.S(this.frame.n());
-        this.navigationPanel.T$src$V$1wse0de();
+        this.navigationPanel.renderComponentTree();
     }
 
     void refreshBoundsForInput() {

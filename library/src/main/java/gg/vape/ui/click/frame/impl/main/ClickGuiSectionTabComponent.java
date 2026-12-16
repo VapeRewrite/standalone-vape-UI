@@ -49,7 +49,7 @@ extends InteractiveComponent {
             GuiRenderPrimitives.C(d, d2 + d4 + 0.5, d3, 1.0, ClientSettings.INSTANCE.getAccentColor());
             color = ClickGuiSectionTabComponent.J.A;
         } else {
-            color = this.w$src$Z$e457mb() ? ClickGuiSectionTabComponent.J.Z : ClickGuiSectionTabComponent.J.h;
+            color = this.isHovered() ? ClickGuiSectionTabComponent.J.Z : ClickGuiSectionTabComponent.J.h;
         }
         this.label.setTextColor(color);
         double d5 = this.label.getTextHeight();

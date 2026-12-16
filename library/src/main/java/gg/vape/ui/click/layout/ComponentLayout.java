@@ -20,200 +20,226 @@ import org.jetbrains.annotations.UnmodifiableView;
 
 public class ComponentLayout
 implements LayoutManager {
-    private boolean G = true;
-    private boolean s = true;
-    private String m = null;
-    private static int[] c;
-    private boolean L = true;
-    private GuiComponent Z;
-    private boolean d = true;
-    private boolean z = true;
-    private final Map<GuiComponent, RectData> K;
-    private GuiComponent D;
-    private boolean N = true;
-    private boolean n;
-    private double u;
-    private GuiComponent Y;
-    private final LinkedHashMap<GuiComponent, LayoutConstraints> w;
-    private ImmutableList<GuiComponent> k = ImmutableList.of();
-    private GuiComponent M;
-    private boolean A = true;
-    private boolean o = true;
-    private GuiComponent P;
-    private double b;
+    private boolean useExplicitHeights = true;
+    private boolean orderedChildrenCacheDirty = true;
+    private String defaultConstraints = null;
+    private static int[] staticState;
+    private boolean normalizeRowWidths = true;
+    private GuiComponent topDockedComponent;
+    private boolean fitRowsToWidth = true;
+    private boolean useExplicitWidths = true;
+    private final Map<GuiComponent, RectData> componentBounds;
+    private GuiComponent leftDockedComponent;
+    private boolean scaleRowsToMatchWidestWidth = true;
+    private boolean centerChildrenVertically;
+    private double contentHeight;
+    private GuiComponent parentComponent;
+    private final LinkedHashMap<GuiComponent, LayoutConstraints> constraintsByComponent;
+    private ImmutableList<GuiComponent> orderedChildren = ImmutableList.of();
+    private GuiComponent bottomDockedComponent;
+    private boolean equalizeRowHeights = true;
+    private boolean layoutChildrenVertically = true;
+    private GuiComponent rightDockedComponent;
+    private double contentWidth;
 
     @Override
+    @Deprecated
     public double y() {
-        return this.u;
+        return this.getContentHeight();
     }
 
+    @Override
+    public double getContentHeight() {
+        return this.contentHeight;
+    }
+
+    @Deprecated
     public static void e(int[] nArray) {
-        c = nArray;
+        ComponentLayout.setStaticState(nArray);
     }
 
-    private void G() {
-        if (this.P == null) {
+    public static void setStaticState(int[] staticState) {
+        ComponentLayout.staticState = staticState;
+    }
+
+    private void layoutRightDockedComponent() {
+        if (this.rightDockedComponent == null) {
             return;
         }
         ArrayList<Double> arrayList = new ArrayList<Double>();
         double d = 0.0;
         double d2 = 0.0;
-        for (GuiComponent guiComponent : this.c()) {
-            if (!guiComponent.V$src$Z$1xhop3l() || this.d(guiComponent)) continue;
-            double d3 = guiComponent.G$src$D$1b2f02a() + guiComponent.A();
+        for (GuiComponent guiComponent : this.getComponents()) {
+            if (!guiComponent.isVisible() || this.isDocked(guiComponent)) continue;
+            double d3 = guiComponent.getX() + guiComponent.getComponentWidth();
             if (d3 > d2) {
                 d2 = d3;
             }
-            if (arrayList.contains(guiComponent.n())) continue;
-            d += guiComponent.L();
-            arrayList.add(guiComponent.n());
+            if (arrayList.contains(guiComponent.getY())) continue;
+            d += guiComponent.getRenderedHeight();
+            arrayList.add(guiComponent.getY());
         }
-        this.P.K(d2);
-        this.P.Y(d);
-        if (this.Z != null) {
-            this.Z.o(this.Z.A() + this.P.A());
+        this.rightDockedComponent.setX(d2);
+        this.rightDockedComponent.setComponentHeight(d);
+        if (this.topDockedComponent != null) {
+            this.topDockedComponent.setComponentWidth(this.topDockedComponent.getComponentWidth() + this.rightDockedComponent.getComponentWidth());
         }
-        if (this.M != null) {
-            this.M.o(this.M.A() + this.P.A());
+        if (this.bottomDockedComponent != null) {
+            this.bottomDockedComponent.setComponentWidth(this.bottomDockedComponent.getComponentWidth() + this.rightDockedComponent.getComponentWidth());
         }
     }
 
+    @Deprecated
+    public void L() {
+        this.resetLayout();
+    }
+
+    @Deprecated
     public void U(boolean bl) {
-        this.d = bl;
+        this.setFitRowsToWidth(bl);
+    }
+
+    public void setFitRowsToWidth(boolean fitRowsToWidth) {
+        this.fitRowsToWidth = fitRowsToWidth;
     }
 
     public ComponentLayout(GuiComponent guiComponent) {
-        this.w = new LinkedHashMap();
-        this.K = new LinkedHashMap<GuiComponent, RectData>();
-        this.Y = guiComponent;
+        this.constraintsByComponent = new LinkedHashMap();
+        this.componentBounds = new LinkedHashMap<GuiComponent, RectData>();
+        this.parentComponent = guiComponent;
     }
 
+    @Deprecated
     public void t(boolean bl) {
-        this.L = bl;
+        this.setNormalizeRowWidths(bl);
+    }
+
+    public void setNormalizeRowWidths(boolean normalizeRowWidths) {
+        this.normalizeRowWidths = normalizeRowWidths;
     }
 
     @Override
-    public void p() {
-        this.i();
-        double d = this.Y.G$src$D$1b2f02a();
-        double d2 = this.Y.n();
+    public void layoutComponents() {
+        this.resetDockedComponents();
+        double d = this.parentComponent.getX();
+        double d2 = this.parentComponent.getY();
         HashSet<Double> hashSet = new HashSet<Double>();
         double d3 = 0.0;
-        List<GuiComponent> list = this.c();
+        List<GuiComponent> list = this.getComponents();
         for (int i = 0; i < list.size(); ++i) {
             boolean bl;
             GuiComponent object = list.get(i);
-            if (!object.V$src$Z$1xhop3l()) continue;
-            LayoutConstraints layoutConstraints = this.w.get(object);
-            if (layoutConstraints.G$src$Z$1xi35hg()) {
-                d = this.Y.G$src$D$1b2f02a() + this.Y.A() - object.A();
+            if (!object.isVisible()) continue;
+            LayoutConstraints layoutConstraints = this.constraintsByComponent.get(object);
+            if (layoutConstraints.isAlignedRight()) {
+                d = this.parentComponent.getX() + this.parentComponent.getComponentWidth() - object.getComponentWidth();
             }
-            object.K(d);
-            object.S(d2);
-            if (layoutConstraints.Y()) {
+            object.setX(d);
+            object.setY(d2);
+            if (layoutConstraints.isFillWidth()) {
                 object.setUseExplicitWidth(true);
-                object.o(this.Y.A());
+                object.setComponentWidth(this.parentComponent.getComponentWidth());
             }
-            if (layoutConstraints.a$src$Z$1xwdswu()) {
-                switch (layoutConstraints.P()) {
+            if (layoutConstraints.hasAnchor()) {
+                switch (layoutConstraints.getAnchor()) {
                     case BOTTOM_RIGHT: {
-                        object.K(this.Y.G$src$D$1b2f02a() + this.Y.A() - object.A());
-                        object.S(this.Y.n() + this.Y.L() - object.L() + 2.0);
+                        object.setX(this.parentComponent.getX() + this.parentComponent.getComponentWidth() - object.getComponentWidth());
+                        object.setY(this.parentComponent.getY() + this.parentComponent.getRenderedHeight() - object.getRenderedHeight() + 2.0);
                         break;
                     }
                     case TOP_LEFT: {
-                        object.K(this.Y.G$src$D$1b2f02a());
-                        object.S(this.Y.n());
+                        object.setX(this.parentComponent.getX());
+                        object.setY(this.parentComponent.getY());
                         break;
                     }
                     case OFFSET: {
                         boolean bl2;
-                        bl = layoutConstraints.m() != 0;
-                        boolean bl3 = bl2 = layoutConstraints.a() != 0;
+                        bl = layoutConstraints.getHorizontalOffset() != 0;
+                        boolean bl3 = bl2 = layoutConstraints.getVerticalOffset() != 0;
                         if (bl2) {
-                            object.S(this.Y.n() + (double)layoutConstraints.a());
+                            object.setY(this.parentComponent.getY() + (double)layoutConstraints.getVerticalOffset());
                         }
                         if (!bl) break;
-                        if (layoutConstraints.G$src$Z$1xi35hg()) {
-                            object.K(this.Y.G$src$D$1b2f02a() + this.Y.A() - object.A() - (double)layoutConstraints.m());
+                        if (layoutConstraints.isAlignedRight()) {
+                            object.setX(this.parentComponent.getX() + this.parentComponent.getComponentWidth() - object.getComponentWidth() - (double)layoutConstraints.getHorizontalOffset());
                         } else {
-                            object.K(this.Y.G$src$D$1b2f02a() + (double)layoutConstraints.m());
+                            object.setX(this.parentComponent.getX() + (double)layoutConstraints.getHorizontalOffset());
                         }
-                        if (layoutConstraints.Y()) {
-                            object.o(this.Y.A() - (double)(layoutConstraints.m() * 2));
+                        if (layoutConstraints.isFillWidth()) {
+                            object.setComponentWidth(this.parentComponent.getComponentWidth() - (double)(layoutConstraints.getHorizontalOffset() * 2));
                         }
-                        if (!layoutConstraints.V()) break;
-                        d2 += object.t$src$D$1x9zexg();
+                        if (!layoutConstraints.wrapsAfter()) break;
+                        d2 += object.getVisibleHeight();
                     }
                 }
             } else {
                 if (!hashSet.contains(d2)) {
                     hashSet.add(d2);
                 }
-                if (!this.w.containsKey(object)) {
-                    d += object.A();
+                if (!this.constraintsByComponent.containsKey(object)) {
+                    d += object.getComponentWidth();
                     continue;
                 }
-                bl = layoutConstraints.V();
-                if (!layoutConstraints.h() && i < list.size() - 1) {
+                bl = layoutConstraints.wrapsAfter();
+                if (!layoutConstraints.allowsWrapping() && i < list.size() - 1) {
                     GuiComponent guiComponent = list.get(i + 1);
-                    double d4 = d - this.Y.G$src$D$1b2f02a();
-                    if (d4 + object.A() + guiComponent.A() < this.Y.A()) {
+                    double d4 = d - this.parentComponent.getX();
+                    if (d4 + object.getComponentWidth() + guiComponent.getComponentWidth() < this.parentComponent.getComponentWidth()) {
                         bl = false;
                     }
                 }
-                if (object.L() > d3) {
-                    d3 = object.L();
+                if (object.getRenderedHeight() > d3) {
+                    d3 = object.getRenderedHeight();
                 }
-                if (bl || layoutConstraints.G$src$Z$1xi35hg()) {
+                if (bl || layoutConstraints.isAlignedRight()) {
                     d2 += d3;
-                    d = this.Y.G$src$D$1b2f02a();
+                    d = this.parentComponent.getX();
                     d3 = 0.0;
                 } else {
-                    d += object.A();
+                    d += object.getComponentWidth();
                 }
             }
-            if (!this.d(object)) continue;
+            if (!this.isDocked(object)) continue;
             try {
-                switch (layoutConstraints.t()) {
+                switch (layoutConstraints.getDock()) {
                     case TOP: {
-                        if (this.Z != null) {
+                        if (this.topDockedComponent != null) {
                             throw new LayoutParseException("Top/north node is already defined");
                         }
-                        this.Z = object;
-                        d -= object.A();
-                        object.S(-2.0);
-                        object.K(this.Y.G$src$D$1b2f02a());
+                        this.topDockedComponent = object;
+                        d -= object.getComponentWidth();
+                        object.setY(-2.0);
+                        object.setX(this.parentComponent.getX());
                         break;
                     }
                     case BOTTOM: {
-                        if (this.M != null) {
+                        if (this.bottomDockedComponent != null) {
                             throw new LayoutParseException("Bottom/south node is already defined");
                         }
-                        this.M = object;
-                        d -= object.A();
-                        object.S(-1.0);
-                        object.K(this.Y.G$src$D$1b2f02a());
+                        this.bottomDockedComponent = object;
+                        d -= object.getComponentWidth();
+                        object.setY(-1.0);
+                        object.setX(this.parentComponent.getX());
                         break;
                     }
                     case LEFT: {
-                        if (this.D != null) {
+                        if (this.leftDockedComponent != null) {
                             throw new LayoutParseException("Left/west node is already defined");
                         }
-                        this.D = object;
-                        d -= object.A();
-                        object.S(-3.0);
-                        object.K(-2.0);
+                        this.leftDockedComponent = object;
+                        d -= object.getComponentWidth();
+                        object.setY(-3.0);
+                        object.setX(-2.0);
                         break;
                     }
                     case RIGHT: {
-                        if (this.P != null) {
+                        if (this.rightDockedComponent != null) {
                             throw new LayoutParseException("Right/east node is already defined");
                         }
-                        this.P = object;
-                        d -= object.A();
-                        object.S(-4.0);
-                        object.K(-1.0);
+                        this.rightDockedComponent = object;
+                        d -= object.getComponentWidth();
+                        object.setY(-4.0);
+                        object.setX(-1.0);
                     }
                 }
                 continue;
@@ -223,142 +249,180 @@ implements LayoutManager {
             }
         }
         for (Double d4 : hashSet) {
-            if (this.d) {
-                this.q(d4);
+            if (this.fitRowsToWidth) {
+                this.fitRowToParentWidth(d4);
             }
-            if (!this.A) continue;
-            this.h(d4);
+            if (!this.equalizeRowHeights) continue;
+            this.equalizeRowHeights(d4);
         }
-        if (this.L) {
-            this.x();
+        if (this.normalizeRowWidths) {
+            this.normalizeRowWidths();
         }
-        if (this.o) {
-            this.M();
+        if (this.layoutChildrenVertically) {
+            this.layoutChildrenVertically();
         }
-        if (this.Z != null) {
-            for (GuiComponent guiComponent : this.c()) {
-                guiComponent.S(guiComponent.n() + this.Z.L());
+        if (this.topDockedComponent != null) {
+            for (GuiComponent guiComponent : this.getComponents()) {
+                guiComponent.setY(guiComponent.getY() + this.topDockedComponent.getRenderedHeight());
             }
-            this.Z.K(this.Y.G$src$D$1b2f02a());
-            this.Z.S(this.Y.n());
+            this.topDockedComponent.setX(this.parentComponent.getX());
+            this.topDockedComponent.setY(this.parentComponent.getY());
         }
-        if (this.D != null) {
-            this.D.K(this.Y.G$src$D$1b2f02a());
-            this.D.S(this.Z != null ? this.Y.n() + this.Z.L() : this.Y.n());
+        if (this.leftDockedComponent != null) {
+            this.leftDockedComponent.setX(this.parentComponent.getX());
+            this.leftDockedComponent.setY(this.topDockedComponent != null ? this.parentComponent.getY() + this.topDockedComponent.getRenderedHeight() : this.parentComponent.getY());
         }
-        if (this.N) {
-            this.D();
+        if (this.scaleRowsToMatchWidestWidth) {
+            this.scaleRowsToMatchWidestWidth();
         }
-        this.o();
-        this.G();
-        for (GuiComponent guiComponent : this.c()) {
-            this.K.put(guiComponent, new RectData(guiComponent.G$src$D$1b2f02a(), guiComponent.n(), guiComponent.A(), guiComponent.L()));
-            if (!guiComponent.V$src$Z$1xhop3l()) continue;
-            double d5 = this.Y.G$src$D$1b2f02a();
-            double d6 = this.Y.n();
-            double d7 = guiComponent.G$src$D$1b2f02a() + guiComponent.A() - d5;
-            double d8 = guiComponent.n() + guiComponent.t$src$D$1x9zexg() - d6;
-            if (d7 > this.b) {
-                this.b = d7;
+        this.layoutLeftDockedComponent();
+        this.layoutRightDockedComponent();
+        for (GuiComponent guiComponent : this.getComponents()) {
+            this.componentBounds.put(guiComponent, new RectData(guiComponent.getX(), guiComponent.getY(), guiComponent.getComponentWidth(), guiComponent.getRenderedHeight()));
+            if (!guiComponent.isVisible()) continue;
+            double d5 = this.parentComponent.getX();
+            double d6 = this.parentComponent.getY();
+            double d7 = guiComponent.getX() + guiComponent.getComponentWidth() - d5;
+            double d8 = guiComponent.getY() + guiComponent.getVisibleHeight() - d6;
+            if (d7 > this.contentWidth) {
+                this.contentWidth = d7;
             }
-            if (d8 > this.u) {
-                this.u = d8;
+            if (d8 > this.contentHeight) {
+                this.contentHeight = d8;
             }
-            guiComponent.i$src$V$c9opdk();
+            guiComponent.refreshState();
         }
-        if (this.n) {
-            this.T();
+        if (this.centerChildrenVertically) {
+            this.centerChildrenVertically();
         }
     }
 
-    public void v(GuiComponent guiComponent, GuiComponent guiComponent2) {
+    @Override
+    @Deprecated
+    public void p() {
+        this.layoutComponents();
+    }
+
+    public void replaceComponent(GuiComponent guiComponent, GuiComponent guiComponent2) {
         ArrayList<Map.Entry<GuiComponent, LayoutConstraints>> arrayList = new ArrayList<Map.Entry<GuiComponent, LayoutConstraints>>();
-        for (Map.Entry<GuiComponent, LayoutConstraints> entry : this.w.entrySet()) {
+        for (Map.Entry<GuiComponent, LayoutConstraints> entry : this.constraintsByComponent.entrySet()) {
             if (entry.getKey().equals(guiComponent)) {
-                arrayList.add(new AbstractMap.SimpleEntry<GuiComponent, LayoutConstraints>(guiComponent2, this.w.get(guiComponent)));
+                arrayList.add(new AbstractMap.SimpleEntry<GuiComponent, LayoutConstraints>(guiComponent2, this.constraintsByComponent.get(guiComponent)));
                 continue;
             }
             arrayList.add(entry);
         }
-        this.w.clear();
+        this.constraintsByComponent.clear();
         for (Map.Entry<GuiComponent, LayoutConstraints> entry : arrayList) {
-            this.w.put(entry.getKey(), entry.getValue());
+            this.constraintsByComponent.put(entry.getKey(), entry.getValue());
         }
-        this.s = true;
+        this.orderedChildrenCacheDirty = true;
+    }
+
+    @Deprecated
+    public void v(GuiComponent oldComponent, GuiComponent newComponent) {
+        this.replaceComponent(oldComponent, newComponent);
     }
 
     @Override
+    @Deprecated
     public void o(GuiComponent guiComponent, Object ... objectArray) {
+        this.addComponent(guiComponent, objectArray);
+    }
+
+    @Override
+    public void addComponent(GuiComponent guiComponent, Object ... objectArray) {
         if (objectArray == null || objectArray.length == 0) {
-            if (this.m != null) {
-                this.z(guiComponent, this.m);
+            if (this.defaultConstraints != null) {
+                this.addComponentWithConstraints(guiComponent, this.defaultConstraints);
                 return;
             }
-            this.z(guiComponent, "");
+            this.addComponentWithConstraints(guiComponent, "");
             return;
         }
-        this.z(guiComponent, objectArray[0].toString());
+        this.addComponentWithConstraints(guiComponent, objectArray[0].toString());
     }
 
+    @Deprecated
     public void v(boolean bl) {
-        this.G = bl;
+        this.setUseExplicitHeights(bl);
+    }
+
+    public void setUseExplicitHeights(boolean useExplicitHeights) {
+        this.useExplicitHeights = useExplicitHeights;
     }
 
     @Override
+    @Deprecated
     public List<GuiComponent> c() {
-        if (this.s) {
-            this.k = ImmutableList.copyOf(this.w.keySet());
-            this.s = false;
+        return this.getComponents();
+    }
+
+    @Override
+    public List<GuiComponent> getComponents() {
+        if (this.orderedChildrenCacheDirty) {
+            this.orderedChildren = ImmutableList.copyOf(this.constraintsByComponent.keySet());
+            this.orderedChildrenCacheDirty = false;
         }
-        return this.k;
+        return this.orderedChildren;
     }
 
     public ComponentLayout() {
-        this.w = new LinkedHashMap();
-        this.K = new LinkedHashMap<GuiComponent, RectData>();
+        this.constraintsByComponent = new LinkedHashMap();
+        this.componentBounds = new LinkedHashMap<GuiComponent, RectData>();
     }
 
-    private void x() {
+    private void normalizeRowWidths() {
         HashMap<Double, Double> hashMap = new HashMap<Double, Double>();
         double d = 0.0;
-        for (GuiComponent object : this.c()) {
-            if (!object.V$src$Z$1xhop3l() || this.d(object) || !(object.A() > d)) continue;
-            d = object.A();
+        for (GuiComponent object : this.getComponents()) {
+            if (!object.isVisible() || this.isDocked(object) || !(object.getComponentWidth() > d)) continue;
+            d = object.getComponentWidth();
         }
-        for (Map.Entry entry : this.w.entrySet()) {
-            if (!((GuiComponent)entry.getKey()).V$src$Z$1xhop3l()) continue;
+        for (Map.Entry entry : this.constraintsByComponent.entrySet()) {
+            if (!((GuiComponent)entry.getKey()).isVisible()) continue;
             double d2 = d;
-            if (((LayoutConstraints)entry.getValue()).c() > 0) {
-                d2 *= (double)((LayoutConstraints)entry.getValue()).c();
+            if (((LayoutConstraints)entry.getValue()).getSpanX() > 0) {
+                d2 *= (double)((LayoutConstraints)entry.getValue()).getSpanX();
             }
-            ((GuiComponent)entry.getKey()).o(d2);
-            if (!hashMap.containsKey(((GuiComponent)entry.getKey()).n())) {
-                ((GuiComponent)entry.getKey()).K(this.Y.G$src$D$1b2f02a());
+            ((GuiComponent)entry.getKey()).setComponentWidth(d2);
+            if (!hashMap.containsKey(((GuiComponent)entry.getKey()).getY())) {
+                ((GuiComponent)entry.getKey()).setX(this.parentComponent.getX());
             } else {
-                ((GuiComponent)entry.getKey()).K((Double)hashMap.get(((GuiComponent)entry.getKey()).n()));
+                ((GuiComponent)entry.getKey()).setX((Double)hashMap.get(((GuiComponent)entry.getKey()).getY()));
             }
-            hashMap.put(((GuiComponent)entry.getKey()).n(), ((GuiComponent)entry.getKey()).G$src$D$1b2f02a() + ((GuiComponent)entry.getKey()).A());
+            hashMap.put(((GuiComponent)entry.getKey()).getY(), ((GuiComponent)entry.getKey()).getX() + ((GuiComponent)entry.getKey()).getComponentWidth());
         }
     }
 
+    @Deprecated
     public void Q(boolean bl) {
-        this.n = bl;
+        this.setCenterChildrenVertically(bl);
     }
 
+    public void setCenterChildrenVertically(boolean centerChildrenVertically) {
+        this.centerChildrenVertically = centerChildrenVertically;
+    }
+
+    public Map<GuiComponent, RectData> getComponentBounds() {
+        return this.componentBounds;
+    }
+
+    @Deprecated
     public Map<GuiComponent, RectData> m() {
-        return this.K;
+        return this.getComponentBounds();
     }
 
     static {
-        ComponentLayout.e(null);
+        ComponentLayout.setStaticState(null);
     }
 
-    public LayoutConstraints b(String string) {
+    public LayoutConstraints parseConstraints(String string) {
         LayoutConstraints layoutConstraints = new LayoutConstraints();
         string = string.toLowerCase();
         for (String string2 : string.split(",")) {
             try {
-                this.J(layoutConstraints, string2.trim());
+                this.parseConstraint(layoutConstraints, string2.trim());
             }
             catch (LayoutParseException layoutParseException) {
                 Vape.logThrowable(layoutParseException);
@@ -367,83 +431,118 @@ implements LayoutManager {
         return layoutConstraints;
     }
 
-    public void j(GuiComponent guiComponent, LayoutConstraints layoutConstraints) {
-        this.w.put(guiComponent, layoutConstraints);
-        this.s = true;
+    @Deprecated
+    public LayoutConstraints b(String string) {
+        return this.parseConstraints(string);
     }
 
-    public Map<GuiComponent, LayoutConstraints> k(double d) {
+    public void setConstraints(GuiComponent guiComponent, LayoutConstraints layoutConstraints) {
+        this.constraintsByComponent.put(guiComponent, layoutConstraints);
+        this.orderedChildrenCacheDirty = true;
+    }
+
+    @Deprecated
+    public void j(GuiComponent guiComponent, LayoutConstraints layoutConstraints) {
+        this.setConstraints(guiComponent, layoutConstraints);
+    }
+
+    public Map<GuiComponent, LayoutConstraints> getConstraintsAtY(double y) {
         LinkedHashMap<GuiComponent, LayoutConstraints> linkedHashMap = new LinkedHashMap<GuiComponent, LayoutConstraints>();
-        for (GuiComponent guiComponent : this.c()) {
-            if (guiComponent.n() != d) continue;
-            linkedHashMap.put(guiComponent, this.w.get(guiComponent));
+        for (GuiComponent guiComponent : this.getComponents()) {
+            if (guiComponent.getY() != y) continue;
+            linkedHashMap.put(guiComponent, this.constraintsByComponent.get(guiComponent));
         }
         return linkedHashMap;
     }
 
-    public void B(double d) {
-        this.u = d;
+    @Deprecated
+    public Map<GuiComponent, LayoutConstraints> k(double y) {
+        return this.getConstraintsAtY(y);
     }
 
-    private void q(double d) {
+    public void setContentHeight(double contentHeight) {
+        this.contentHeight = contentHeight;
+    }
+
+    @Deprecated
+    public void B(double contentHeight) {
+        this.setContentHeight(contentHeight);
+    }
+
+    private void fitRowToParentWidth(double d) {
         double d2 = 0.0;
-        Map<GuiComponent, LayoutConstraints> map = this.k(d);
+        Map<GuiComponent, LayoutConstraints> map = this.getConstraintsAtY(d);
         for (GuiComponent object : map.keySet()) {
-            if (!object.V$src$Z$1xhop3l() || !(object.A() > d2)) continue;
-            d2 = object.A();
+            if (!object.isVisible() || !(object.getComponentWidth() > d2)) continue;
+            d2 = object.getComponentWidth();
         }
         for (Map.Entry entry : map.entrySet()) {
-            if (!((GuiComponent)entry.getKey()).V$src$Z$1xhop3l()) continue;
+            if (!((GuiComponent)entry.getKey()).isVisible()) continue;
             double d3 = d2;
-            if (((LayoutConstraints)entry.getValue()).c() > 0) {
-                d3 *= (double)((LayoutConstraints)entry.getValue()).c();
+            if (((LayoutConstraints)entry.getValue()).getSpanX() > 0) {
+                d3 *= (double)((LayoutConstraints)entry.getValue()).getSpanX();
             }
-            if (!(((GuiComponent)entry.getKey()).A() < d3)) continue;
-            ((GuiComponent)entry.getKey()).o(d3);
+            if (!(((GuiComponent)entry.getKey()).getComponentWidth() < d3)) continue;
+            ((GuiComponent)entry.getKey()).setComponentWidth(d3);
         }
-        double d4 = this.Y.G$src$D$1b2f02a();
+        double d4 = this.parentComponent.getX();
         for (GuiComponent guiComponent : map.keySet()) {
-            guiComponent.K(d4);
-            d4 += guiComponent.A();
+            guiComponent.setX(d4);
+            d4 += guiComponent.getComponentWidth();
         }
     }
 
+    public boolean isDocked(GuiComponent guiComponent) {
+        return !this.getDock(guiComponent).equals((Object)LayoutDock.NONE);
+    }
+
+    @Deprecated
     public boolean d(GuiComponent guiComponent) {
-        return !this.P(guiComponent).equals((Object)LayoutDock.NONE);
+        return this.isDocked(guiComponent);
     }
 
-    public void L() {
-        this.i();
-        this.u = 0.0;
-        this.b = 0.0;
-        for (GuiComponent guiComponent : this.c()) {
-            guiComponent.K(0.0);
-            guiComponent.S(0.0);
-            if (this.G) {
-                guiComponent.Y(guiComponent.getExplicitHeight());
+    public void resetLayout() {
+        this.resetDockedComponents();
+        this.contentHeight = 0.0;
+        this.contentWidth = 0.0;
+        for (GuiComponent guiComponent : this.getComponents()) {
+            guiComponent.setX(0.0);
+            guiComponent.setY(0.0);
+            if (this.useExplicitHeights) {
+                guiComponent.setComponentHeight(guiComponent.getExplicitHeight());
             }
-            if (!this.z) continue;
-            guiComponent.o(guiComponent.getExplicitWidth());
+            if (!this.useExplicitWidths) continue;
+            guiComponent.setComponentWidth(guiComponent.getExplicitWidth());
         }
     }
 
+    public boolean usesExplicitHeights() {
+        return this.useExplicitHeights;
+    }
+
+    @Deprecated
     public boolean V() {
-        return this.G;
+        return this.usesExplicitHeights();
     }
 
+    public @UnmodifiableView Map<GuiComponent, LayoutConstraints> getConstraintsByComponent() {
+        return this.constraintsByComponent;
+    }
+
+    @Deprecated
     public @UnmodifiableView Map<GuiComponent, LayoutConstraints> Q() {
-        return this.w;
+        return this.getConstraintsByComponent();
     }
 
-    private void D() {
+    private void scaleRowsToMatchWidestWidth() {
         HashMap<Double, Double> hashMap = new HashMap<Double, Double>();
-        for (GuiComponent guiComponent : this.c()) {
-            if (!guiComponent.V$src$Z$1xhop3l() || this.P(guiComponent).equals((Object)LayoutDock.LEFT) || this.P(guiComponent).equals((Object)LayoutDock.RIGHT)) continue;
-            if (!hashMap.containsKey(guiComponent.n())) {
-                hashMap.put(guiComponent.n(), guiComponent.A());
+        for (GuiComponent guiComponent : this.getComponents()) {
+            if (!guiComponent.isVisible() || this.getDock(guiComponent).equals((Object)LayoutDock.LEFT) || this.getDock(guiComponent).equals((Object)LayoutDock.RIGHT)) continue;
+            if (!hashMap.containsKey(guiComponent.getY())) {
+                hashMap.put(guiComponent.getY(), guiComponent.getComponentWidth());
                 continue;
             }
-            hashMap.put(guiComponent.n(), (Double)hashMap.get(guiComponent.n()) + guiComponent.A());
+            hashMap.put(guiComponent.getY(), (Double)hashMap.get(guiComponent.getY()) + guiComponent.getComponentWidth());
         }
         double d = 0.0;
         for (Object object : hashMap.values()) {
@@ -454,216 +553,285 @@ implements LayoutManager {
         for (Map.Entry object : hashMap.entrySet()) {
             hashMap2.put(object.getKey(), (double)Math.round(d / (Double)object.getValue() * 100.0) / 100.0);
         }
-        for (GuiComponent guiComponent : this.c()) {
-            if (!guiComponent.V$src$Z$1xhop3l() || this.P(guiComponent).equals((Object)LayoutDock.LEFT) || this.P(guiComponent).equals((Object)LayoutDock.RIGHT)) continue;
-            guiComponent.o(Math.ceil(guiComponent.A() * (Double)hashMap2.get(guiComponent.n())));
-            guiComponent.K(Math.floor((guiComponent.G$src$D$1b2f02a() - this.Y.G$src$D$1b2f02a()) * (Double)hashMap2.get(guiComponent.n()) + this.Y.G$src$D$1b2f02a()));
+        for (GuiComponent guiComponent : this.getComponents()) {
+            if (!guiComponent.isVisible() || this.getDock(guiComponent).equals((Object)LayoutDock.LEFT) || this.getDock(guiComponent).equals((Object)LayoutDock.RIGHT)) continue;
+            guiComponent.setComponentWidth(Math.ceil(guiComponent.getComponentWidth() * (Double)hashMap2.get(guiComponent.getY())));
+            guiComponent.setX(Math.floor((guiComponent.getX() - this.parentComponent.getX()) * (Double)hashMap2.get(guiComponent.getY()) + this.parentComponent.getX()));
         }
     }
 
+    @Deprecated
     public static int[] b() {
-        return c;
+        return ComponentLayout.getStaticState();
     }
 
-    private void h(double d) {
+    public static int[] getStaticState() {
+        return ComponentLayout.staticState;
+    }
+
+    private void equalizeRowHeights(double d) {
         double d2 = 0.0;
         GuiComponent guiComponent = null;
-        Map<GuiComponent, LayoutConstraints> map = this.k(d);
+        Map<GuiComponent, LayoutConstraints> map = this.getConstraintsAtY(d);
         for (GuiComponent guiComponent2 : map.keySet()) {
-            if (!guiComponent2.V$src$Z$1xhop3l() || !(guiComponent2.L() > d2)) continue;
-            d2 = guiComponent2.L();
+            if (!guiComponent2.isVisible() || !(guiComponent2.getRenderedHeight() > d2)) continue;
+            d2 = guiComponent2.getRenderedHeight();
         }
         for (GuiComponent guiComponent2 : map.keySet()) {
-            if (!guiComponent2.V$src$Z$1xhop3l()) continue;
-            if (guiComponent2.L() < d2) {
-                guiComponent2.Y(d2);
+            if (!guiComponent2.isVisible()) continue;
+            if (guiComponent2.getRenderedHeight() < d2) {
+                guiComponent2.setComponentHeight(d2);
             }
-            if (guiComponent != null && !(guiComponent2.n() > guiComponent.n())) continue;
+            if (guiComponent != null && !(guiComponent2.getY() > guiComponent.getY())) continue;
             guiComponent = guiComponent2;
         }
-        if (this.M != null) {
+        if (this.bottomDockedComponent != null) {
             if (guiComponent != null) {
-                this.M.S(guiComponent.n() + guiComponent.L());
+                this.bottomDockedComponent.setY(guiComponent.getY() + guiComponent.getRenderedHeight());
             } else {
-                this.M.S(this.Y.n());
+                this.bottomDockedComponent.setY(this.parentComponent.getY());
             }
-            this.M.K(this.Y.G$src$D$1b2f02a());
+            this.bottomDockedComponent.setX(this.parentComponent.getX());
         }
     }
 
-    public void r(double d) {
-        this.b = d;
+    public void setContentWidth(double contentWidth) {
+        this.contentWidth = contentWidth;
     }
 
+    @Deprecated
+    public void r(double contentWidth) {
+        this.setContentWidth(contentWidth);
+    }
+
+    public void centerChildrenVertically() {
+        double d = this.parentComponent.getY() + this.parentComponent.getRenderedHeight() / 2.0;
+        for (GuiComponent guiComponent : this.getComponents()) {
+            if (!guiComponent.isVisible()) continue;
+            double d2 = d - guiComponent.getRenderedHeight() / 2.0;
+            guiComponent.setY(d2);
+        }
+    }
+
+    @Deprecated
     public void T() {
-        double d = this.Y.n() + this.Y.L() / 2.0;
-        for (GuiComponent guiComponent : this.c()) {
-            if (!guiComponent.V$src$Z$1xhop3l()) continue;
-            double d2 = d - guiComponent.L() / 2.0;
-            guiComponent.S(d2);
-        }
+        this.centerChildrenVertically();
     }
 
+    public GuiComponent getParentComponent() {
+        return this.parentComponent;
+    }
+
+    @Deprecated
     public GuiComponent O() {
-        return this.Y;
+        return this.getParentComponent();
     }
 
-    public void z(GuiComponent guiComponent, String string) {
-        this.j(guiComponent, this.b(string));
+    public void addComponentWithConstraints(GuiComponent component, String constraints) {
+        this.setConstraints(component, this.parseConstraints(constraints));
     }
 
-    public LayoutDock P(GuiComponent guiComponent) {
-        if (!this.w.containsKey(guiComponent)) {
+    @Deprecated
+    public void z(GuiComponent component, String constraints) {
+        this.addComponentWithConstraints(component, constraints);
+    }
+
+    public LayoutDock getDock(GuiComponent component) {
+        if (!this.constraintsByComponent.containsKey(component)) {
             return LayoutDock.NONE;
         }
-        return this.w.get(guiComponent).t();
+        return this.constraintsByComponent.get(component).getDock();
     }
 
+    @Deprecated
+    public LayoutDock P(GuiComponent component) {
+        return this.getDock(component);
+    }
+
+    @Deprecated
     public boolean C$src$Z$1jglhej() {
-        return this.n;
+        return this.centersChildrenVertically();
     }
 
-    public void u(boolean bl) {
-        this.N = bl;
+    public boolean centersChildrenVertically() {
+        return this.centerChildrenVertically;
     }
 
-    private void o() {
-        if (this.D == null) {
+    public void setScaleRowsToMatchWidestWidth(boolean enabled) {
+        this.scaleRowsToMatchWidestWidth = enabled;
+    }
+
+    @Deprecated
+    public void u(boolean enabled) {
+        this.setScaleRowsToMatchWidestWidth(enabled);
+    }
+
+    private void layoutLeftDockedComponent() {
+        if (this.leftDockedComponent == null) {
             return;
         }
         ArrayList<Double> arrayList = new ArrayList<Double>();
         double d = 0.0;
-        for (GuiComponent guiComponent : this.c()) {
-            if (!guiComponent.V$src$Z$1xhop3l() || this.d(guiComponent)) continue;
-            if (!arrayList.contains(guiComponent.n())) {
-                d += guiComponent.L();
-                arrayList.add(guiComponent.n());
+        for (GuiComponent guiComponent : this.getComponents()) {
+            if (!guiComponent.isVisible() || this.isDocked(guiComponent)) continue;
+            if (!arrayList.contains(guiComponent.getY())) {
+                d += guiComponent.getRenderedHeight();
+                arrayList.add(guiComponent.getY());
             }
-            guiComponent.K(guiComponent.G$src$D$1b2f02a() + this.D.A());
+            guiComponent.setX(guiComponent.getX() + this.leftDockedComponent.getComponentWidth());
         }
-        this.D.Y(d);
-        if (this.Z != null) {
-            this.Z.o(this.Z.A() + this.D.A());
+        this.leftDockedComponent.setComponentHeight(d);
+        if (this.topDockedComponent != null) {
+            this.topDockedComponent.setComponentWidth(this.topDockedComponent.getComponentWidth() + this.leftDockedComponent.getComponentWidth());
         }
-        if (this.M != null) {
-            this.M.o(this.M.A() + this.D.A());
+        if (this.bottomDockedComponent != null) {
+            this.bottomDockedComponent.setComponentWidth(this.bottomDockedComponent.getComponentWidth() + this.leftDockedComponent.getComponentWidth());
         }
     }
 
-    public void M(String string) {
-        this.m = string;
+    public void setDefaultConstraints(String defaultConstraints) {
+        this.defaultConstraints = defaultConstraints;
     }
 
-    public void I(boolean bl) {
-        this.A = bl;
+    @Deprecated
+    public void M(String defaultConstraints) {
+        this.setDefaultConstraints(defaultConstraints);
     }
 
-    public Map<GuiComponent, LayoutConstraints> i(double d) {
+    public void setEqualizeRowHeights(boolean equalizeRowHeights) {
+        this.equalizeRowHeights = equalizeRowHeights;
+    }
+
+    @Deprecated
+    public void I(boolean equalizeRowHeights) {
+        this.setEqualizeRowHeights(equalizeRowHeights);
+    }
+
+    public Map<GuiComponent, LayoutConstraints> getConstraintsAtX(double x) {
         LinkedHashMap<GuiComponent, LayoutConstraints> linkedHashMap = new LinkedHashMap<GuiComponent, LayoutConstraints>();
-        for (GuiComponent guiComponent : this.c()) {
-            if (guiComponent.G$src$D$1b2f02a() != d) continue;
-            linkedHashMap.put(guiComponent, this.w.get(guiComponent));
+        for (GuiComponent guiComponent : this.getComponents()) {
+            if (guiComponent.getX() != x) continue;
+            linkedHashMap.put(guiComponent, this.constraintsByComponent.get(guiComponent));
         }
         return linkedHashMap;
     }
 
+    @Deprecated
+    public Map<GuiComponent, LayoutConstraints> i(double x) {
+        return this.getConstraintsAtX(x);
+    }
+
     @Override
+    @Deprecated
     public void g(GuiComponent guiComponent) {
-        this.w.remove(guiComponent);
-        this.s = true;
-    }
-
-    private static Exception a(Exception exception) {
-        return exception;
+        this.removeComponent(guiComponent);
     }
 
     @Override
-    public double C() {
-        return this.b;
+    public void removeComponent(GuiComponent guiComponent) {
+        this.constraintsByComponent.remove(guiComponent);
+        this.orderedChildrenCacheDirty = true;
     }
 
-    private void M() {
-        double d = this.Y.n();
+    @Override
+    @Deprecated
+    public double C() {
+        return this.getContentWidth();
+    }
+
+    @Override
+    public double getContentWidth() {
+        return this.contentWidth;
+    }
+
+    private void layoutChildrenVertically() {
+        double d = this.parentComponent.getY();
         double d2 = 0.0;
         GuiComponent guiComponent = null;
-        for (GuiComponent object : this.c()) {
-            if (!object.V$src$Z$1xhop3l() || !(object.L() > d2)) continue;
-            d2 = object.L();
+        for (GuiComponent object : this.getComponents()) {
+            if (!object.isVisible() || !(object.getRenderedHeight() > d2)) continue;
+            d2 = object.getRenderedHeight();
         }
-        for (Map.Entry entry : this.w.entrySet()) {
-            if (!((GuiComponent)entry.getKey()).V$src$Z$1xhop3l()) continue;
-            if (this.o) {
-                ((GuiComponent)entry.getKey()).Y(d2);
+        for (Map.Entry entry : this.constraintsByComponent.entrySet()) {
+            if (!((GuiComponent)entry.getKey()).isVisible()) continue;
+            if (this.layoutChildrenVertically) {
+                ((GuiComponent)entry.getKey()).setComponentHeight(d2);
             }
-            ((GuiComponent)entry.getKey()).S(d);
-            if (guiComponent == null || ((GuiComponent)entry.getKey()).n() > guiComponent.n()) {
+            ((GuiComponent)entry.getKey()).setY(d);
+            if (guiComponent == null || ((GuiComponent)entry.getKey()).getY() > guiComponent.getY()) {
                 guiComponent = (GuiComponent)entry.getKey();
             }
-            if (!((LayoutConstraints)entry.getValue()).V()) continue;
-            d += ((GuiComponent)entry.getKey()).L();
+            if (!((LayoutConstraints)entry.getValue()).wrapsAfter()) continue;
+            d += ((GuiComponent)entry.getKey()).getRenderedHeight();
         }
-        if (this.M != null) {
+        if (this.bottomDockedComponent != null) {
             if (guiComponent != null) {
-                this.M.S(guiComponent.n() + guiComponent.L());
+                this.bottomDockedComponent.setY(guiComponent.getY() + guiComponent.getRenderedHeight());
             } else {
-                this.M.S(this.Y.n());
+                this.bottomDockedComponent.setY(this.parentComponent.getY());
             }
-            this.M.K(this.Y.G$src$D$1b2f02a());
+            this.bottomDockedComponent.setX(this.parentComponent.getX());
         }
     }
 
     @Override
+    @Deprecated
     public void F(GuiComponent guiComponent) {
-        this.Y = guiComponent;
+        this.setParentComponent(guiComponent);
     }
 
-    public void J(LayoutConstraints layoutConstraints, String string) throws LayoutParseException {
+    @Override
+    public void setParentComponent(GuiComponent guiComponent) {
+        this.parentComponent = guiComponent;
+    }
+
+    public void parseConstraint(LayoutConstraints layoutConstraints, String string) throws LayoutParseException {
         if (string.isEmpty()) {
             return;
         }
         switch (string) {
             case "top": 
             case "north": {
-                layoutConstraints.s(LayoutDock.TOP);
+                layoutConstraints.setDock(LayoutDock.TOP);
                 break;
             }
             case "bottom": 
             case "south": {
-                layoutConstraints.s(LayoutDock.BOTTOM);
+                layoutConstraints.setDock(LayoutDock.BOTTOM);
                 break;
             }
             case "left": 
             case "west": {
-                layoutConstraints.s(LayoutDock.LEFT);
+                layoutConstraints.setDock(LayoutDock.LEFT);
                 break;
             }
             case "right": 
             case "east": {
-                layoutConstraints.s(LayoutDock.RIGHT);
+                layoutConstraints.setDock(LayoutDock.RIGHT);
                 break;
             }
             case "wrap": {
-                layoutConstraints.O(true);
+                layoutConstraints.setWrap(true);
                 break;
             }
             case "widthwrap": {
-                layoutConstraints.N(false);
+                layoutConstraints.setAllowsWrapping(false);
                 break;
             }
             case "bottomright": {
-                layoutConstraints.v(LayoutAnchor.BOTTOM_RIGHT);
+                layoutConstraints.setAnchor(LayoutAnchor.BOTTOM_RIGHT);
                 break;
             }
             case "topleft": {
-                layoutConstraints.v(LayoutAnchor.TOP_LEFT);
+                layoutConstraints.setAnchor(LayoutAnchor.TOP_LEFT);
                 break;
             }
             case "spanwidth": {
-                layoutConstraints.b(true);
+                layoutConstraints.setFillWidth(true);
                 break;
             }
             case "alignright": {
-                layoutConstraints.U(true);
+                layoutConstraints.setAlignRight(true);
                 break;
             }
             default: {
@@ -671,23 +839,23 @@ implements LayoutManager {
                     throw new LayoutParseException("Constraint descriptor not recognized: " + string);
                 }
                 if (string.startsWith("span ") || string.startsWith("spanx")) {
-                    layoutConstraints.B(Integer.parseInt(string.split(" ")[1]));
+                    layoutConstraints.setSpanX(Integer.parseInt(string.split(" ")[1]));
                     break;
                 }
                 if (string.startsWith("spany")) {
-                    layoutConstraints.M(Integer.parseInt(string.split(" ")[1]));
+                    layoutConstraints.setSpanY(Integer.parseInt(string.split(" ")[1]));
                     break;
                 }
                 if (string.startsWith("offsetx")) {
-                    layoutConstraints.Q(Integer.parseInt(string.split(" ")[1]));
+                    layoutConstraints.setHorizontalOffset(Integer.parseInt(string.split(" ")[1]));
                     break;
                 }
                 if (string.startsWith("offsety")) {
-                    layoutConstraints.X(Integer.parseInt(string.split(" ")[1]));
+                    layoutConstraints.setVerticalOffset(Integer.parseInt(string.split(" ")[1]));
                     break;
                 }
                 if (string.startsWith("weight")) {
-                    layoutConstraints.Q(Double.parseDouble(string.split(" ")[1]));
+                    layoutConstraints.setWeight(Double.parseDouble(string.split(" ")[1]));
                     break;
                 }
                 throw new LayoutParseException("Constraint descriptor not recognized: " + string);
@@ -695,23 +863,48 @@ implements LayoutManager {
         }
     }
 
+    @Deprecated
+    public void J(LayoutConstraints layoutConstraints, String string) throws LayoutParseException {
+        this.parseConstraint(layoutConstraints, string);
+    }
+
+    @Deprecated
     public void o(boolean bl) {
-        this.z = bl;
+        this.setUseExplicitWidths(bl);
     }
 
+    public void setUseExplicitWidths(boolean useExplicitWidths) {
+        this.useExplicitWidths = useExplicitWidths;
+    }
+
+    public boolean usesExplicitWidths() {
+        return this.useExplicitWidths;
+    }
+
+    @Deprecated
     public boolean R() {
-        return this.z;
+        return this.usesExplicitWidths();
     }
 
+    public void resetDockedComponents() {
+        this.topDockedComponent = null;
+        this.bottomDockedComponent = null;
+        this.leftDockedComponent = null;
+        this.rightDockedComponent = null;
+    }
+
+    @Deprecated
+    public void M(boolean layoutChildrenVertically) {
+        this.setLayoutChildrenVertically(layoutChildrenVertically);
+    }
+
+    public void setLayoutChildrenVertically(boolean layoutChildrenVertically) {
+        this.layoutChildrenVertically = layoutChildrenVertically;
+    }
+
+    @Deprecated
     public void i() {
-        this.Z = null;
-        this.M = null;
-        this.D = null;
-        this.P = null;
-    }
-
-    public void M(boolean bl) {
-        this.o = bl;
+        this.resetDockedComponents();
     }
 }
 

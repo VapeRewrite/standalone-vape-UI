@@ -59,7 +59,7 @@ extends ClickGuiPageBase {
                 this.openModuleSettings(clickGuiModuleCardComponent.getModule(), clickGuiModuleCardComponent);
             }
         }
-        for (GuiComponent guiComponent : this.moduleContent.f()) {
+        for (GuiComponent guiComponent : this.moduleContent.getChildren()) {
             ClickGuiModuleCardComponent clickGuiModuleCardComponent2;
             if (!(guiComponent instanceof PaddedComponent) || (clickGuiModuleCardComponent2 = ((PaddedComponent)guiComponent).t(ClickGuiModuleCardComponent.class)) == null) continue;
             boolean bl = clickGuiModuleCardComponent2 == clickGuiModuleCardComponent;
@@ -87,7 +87,7 @@ extends ClickGuiPageBase {
                 this.renderModuleView(false);
             }
         }
-        this.getMainContent().H(true);
+        this.getMainContent().refreshLayoutAndChildren(true);
     }
 
     private void lambda$openModuleSettings$22() {
@@ -177,19 +177,19 @@ extends ClickGuiPageBase {
         }
         String string = null;
         if (bl) {
-            for (GuiComponent guiComponent : clickGuiContentPanel.f()) {
+            for (GuiComponent guiComponent : clickGuiContentPanel.getChildren()) {
                 if (!(guiComponent instanceof ClickGuiLegitModuleCardComponent) || !((ClickGuiLegitModuleCardComponent)(object2 = (ClickGuiLegitModuleCardComponent)guiComponent)).isSelected()) continue;
                 string = ((ClickGuiLegitModuleCardComponent)object2).getModule().getName();
                 break;
             }
         } else {
-            for (GuiComponent guiComponent : clickGuiContentPanel.f()) {
+            for (GuiComponent guiComponent : clickGuiContentPanel.getChildren()) {
                 if (!(guiComponent instanceof PaddedComponent) || (object2 = ((PaddedComponent)guiComponent).t(ClickGuiModuleCardComponent.class)) == null || !((ClickGuiModuleCardComponent)object2).isSelected()) continue;
                 string = ((ClickGuiModuleCardComponent)object2).getModule().getName();
                 break;
             }
         }
-        double d = clickGuiContentPanel.J$src$D$hx1pag();
+        double d = clickGuiContentPanel.getScrollOffset();
         clickGuiContentPanel.removeMarkedChildren();
         object2 = bl ? (this.legitSearchInput != null ? this.legitSearchInput.getText() : "") : (this.moduleSearchInput != null ? this.moduleSearchInput.getText() : "");
         String string2 = StringUtils.y(object2 == null ? "" : ((String)object2).trim());
@@ -231,19 +231,19 @@ extends ClickGuiPageBase {
                 }
                 clickGuiContentPanel.h(new PaddedComponent(0.0, 3.0, 0.0, 0.0, clickGuiModuleCardComponent), new Object[0]);
             }
-            clickGuiContentPanel.H(true);
+            clickGuiContentPanel.refreshLayoutAndChildren(true);
             boolean bl4 = false;
             if (string != null) {
                 if (bl) {
                     ClickGuiLegitModuleCardComponent clickGuiLegitModuleCardComponent;
-                    for (GuiComponent guiComponent : clickGuiContentPanel.f()) {
+                    for (GuiComponent guiComponent : clickGuiContentPanel.getChildren()) {
                         if (!(guiComponent instanceof ClickGuiLegitModuleCardComponent) || !(clickGuiLegitModuleCardComponent = (ClickGuiLegitModuleCardComponent)guiComponent).getModule().getName().equals(string)) continue;
                         clickGuiLegitModuleCardComponent.setSelected(true);
                         bl4 = true;
                         break;
                     }
                     if (bl4) {
-                        for (GuiComponent guiComponent : clickGuiContentPanel.f()) {
+                        for (GuiComponent guiComponent : clickGuiContentPanel.getChildren()) {
                             if (!(guiComponent instanceof ClickGuiLegitModuleCardComponent)) continue;
                             clickGuiLegitModuleCardComponent = (ClickGuiLegitModuleCardComponent)guiComponent;
                             clickGuiLegitModuleCardComponent.setDimmed(!clickGuiLegitModuleCardComponent.isSelected());
@@ -253,14 +253,14 @@ extends ClickGuiPageBase {
                     }
                 } else {
                     ClickGuiModuleCardComponent clickGuiModuleCardComponent;
-                    for (GuiComponent guiComponent : clickGuiContentPanel.f()) {
+                    for (GuiComponent guiComponent : clickGuiContentPanel.getChildren()) {
                         if (!(guiComponent instanceof PaddedComponent) || (clickGuiModuleCardComponent = ((PaddedComponent)guiComponent).t(ClickGuiModuleCardComponent.class)) == null || !clickGuiModuleCardComponent.getModule().getName().equals(string)) continue;
                         clickGuiModuleCardComponent.setSelected(true);
                         bl4 = true;
                         break;
                     }
                     if (bl4) {
-                        for (GuiComponent guiComponent : clickGuiContentPanel.f()) {
+                        for (GuiComponent guiComponent : clickGuiContentPanel.getChildren()) {
                             if (!(guiComponent instanceof PaddedComponent) || (clickGuiModuleCardComponent = ((PaddedComponent)guiComponent).t(ClickGuiModuleCardComponent.class)) == null) continue;
                             clickGuiModuleCardComponent.setDimmed(!clickGuiModuleCardComponent.isSelected());
                         }
@@ -309,19 +309,19 @@ extends ClickGuiPageBase {
             }
             clickGuiContentPanel.h(new PaddedComponent(0.0, 3.0, 0.0, 0.0, clickGuiModuleCardComponent), new Object[0]);
         }
-        clickGuiContentPanel.H(true);
+        clickGuiContentPanel.refreshLayoutAndChildren(true);
         boolean bl5 = false;
         if (string != null) {
             if (bl) {
                 ClickGuiLegitModuleCardComponent clickGuiLegitModuleCardComponent;
-                for (GuiComponent guiComponent : clickGuiContentPanel.f()) {
+                for (GuiComponent guiComponent : clickGuiContentPanel.getChildren()) {
                     if (!(guiComponent instanceof ClickGuiLegitModuleCardComponent) || !(clickGuiLegitModuleCardComponent = (ClickGuiLegitModuleCardComponent)guiComponent).getModule().getName().equals(string)) continue;
                     clickGuiLegitModuleCardComponent.setSelected(true);
                     bl5 = true;
                     break;
                 }
                 if (bl5) {
-                    for (GuiComponent guiComponent : clickGuiContentPanel.f()) {
+                    for (GuiComponent guiComponent : clickGuiContentPanel.getChildren()) {
                         if (!(guiComponent instanceof ClickGuiLegitModuleCardComponent)) continue;
                         clickGuiLegitModuleCardComponent = (ClickGuiLegitModuleCardComponent)guiComponent;
                         clickGuiLegitModuleCardComponent.setDimmed(!clickGuiLegitModuleCardComponent.isSelected());
@@ -331,14 +331,14 @@ extends ClickGuiPageBase {
                 }
             } else {
                 ClickGuiModuleCardComponent clickGuiModuleCardComponent;
-                for (GuiComponent guiComponent : clickGuiContentPanel.f()) {
+                for (GuiComponent guiComponent : clickGuiContentPanel.getChildren()) {
                     if (!(guiComponent instanceof PaddedComponent) || (clickGuiModuleCardComponent = ((PaddedComponent)guiComponent).t(ClickGuiModuleCardComponent.class)) == null || !clickGuiModuleCardComponent.getModule().getName().equals(string)) continue;
                     clickGuiModuleCardComponent.setSelected(true);
                     bl5 = true;
                     break;
                 }
                 if (bl5) {
-                    for (GuiComponent guiComponent : clickGuiContentPanel.f()) {
+                    for (GuiComponent guiComponent : clickGuiContentPanel.getChildren()) {
                         if (!(guiComponent instanceof PaddedComponent) || (clickGuiModuleCardComponent = ((PaddedComponent)guiComponent).t(ClickGuiModuleCardComponent.class)) == null) continue;
                         clickGuiModuleCardComponent.setDimmed(!clickGuiModuleCardComponent.isSelected());
                     }
@@ -373,7 +373,7 @@ extends ClickGuiPageBase {
 
     public double B$src$D$yaoqbo() {
         GuiComponent guiComponent = this.moduleContent;
-        if (guiComponent == null || !guiComponent.V$src$Z$1xhop3l()) {
+        if (guiComponent == null || !guiComponent.isVisible()) {
             guiComponent = this.moduleSearchInput;
         }
         if (guiComponent == null) {
@@ -393,7 +393,7 @@ extends ClickGuiPageBase {
     private void lambda$renderModuleContent$10(LabeledTextInputComponent labeledTextInputComponent) {
         this.reorderingFavorites = false;
         labeledTextInputComponent.setEditingFavorites(false);
-        labeledTextInputComponent.setBorderAnimation(ColorAnimation.Y(ClickGuiModulesPage.J.s));
+        labeledTextInputComponent.setBorderAnimation(ColorAnimation.constantColor(ClickGuiModulesPage.J.s));
         this.rebuildModuleCards(this.moduleContent, false);
     }
 
@@ -423,7 +423,7 @@ extends ClickGuiPageBase {
         LabeledTextInputComponent labeledTextInputComponent = bl ? (this.legitSearchInput = new ClickGuiModulesFilterInputComponent(this, "Search legit modules...")) : (this.moduleSearchInput = new ClickGuiModulesSearchInputComponent(this, "Search modules..."));
         labeledTextInputComponent.setBorderThickness(0.75f);
         labeledTextInputComponent.setCornerRadius(4.0f);
-        labeledTextInputComponent.setBorderAnimation(ColorAnimation.Y(ClickGuiModulesPage.J.s));
+        labeledTextInputComponent.setBorderAnimation(ColorAnimation.constantColor(ClickGuiModulesPage.J.s));
         labeledTextInputComponent.setBackgroundColorOrNull(null);
         labeledTextInputComponent.setSearchIconTrailing(false);
         labeledTextInputComponent.o(bl ? this.getMainContent().A() : this.getAvailableContentWidth());
@@ -439,25 +439,25 @@ extends ClickGuiPageBase {
             labeledTextInputComponent.getDoneLabel().addClickListener(() -> this.lambda$renderModuleContent$10(labeledTextInputComponent));
             if (this.reorderingFavorites) {
                 labeledTextInputComponent.setEditingFavorites(true);
-                labeledTextInputComponent.setBorderAnimation(ColorAnimation.Y(ClickGuiModulesPage.J.I));
+                labeledTextInputComponent.setBorderAnimation(ColorAnimation.constantColor(ClickGuiModulesPage.J.I));
                 labeledTextInputComponent.setText("");
             }
         }
         this.getMainContent().h(labeledTextInputComponent, new Object[0]);
         this.getMainContent().h(new SpacerComponent(0.0, 6.0), new Object[0]);
         if (bl) {
-            this.legitContent = new ClickGuiContentPanel(this.getMainContent().A(), this.getMainContent().L() - this.getMainContent().l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().y() - 1.0);
+            this.legitContent = new ClickGuiContentPanel(this.getMainContent().A(), this.getMainContent().L() - this.getMainContent().getComponentLayout().getContentHeight() - 1.0);
             this.legitContent.setShowDisabledOverlay(false);
             this.legitContent.t(this.legitContent.L());
-            this.legitContent.F(FrameScrollbarPlacement.OUTSIDE);
+            this.legitContent.setScrollbarPlacement(FrameScrollbarPlacement.OUTSIDE);
             this.legitContent.setResponsiveWidthEnabled(true);
             clickGuiContentPanel = this.legitContent;
         } else {
-            this.moduleContent = new ClickGuiContentPanel(this.getAvailableContentWidth(), this.getMainContent().L() - this.getMainContent().l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().y() - 1.0);
-            this.moduleContent.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("wrap");
+            this.moduleContent = new ClickGuiContentPanel(this.getAvailableContentWidth(), this.getMainContent().L() - this.getMainContent().getComponentLayout().getContentHeight() - 1.0);
+            this.moduleContent.getComponentLayout().setDefaultConstraints("wrap");
             this.moduleContent.setShowDisabledOverlay(false);
             this.moduleContent.t(this.moduleContent.L());
-            this.moduleContent.F(FrameScrollbarPlacement.OUTSIDE);
+            this.moduleContent.setScrollbarPlacement(FrameScrollbarPlacement.OUTSIDE);
             clickGuiContentPanel = this.moduleContent;
         }
         this.getMainContent().h(clickGuiContentPanel, new Object[0]);
@@ -531,7 +531,7 @@ extends ClickGuiPageBase {
             friendModuleInteractiveComponent3.getHoverBackgroundAnimation().setStartColor(ClickGuiModulesPage.J.t);
             friendModuleInteractiveComponent3.getHoverBackgroundAnimation().setEndColor(ClickGuiModulesPage.J.t);
         }
-        this.getSidebarContent().H(true);
+        this.getSidebarContent().refreshLayoutAndChildren(true);
     }
 
     public static String setLegitSearchQuery(ClickGuiModulesPage page, String query) {
@@ -542,7 +542,7 @@ extends ClickGuiPageBase {
     private void lambda$renderModuleContent$9(LabeledTextInputComponent labeledTextInputComponent) {
         this.reorderingFavorites = true;
         labeledTextInputComponent.setEditingFavorites(true);
-        labeledTextInputComponent.setBorderAnimation(ColorAnimation.Y(ClickGuiModulesPage.J.I));
+        labeledTextInputComponent.setBorderAnimation(ColorAnimation.constantColor(ClickGuiModulesPage.J.I));
         labeledTextInputComponent.setText("");
         this.rebuildModuleCards(this.moduleContent, false);
     }
@@ -617,7 +617,7 @@ extends ClickGuiPageBase {
             }
             panelComponent.h(new PaddedComponent(0.0, 4.0, 0.0, 0.0, noSettingsLabel), new Object[0]);
         }
-        panelComponent.H(true);
+        panelComponent.refreshLayoutAndChildren(true);
     }
 
     public static void rebuildModuleCards(ClickGuiModulesPage page, ClickGuiContentPanel content, boolean legitView) {
@@ -642,7 +642,7 @@ extends ClickGuiPageBase {
                 this.openLegitModuleSettings(clickGuiLegitModuleCardComponent.getModule(), clickGuiLegitModuleCardComponent);
             }
         }
-        for (GuiComponent guiComponent : this.legitContent.f()) {
+        for (GuiComponent guiComponent : this.legitContent.getChildren()) {
             if (!(guiComponent instanceof ClickGuiLegitModuleCardComponent)) continue;
             ClickGuiLegitModuleCardComponent clickGuiLegitModuleCardComponent2 = (ClickGuiLegitModuleCardComponent)guiComponent;
             boolean bl = clickGuiLegitModuleCardComponent2 == clickGuiLegitModuleCardComponent;

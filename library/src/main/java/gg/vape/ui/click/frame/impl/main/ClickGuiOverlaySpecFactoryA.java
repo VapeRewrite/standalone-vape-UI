@@ -9,7 +9,7 @@ import gg.vape.ui.click.frame.impl.online.OnlineAccountConnectedPageComponent;
 public final class ClickGuiOverlaySpecFactoryA {
     private static void B(PanelComponent panelComponent) {
         OnlineAccountConnectedPageComponent onlineAccountConnectedPageComponent = new OnlineAccountConnectedPageComponent();
-        for (GuiComponent guiComponent : onlineAccountConnectedPageComponent.f()) {
+        for (GuiComponent guiComponent : onlineAccountConnectedPageComponent.getChildren()) {
             panelComponent.h(guiComponent, new Object[0]);
         }
     }

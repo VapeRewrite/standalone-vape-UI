@@ -127,8 +127,8 @@ extends GuiComponent {
         Color color;
         double toggleX = this.G$src$D$1b2f02a() + this.A() - (double)(this.toggleWidth * 2.0f) - 17.5;
         double toggleY = this.n() + 10.0 - 3.0;
-        color = this.activeColorAnimation.q() > 0.0 ? this.activeColorAnimation.getInterpolatedColor() : this.inactiveColorAnimation.getInterpolatedColor();
-        if (this.hovered && this.activeColorAnimation.q() > 0.0) {
+        color = this.activeColorAnimation.getProgressPercent() > 0.0 ? this.activeColorAnimation.getInterpolatedColor() : this.inactiveColorAnimation.getInterpolatedColor();
+        if (this.hovered && this.activeColorAnimation.getProgressPercent() > 0.0) {
             color = ColorUtil.offsetRgb(color, 30.0);
         }
         ImageRenderer.drawImage(color, (float)toggleX, (float)toggleY, "togglebg", this.toggleWidth, this.toggleHeight, false);
@@ -137,7 +137,7 @@ extends GuiComponent {
 
     @Override
     public void u() {
-        if (this.hovered && !this.w$src$Z$e457mb()) {
+        if (this.hovered && !this.isHovered()) {
             this.hovered = false;
         }
         this.syncEnabledState();
@@ -169,7 +169,7 @@ extends GuiComponent {
         this.enabled = hudModule.isEnabled();
         this.iconScale = f;
         if (hudModule.getToolTip() != null) {
-            this.w(hudModule.getToolTip());
+            this.setToolTipText(hudModule.getToolTip());
         }
         this.settingsButton.addClickListener(new HudModuleListEntryToggleClickListener(this, hudModule));
         this.addChildren(this.settingsButton);

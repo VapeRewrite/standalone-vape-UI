@@ -65,7 +65,7 @@ extends GuiComponent {
             List<?> list = (List<?>)this.valueSnapshot.getValue();
             int n2 = list.size();
             this.valueLabel.setText(n2 + " item" + (n2 == 1 ? "" : "s"));
-            this.valueLabel.w(list.toString());
+            this.valueLabel.setToolTipText(list.toString());
         } else if (this.valueSnapshot.getSourceValue() instanceof ModeValue) {
             ModeSelection modeSelection = (ModeSelection)this.valueSnapshot.getValue();
             this.valueLabel.setText(modeSelection.getName());
@@ -120,7 +120,7 @@ extends GuiComponent {
             if (ignoresBehindWalls) {
                 ignoredEntities.add("behind walls");
             }
-            this.valueLabel.w("Attack " + targetedEntities + " \nIgnore " + ignoredEntities);
+            this.valueLabel.setToolTipText("Attack " + targetedEntities + " \nIgnore " + ignoredEntities);
         } else if (this.valueSnapshot.getSourceValue() instanceof ColorValue) {
             this.valueLabel.setText("   ");
             this.valueLabel.o(10.0);

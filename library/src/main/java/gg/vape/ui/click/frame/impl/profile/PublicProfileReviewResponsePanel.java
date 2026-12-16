@@ -42,7 +42,7 @@ extends PanelComponent {
     }
 
     private void closePopup() {
-        Frame frame = this.L$src$Lgg_vape_ui_click_frame_Frame_$1djx6sa();
+        Frame frame = this.getContainingFrame();
         if (!(frame instanceof PopupFrame)) {
             return;
         }
@@ -86,7 +86,7 @@ extends PanelComponent {
             return;
         }
         this.setShowDisabledOverlay(false);
-        this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("wrap");
+        this.getComponentLayout().setDefaultConstraints("wrap");
         String userName = publicProfileReview != null ? publicProfileReview.getCommenter().getUsername() : this.publicProfile.getOwner() != null ? this.publicProfile.getOwner().getUsername() : "Anonymous";
         String reportType = publicProfileReview != null ? "review" : "response";
         WrappingTextLabelComponent wrappingTextLabelComponent10 = new WrappingTextLabelComponent("Report " + userName + "'s " + reportType, 1.0);
@@ -106,7 +106,7 @@ extends PanelComponent {
         this.h(new InsetFilledSpacerComponent(smallTextInputComponent.A(), 0.0, 0.5, 0.0, PublicProfileReviewResponsePanel.J.y), "widthwrap");
         PanelComponent panelComponent = new PanelComponent(this.A(), 12.0);
         panelComponent.setShowDisabledOverlay(false);
-        panelComponent.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("widthwrap");
+        panelComponent.getComponentLayout().setDefaultConstraints("widthwrap");
         this.h(new SpacerComponent(0.0, 6.0), new Object[0]);
         this.h(panelComponent, new Object[0]);
         panelComponent.h(new SpacerComponent(100.0, 12.0), new Object[0]);

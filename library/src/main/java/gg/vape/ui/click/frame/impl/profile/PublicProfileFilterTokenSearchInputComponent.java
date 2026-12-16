@@ -30,7 +30,7 @@ extends LabeledTextInputComponent {
     protected void renderInputDecorations() {
         if (this.selector.isOverflowed()) {
             PublicProfileFilterTokenComponent overflowSummary = this.selector.getOverflowSummary();
-            overflowSummary.w(this.selector.getTokens().stream().map(PublicProfileFilterTokenComponent::getText).collect(Collectors.joining(", ")));
+            overflowSummary.setToolTipText(this.selector.getTokens().stream().map(PublicProfileFilterTokenComponent::getText).collect(Collectors.joining(", ")));
             overflowSummary.S(this.selector.getTokens().size() + " tags");
             overflowSummary.K(this.G$src$D$1b2f02a() + (double)super.getRightInset());
             overflowSummary.S(this.n() + this.L() / 2.0 - overflowSummary.L() / 2.0);

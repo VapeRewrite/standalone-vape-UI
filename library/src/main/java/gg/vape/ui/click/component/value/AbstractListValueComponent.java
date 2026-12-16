@@ -12,7 +12,7 @@ extends InteractiveComponent {
 
     public void setExpanded(boolean expanded) {
         if (expanded) {
-            for (GuiComponent guiComponent : this.getParentFrameComponent().f()) {
+            for (GuiComponent guiComponent : this.getParentFrameComponent().getChildren()) {
                 if (!(guiComponent instanceof AbstractListValueComponent)) continue;
                 ((AbstractListValueComponent)guiComponent).setExpanded(false);
             }
@@ -22,7 +22,7 @@ extends InteractiveComponent {
 
     @Override
     public void u() {
-        if (this.hovered && !this.w$src$Z$e457mb()) {
+        if (this.hovered && !this.isHovered()) {
             this.hoverAnimation.J();
             this.hovered = false;
         }

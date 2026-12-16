@@ -49,7 +49,7 @@ extends PanelComponent {
         super(width, height);
         this.leftPanel = leftPanel;
         this.rightPanel = rightPanel;
-        this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M(WIDTH_WRAP_LAYOUT);
+        this.getComponentLayout().setDefaultConstraints(WIDTH_WRAP_LAYOUT);
         this.addChildren(this.leftPanel, new SpacerComponent(10.0, 1.0), this.rightPanel);
     }
 

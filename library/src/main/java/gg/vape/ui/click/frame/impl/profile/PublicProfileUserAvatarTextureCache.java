@@ -20,9 +20,9 @@ import javax.imageio.ImageIO;
 import org.jetbrains.annotations.Nullable;
 
 public class PublicProfileUserAvatarTextureCache {
-    private static final long e = -7575910208031915729L;
-    private final Map<Long, GlImageTexture> Z = new ConcurrentHashMap<Long, GlImageTexture>();
-    private static final PublicProfileUserAvatarTextureCache Y = new PublicProfileUserAvatarTextureCache();
+    private static final long CACHE_SEED = -7575910208031915729L;
+    private final Map<Long, GlImageTexture> textureCache = new ConcurrentHashMap<Long, GlImageTexture>();
+    private static final PublicProfileUserAvatarTextureCache INSTANCE = new PublicProfileUserAvatarTextureCache();
 
     private InputStream v(BufferedImage bufferedImage) {
         try {
@@ -73,21 +73,17 @@ public class PublicProfileUserAvatarTextureCache {
         return byteBuffer2.getLong();
     }
 
-    private static Exception a(Exception exception) {
-        return exception;
-    }
-
     @Nullable
     public GlImageTexture s(long l) {
-        GlImageTexture glImageTexture = this.Z.get(l);
+        GlImageTexture glImageTexture = this.textureCache.get(l);
         if (glImageTexture != null) {
             return glImageTexture;
         }
         try {
             BufferedImage bufferedImage = this.W(l, 6, 6);
             InputStream inputStream = this.v(bufferedImage);
-            GlImageTexture glImageTexture2 = new GlImageTexture(inputStream, 9728, (int)e, ImageParser$Format.RGBA);
-            this.Z.put(l, glImageTexture2);
+            GlImageTexture glImageTexture2 = new GlImageTexture(inputStream, 9728, (int)CACHE_SEED, ImageParser$Format.RGBA);
+            this.textureCache.put(l, glImageTexture2);
             return glImageTexture2;
         }
         catch (Exception exception) {
@@ -96,8 +92,13 @@ public class PublicProfileUserAvatarTextureCache {
         }
     }
 
+    public static PublicProfileUserAvatarTextureCache getInstance() {
+        return INSTANCE;
+    }
+
+    @Deprecated
     public static PublicProfileUserAvatarTextureCache q() {
-        return Y;
+        return getInstance();
     }
 }
 

@@ -11,7 +11,7 @@ implements GuiMouseListener {
 
 
     @Override
-    public void g(Point point, MouseClickButton button) {
+    public void onMouseClick(Point point, MouseClickButton button) {
         Runnable action = this.sidecar.getLeadingAction();
         if (button == MouseClickButton.LEFT_CLICK && action != null) {
             action.run();

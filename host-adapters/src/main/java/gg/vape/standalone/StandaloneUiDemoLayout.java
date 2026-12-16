@@ -10,7 +10,7 @@ public final class StandaloneUiDemoLayout {
     }
 
     public static ModuleComponent compactSampleModuleRow(ModuleCategoryFrame frame) {
-        for (GuiComponent component : frame.f()) {
+        for (GuiComponent component : frame.getChildren()) {
             if (component instanceof ModuleComponent) {
                 ModuleComponent module = (ModuleComponent)component;
                 if (module.getModule().getCategory() == Category.RENDER

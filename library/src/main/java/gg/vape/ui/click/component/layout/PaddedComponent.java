@@ -21,29 +21,45 @@ extends FrameComponent {
     private final SpacerComponent topSpacer;
     private final GuiComponent content;
 
-    public FrameComponent z$src$Lgg_vape_ui_click_frame_FrameComponent_$s47o9d() {
+    public FrameComponent getContentPanel() {
         return this.contentPanel;
+    }
+
+    @Deprecated
+    public FrameComponent z$src$Lgg_vape_ui_click_frame_FrameComponent_$s47o9d() {
+        return this.getContentPanel();
     }
 
     @Override
     public double x() {
-        return this.contentPanel.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().C() + this.rightPadding;
+        return this.contentPanel.getComponentLayout().getContentWidth() + this.rightPadding;
     }
 
     @Override
-    public void C$src$V$nadrmg() {
-        super.C$src$V$nadrmg();
-        this.contentPanel.C$src$V$nadrmg();
+    public void setViewportHeightToContent() {
+        super.setViewportHeightToContent();
+        this.contentPanel.setViewportHeightToContent();
     }
 
-    public GuiComponent H$src$Lgg_vape_ui_click_component_GuiComponent_$kfnvup() {
+    @Deprecated
+    @Override
+    public void C$src$V$nadrmg() {
+        this.setViewportHeightToContent();
+    }
+
+    public GuiComponent getContent() {
         return this.content;
+    }
+
+    @Deprecated
+    public GuiComponent H$src$Lgg_vape_ui_click_component_GuiComponent_$kfnvup() {
+        return this.getContent();
     }
 
     @Override
     public double C() {
-        this.contentPanel.Y(this.contentPanel.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().y());
-        this.contentPanel.o(this.contentPanel.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().C());
+        this.contentPanel.Y(this.contentPanel.getComponentLayout().getContentHeight());
+        this.contentPanel.o(this.contentPanel.getComponentLayout().getContentWidth());
         return this.contentPanel.L() + this.topPadding + this.bottomPadding;
     }
 
@@ -61,13 +77,13 @@ extends FrameComponent {
         this.leftPadding = d3;
         this.rightPadding = d4;
         this.content = guiComponent;
-        ComponentLayout componentLayout = this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij();
-        componentLayout.t(false);
-        componentLayout.M(false);
-        componentLayout.U(false);
-        componentLayout.I(false);
-        componentLayout.u(false);
-        componentLayout.M(WRAP_LAYOUT);
+        ComponentLayout componentLayout = this.getComponentLayout();
+        componentLayout.setNormalizeRowWidths(false);
+        componentLayout.setLayoutChildrenVertically(false);
+        componentLayout.setFitRowsToWidth(false);
+        componentLayout.setEqualizeRowHeights(false);
+        componentLayout.setScaleRowsToMatchWidestWidth(false);
+        componentLayout.setDefaultConstraints(WRAP_LAYOUT);
         this.topSpacer = new SpacerComponent(0.0, d);
         this.leftSpacer = new SpacerComponent(d3, 0.0);
         this.contentPanel.addChildren(this.leftSpacer, guiComponent);
@@ -76,8 +92,13 @@ extends FrameComponent {
         this.setShowDisabledOverlay(false);
     }
 
-    public double o$src$D$1nnrfcl() {
+    public double getRightPadding() {
         return this.rightPadding;
+    }
+
+    @Deprecated
+    public double o$src$D$1nnrfcl() {
+        return this.getRightPadding();
     }
 
     public double h() {
@@ -95,8 +116,13 @@ extends FrameComponent {
         this.topSpacer.setDisabledOverlayColor(Color.magenta);
     }
 
-    public double c$src$D$1nh5w89() {
+    public double getLeftPadding() {
         return this.leftPadding;
+    }
+
+    @Deprecated
+    public double c$src$D$1nh5w89() {
+        return this.getLeftPadding();
     }
 
 
@@ -107,10 +133,6 @@ extends FrameComponent {
     @Nullable
     public <T extends GuiComponent> T t(Class<T> clazz) {
         return (T)(clazz.isInstance(this.content) ? (GuiComponent)clazz.cast(this.content) : null);
-    }
-
-    @Override
-    public void V() {
     }
 
     public PaddedComponent(double d, double d2, GuiComponent guiComponent) {

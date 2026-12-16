@@ -24,7 +24,7 @@ extends TextInputComponentBase {
 
     @Override
     public void u() {
-        if (!this.w$src$Z$e457mb() && this.hovered) {
+        if (!this.isHovered() && this.hovered) {
             this.hovered = false;
             this.underlineAlphaAnimation.J();
         }

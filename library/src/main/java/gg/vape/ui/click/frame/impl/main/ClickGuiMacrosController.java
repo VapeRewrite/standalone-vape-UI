@@ -118,7 +118,7 @@ public class ClickGuiMacrosController {
                 this.openMacroSettings(macroCardComponent.getMacro());
             }
         }
-        for (GuiComponent guiComponent : this.macroContent.f()) {
+        for (GuiComponent guiComponent : this.macroContent.getChildren()) {
             MacroCardComponent macroCardComponent2;
             if (!(guiComponent instanceof PaddedComponent) || (macroCardComponent2 = ((PaddedComponent)guiComponent).t(MacroCardComponent.class)) == null) continue;
             boolean selected = macroCardComponent2 == macroCardComponent;
@@ -149,21 +149,21 @@ public class ClickGuiMacrosController {
         this.searchInput.Y(16.0);
         this.searchInput.setBorderThickness(0.75f);
         this.searchInput.setCornerRadius(4.0f);
-        this.searchInput.setBorderAnimation(ColorAnimation.Y(ThemeColors.J.s));
+        this.searchInput.setBorderAnimation(ColorAnimation.constantColor(ThemeColors.J.s));
         this.searchInput.setBackgroundColorOrNull(null);
         this.page.getMainContainer().setResponsiveWidthEnabled(true);
         this.page.getMainContent().h(this.searchInput, "widthwrap");
         this.page.getMainContent().h(new PaddedComponent(0.0, 0.0, 4.0, 0.0, textButton), new Object[0]);
         this.page.getMainContent().h(new SpacerComponent(0.0, 5.0), new Object[0]);
-        double contentHeight = this.page.getMainContent().L() - this.page.getMainContent().l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().y() - 1.0;
+        double contentHeight = this.page.getMainContent().L() - this.page.getMainContent().getComponentLayout().getContentHeight() - 1.0;
         if (contentHeight < 0.0) {
             contentHeight = 0.0;
         }
         this.macroContent = new ClickGuiContentPanel(availableWidth, contentHeight);
-        this.macroContent.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("wrap");
+        this.macroContent.getComponentLayout().setDefaultConstraints("wrap");
         this.macroContent.setShowDisabledOverlay(false);
         this.macroContent.t(this.macroContent.L());
-        this.macroContent.F(FrameScrollbarPlacement.OUTSIDE);
+        this.macroContent.setScrollbarPlacement(FrameScrollbarPlacement.OUTSIDE);
         this.macroContent.E(true);
         this.page.getMainContent().h(this.macroContent, new Object[0]);
         if (this.searchQuery != null && !this.searchQuery.isEmpty()) {
@@ -190,10 +190,10 @@ public class ClickGuiMacrosController {
                 macroCardComponent.setCardAction(() -> this.handleMacroCard(macroCardComponent));
                 this.macroContent.h(new PaddedComponent(0.0, 3.0, 0.0, 0.0, macroCardComponent), new Object[0]);
             }
-            if (this.macroContent.f().isEmpty()) {
+            if (this.macroContent.getChildren().isEmpty()) {
                 // empty if block
             }
-            this.macroContent.H(true);
+            this.macroContent.refreshLayoutAndChildren(true);
             return;
         }
         for (Macro macro : Vape.INSTANCE.getMacrosManager().getMacros()) {
@@ -203,13 +203,13 @@ public class ClickGuiMacrosController {
             macroCardComponent.setCardAction(() -> this.handleMacroCard(macroCardComponent));
             this.macroContent.h(new PaddedComponent(0.0, 3.0, 0.0, 0.0, macroCardComponent), new Object[0]);
         }
-        if (this.macroContent.f().isEmpty()) {
+        if (this.macroContent.getChildren().isEmpty()) {
             MultilineTextBlockComponent multilineTextBlockComponent = new MultilineTextBlockComponent("INFO", "Click NEW MACRO to add a macro.\n\nFor more info on macros, read the docs");
             multilineTextBlockComponent.setWidth(this.macroContent.A());
             multilineTextBlockComponent.setLink("read the docs", ClickGuiMacrosController::openMacroDocumentation);
             this.macroContent.h(new PaddedComponent(3.0, 3.0, 0.0, 0.0, multilineTextBlockComponent), new Object[0]);
         }
-        this.macroContent.H(true);
+        this.macroContent.refreshLayoutAndChildren(true);
     }
 
 }

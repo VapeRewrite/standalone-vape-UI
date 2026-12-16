@@ -8,12 +8,12 @@ import java.awt.Color;
 
 public class ClientSettingsFrameSectionLabelComponent
 extends InteractiveComponent {
-    private String K;
-    private boolean Q;
-    private Color I;
-    private double v;
-    private float b = 4.0f;
-    private static final String cb = "expandarrow";
+    private final String label;
+    private boolean highlighted;
+    private final Color arrowColor;
+    private final double fontScale;
+    private float arrowIconSize = 4.0f;
+    private static final String EXPAND_ARROW_ICON = "expandarrow";
 
     @Override
     public double C() {
@@ -25,8 +25,8 @@ extends InteractiveComponent {
     }
 
 
-    public ClientSettingsFrameSectionLabelComponent(String string) {
-        this(string, 0.9);
+    public ClientSettingsFrameSectionLabelComponent(String label) {
+        this(label, 0.9);
     }
 
     @Override
@@ -36,38 +36,36 @@ extends InteractiveComponent {
 
     @Override
     public void F() {
-        this.Q = true;
+        this.highlighted = true;
     }
 
     @Override
     public void H() {
-        float f = 6.88f;
-        SmoothFontRenderer smoothFontRenderer = this.getFontRenderer(this.v);
-        double d = smoothFontRenderer.d(this.K);
-        double d2 = this.n() + this.L() / 2.0 - d / 2.0;
-        double d3 = this.n() + this.L() / 2.0 - (double)(f / 2.0f);
-        double d4 = this.n() + this.L() / 2.0 - (double)(this.b / 2.0f);
-        Color color = ClientSettingsFrameSectionLabelComponent.J.i;
-        Color color2 = ClientSettingsFrameSectionLabelComponent.J.Z;
-        if (this.Q) {
-            color = ClientSettingsFrameSectionLabelComponent.J.m;
-            color2 = ClientSettingsFrameSectionLabelComponent.J.A;
+        SmoothFontRenderer fontRenderer = this.getFontRenderer(this.fontScale);
+        double labelTextHeight = fontRenderer.d(this.label);
+        double labelY = this.getY() + this.getRenderedHeight() / 2.0 - labelTextHeight / 2.0;
+        double arrowIconY = this.getY() + this.getRenderedHeight() / 2.0 - (double)(this.arrowIconSize / 2.0f);
+        Color backgroundColor = ClientSettingsFrameSectionLabelComponent.J.i;
+        Color labelColor = ClientSettingsFrameSectionLabelComponent.J.Z;
+        if (this.highlighted) {
+            backgroundColor = ClientSettingsFrameSectionLabelComponent.J.m;
+            labelColor = ClientSettingsFrameSectionLabelComponent.J.A;
         }
-        GuiRenderPrimitives.C(this.G$src$D$1b2f02a(), this.n(), this.A(), this.L(), color);
-        ImageRenderer.drawImage(this.I, (float)this.G$src$D$1b2f02a() + (float)this.A() - 5.0f - 5.0f, (float)d4, cb, this.b, this.b, false);
-        smoothFontRenderer.d(this.K, this.G$src$D$1b2f02a() + 5.0, d2, color2);
+        GuiRenderPrimitives.C(this.getX(), this.getY(), this.getComponentWidth(), this.getRenderedHeight(), backgroundColor);
+        ImageRenderer.drawImage(this.arrowColor, (float)this.getX() + (float)this.getComponentWidth() - 5.0f - 5.0f, (float)arrowIconY, EXPAND_ARROW_ICON, this.arrowIconSize, this.arrowIconSize, false);
+        fontRenderer.d(this.label, this.getX() + 5.0, labelY, labelColor);
     }
 
-    public ClientSettingsFrameSectionLabelComponent(String string, double d) {
-        this.I = ClientSettingsFrameSectionLabelComponent.J.W;
-        this.K = string;
-        this.v = d;
+    public ClientSettingsFrameSectionLabelComponent(String label, double fontScale) {
+        this.arrowColor = ClientSettingsFrameSectionLabelComponent.J.W;
+        this.label = label;
+        this.fontScale = fontScale;
     }
 
     @Override
     public void u() {
-        if (this.Q && !this.w$src$Z$e457mb()) {
-            this.Q = false;
+        if (this.highlighted && !this.isHovered()) {
+            this.highlighted = false;
         }
     }
 }

@@ -17,18 +17,18 @@ import java.util.concurrent.ConcurrentLinkedQueue;
 
 public class NotificationToastOverlay
 extends GuiComponent {
-    TimerUtil I;
-    private long b;
-    WrappedTextComponent O;
-    NotificationMessage Q;
-    Queue<NotificationMessage> R = new ConcurrentLinkedQueue<NotificationMessage>();
-    private boolean K;
-    private final DoubleAnimation i;
-    FrameComponent G;
+    TimerUtil updateTimer;
+    private long displayStartTimeMillis;
+    WrappedTextComponent messageComponent;
+    NotificationMessage currentNotification;
+    Queue<NotificationMessage> queuedNotifications = new ConcurrentLinkedQueue<NotificationMessage>();
+    private boolean dismissing;
+    private final DoubleAnimation heightAnimation;
+    FrameComponent parentFrame;
 
-    private void Y$src$V$1in99ri() {
-        this.i.Z();
-        this.K = true;
+    private void beginDismissAnimation() {
+        this.heightAnimation.Z();
+        this.dismissing = true;
     }
 
     @Override
@@ -36,38 +36,38 @@ extends GuiComponent {
         return 0.0;
     }
 
-    public void k(NotificationMessage notificationMessage) {
-        this.R();
-        this.T(notificationMessage);
+    public void showNotificationImmediately(NotificationMessage notificationMessage) {
+        this.clearCurrentNotification();
+        this.setCurrentNotification(notificationMessage);
     }
 
-    private void Z$src$V$1int2cv() {
-        if (this.Q == null) {
+    private void renderCurrentNotification() {
+        if (this.currentNotification == null) {
             return;
         }
-        this.i.setEndValue(Math.max(14.5, this.O.C() + 8.0));
-        int n = (int)(255.0 * this.i.X());
-        int n2 = this.i.l() ? n : (!this.i.n() ? n : (int)(255.0 * this.i.X() / 4.0));
+        this.heightAnimation.setEndValue(Math.max(14.5, this.messageComponent.C() + 8.0));
+        int n = (int)(255.0 * this.heightAnimation.X());
+        int n2 = this.heightAnimation.l() ? n : (!this.heightAnimation.n() ? n : (int)(255.0 * this.heightAnimation.X() / 4.0));
         RectData rectData = this.getBounds();
-        MutableColor mutableColor = new MutableColor(this.Q.t().getRed(), this.Q.t().getGreen(), this.Q.t().getBlue(), n);
-        MutableColor mutableColor2 = new MutableColor(this.Q.Y().getRed(), this.Q.Y().getGreen(), this.Q.Y().getBlue(), n);
+        MutableColor mutableColor = new MutableColor(this.currentNotification.getBackgroundColor().getRed(), this.currentNotification.getBackgroundColor().getGreen(), this.currentNotification.getBackgroundColor().getBlue(), n);
+        MutableColor mutableColor2 = new MutableColor(this.currentNotification.getOutlineColor().getRed(), this.currentNotification.getOutlineColor().getGreen(), this.currentNotification.getOutlineColor().getBlue(), n);
         double d = 6.0;
         GuiRenderPrimitives.d(rectData.o(), rectData.W(), rectData.e(), rectData.R(), (Color)mutableColor);
         GuiRenderPrimitives.P(rectData.o() - 0.5, rectData.W() - 0.5, rectData.e() + 1.0, rectData.R() + 1.0, mutableColor2, 2.0f, 1.0f, 1.0f);
-        this.O.K(rectData.o() + d);
-        this.O.S(Math.min(rectData.W() + 4.0, this.G.n() + this.G.L() - 6.0));
-        MutableColor mutableColor3 = new MutableColor(this.Q.Y().darker().getRGB(), n2);
-        this.O.setTextColor(mutableColor3);
+        this.messageComponent.K(rectData.o() + d);
+        this.messageComponent.S(Math.min(rectData.W() + 4.0, this.parentFrame.n() + this.parentFrame.L() - 6.0));
+        MutableColor mutableColor3 = new MutableColor(this.currentNotification.getOutlineColor().darker().getRGB(), n2);
+        this.messageComponent.setTextColor(mutableColor3);
         RenderUtils.m(rectData.o(), rectData.W(), rectData.e(), rectData.R());
-        this.O.c();
+        this.messageComponent.c();
         RenderUtils.T();
     }
 
-    private void T(NotificationMessage notificationMessage) {
-        this.Q = notificationMessage;
-        this.O = new WrappedTextComponent(this.Q.S(), 0.8f);
-        this.O.setWrapWidth(this.G.A() - 14.0);
-        this.i.c();
+    private void setCurrentNotification(NotificationMessage notificationMessage) {
+        this.currentNotification = notificationMessage;
+        this.messageComponent = new WrappedTextComponent(this.currentNotification.getMessage(), 0.8f);
+        this.messageComponent.setWrapWidth(this.parentFrame.A() - 14.0);
+        this.heightAnimation.c();
     }
 
     @Override
@@ -75,32 +75,32 @@ extends GuiComponent {
         return 0.0;
     }
 
-    private boolean L$src$Z$1ig3y59() {
-        if (this.k().l()) {
+    private boolean shouldDismissForQueuedNotification() {
+        if (this.getHeightAnimation().l()) {
             return false;
         }
-        return !this.R.isEmpty();
+        return !this.queuedNotifications.isEmpty();
     }
 
-    private boolean R$src$Z$1ijeppf() {
-        return this.b == Long.MAX_VALUE || this.b + (long)this.Q.c() < System.currentTimeMillis();
+    private boolean isCurrentNotificationExpired() {
+        return this.displayStartTimeMillis == Long.MAX_VALUE || this.displayStartTimeMillis + (long)this.currentNotification.getDurationMillis() < System.currentTimeMillis();
     }
 
     public NotificationToastOverlay(FrameComponent frameComponent) {
-        this.b = Long.MAX_VALUE;
-        this.I = new TimerUtil();
-        this.i = new DoubleAnimation(0.3, 0.0, 14.5);
-        this.G = frameComponent;
+        this.displayStartTimeMillis = Long.MAX_VALUE;
+        this.updateTimer = new TimerUtil();
+        this.heightAnimation = new DoubleAnimation(0.3, 0.0, 14.5);
+        this.parentFrame = frameComponent;
         this.Y(0.0);
     }
 
-    private void t(long l) {
-        this.b = l;
+    private void setDisplayStartTimeMillis(long timestamp) {
+        this.displayStartTimeMillis = timestamp;
     }
 
     @Override
     public void H() {
-        this.Z$src$V$1int2cv();
+        this.renderCurrentNotification();
     }
 
     @Override
@@ -113,78 +113,88 @@ extends GuiComponent {
     public void I() {
     }
 
+    public int enqueueNotification(NotificationMessage notificationMessage) {
+        this.queuedNotifications.add(notificationMessage);
+        return this.queuedNotifications.size() - 1;
+    }
+
+    @Deprecated
     public int C(NotificationMessage notificationMessage) {
-        this.R.add(notificationMessage);
-        return this.R.size() - 1;
+        return this.enqueueNotification(notificationMessage);
     }
 
     @Override
     public void u() {
-        if (!this.I.hasTimeElapsed(0L)) {
+        if (!this.updateTimer.hasTimeElapsed(0L)) {
             return;
         }
-        if (this.K && !this.i.l()) {
-            this.I.reset();
-            this.Q = null;
-            this.t(Long.MAX_VALUE);
-            this.K = false;
+        if (this.dismissing && !this.heightAnimation.l()) {
+            this.updateTimer.reset();
+            this.currentNotification = null;
+            this.setDisplayStartTimeMillis(Long.MAX_VALUE);
+            this.dismissing = false;
             return;
         }
-        if (this.Q == null) {
-            if (!this.R.isEmpty()) {
-                this.T(this.R.remove());
+        if (this.currentNotification == null) {
+            if (!this.queuedNotifications.isEmpty()) {
+                this.setCurrentNotification(this.queuedNotifications.remove());
             }
             return;
         }
-        if (this.w$src$J$1j3r3a0() == Long.MAX_VALUE) {
-            if (this.k().N()) {
-                this.s();
+        if (this.getDisplayStartTimeMillis() == Long.MAX_VALUE) {
+            if (this.getHeightAnimation().N()) {
+                this.markCurrentNotificationShown();
             }
             return;
         }
-        if (!this.K && (this.R$src$Z$1ijeppf() || this.L$src$Z$1ig3y59())) {
-            this.Y$src$V$1in99ri();
+        if (!this.dismissing && (this.isCurrentNotificationExpired() || this.shouldDismissForQueuedNotification())) {
+            this.beginDismissAnimation();
         }
     }
 
-    public Queue<NotificationMessage> z() {
-        return this.R;
+    public Queue<NotificationMessage> getQueuedNotifications() {
+        return this.queuedNotifications;
     }
 
 
-    public long w$src$J$1j3r3a0() {
-        return this.b;
+    public long getDisplayStartTimeMillis() {
+        return this.displayStartTimeMillis;
     }
 
     @Override
     public void g(GuiMouseEvent guiMouseEvent) {
     }
 
+    public void clearCurrentNotification() {
+        this.currentNotification = null;
+        this.setDisplayStartTimeMillis(Long.MAX_VALUE);
+        this.dismissing = false;
+    }
+
+    @Deprecated
     public void R() {
-        this.Q = null;
-        this.t(Long.MAX_VALUE);
-        this.K = false;
+        this.clearCurrentNotification();
     }
 
     @Override
     public void F() {
     }
 
-    private void s() {
-        this.b = System.currentTimeMillis();
+    private void markCurrentNotificationShown() {
+        this.displayStartTimeMillis = System.currentTimeMillis();
     }
 
     @Override
     public RectData getBounds() {
-        return new RectData(this.G.G$src$D$1b2f02a() + 2.5, this.G.n() + this.G.L() - this.i.getInterpolatedValue(), this.G.A() - 5.0, Math.max(Math.max(this.i.getInterpolatedValue() - 0.5, 4.0), 0.0));
+        return new RectData(this.parentFrame.G$src$D$1b2f02a() + 2.5, this.parentFrame.n() + this.parentFrame.L() - this.heightAnimation.getInterpolatedValue(), this.parentFrame.A() - 5.0, Math.max(Math.max(this.heightAnimation.getInterpolatedValue() - 0.5, 4.0), 0.0));
     }
 
-    public DoubleAnimation k() {
-        return this.i;
+    public DoubleAnimation getHeightAnimation() {
+        return this.heightAnimation;
     }
 
     public boolean isShowingNotification() {
-        return this.Q != null;
+        return this.currentNotification != null;
     }
 }
 

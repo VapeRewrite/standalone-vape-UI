@@ -10,7 +10,7 @@ implements GuiMouseListener {
 
 
     @Override
-    public boolean Q(Point point) {
+    public boolean shouldBlockMouseEvent(Point point) {
         return !this.D.getBounds().R(point);
     }
 

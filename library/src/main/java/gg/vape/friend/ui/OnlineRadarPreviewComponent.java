@@ -45,8 +45,8 @@ extends GuiComponent {
         SmoothFontRenderer fontRenderer = Vape.INSTANCE.getFontManager().Y(1.0);
         OnlineRadarSettings settings = this.settingsFrame.getSettings();
         double radarX = this.G$src$D$1b2f02a();
-        boolean headerVisible = this.settingsFrame.j$src$Lgg_vape_ui_click_frame_FrameHeaderComponent_$175vsfc() != null && this.settingsFrame.j$src$Lgg_vape_ui_click_frame_FrameHeaderComponent_$175vsfc().V$src$Z$1xhop3l();
-        double radarY = (float)((double)((float)this.n()) - (accountForHeader && headerVisible ? this.settingsFrame.j$src$Lgg_vape_ui_click_frame_FrameHeaderComponent_$175vsfc().L() : -2.0));
+        boolean headerVisible = this.settingsFrame.getHeaderComponent() != null && this.settingsFrame.getHeaderComponent().isVisible();
+        double radarY = (float)((double)((float)this.n()) - (accountForHeader && headerVisible ? this.settingsFrame.getHeaderComponent().L() : -2.0));
         EntityPlayerSP localPlayer = Minecraft.thePlayer();
         WorldClient world = Minecraft.theWorld();
         if (world.isNull() || localPlayer.isNull()) {

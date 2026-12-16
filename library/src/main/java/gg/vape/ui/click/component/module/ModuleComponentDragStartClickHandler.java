@@ -17,7 +17,7 @@ implements GuiClickListener {
     @Override
     public void onPrimaryClick() {
         MousePosition mousePosition = RenderUtils.h();
-        this.owner.setLastDragMouseY(mousePosition.H);
+        this.owner.setLastDragMouseY(mousePosition.screenY);
         this.owner.setDragStartY(this.owner.double_n());
         this.owner.setDragging(true);
         ClientSettings.activeComponent = this.owner;

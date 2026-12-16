@@ -121,11 +121,17 @@ extends GuiComponent {
     }
 
     @Override
-    public boolean w$src$Z$e457mb() {
+    public boolean isHovered() {
         if (this.interactionDisabled) {
             return false;
         }
-        return super.w$src$Z$e457mb();
+        return super.isHovered();
+    }
+
+    @Override
+    @Deprecated
+    public boolean w$src$Z$e457mb() {
+        return this.isHovered();
     }
 
     public void setClickListener(@Nullable GuiClickListener clickListener) {
@@ -143,7 +149,7 @@ extends GuiComponent {
         if (this.interactionDisabled) {
             return;
         }
-        if (this.V$src$Z$1xhop3l()) {
+        if (this.isVisible()) {
             if (mouseEvent.getAction().equals((Object)MouseButton.LEFT_CLICK)) {
                 this.dispatchPrimaryClick();
             }

@@ -54,8 +54,8 @@ extends GuiComponent {
         this.addChildren(guiComponent);
         double closeButtonLeft = this.G$src$D$1b2f02a() + this.A() - 4.0 - this.closeButton.A();
         double trailingRightEdge = closeButtonLeft - 4.0;
-        double componentWidth = guiComponent.A() > 0.0 ? guiComponent.A() : guiComponent.x();
-        double componentHeight = guiComponent.L() > 0.0 ? guiComponent.L() : guiComponent.C();
+        double componentWidth = guiComponent.A() > 0.0 ? guiComponent.A() : guiComponent.getIntrinsicWidth();
+        double componentHeight = guiComponent.L() > 0.0 ? guiComponent.L() : guiComponent.getIntrinsicHeight();
         guiComponent.o(componentWidth);
         guiComponent.Y(componentHeight);
         guiComponent.K(trailingRightEdge - componentWidth);
@@ -81,7 +81,7 @@ extends GuiComponent {
     @Override
     public void g(GuiMouseEvent event) {
         if (event.getAction() == MouseButton.LEFT_CLICK
-                && this.closeButton.V$src$Z$1xhop3l()
+                && this.closeButton.isVisible()
                 && this.closeButton.getBounds().J(event.getX(), event.getY())) {
             this.handleCloseClick();
         }
@@ -221,22 +221,22 @@ extends GuiComponent {
         double y = this.n();
         double width = this.A();
         double height = this.L();
-        double closeButtonWidth = this.closeButton.V$src$Z$1xhop3l() ? this.closeButton.A() : 0.0;
+        double closeButtonWidth = this.closeButton.isVisible() ? this.closeButton.A() : 0.0;
         double closeButtonX = x + width - 4.0 - closeButtonWidth;
         this.closeButton.K(closeButtonX);
         this.closeButton.S(y + height / 2.0 - this.closeButton.L() / 2.0);
-        this.closeButtonHitTarget.setVisible(this.closeButton.V$src$Z$1xhop3l());
+        this.closeButtonHitTarget.setVisible(this.closeButton.isVisible());
         this.closeButtonHitTarget.K(closeButtonX + closeButtonWidth / 2.0
                 - this.closeButtonHitTarget.A() / 2.0);
         this.closeButtonHitTarget.S(y + height / 2.0 - this.closeButtonHitTarget.L() / 2.0);
         double trailingRightEdge = closeButtonWidth == 0.0 ? x + width - 4.0 : closeButtonX - 4.0;
         boolean firstTrailingComponent = true;
         for (GuiComponent component : new ArrayList<GuiComponent>(this.trailingComponents)) {
-            if (component == null || !component.V$src$Z$1xhop3l()) {
+            if (component == null || !component.isVisible()) {
                 continue;
             }
-            double componentWidth = component.A() > 0.0 ? component.A() : component.x();
-            double componentHeight = component.L() > 0.0 ? component.L() : component.C();
+            double componentWidth = component.A() > 0.0 ? component.A() : component.getIntrinsicWidth();
+            double componentHeight = component.L() > 0.0 ? component.L() : component.getIntrinsicHeight();
             double componentX = firstTrailingComponent
                 ? trailingRightEdge - componentWidth
                 : trailingRightEdge - componentWidth - this.trailingComponentSpacing;
@@ -248,27 +248,27 @@ extends GuiComponent {
             firstTrailingComponent = false;
         }
         double titleX = x + 6.0;
-        if (this.leadingIcon.V$src$Z$1xhop3l()) {
+        if (this.leadingIcon.isVisible()) {
             this.leadingIcon.S(y + height / 2.0 - 2.5);
             this.leadingIcon.K(titleX);
             titleX += this.leadingIcon.A() + 6.0;
         }
         double titleWidth = Math.max(0.0, trailingRightEdge - titleX - 12.0);
         this.layoutTitle(this.titleComponent, titleX, y, titleWidth, height);
-        if (this.leadingClickArea.V$src$Z$1xhop3l()) {
+        if (this.leadingClickArea.isVisible()) {
             double clickAreaWidth = Math.max(0.0, this.titleComponent.G$src$D$1b2f02a() - x);
             this.leadingClickArea.K(x);
             this.leadingClickArea.S(y);
             this.leadingClickArea.o(clickAreaWidth);
             this.leadingClickArea.Y(height);
         }
-        boolean leadingAreaHovered = this.leadingClickArea.V$src$Z$1xhop3l() && this.leadingClickArea.t();
+        boolean leadingAreaHovered = this.leadingClickArea.isVisible() && this.leadingClickArea.t();
         this.leadingIcon.setNormalColor(leadingAreaHovered ? ClickGuiSidecarPanelBase.J.f : ClickGuiSidecarPanelBase.J.W);
     }
 
     public void clearTrailingComponents() {
         for (GuiComponent guiComponent : new ArrayList<GuiComponent>(this.trailingComponents)) {
-            if (this.f().contains(guiComponent)) {
+            if (this.getChildren().contains(guiComponent)) {
                 try {
                     this.removeChild(guiComponent);
                 }

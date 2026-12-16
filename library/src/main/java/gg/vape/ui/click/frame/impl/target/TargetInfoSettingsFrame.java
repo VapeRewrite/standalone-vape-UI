@@ -36,7 +36,7 @@ implements EventListener {
     @Override
     public void Y() {
         this.o(100.0);
-        this.H(true);
+        this.refreshLayoutAndChildren(true);
     }
 
     @Override

@@ -10,8 +10,8 @@ implements GuiClickListener {
 
     @Override
     public void onPrimaryClick() {
-        if (SessionSpoofFrame.t(this.P) != null) {
-            SessionSpoofFrame.M(this.P);
+        if (SessionSpoofFrame.getActiveSession(this.P) != null) {
+            this.P.resetSession();
         }
     }
 

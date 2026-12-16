@@ -144,7 +144,7 @@ extends SliderComponentBase {
                 return;
             }
             double trackWidth = this.A() - (10.0 + this.getHorizontalInset()) - this.minimumHandleBounds.e() - this.maximumHandleBounds.e();
-            double trackOffset = (double)this.dragStartMousePosition.O - this.G$src$D$1b2f02a() + this.getMouseDeltaX() - this.getHorizontalInset();
+            double trackOffset = (double)this.dragStartMousePosition.screenX - this.G$src$D$1b2f02a() + this.getMouseDeltaX() - this.getHorizontalInset();
             if (this.draggedEndpoint == 2) {
                 trackOffset -= 12.0;
             }

@@ -54,8 +54,8 @@ public final class ClickGuiThemeOverlayFactory {
         LinkedHashMap<ThemeComponentGroupKey, GuiComponent[]> linkedHashMap = ThemeComponentGroupFactory.R(ThemeColors.J);
         for (Map.Entry<ThemeComponentGroupKey, GuiComponent[]> entry : linkedHashMap.entrySet()) {
             ThemeComponentGroupKey themeComponentGroupKey = entry.getKey();
-            String object = themeComponentGroupKey.h();
-            String string = themeComponentGroupKey.u();
+            String object = themeComponentGroupKey.getGroupName();
+            String string = themeComponentGroupKey.getIconKey();
             ClientSettingsFrameSectionLabelComponent clientSettingsFrameSectionLabelComponent = new ClientSettingsFrameSectionLabelComponent(object);
             double guiComponent = Math.max(0.0, panelComponent.A());
             clientSettingsFrameSectionLabelComponent.o(guiComponent);
@@ -73,8 +73,5 @@ public final class ClickGuiThemeOverlayFactory {
         }
     }
 
-    private static UnsupportedOperationException a(UnsupportedOperationException unsupportedOperationException) {
-        return unsupportedOperationException;
-    }
 }
 

@@ -55,7 +55,7 @@ extends GuiComponent {
         dialog.getConfirmButton().addClickListener(() -> ConfirmationDialogComponent.handleConfirm(popupFrame, confirmAction, completion));
         dialog.getCloseButton().addClickListener(() -> ConfirmationDialogComponent.handleClose(popupFrame, completion));
         dialog.getCancelButton().addClickListener(() -> ConfirmationDialogComponent.handleCancel(popupFrame, cancelAction, completion));
-        popupFrame.q(ownerFrame, popupFrame);
+        popupFrame.addOutsideChildClickFilter(ownerFrame, popupFrame);
         return completion;
     }
 
@@ -115,7 +115,7 @@ extends GuiComponent {
         double messageHeight = this.messageLabel.getMeasuredTextHeight();
         this.confirmButton.K(this.G$src$D$1b2f02a() + (100.0 - this.confirmButton.A()) / 2.0);
         this.confirmButton.S(this.messageLabel.n() + messageHeight + 10.0);
-        if (this.cancelButton.V$src$Z$1xhop3l()) {
+        if (this.cancelButton.isVisible()) {
             this.cancelButton.o(36.0);
             this.cancelButton.setBackgroundAnimationColors(ConfirmationDialogComponent.J.t, ConfirmationDialogComponent.J.t);
             this.cancelButton.setDeriveTextColorFromBackground(false);

@@ -51,7 +51,7 @@ extends GuiComponent {
 
     private void refreshEntries() {
         Map<String, String> entries = this.stringMapValue.getValue();
-        this.entriesFrame.t$src$V$zbu1jn();
+        this.entriesFrame.removeAllChildren();
         for (String key : entries.keySet()) {
             String value = entries.get(key);
             StringMapEntryComponent stringMapEntryComponent = new StringMapEntryComponent(key, value);
@@ -62,7 +62,7 @@ extends GuiComponent {
 
     @Override
     public double C() {
-        return 62 + Math.min(this.entriesFrame.f().size(), 4) * 19;
+        return 62 + Math.min(this.entriesFrame.getChildren().size(), 4) * 19;
     }
 
     @Override
@@ -104,11 +104,11 @@ extends GuiComponent {
         this.entriesFrame.setShowDisabledOverlay(false);
         this.entriesFrame.setDisabledOverlayColor(new Color(255, 255, 255, 0));
         this.entriesFrame.setUseExplicitWidth(true);
-        this.entriesFrame.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("wrap");
+        this.entriesFrame.getComponentLayout().setDefaultConstraints("wrap");
         this.entriesFrame.N(true);
-        this.entriesFrame.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M(false);
-        this.entriesFrame.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().I(false);
-        this.entriesFrame.l$src$V$1mibm4x();
+        this.entriesFrame.getComponentLayout().setLayoutChildrenVertically(false);
+        this.entriesFrame.getComponentLayout().I(false);
+        this.entriesFrame.refreshLayoutAfterChildrenChange();
         if (this.refreshPending) {
             this.refreshEntries();
             this.refreshPending = false;

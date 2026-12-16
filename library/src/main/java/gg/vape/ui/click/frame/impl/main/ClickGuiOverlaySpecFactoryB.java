@@ -17,7 +17,7 @@ public final class ClickGuiOverlaySpecFactoryB {
 
     private static void x(PanelComponent panelComponent) {
         OnlineAccountLinkCodePageComponent onlineAccountLinkCodePageComponent = new OnlineAccountLinkCodePageComponent();
-        for (GuiComponent guiComponent : onlineAccountLinkCodePageComponent.f()) {
+        for (GuiComponent guiComponent : onlineAccountLinkCodePageComponent.getChildren()) {
             panelComponent.h(guiComponent, new Object[0]);
         }
     }

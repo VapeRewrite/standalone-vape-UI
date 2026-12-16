@@ -11,7 +11,7 @@ implements GuiMouseListener {
     final DropdownSelectComponent<?> owner;
 
     @Override
-    public void g(Point point, MouseClickButton mouseClickButton) {
+    public void onMouseClick(Point point, MouseClickButton mouseClickButton) {
         PopupFrame popupFrame = this.owner.getPopupFrame();
         if (popupFrame != null && !this.owner.t() && !popupFrame.t()) {
             this.owner.togglePopup();

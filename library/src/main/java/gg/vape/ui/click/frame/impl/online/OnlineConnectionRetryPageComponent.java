@@ -8,7 +8,7 @@ import java.awt.Color;
 
 public class OnlineConnectionRetryPageComponent
 extends OnlineConnectionSettingsPageComponent {
-    private UnderlinedTextLabel yr;
+    private final UnderlinedTextLabel cancelReconnectLabel;
 
 
     private static void cancelReconnect() {
@@ -25,19 +25,19 @@ extends OnlineConnectionSettingsPageComponent {
         } else {
             this.getAlternateFontRenderer(1.0).W("Reconnecting...", this.G$src$D$1b2f02a() + this.A() / 2.0, this.n() + 52.0, OnlineConnectionRetryPageComponent.J.A);
         }
-        this.yr.setExplicitWidth(60.0);
+        this.cancelReconnectLabel.setExplicitWidth(60.0);
     }
 
     public OnlineConnectionRetryPageComponent() {
-        this.yr = new UnderlinedTextLabel("Cancel", (double)0.8f, OnlineConnectionRetryPageComponent.J.A, new Color(255, 255, 255, 255));
-        this.yr.addClickListener(OnlineConnectionRetryPageComponent::cancelReconnect);
-        this.yr.o(50.0);
-        this.yr.Y(10.0);
-        this.h(new PaddedComponent(125.0, 0.0, 20.0, 0.0, this.yr), new Object[0]);
+        this.cancelReconnectLabel = new UnderlinedTextLabel("Cancel", (double)0.8f, OnlineConnectionRetryPageComponent.J.A, new Color(255, 255, 255, 255));
+        this.cancelReconnectLabel.addClickListener(OnlineConnectionRetryPageComponent::cancelReconnect);
+        this.cancelReconnectLabel.setComponentWidth(50.0);
+        this.cancelReconnectLabel.setComponentHeight(10.0);
+        this.h(new PaddedComponent(125.0, 0.0, 20.0, 0.0, this.cancelReconnectLabel), new Object[0]);
     }
 
     @Override
-    public void s() {
+    public void initializePage() {
     }
 }
 

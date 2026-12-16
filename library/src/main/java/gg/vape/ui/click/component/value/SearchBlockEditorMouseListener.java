@@ -19,7 +19,7 @@ implements GuiMouseListener {
     }
 
     @Override
-    public void g(Point point, MouseClickButton mouseClickButton) {
+    public void onMouseClick(Point point, MouseClickButton mouseClickButton) {
         this.searchBlock.H(SearchBlockEditorComponent.getTracersValueCompat(this.editor).getEffectiveValue());
         Vape.debugLog(DEBUG_MESSAGE);
     }

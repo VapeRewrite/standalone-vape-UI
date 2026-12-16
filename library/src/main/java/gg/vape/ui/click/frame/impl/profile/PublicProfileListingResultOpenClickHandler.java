@@ -30,7 +30,7 @@ implements GuiMouseListener {
     }
 
     @Override
-    public void g(Point point, MouseClickButton mouseClickButton) {
+    public void onMouseClick(Point point, MouseClickButton mouseClickButton) {
         if (!this.clickPending.get()) {
             return;
         }
@@ -41,7 +41,7 @@ implements GuiMouseListener {
 
     private void handleProfileLoad(AtomicBoolean clickState, PublicProfileListingDetailsPanel detailsPanel, PublicProfileSummary summary, ApiResponse apiResponse, Throwable throwable) {
         clickState.set(true);
-        if (detailsPanel.R$src$Ljava_util_concurrent_CompletableFuture_$1ccqvok().isCancelled()) {
+        if (detailsPanel.getPendingRequest().isCancelled()) {
             return;
         }
         detailsPanel.T((CompletableFuture<?>)null);

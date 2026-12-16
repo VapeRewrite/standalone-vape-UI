@@ -5,15 +5,15 @@ import gg.vape.ui.click.frame.SettingsFrameHeaderComponent;
 
 class SettingsFrameHeaderToggleClickListener
 implements GuiClickListener {
-    final SettingsFrameHeaderComponent i;
+    private final SettingsFrameHeaderComponent header;
 
     SettingsFrameHeaderToggleClickListener(SettingsFrameHeaderComponent settingsFrameHeaderComponent) {
-        this.i = settingsFrameHeaderComponent;
+        this.header = settingsFrameHeaderComponent;
     }
 
     @Override
     public void onPrimaryClick() {
-        this.i.w$src$Lgg_vape_ui_click_frame_Frame_$y4htd0().c(!this.i.w$src$Lgg_vape_ui_click_frame_Frame_$y4htd0().y$src$Z$1f55jvh());
+        this.header.getContainingFrame().setPinned(!this.header.getContainingFrame().isPinned());
     }
 
 }

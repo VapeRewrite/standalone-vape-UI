@@ -33,91 +33,101 @@ import java.util.Map;
 
 public class ClientSettingsFrame
 extends Frame {
-    private gg.vape.config.ClientSettings r1;
-    private ClientSettingsColorValueEditorComponent rV;
-    private HashMap<String, GuiComponent[]> r2;
-    private ClientSettings rX = ClientSettings.INSTANCE;
-    private PublicProfileSettings rh;
+    private final gg.vape.config.ClientSettings clientSettings;
+    private ClientSettingsColorValueEditorComponent colorValueEditor;
+    private final HashMap<String, GuiComponent[]> sectionComponents;
+    private final ClientSettings clientSettingsModule = ClientSettings.INSTANCE;
+    private final PublicProfileSettings publicProfileSettings;
 
     @Override
     public void u() {
         ClientSettingsSearchFrame clientSettingsSearchFrame = ClientSettings.getFrame(ClientSettingsSearchFrame.class);
         ClientSettingsSectionFrame clientSettingsSectionFrame = ClientSettings.getFrame(ClientSettingsSectionFrame.class);
-        if (clientSettingsSectionFrame.V$src$Z$1xhop3l() || clientSettingsSearchFrame.V$src$Z$1xhop3l()) {
-            if (this.V$src$Z$1xhop3l() && clientSettingsSectionFrame.V$src$Z$1xhop3l()) {
+        if (clientSettingsSectionFrame.isVisible() || clientSettingsSearchFrame.isVisible()) {
+            if (this.isVisible() && clientSettingsSectionFrame.isVisible()) {
                 this.t(false, false);
             }
-            if (clientSettingsSectionFrame.V$src$Z$1xhop3l()) {
+            if (clientSettingsSectionFrame.isVisible()) {
                 this.M(clientSettingsSectionFrame.G$src$D$1b2f02a(), clientSettingsSectionFrame.n());
-            } else if (clientSettingsSearchFrame.V$src$Z$1xhop3l() && this.G$src$D$1b2f02a() != clientSettingsSearchFrame.G$src$D$1b2f02a() && this.n() != clientSettingsSearchFrame.n()) {
+            } else if (clientSettingsSearchFrame.isVisible() && this.G$src$D$1b2f02a() != clientSettingsSearchFrame.G$src$D$1b2f02a() && this.n() != clientSettingsSearchFrame.n()) {
                 this.M(clientSettingsSearchFrame.G$src$D$1b2f02a(), clientSettingsSearchFrame.n());
             }
-        } else if (!this.V$src$Z$1xhop3l()) {
+        } else if (!this.isVisible()) {
             this.t(true, false);
         }
     }
 
-    private void v(Frame frame) {
+    private void toggleFrameVisibility(Frame frame) {
         if (frame == null) {
             return;
         }
-        frame.t(!frame.V$src$Z$1xhop3l(), false);
-        if (frame.V$src$Z$1xhop3l()) {
+        frame.t(!frame.isVisible(), false);
+        if (frame.isVisible()) {
             frame.U();
         }
         frame.K(this.G$src$D$1b2f02a());
         frame.S(this.n());
-        frame.l$src$V$1mibm4x();
+        frame.refreshLayoutAfterChildrenChange();
     }
 
-    private void z(String string, GuiComponent ... guiComponentArray) {
-        this.r2.put(string, guiComponentArray);
-        this.h(new ClientSettingsFrameSectionLabelComponent(string).addClickListener(new ClientSettingsFrameSectionOpenClickHandler(this, string)), new Object[0]);
+    private void addSettingsSection(String sectionName, GuiComponent ... components) {
+        this.sectionComponents.put(sectionName, components);
+        this.h(new ClientSettingsFrameSectionLabelComponent(sectionName).addClickListener(new ClientSettingsFrameSectionOpenClickHandler(this, sectionName)), new Object[0]);
     }
 
-    private static int lambda$sortGui$1(Frame frame, Frame frame2) {
-        if (frame.L() == frame2.L()) {
+    private static int compareFramesByHeight(Frame firstFrame, Frame secondFrame) {
+        if (firstFrame.getRenderedHeight() == secondFrame.getRenderedHeight()) {
             return 0;
         }
-        return Double.compare(frame2.L(), frame.L());
+        return Double.compare(secondFrame.getRenderedHeight(), firstFrame.getRenderedHeight());
     }
 
+    @Deprecated
     public static HashMap t(ClientSettingsFrame clientSettingsFrame) {
-        return clientSettingsFrame.r2;
+        return clientSettingsFrame.sectionComponents;
+    }
+
+    public Map<String, GuiComponent[]> getSectionComponents() {
+        return this.sectionComponents;
     }
 
     @Override
-    public void z(boolean bl) {
-        super.z(bl);
+    public void renderFrameBackground(boolean useViewportHeight) {
+        super.renderFrameBackground(useViewportHeight);
         this.Y(238.0);
-        GuiRenderPrimitives.C(this.G$src$D$1b2f02a(), this.n() + this.j$src$Lgg_vape_ui_click_frame_FrameHeaderComponent_$175vsfc().L() + 2.0, this.A(), this.L() - (this.j$src$Lgg_vape_ui_click_frame_FrameHeaderComponent_$175vsfc().L() + 8.0), ClientSettingsFrame.J.i);
+        GuiRenderPrimitives.C(this.G$src$D$1b2f02a(), this.n() + this.getHeaderComponent().L() + 2.0, this.A(), this.L() - (this.getHeaderComponent().L() + 8.0), ClientSettingsFrame.J.i);
         SmoothFontRenderer smoothFontRenderer = Vape.INSTANCE.getFontManager().E(0.7, false);
         String string = "Vape 4.21";
         double d = smoothFontRenderer.N(string);
         smoothFontRenderer.d(string, this.G$src$D$1b2f02a() + this.A() - d - 4.0, this.n() + this.L() - 4.5, ClientSettingsFrame.J.h);
     }
 
-    private void Q$src$V$16a7t4t() {
+    private void addThemeSettingsSections() {
         ThemeComponentGroupKey themeComponentGroupKey;
-        Map<ThemeComponentGroupKey, GuiComponent[]> map = ClientSettingsComponentFactory.d(J, this.r1, this.rX, false);
+        Map<ThemeComponentGroupKey, GuiComponent[]> map = ClientSettingsComponentFactory.d(J, this.clientSettings, this.clientSettingsModule, false);
         if (map.containsKey(themeComponentGroupKey = new ThemeComponentGroupKey("GUI", "newgui"))) {
             GuiComponent[] guiComponentArray = map.get(themeComponentGroupKey);
             GuiComponent[] object = new GuiComponent[guiComponentArray.length + 2];
             System.arraycopy(guiComponentArray, 0, object, 0, guiComponentArray.length);
-            object[guiComponentArray.length] = new ClientSettingsActionButtonRowComponent("Reset GUI positions", new ClientSettingsFrameResetGuiLayoutClickHandler(this)).w("This will reset your GUI back to the default");
-            object[guiComponentArray.length + 1] = new ClientSettingsActionButtonRowComponent("Sort GUI", new ClientSettingsFrameSortGuiClickHandler(this)).w("Sorts GUI by size");
+            object[guiComponentArray.length] = new ClientSettingsActionButtonRowComponent("Reset GUI positions", new ClientSettingsFrameResetGuiLayoutClickHandler(this)).setToolTipText("This will reset your GUI back to the default");
+            object[guiComponentArray.length + 1] = new ClientSettingsActionButtonRowComponent("Sort GUI", new ClientSettingsFrameSortGuiClickHandler(this)).setToolTipText("Sorts GUI by size");
             map.put(themeComponentGroupKey, object);
         }
         for (Map.Entry entry : map.entrySet()) {
-            String string = ((ThemeComponentGroupKey)entry.getKey()).h();
+            String string = ((ThemeComponentGroupKey)entry.getKey()).getGroupName();
             GuiComponent[] guiComponentArray = (GuiComponent[])entry.getValue();
-            this.r2.put(string, guiComponentArray);
+            this.sectionComponents.put(string, guiComponentArray);
             this.h(new ClientSettingsFrameSectionLabelComponent(string).addClickListener(new ClientSettingsFrameActionClickHandler(this, string)), new Object[0]);
         }
     }
 
+    public void resetColorPaletteSlider() {
+        this.colorValueEditor.resetPaletteSlider();
+    }
+
+    @Deprecated
     public void d$src$V$16knweo() {
-        this.rV.resetPaletteSlider();
+        this.resetColorPaletteSlider();
     }
 
     @Override
@@ -125,35 +135,41 @@ extends Frame {
         super.onDisable();
     }
 
-    public static ClientSettingsSectionFrame m(ClientSettingsFrame clientSettingsFrame, String string) {
-        return clientSettingsFrame.A(string);
+    public static ClientSettingsSectionFrame openSection(ClientSettingsFrame clientSettingsFrame, String sectionName) {
+        return clientSettingsFrame.openSection(sectionName);
+    }
+
+    @Deprecated
+    public static ClientSettingsSectionFrame m(ClientSettingsFrame clientSettingsFrame, String sectionName) {
+        return ClientSettingsFrame.openSection(clientSettingsFrame, sectionName);
+    }
+
+    public static void sortActiveFrames(ClientSettingsFrame clientSettingsFrame) {
+        clientSettingsFrame.sortFramesBySize();
     }
 
     public static void a(ClientSettingsFrame clientSettingsFrame) {
-        clientSettingsFrame.Z$src$V$16f5yh2();
+        ClientSettingsFrame.sortActiveFrames(clientSettingsFrame);
     }
 
     @Override
     public void Y() {
     }
 
-    private static boolean lambda$sortGui$0(Frame frame) {
-        return !frame.V$src$Z$1xhop3l() || frame.n$src$Z$1fa61uz() || !frame.J$src$Z$1eqdghz() || frame instanceof HudModuleConfigFrameBase || frame instanceof PopupFrame;
+    private static boolean isExcludedFromGuiSorting(Frame frame) {
+        return !frame.isVisible() || frame.n$src$Z$1fa61uz() || !frame.J$src$Z$1eqdghz() || frame instanceof HudModuleConfigFrameBase || frame instanceof PopupFrame;
     }
 
+    @Deprecated
     public static void n(ClientSettingsFrame clientSettingsFrame) {
-        clientSettingsFrame.k$src$V$16oigk7();
+        clientSettingsFrame.resetGuiPositions();
     }
 
     @Override
     public void v() {
     }
 
-    private static Exception a(Exception exception) {
-        return exception;
-    }
-
-    private void k$src$V$16oigk7() {
+    public void resetGuiPositions() {
         int n = 10;
         for (Frame frame : ClientSettings.getAllFrames()) {
             if (frame instanceof ClientSettingsSearchFrame) {
@@ -170,19 +186,19 @@ extends Frame {
         ClientSettings.clearPositionedFrames();
     }
 
-    private ClientSettingsSectionFrame A(String string) {
-        ClientSettingsSectionFrame clientSettingsSectionFrame = ClientSettings.getFrame(ClientSettingsSectionFrame.class).z(string);
-        clientSettingsSectionFrame.s$src$V$yca8r0();
-        this.v(clientSettingsSectionFrame);
+    private ClientSettingsSectionFrame openSection(String sectionName) {
+        ClientSettingsSectionFrame clientSettingsSectionFrame = ClientSettings.getFrame(ClientSettingsSectionFrame.class).setSectionTitle(sectionName);
+        clientSettingsSectionFrame.rebuildHeader();
+        this.toggleFrameVisibility(clientSettingsSectionFrame);
         clientSettingsSectionFrame.removeMarkedChildren();
         return clientSettingsSectionFrame;
     }
 
-    private void Z$src$V$16f5yh2() {
-        ArrayList<Frame> arrayList = new ArrayList<Frame>(ClientSettings.INSTANCE.getActiveStack().Y());
-        arrayList.removeIf(ClientSettingsFrame::lambda$sortGui$0);
+    private void sortFramesBySize() {
+        ArrayList<Frame> arrayList = new ArrayList<Frame>(ClientSettings.INSTANCE.getActiveStack().getFrames());
+        arrayList.removeIf(ClientSettingsFrame::isExcludedFromGuiSorting);
         try {
-            arrayList.sort(ClientSettingsFrame::lambda$sortGui$1);
+            arrayList.sort(ClientSettingsFrame::compareFramesByHeight);
             Frame frame = null;
             for (Frame frame2 : arrayList) {
                 if (!(frame2 instanceof ClientSettingsSectionFrame)) continue;
@@ -207,7 +223,7 @@ extends Frame {
                 d2 += d3 + 4.0;
                 d3 = 0.0;
             }
-            double d5 = d4 = frame.L() > frame.d$src$D$ibccpu() ? frame.d$src$D$ibccpu() : frame.L();
+            double d5 = d4 = frame.L() > frame.getViewportHeight() ? frame.getViewportHeight() : frame.L();
             if (d4 > d3) {
                 d3 = d4;
             }
@@ -222,12 +238,12 @@ extends Frame {
     }
 
     public ClientSettingsFrame() {
-        this.r1 = Vape.INSTANCE.getClientSettings();
-        this.rh = Vape.INSTANCE.getPublicProfileSettings();
-        this.r2 = new HashMap();
+        this.clientSettings = Vape.INSTANCE.getClientSettings();
+        this.publicProfileSettings = Vape.INSTANCE.getPublicProfileSettings();
+        this.sectionComponents = new HashMap<String, GuiComponent[]>();
         this.setDisabledOverlayColor(ClientSettingsFrame.J.r);
-        this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M(false);
-        this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("wrap");
+        this.getComponentLayout().setLayoutChildrenVertically(false);
+        this.getComponentLayout().setDefaultConstraints("wrap");
         ClientSettingsSearchFrame clientSettingsSearchFrame = ClientSettings.getFrame(ClientSettingsSearchFrame.class);
         this.Y(clientSettingsSearchFrame.L());
         this.o(clientSettingsSearchFrame.A());
@@ -237,11 +253,11 @@ extends Frame {
         this.Y(settingsFrameHeaderComponent);
         this.h(new SpacerComponent(1.0, 2.0), new Object[0]);
         this.h(new ColorDividerComponent(ClientSettingsFrame.J.l), new Object[0]);
-        this.Q$src$V$16a7t4t();
-        List<GuiComponent> list = ClientSettingsComponentFactory.M(J, this.r1, this.rX, false);
+        this.addThemeSettingsSections();
+        List<GuiComponent> list = ClientSettingsComponentFactory.M(J, this.clientSettings, this.clientSettingsModule, false);
         for (GuiComponent guiComponent : list) {
             if (guiComponent instanceof ClientSettingsColorValueEditorComponent) {
-                this.rV = (ClientSettingsColorValueEditorComponent)guiComponent;
+                this.colorValueEditor = (ClientSettingsColorValueEditorComponent)guiComponent;
             }
             this.h(guiComponent, new Object[0]);
         }

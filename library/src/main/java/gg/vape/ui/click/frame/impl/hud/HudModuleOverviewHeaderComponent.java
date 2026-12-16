@@ -29,7 +29,7 @@ extends FrameHeaderComponent {
     public void H() {
         SmoothFontRenderer smoothFontRenderer = this.getFontRenderer(0.75);
         Color color = HudModuleOverviewHeaderComponent.J.Z;
-        double d = smoothFontRenderer.d(this.w$src$Lgg_vape_ui_click_frame_Frame_$y4htd0().getName());
+        double d = smoothFontRenderer.d(this.getContainingFrame().getName());
         double d2 = this.n() + this.L() / 2.0 - d / 2.0;
         float f = 8.0f * this.iconScale;
         smoothFontRenderer.d("Favorites", this.G$src$D$1b2f02a() + 10.0 + (double)f + 5.0, d2, color);
@@ -57,6 +57,6 @@ extends FrameHeaderComponent {
 
     @Override
     public double A() {
-        return this.w$src$Lgg_vape_ui_click_frame_Frame_$y4htd0().A();
+        return this.getContainingFrame().A();
     }
 }

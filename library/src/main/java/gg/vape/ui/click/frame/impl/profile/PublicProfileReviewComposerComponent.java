@@ -119,7 +119,7 @@ extends GuiComponent {
         this.closeCallback = runnable;
         this.reviewUpdatedCallback = runnable2;
         this.container = new PanelComponent(20.0, 20.0);
-        this.container.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("widthwrap");
+        this.container.getComponentLayout().setDefaultConstraints("widthwrap");
         this.container.setShowDisabledOverlay(false);
         this.avatar = new PublicProfileUserAvatarComponent(Vape.INSTANCE.getAccountInfo().getUserId(), 15.0, 15.0);
         this.avatar.setInset(2.0f);
@@ -175,7 +175,7 @@ extends GuiComponent {
         this.container.o(this.A());
         this.container.Y(this.L());
         this.feedbackInput.o(this.A() - (this.actionLayout.A() + 8.0) - this.avatar.A());
-        this.container.l$src$V$1mibm4x();
+        this.container.refreshLayoutAfterChildrenChange();
     }
 
     private CompletableFuture<ApiResponse<PublicProfileReview>> Y(boolean bl, String string, boolean bl2) {

@@ -26,7 +26,7 @@ extends InteractiveComponent {
 
     public void setTooltip(String tooltip) {
         this.tooltip = tooltip;
-        this.w(tooltip);
+        this.setToolTipText(tooltip);
     }
 
     public void setSelectedSupplier(@Nullable BooleanSupplier selectedSupplier) {
@@ -39,7 +39,7 @@ extends InteractiveComponent {
 
     private static boolean isFrameEnabled(@Nullable Frame frame) {
         return frame != null
-                && frame.V$src$Z$1xhop3l()
+                && frame.isVisible()
                 && frame.y$src$Z$1f55jvh();
     }
 
@@ -57,7 +57,7 @@ extends InteractiveComponent {
     @Override
     public void H() {
         boolean selected = this.isSelected();
-        boolean hovered = this.w$src$Z$e457mb();
+        boolean hovered = this.isHovered();
         double d = this.G$src$D$1b2f02a();
         double d2 = this.n();
         double d3 = this.A();
@@ -89,7 +89,7 @@ extends InteractiveComponent {
         this.icon.o(6.0);
         this.icon.Y(6.0);
         this.tooltip = string2;
-        this.w(string2);
+        this.setToolTipText(string2);
         this.o(22.0);
         this.Y(22.0);
         this.setShowDisabledOverlay(false);
@@ -115,7 +115,7 @@ extends InteractiveComponent {
             frame.setVisible(enabled);
             frame.c(enabled);
             frame.U();
-            frame.l$src$V$1mibm4x();
+            frame.refreshLayoutAfterChildrenChange();
         }
     }
 

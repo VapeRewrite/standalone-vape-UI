@@ -102,7 +102,7 @@ extends InteractiveComponent {
 
     @Override
     public void u() {
-        if (this.pressed && !this.w$src$Z$e457mb()) {
+        if (this.pressed && !this.isHovered()) {
             this.pressed = false;
         }
     }

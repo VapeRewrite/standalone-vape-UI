@@ -6,16 +6,16 @@ import gg.vape.ui.click.frame.impl.ModuleCategoryFrameHeader;
 
 public class ModuleCategoryFrameHeaderCollapseToggleClickHandler
 implements GuiClickListener {
-    final ModuleCategoryFrame o;
-    final ModuleCategoryFrameHeader u;
+    private final ModuleCategoryFrame categoryFrame;
+    private final ModuleCategoryFrameHeader header;
 
     @Override
     public void onPrimaryClick() {
-        this.o.w();
+        this.categoryFrame.toggleCollapseState();
     }
 
     public ModuleCategoryFrameHeaderCollapseToggleClickHandler(ModuleCategoryFrameHeader moduleCategoryFrameHeader, ModuleCategoryFrame moduleCategoryFrame) {
-        this.u = moduleCategoryFrameHeader;
-        this.o = moduleCategoryFrame;
+        this.header = moduleCategoryFrameHeader;
+        this.categoryFrame = moduleCategoryFrame;
     }
 }

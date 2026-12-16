@@ -10,7 +10,7 @@ implements GuiMouseListener {
     private final ProfilePublishEditorPanel editorPanel;
 
     @Override
-    public void g(Point point, MouseClickButton mouseClickButton) {
+    public void onMouseClick(Point point, MouseClickButton mouseClickButton) {
         this.editorPanel.toggleFriendsOnlyVisibility();
     }
 

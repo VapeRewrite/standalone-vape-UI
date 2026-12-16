@@ -15,7 +15,7 @@ extends AnimatedTextButtonComponent {
         super(string, d, bl);
         this.setUseAlternateFont(true);
         this.setClickListener(() -> {
-            if (!this.equals(publicProfileOverlayPanelBase.s$src$Lgg_vape_ui_click_frame_impl_profile_PublicProfi$urrnyv())) {
+            if (!this.equals(publicProfileOverlayPanelBase.getCloseButton())) {
                 ClientSettings.UI_EXECUTOR.execute(() -> {
                     runnable.run();
                     this.setExpanded(true);

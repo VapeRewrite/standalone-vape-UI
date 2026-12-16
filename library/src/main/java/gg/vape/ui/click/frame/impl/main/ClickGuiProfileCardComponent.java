@@ -62,7 +62,7 @@ extends InteractiveComponent {
                 this.getClickCooldown().setActive(true);
                 return;
             }
-            if (this.bindInput.V$src$Z$1xhop3l() && this.bindInput.i(guiMouseEvent.getX(), guiMouseEvent.getY())) {
+            if (this.bindInput.isVisible() && this.bindInput.i(guiMouseEvent.getX(), guiMouseEvent.getY())) {
                 return;
             }
             if (this.profile != null) {
@@ -74,7 +74,7 @@ extends InteractiveComponent {
     }
 
     private Color applyDimmedState(Color color) {
-        return ProfileCardActionState.t(color, this.dimAnimation, this.dimmed);
+        return ProfileCardActionState.applyAnimatedAlpha(color, this.dimAnimation, this.dimmed);
     }
 
     public boolean isActive() {
@@ -231,7 +231,7 @@ extends InteractiveComponent {
         this.settingsHitbox.A(16.0);
         this.settingsHitbox.U(22.0);
         this.settingsHovered = this.settingsHitbox.Z(mousePosition);
-        boolean bl2 = this.w$src$Z$e457mb() && !this.settingsHovered;
+        boolean bl2 = this.isHovered() && !this.settingsHovered;
         this.hoverAnimation.u(bl2 && !this.selected);
         this.settingsHoverAnimation.u(this.settingsHovered);
         Color color6 = this.settingsHoverAnimation.getInterpolatedColor();
@@ -251,7 +251,7 @@ extends InteractiveComponent {
         double d16 = 0.0;
         boolean bl3 = this.profile.hasValidBinding();
         boolean bl4 = this.bindInput.getCaptureTask().isCapturing();
-        boolean bl5 = bl = bl3 || bl4 || this.w$src$Z$e457mb();
+        boolean bl5 = bl = bl3 || bl4 || this.isHovered();
         if (bl) {
             d16 = d13 - 2.0 - this.bindInput.A() - 8.0;
             d = d6 - 5.0;
@@ -268,7 +268,7 @@ extends InteractiveComponent {
             this.bindInput.setVisible(false);
         }
         d = d7 + 6.0 + 6.0;
-        double d17 = (this.bindInput.V$src$Z$1xhop3l() ? d16 : d13) - 8.0;
+        double d17 = (this.bindInput.isVisible() ? d16 : d13) - 8.0;
         double d18 = Math.max(0.0, d17 - d);
         boolean bl6 = this.shouldShowActiveBadge();
         if (bl6) {

@@ -190,8 +190,13 @@ extends Wrapper {
         return new TextureManagerHandle(Minecraft.vapeInstance.getMappings().U.V(Minecraft.i()));
     }
 
-    public static boolean a() {
+    public static boolean isPaused() {
         return Minecraft.vapeInstance.getMappings().U.f(Minecraft.i());
+    }
+
+    @Deprecated
+    public static boolean a() {
+        return Minecraft.isPaused();
     }
 
     public static EffectRenderer z() {

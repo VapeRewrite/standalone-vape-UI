@@ -300,7 +300,7 @@ extends HudModuleConfigFrameBase {
         this.cpsCounter.K(mouseX);
         this.cpsCounter.S(mouseY + cpsOffsetY);
         this.cpsCounter.Y(10.0);
-        this.leftMouseButton.backgroundColorAnimation.U(0.01);
+        this.leftMouseButton.backgroundColorAnimation.setDurationSeconds(0.01);
     }
 
 }

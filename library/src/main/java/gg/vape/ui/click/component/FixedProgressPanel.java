@@ -27,8 +27,8 @@ extends PanelComponent {
         super(100.0, 0.0);
         this.setShowDisabledOverlay(false);
         this.t(24.0);
-        this.F(FrameScrollbarPlacement.OUTSIDE);
-        this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M(WRAP_LAYOUT_CONSTRAINT);
+        this.setScrollbarPlacement(FrameScrollbarPlacement.OUTSIDE);
+        this.getComponentLayout().setDefaultConstraints(WRAP_LAYOUT_CONSTRAINT);
         this.o(100.0);
         this.N(false);
     }
@@ -41,7 +41,4 @@ extends PanelComponent {
     public void g(GuiMouseEvent mouseEvent) {
     }
 
-    @Override
-    public void V() {
-    }
 }

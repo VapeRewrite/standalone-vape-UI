@@ -18,7 +18,7 @@ extends IconButtonComponent {
         if (this.getOverrideColor() != null) {
             ImageRenderer.drawImage(this.getOverrideColor(), imageX, imageY, this.getIconResource(), sourceWidth / 2.0f, sourceHeight / 2.0f, false);
         } else {
-            ImageRenderer.drawImage(this.w$src$Z$e457mb() ? this.getHoverColor() : this.getNormalColor(), imageX, imageY, this.getIconResource(), sourceWidth / 2.0f, sourceHeight / 2.0f, false);
+            ImageRenderer.drawImage(this.isHovered() ? this.getHoverColor() : this.getNormalColor(), imageX, imageY, this.getIconResource(), sourceWidth / 2.0f, sourceHeight / 2.0f, false);
         }
     }
 

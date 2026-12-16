@@ -79,7 +79,13 @@ implements GuiComponentContract {
     }
 
     @Override
+    @Deprecated
     public void o(double width) {
+        this.setComponentWidth(width);
+    }
+
+    @Override
+    public void setComponentWidth(double width) {
         this.width = width;
         if (this.explicitWidth == -1.0) {
             this.explicitWidth = width;
@@ -98,12 +104,19 @@ implements GuiComponentContract {
     }
 
     @Override
+    @Deprecated
     public double L() {
-        return this.useExplicitHeight ? this.height : Math.max(this.height, this.C());
+        return this.getRenderedHeight();
     }
 
     @Override
-    public boolean V$src$Z$1xhop3l() {
+    public double getRenderedHeight() {
+        return this.useExplicitHeight ? this.height : Math.max(this.height, this.getIntrinsicHeight());
+    }
+
+    @Override
+    @Deprecated
+    public boolean isVisible() {
         if (this.getBoundValue() != null && this.getBoundValue().isHidden()) {
             return false;
         }
@@ -112,6 +125,12 @@ implements GuiComponentContract {
             bl = this.boundValue.areConditionsMet();
         }
         return this.visible && bl;
+    }
+
+    @Override
+    @Deprecated
+    public boolean V$src$Z$1xhop3l() {
+        return this.isVisible();
     }
 
     public void setFontOption(@Nullable FontOption fontOption) {
@@ -170,10 +189,10 @@ implements GuiComponentContract {
     }
 
     public void renderDebugBounds() {
-        GuiRenderPrimitives.y((float)this.G$src$D$1b2f02a(), (float)this.n(), 1.0f, (float)this.L(), Color.MAGENTA);
-        GuiRenderPrimitives.y((float)this.G$src$D$1b2f02a(), (float)this.n(), (float)this.A(), 1.0f, Color.MAGENTA);
-        GuiRenderPrimitives.y((float)this.G$src$D$1b2f02a() + (float)this.A(), (float)this.n(), 1.0f, (float)this.L(), Color.MAGENTA);
-        GuiRenderPrimitives.y((float)this.G$src$D$1b2f02a(), (float)this.n() + (float)this.L(), (float)this.A(), 1.0f, Color.MAGENTA);
+        GuiRenderPrimitives.y((float)this.getX(), (float)this.getY(), 1.0f, (float)this.getRenderedHeight(), Color.MAGENTA);
+        GuiRenderPrimitives.y((float)this.getX(), (float)this.getY(), (float)this.getComponentWidth(), 1.0f, Color.MAGENTA);
+        GuiRenderPrimitives.y((float)this.getX() + (float)this.getComponentWidth(), (float)this.getY(), 1.0f, (float)this.getRenderedHeight(), Color.MAGENTA);
+        GuiRenderPrimitives.y((float)this.getX(), (float)this.getY() + (float)this.getRenderedHeight(), (float)this.getComponentWidth(), 1.0f, Color.MAGENTA);
     }
 
     public void addKeyTypedListener(GuiKeyTypedListener keyTypedListener) {
@@ -189,16 +208,23 @@ implements GuiComponentContract {
     }
 
     @Override
+    @Deprecated
     public void Y(double height) {
+        this.setComponentHeight(height);
+    }
+
+    @Override
+    public void setComponentHeight(double height) {
         this.height = height;
         if (this.explicitHeight == -1.0) {
             this.explicitHeight = height;
         }
     }
 
+    @Deprecated
     public void J() {
         if (ClientSettings.canReceiveInput(this)) {
-            this.F();
+            this.onActivated();
             if (!this.active) {
                 this.active = true;
                 for (GuiActivationListener activationListener : this.activationListeners) {
@@ -208,9 +234,9 @@ implements GuiComponentContract {
         }
         this.setHovered(true);
         boolean bl = ClientSettings.INSTANCE.showTooltips.getEffectiveValue();
-        for (GuiComponent guiComponent : this.f()) {
-            if (!guiComponent.V$src$Z$1xhop3l() || guiComponent.isChildRenderingSuppressed() || !guiComponent.t() || !ClientSettings.canReceiveInput(guiComponent) || this instanceof FrameComponent && ((FrameComponent)this).j$src$Lgg_vape_ui_click_frame_FrameHeaderComponent_$175vsfc() != null && ((FrameComponent)this).j$src$Lgg_vape_ui_click_frame_FrameHeaderComponent_$175vsfc().t() && !(guiComponent instanceof FrameHeaderComponent)) continue;
-            guiComponent.J();
+        for (GuiComponent guiComponent : this.getChildren()) {
+            if (!guiComponent.isVisible() || guiComponent.isChildRenderingSuppressed() || !guiComponent.isMouseCursorOver() || !ClientSettings.canReceiveInput(guiComponent) || this instanceof FrameComponent && ((FrameComponent)this).getHeaderComponent() != null && ((FrameComponent)this).getHeaderComponent().isMouseCursorOver() && !(guiComponent instanceof FrameHeaderComponent)) continue;
+            guiComponent.activateHoveredComponent();
             if (guiComponent.getToolTips() == null || !bl) continue;
             bl = false;
         }
@@ -219,8 +245,16 @@ implements GuiComponentContract {
         }
     }
 
+    public void activateHoveredComponent() {
+        this.J();
+    }
+
+    public void onActivated() {
+        this.F();
+    }
+
     public double getComponentHeight() {
-        return this.L();
+        return this.getRenderedHeight();
     }
 
     public double getExplicitWidth() {
@@ -228,7 +262,7 @@ implements GuiComponentContract {
     }
 
     public void removeChild(GuiComponent child) {
-        this.f().remove(child);
+        this.getChildren().remove(child);
     }
 
     public double getHorizontalInset() {
@@ -239,7 +273,7 @@ implements GuiComponentContract {
         this.boundValue = value;
         value.setBoundComponent(this);
         if (value.getDescription() != null) {
-            this.w(value.getDescription());
+            this.setToolTipText(value.getDescription());
         }
     }
 
@@ -253,7 +287,7 @@ implements GuiComponentContract {
     }
 
     public void removeMarkedChildren() {
-        CopyOnWriteArrayList<GuiComponent> copyOnWriteArrayList = new CopyOnWriteArrayList<GuiComponent>(this.f());
+        CopyOnWriteArrayList<GuiComponent> copyOnWriteArrayList = new CopyOnWriteArrayList<GuiComponent>(this.getChildren());
         for (GuiComponent guiComponent : copyOnWriteArrayList) {
             if (!guiComponent.isRemovable()) continue;
             this.removeChild(guiComponent);
@@ -267,8 +301,8 @@ implements GuiComponentContract {
         this.tooltipHoverMillis += System.currentTimeMillis() - this.tooltipHoverStartMillis;
         if (this.tooltipHoverMillis >= 2000L) {
             MousePosition mousePosition = RenderUtils.h();
-            this.toolTips.K(mousePosition.O);
-            this.toolTips.S(mousePosition.H);
+            this.toolTips.K(mousePosition.screenX);
+            this.toolTips.S(mousePosition.screenY);
             this.toolTips.setVisible(true);
             ClientSettings.activeTooltips = this.toolTips;
         }
@@ -291,7 +325,7 @@ implements GuiComponentContract {
     }
 
     public RectData getBounds() {
-        return new RectData(this.G$src$D$1b2f02a(), this.n(), this.A(), this.L());
+        return new RectData(this.getX(), this.getY(), this.getComponentWidth(), this.getRenderedHeight());
     }
 
     public void setHovered(boolean hovered) {
@@ -314,12 +348,12 @@ implements GuiComponentContract {
             if (!object2.Q(new Point(guiMouseEvent.getX(), guiMouseEvent.getY()))) continue;
             return;
         }
-        ArrayList<GuiComponent> arrayList = new ArrayList<GuiComponent>(this.f());
+        ArrayList<GuiComponent> arrayList = new ArrayList<GuiComponent>(this.getChildren());
         Collections.reverse(arrayList);
         Iterator iterator = arrayList.iterator();
         while (iterator.hasNext()) {
             GuiComponent guiComponent = (GuiComponent)iterator.next();
-            if (!guiComponent.V$src$Z$1xhop3l() || guiComponent.isChildRenderingSuppressed() || !guiComponent.w$src$Z$e457mb() || this instanceof FrameComponent && ((FrameComponent)this).j$src$Lgg_vape_ui_click_frame_FrameHeaderComponent_$175vsfc() != null && ((FrameComponent)this).j$src$Lgg_vape_ui_click_frame_FrameHeaderComponent_$175vsfc().w$src$Z$e457mb() && !this.shouldDispatchChildWhenHeaderHovered(guiComponent) || !guiComponent.acceptsMouseInput()) continue;
+            if (!guiComponent.isVisible() || guiComponent.isChildRenderingSuppressed() || !guiComponent.isHovered() || this instanceof FrameComponent && ((FrameComponent)this).getHeaderComponent() != null && ((FrameComponent)this).getHeaderComponent().isHovered() && !this.shouldDispatchChildWhenHeaderHovered(guiComponent) || !guiComponent.acceptsMouseInput()) continue;
             guiComponent.dispatchMouseEvent(guiMouseEvent);
             if (guiComponent instanceof FrameHeaderComponent || this.propagateMouseEvents) continue;
             return;
@@ -361,17 +395,29 @@ implements GuiComponentContract {
     }
 
     @Override
+    @Deprecated
     public double n() {
+        return this.getY();
+    }
+
+    @Override
+    public double getY() {
         return this.y;
     }
 
     @Override
+    @Deprecated
     public void S(double y) {
+        this.setY(y);
+    }
+
+    @Override
+    public void setY(double y) {
         this.y = y;
     }
 
     public void addChildren(GuiComponent ... children) {
-        Collections.addAll(this.f(), children);
+        Collections.addAll(this.getChildren(), children);
     }
 
     public Value getBoundValue() {
@@ -382,7 +428,12 @@ implements GuiComponentContract {
         return this.toolTips;
     }
 
+    public void refreshState() {
+    }
+
+    @Deprecated
     public void i$src$V$c9opdk() {
+        this.refreshState();
     }
 
     public SmoothFontRenderer getFontRenderer(double scale) {
@@ -393,8 +444,13 @@ implements GuiComponentContract {
         this.useExplicitHeight = useExplicitHeight;
     }
 
-    public boolean w$src$Z$e457mb() {
+    public boolean isHovered() {
         return this.hovered;
+    }
+
+    @Deprecated
+    public boolean w$src$Z$e457mb() {
+        return this.isHovered();
     }
 
     public void setExplicitWidth(double width) {
@@ -402,18 +458,29 @@ implements GuiComponentContract {
         this.width = width;
     }
 
-    public double t$src$D$1x9zexg() {
+    public double getVisibleHeight() {
         double d;
         double d2;
-        double d3 = this.L();
-        if (this instanceof FrameComponent && (d2 = Math.max(d3, d = ((FrameComponent)this).d$src$D$ibccpu())) > d) {
+        double d3 = this.getRenderedHeight();
+        if (this instanceof FrameComponent && (d2 = Math.max(d3, d = ((FrameComponent)this).getViewportHeight())) > d) {
             d3 = d;
         }
         return d3;
     }
 
+    @Deprecated
+    public double t$src$D$1x9zexg() {
+        return this.getVisibleHeight();
+    }
+
     @Override
+    @Deprecated
     public double G$src$D$1b2f02a() {
+        return this.getX();
+    }
+
+    @Override
+    public double getX() {
         return this.x;
     }
 
@@ -421,24 +488,34 @@ implements GuiComponentContract {
         if (!this.isShowDisabledOverlay()) {
             return;
         }
-        GuiRenderPrimitives.C(this.G$src$D$1b2f02a(), this.n(), this.A(), this.getComponentHeight(), this.getDisabledOverlayColor());
+        GuiRenderPrimitives.C(this.getX(), this.getY(), this.getComponentWidth(), this.getComponentHeight(), this.getDisabledOverlayColor());
     }
 
-    protected void x$src$V$1xc6lqe() {
-        if (this.w$src$Z$e457mb() && !this.t()) {
+    protected void deactivateIfPointerOutside() {
+        if (this.isHovered() && !this.isMouseCursorOver()) {
             this.deactivate();
-            for (GuiComponent guiComponent : this.f()) {
+            for (GuiComponent guiComponent : this.getChildren()) {
                 guiComponent.deactivate();
             }
         }
+    }
+
+    @Deprecated
+    protected void x$src$V$1xc6lqe() {
+        this.deactivateIfPointerOutside();
     }
 
     public boolean isIgnoreFrameClipping() {
         return this.ignoreFrameClipping;
     }
 
-    public boolean i(int n, int n2) {
-        return this.getBounds().J(n, n2);
+    public boolean containsPoint(double x, double y) {
+        return this.getBounds().J(x, y);
+    }
+
+    @Deprecated
+    public boolean i(int x, int y) {
+        return this.containsPoint(x, y);
     }
 
     public GuiComponent setDisabledOverlayColor(Color color) {
@@ -450,8 +527,13 @@ implements GuiComponentContract {
         return this.propagateMouseEvents;
     }
 
-    public List<GuiComponent> f() {
+    public List<GuiComponent> getChildren() {
         return this.children;
+    }
+
+    @Deprecated
+    public List<GuiComponent> f() {
+        return this.getChildren();
     }
 
     static {
@@ -478,16 +560,16 @@ implements GuiComponentContract {
         this.removable = removable;
     }
 
-    public Frame L$src$Lgg_vape_ui_click_frame_Frame_$1djx6sa() {
+    public Frame getContainingFrame() {
         if (this.parentHeader != null) {
-            return this.parentHeader.L$src$Lgg_vape_ui_click_frame_Frame_$1djx6sa();
+            return this.parentHeader.getContainingFrame();
         }
         FrameComponent frameComponent = this.getParentFrameComponent();
         if (frameComponent != null) {
             if (frameComponent instanceof Frame) {
                 return (Frame)frameComponent;
             }
-            return frameComponent.L$src$Lgg_vape_ui_click_frame_Frame_$1djx6sa();
+            return frameComponent.getContainingFrame();
         }
         if (frameComponent instanceof Frame) {
             return (Frame)frameComponent;
@@ -496,6 +578,11 @@ implements GuiComponentContract {
             return (Frame)this;
         }
         return null;
+    }
+
+    @Deprecated
+    public Frame L$src$Lgg_vape_ui_click_frame_Frame_$1djx6sa() {
+        return this.getContainingFrame();
     }
 
     public void setExplicitHeight(double height) {
@@ -507,30 +594,42 @@ implements GuiComponentContract {
         this.activationListeners.remove(activationListener);
     }
 
+    @Deprecated
     public void e(GuiMouseEvent guiMouseEvent) {
         this.U(guiMouseEvent);
-        for (GuiComponent guiComponent : this.f()) {
-            if (!guiComponent.V$src$Z$1xhop3l()) continue;
-            guiComponent.e(guiMouseEvent);
+        for (GuiComponent guiComponent : this.getChildren()) {
+            if (!guiComponent.isVisible()) continue;
+            guiComponent.dispatchMouseEventRecursively(guiMouseEvent);
         }
+    }
+
+    public void dispatchMouseEventRecursively(GuiMouseEvent event) {
+        this.e(event);
     }
 
     public void setHorizontalInset(double horizontalInset) {
         this.horizontalInset = horizontalInset;
     }
 
+    @Override
     public void setVisible(boolean visible) {
         this.visible = visible;
     }
 
-    public void q$src$V$1x8c1kv() {
-        this.I();
-        for (GuiComponent guiComponent : this.f()) {
-            if (!guiComponent.V$src$Z$1xhop3l()) continue;
-            guiComponent.q$src$V$1x8c1kv();
+    public void prepareForRenderRecursively() {
+        this.prepareForRender();
+        for (GuiComponent guiComponent : this.getChildren()) {
+            if (!guiComponent.isVisible()) continue;
+            guiComponent.prepareForRenderRecursively();
         }
     }
 
+    @Deprecated
+    public void q$src$V$1x8c1kv() {
+        this.prepareForRenderRecursively();
+    }
+
+    @Deprecated
     public GuiComponent w(@Nullable String string) {
         if (string == null) {
             this.toolTips = null;
@@ -543,28 +642,47 @@ implements GuiComponentContract {
         return this;
     }
 
-    public void T$src$V$1wse0de() {
-        this.u();
-        List<GuiComponent> list = this.f();
+    public GuiComponent setToolTipText(@Nullable String text) {
+        return this.w(text);
+    }
+
+    public void renderComponentTree() {
+        this.renderSelf();
+        List<GuiComponent> list = this.getChildren();
         int n = list.size();
         for (int i = 0; i < n; ++i) {
-            list.get(i).T$src$V$1wse0de();
+            list.get(i).renderComponentTree();
         }
     }
 
-    public void K(Color color) {
-        GuiRenderPrimitives.C(this.G$src$D$1b2f02a(), this.n(), this.A(), this.L(), color);
-        this.getFontRenderer(0.75).d(String.format("x %f, y %f, w %f, h %f", this.G$src$D$1b2f02a(), this.n(), this.A(), this.L()), this.G$src$D$1b2f02a(), this.n(), Color.WHITE);
+    @Deprecated
+    public void T$src$V$1wse0de() {
+        this.renderComponentTree();
     }
 
+    @Deprecated
+    public void K(Color color) {
+        GuiRenderPrimitives.C(this.getX(), this.getY(), this.getComponentWidth(), this.getRenderedHeight(), color);
+        this.getFontRenderer(0.75).d(String.format("x %f, y %f, w %f, h %f", this.getX(), this.getY(), this.getComponentWidth(), this.getRenderedHeight()), this.getX(), this.getY(), Color.WHITE);
+    }
+
+    public void renderDebugBounds(Color color) {
+        this.K(color);
+    }
 
     public void removeMouseListener(GuiMouseListener mouseListener) {
         this.mouseListeners.remove(mouseListener);
     }
 
     @Override
+    @Deprecated
     public double A() {
-        return this.useExplicitWidth ? this.width : Math.max(this.width, this.x());
+        return this.getComponentWidth();
+    }
+
+    @Override
+    public double getComponentWidth() {
+        return this.useExplicitWidth ? this.width : Math.max(this.width, this.getIntrinsicWidth());
     }
 
     public GuiComponent() {
@@ -574,13 +692,23 @@ implements GuiComponentContract {
         this.children = new ArrayList();
     }
 
+    @Deprecated
     public void q(Frame frame, Frame frame2) {
         this.mouseListeners.add(new FrameOutsideChildClickFilterMouseListener(this, frame, frame2));
     }
 
+    public void addOutsideChildClickFilter(Frame frame, Frame childFrame) {
+        this.q(frame, childFrame);
+    }
+
+    @Deprecated
     public boolean t() {
         MousePosition mousePosition = RenderUtils.h();
         return this.getBounds().Z(mousePosition);
+    }
+
+    public boolean isMouseCursorOver() {
+        return this.t();
     }
 
     public void clearMouseListeners() {
@@ -588,7 +716,13 @@ implements GuiComponentContract {
     }
 
     @Override
+    @Deprecated
     public void K(double x) {
+        this.setX(x);
+    }
+
+    @Override
+    public void setX(double x) {
         this.x = x;
     }
 
@@ -600,9 +734,10 @@ implements GuiComponentContract {
         this.globalMouseListeners.add(mouseListener);
     }
 
+    @Deprecated
     public void c() {
-        this.x$src$V$1xc6lqe();
-        if (!(this.tooltipHoverMillis == 0L || this.previousTooltipHoverMillis != this.tooltipHoverMillis || this.w$src$Z$e457mb() && this.V$src$Z$1xhop3l())) {
+        this.deactivateIfPointerOutside();
+        if (!(this.tooltipHoverMillis == 0L || this.previousTooltipHoverMillis != this.tooltipHoverMillis || this.isHovered() && this.isVisible())) {
             this.hideToolTips();
         }
         if (this.toolTips != null) {
@@ -611,12 +746,12 @@ implements GuiComponentContract {
         this.previousTooltipHoverMillis = this.tooltipHoverMillis;
         this.H();
         if (this instanceof FrameComponent) {
-            ((FrameComponent)this).z$src$V$infu7a();
+            ((FrameComponent)this).updateChildClipping();
         }
-        for (GuiComponent guiComponent : this.f()) {
-            if (!guiComponent.V$src$Z$1xhop3l() || this.isChildRenderingSuppressed()) continue;
+        for (GuiComponent guiComponent : this.getChildren()) {
+            if (!guiComponent.isVisible() || this.isChildRenderingSuppressed()) continue;
             try {
-                guiComponent.c();
+                guiComponent.updateComponent();
             }
             catch (Exception exception) {
                 Vape.logThrowable(exception);
@@ -624,19 +759,23 @@ implements GuiComponentContract {
         }
     }
 
+    public void updateComponent() {
+        this.c();
+    }
+
     public /* synthetic */ double double_G() {
-        return this.G$src$D$1b2f02a();
+        return this.getX();
     }
 
     public /* synthetic */ double double_n() {
-        return this.n();
+        return this.getY();
     }
 
     public /* synthetic */ double double_A() {
-        return this.A();
+        return this.getComponentWidth();
     }
 
     public /* synthetic */ double double_L() {
-        return this.L();
+        return this.getRenderedHeight();
     }
 }

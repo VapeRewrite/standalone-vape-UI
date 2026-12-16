@@ -13,25 +13,41 @@ import gg.vape.ui.click.component.layout.PaddedComponent;
 import gg.vape.ui.click.frame.impl.online.OnlineAccountLinkCodeInputComponent;
 import gg.vape.ui.click.frame.impl.online.OnlineConnectionSettingsPageComponent;
 import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.Executor;
 
 public class OnlineAccountLinkCodePageComponent
 extends OnlineConnectionSettingsPageComponent {
-    private boolean q3 = false;
-    private final WrappingTextLabelComponent qR;
-    private final DebouncedTextInputComponent qk = new OnlineAccountLinkCodeInputComponent(this, "Username", 2000L);
+    private boolean registrationInProgress;
+    private final WrappingTextLabelComponent statusMessageLabel;
+    private final DebouncedTextInputComponent usernameInput = new OnlineAccountLinkCodeInputComponent(this, "Username", 2000L);
 
     @Override
-    public void s() {
+    public void initializePage() {
     }
 
-    static void r(OnlineAccountLinkCodePageComponent onlineAccountLinkCodePageComponent) {
-        onlineAccountLinkCodePageComponent.W();
+    public void submitRegistration() {
+        this.usernameInput.clearFocus();
+        if (this.registrationInProgress) {
+            return;
+        }
+        this.registrationInProgress = true;
+        String username = this.usernameInput.getText();
+        if (username.isEmpty()) {
+            this.registrationInProgress = false;
+            return;
+        }
+        ApiServices.getInstance().registerOnlineAccount(username)
+                .thenApplyAsync(response -> this.applyRegistrationResponse(username, response), ClientSettings.UI_EXECUTOR)
+                .whenCompleteAsync(this::handleRegistrationResponse, ClientSettings.UI_EXECUTOR)
+                .exceptionally(this::handleRegistrationException);
     }
 
+    @Deprecated
+    static void r(OnlineAccountLinkCodePageComponent page) {
+        page.submitRegistration();
+    }
 
     public OnlineAccountLinkCodePageComponent() {
-        this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("wrap");
+        this.getComponentLayout().setDefaultConstraints("wrap");
         this.h(new SpacerComponent(0.0, 10.0), new Object[0]);
         WrappingTextLabelComponent wrappingTextLabelComponent = new WrappingTextLabelComponent("Create profile", 0.9);
         wrappingTextLabelComponent.o(this.A());
@@ -39,61 +55,48 @@ extends OnlineConnectionSettingsPageComponent {
         wrappingTextLabelComponent.setBold(true);
         wrappingTextLabelComponent.setTextColor(OnlineAccountLinkCodePageComponent.J.A);
         this.h(wrappingTextLabelComponent, new Object[0]);
-        this.qk.getActionButton().setIconResource("newnext");
-        this.qk.setBackgroundColor(OnlineAccountLinkCodePageComponent.J.t);
-        this.qk.setTextColor(OnlineAccountLinkCodePageComponent.J.h);
-        this.qk.setLeftInset(10.0f);
-        this.qk.setRightInset(6.0f);
-        this.h(this.qk, new Object[0]);
-        this.qR = new WrappingTextLabelComponent("Create a profile to access Vape Online features\n \nYour selected username will not be visible anywhere unless you share it privately, or publicly comment with it", 0.7);
-        this.qR.o(this.A() - 20.0);
-        this.qR.Y(40.0);
-        this.qR.setTextColor(OnlineAccountLinkCodePageComponent.J.Z);
-        this.qR.setBold(true);
-        this.h(new PaddedComponent(10.0, 0.0, this.qR), new Object[0]);
+        this.usernameInput.getActionButton().setIconResource("newnext");
+        this.usernameInput.setBackgroundColor(OnlineAccountLinkCodePageComponent.J.t);
+        this.usernameInput.setTextColor(OnlineAccountLinkCodePageComponent.J.h);
+        this.usernameInput.setLeftInset(10.0f);
+        this.usernameInput.setRightInset(6.0f);
+        this.h(this.usernameInput, new Object[0]);
+        this.statusMessageLabel = new WrappingTextLabelComponent("Create a profile to access Vape Online features\n \nYour selected username will not be visible anywhere unless you share it privately, or publicly comment with it", 0.7);
+        this.statusMessageLabel.setComponentWidth(this.A() - 20.0);
+        this.statusMessageLabel.setComponentHeight(40.0);
+        this.statusMessageLabel.setTextColor(OnlineAccountLinkCodePageComponent.J.Z);
+        this.statusMessageLabel.setBold(true);
+        this.h(new PaddedComponent(10.0, 0.0, this.statusMessageLabel), new Object[0]);
     }
 
-    private void lambda$inputOnEnter$1(ApiResponse apiResponse, Throwable throwable) {
-        if (throwable != null) {
-            this.M("Failed to register 1");
+    private void handleRegistrationResponse(ApiResponse response, Throwable error) {
+        if (error != null) {
+            this.setStatusMessage("Failed to register 1");
             Vape.INSTANCE.getNotificationManager().show("Registration Error", "Something went wrong while registering. ", NotificationType.WARNING, 5000L);
         }
-        this.q3 = false;
+        this.registrationInProgress = false;
     }
 
-    private ApiResponse lambda$inputOnEnter$0(String string, ApiResponse apiResponse) {
-        if (apiResponse.isSuccessful()) {
-            Vape.INSTANCE.getAccountInfo().setUsername(string);
+    private ApiResponse applyRegistrationResponse(String username, ApiResponse response) {
+        if (response.isSuccessful()) {
+            Vape.INSTANCE.getAccountInfo().setUsername(username);
             Vape.INSTANCE.getAccountInfo().getEntitlements().setRegistered(true);
             OnlineConnectionManager.INSTANCE.connect();
         } else {
-            this.M("Registration Error:\n" + apiResponse.getError());
-            Vape.INSTANCE.getNotificationManager().show("Registration Error", apiResponse.getError(), NotificationType.WARNING, 5000L);
+            this.setStatusMessage("Registration Error:\n" + response.getError());
+            Vape.INSTANCE.getNotificationManager().show("Registration Error", response.getError(), NotificationType.WARNING, 5000L);
         }
-        return apiResponse;
+        return response;
     }
 
-    private ApiResponse lambda$inputOnEnter$2(Throwable throwable) {
-        this.M("Failed to register 2");
+    private ApiResponse handleRegistrationException(Throwable error) {
+        this.setStatusMessage("Failed to register 2");
         return null;
     }
 
-    private void M(String string) {
-        this.qR.setText(string);
-        this.qR.setFontScale(0.7);
-        this.qR.setBold(true);
-    }
-
-    private void W() {
-        this.qk.clearFocus();
-        if (!this.q3) {
-            this.q3 = true;
-            String string = this.qk.getText();
-            if (string.isEmpty()) {
-                this.q3 = false;
-                return;
-            }
-            ApiServices.getInstance().registerOnlineAccount(string).thenApplyAsync(arg_0 -> this.lambda$inputOnEnter$0(string, arg_0), (Executor)ClientSettings.UI_EXECUTOR).whenCompleteAsync(this::lambda$inputOnEnter$1, (Executor)ClientSettings.UI_EXECUTOR).exceptionally(this::lambda$inputOnEnter$2);
-        }
+    private void setStatusMessage(String message) {
+        this.statusMessageLabel.setText(message);
+        this.statusMessageLabel.setFontScale(0.7);
+        this.statusMessageLabel.setBold(true);
     }
 }

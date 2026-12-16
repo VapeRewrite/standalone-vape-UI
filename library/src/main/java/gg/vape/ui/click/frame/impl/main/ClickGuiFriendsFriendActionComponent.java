@@ -39,7 +39,7 @@ extends InteractiveComponent {
     @Override
     public void H() {
         super.H();
-        boolean bl = this.w$src$Z$e457mb();
+        boolean bl = this.isHovered();
         this.backgroundAnimation.u(bl);
         GuiRenderPrimitives.B(this.G$src$D$1b2f02a(), this.n(), this.A(), this.L(), this.backgroundAnimation.getInterpolatedColor(), 3.0f);
         double d = this.G$src$D$1b2f02a();
@@ -158,13 +158,13 @@ extends InteractiveComponent {
         this.addButton.setDeriveTextColorFromBackground(false);
         this.addButton.setUppercase(true);
         this.addButton.setUseAlternateFont(true);
-        this.addButton.w("Add friend");
+        this.addButton.setToolTipText("Add friend");
         this.removeButton = new TextButton("REMOVE", 0.625, ClickGuiFriendsFriendActionComponent.J.d, ClickGuiFriendsFriendActionComponent.J.d.brighter(), null, 2.0f, 1.0f, 50.0, 14.0);
         this.removeButton.setNormalTextColor(Color.WHITE);
         this.removeButton.setDeriveTextColorFromBackground(false);
         this.removeButton.setUppercase(true);
         this.removeButton.setUseAlternateFont(true);
-        this.removeButton.w("Remove friend");
+        this.removeButton.setToolTipText("Remove friend");
         this.removeButton.setVisible(false);
         if (string2 != null) {
             this.badge = new ShapeIconComponent(IconShape.ROUNDED_RECT, string2, 10.0, 12.0, 4.0, 2.5f, BADGE_BACKGROUND_COLOR, BADGE_COLOR, 0.5);

@@ -10,11 +10,16 @@ import gg.vape.ui.click.frame.impl.ModuleSearchFrame;
 
 public abstract class FrameHeaderComponent
 extends GuiComponent {
-    private Frame b;
-    private static boolean a;
+    private Frame containingFrame;
+    private static boolean initialized;
 
+    public Frame getContainingFrame() {
+        return this.containingFrame;
+    }
+
+    @Deprecated
     public Frame w$src$Lgg_vape_ui_click_frame_Frame_$y4htd0() {
-        return this.b;
+        return this.getContainingFrame();
     }
 
 
@@ -47,7 +52,7 @@ extends GuiComponent {
     }
 
     public void K(double d, double d2) {
-        for (GuiComponent guiComponent : this.f()) {
+        for (GuiComponent guiComponent : this.getChildren()) {
             guiComponent.K(guiComponent.G$src$D$1b2f02a() + d);
             guiComponent.S(guiComponent.n() + d2);
             if (!(guiComponent instanceof FrameComponent)) continue;
@@ -57,8 +62,8 @@ extends GuiComponent {
 
     @Override
     public void dispatchMouseEvent(GuiMouseEvent guiMouseEvent) {
-        if (guiMouseEvent.getAction().equals((Object)MouseButton.RIGHT_CLICK) && this.b instanceof CollapsibleFrame && !(this.b instanceof ModuleSearchFrame)) {
-            ((CollapsibleFrame)((Object)this.b)).w();
+        if (guiMouseEvent.getAction().equals((Object)MouseButton.RIGHT_CLICK) && this.containingFrame instanceof CollapsibleFrame && !(this.containingFrame instanceof ModuleSearchFrame)) {
+            ((CollapsibleFrame)((Object)this.containingFrame)).toggleCollapseState();
             return;
         }
         super.dispatchMouseEvent(guiMouseEvent);
@@ -71,19 +76,19 @@ extends GuiComponent {
     }
 
     public FrameHeaderComponent(Frame frame) {
-        this.b = frame;
+        this.containingFrame = frame;
     }
 
     public static boolean l$src$Z$w7kfbb() {
-        return a;
+        return initialized;
     }
 
     public static void f(boolean bl) {
-        a = bl;
+        initialized = bl;
     }
 
     public boolean D(int n, int n2) {
-        for (GuiComponent guiComponent : this.f()) {
+        for (GuiComponent guiComponent : this.getChildren()) {
             if (!guiComponent.getBounds().J(n, n2)) continue;
             return false;
         }

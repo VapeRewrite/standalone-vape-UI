@@ -92,7 +92,7 @@ public class ProfileSnapshotGuiBuilder {
                 valueComponent.setExplicitWidth(182.0);
                 valueComponent.setHorizontalInset(0.0);
                 FlowLayoutComponent flowLayoutComponent = new FlowLayoutComponent(SETTING_ROW_WIDTH);
-                flowLayoutComponent.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().Q(true);
+                flowLayoutComponent.getComponentLayout().Q(true);
                 ProfileSnapshotValueResetButtonComponent resetButton = new ProfileSnapshotValueResetButtonComponent(RESET_ICON, this.resetButtonColor, 0.75, 11.0, 11.0, valueComponent, valueSnapshot);
                 resetButton.setVisible(!snapshotValue.isDefault());
                 ((InteractiveComponent)resetButton).setClickListener(() -> this.resetValue((Value<?, ?>)valueSnapshot.getSourceValue()));

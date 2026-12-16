@@ -43,7 +43,7 @@ extends GuiComponent {
 
     @Override
     public double L() {
-        return this.C();
+        return this.getIntrinsicHeight();
     }
 
     @Override

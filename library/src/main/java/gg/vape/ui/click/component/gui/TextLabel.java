@@ -166,11 +166,11 @@ extends InteractiveComponent {
         SmoothFontRenderer fontRenderer = this.useAlternateFont ? this.getAlternateFontRenderer(this.fontScale) : this.getFontRenderer(this.fontScale);
         double textY = this.getTextY();
         Color renderedColor = this.textColor != null
-                ? (this.w$src$Z$e457mb() ? this.textColor.brighter() : this.textColor)
-                : (this.w$src$Z$e457mb() ? TextLabel.J.A : TextLabel.J.Z);
+                ? (this.isHovered() ? this.textColor.brighter() : this.textColor)
+                : (this.isHovered() ? TextLabel.J.A : TextLabel.J.Z);
         if (this.borderColor != null) {
             fontRenderer.W(renderedText, this.G$src$D$1b2f02a() + this.A() / 2.0, textY, renderedColor);
-            GuiRenderPrimitives.P(this.G$src$D$1b2f02a(), this.n(), this.A(), this.L(), this.w$src$Z$e457mb() ? this.borderColor.brighter() : this.borderColor, 1.5f, 0.75f, 1.0f);
+            GuiRenderPrimitives.P(this.G$src$D$1b2f02a(), this.n(), this.A(), this.L(), this.isHovered() ? this.borderColor.brighter() : this.borderColor, 1.5f, 0.75f, 1.0f);
             return;
         }
         if (this.centered) {

@@ -24,7 +24,7 @@ extends TextInputComponentBase {
 
     @Override
     public double C() {
-        return this.V$src$Z$1xhop3l() ? 22.5 : 0.0;
+        return this.isVisible() ? 22.5 : 0.0;
     }
 
     @Override

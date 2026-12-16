@@ -42,7 +42,7 @@ extends BooleanToggleComponent {
 
     @Override
     protected void synchronizeValueState() {
-        if (this.targetFrameClass != null && ((GuiComponent)ClientSettings.getFrame(this.targetFrameClass)).V$src$Z$1xhop3l() != this.isOn() && !this.isAnimating()) {
+        if (this.targetFrameClass != null && ((GuiComponent)ClientSettings.getFrame(this.targetFrameClass)).isVisible() != this.isOn() && !this.isAnimating()) {
             this.toggle();
         }
         super.synchronizeValueState();

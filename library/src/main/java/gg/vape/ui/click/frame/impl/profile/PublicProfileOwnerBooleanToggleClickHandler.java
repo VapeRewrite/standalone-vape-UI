@@ -11,8 +11,8 @@ implements GuiMouseListener {
     private final BooleanToggleComponent dependentToggle;
 
     @Override
-    public void g(Point point, MouseClickButton mouseClickButton) {
-        this.dependentToggle.setVisible(!this.dependentToggle.V$src$Z$1xhop3l());
+    public void onMouseClick(Point point, MouseClickButton mouseClickButton) {
+        this.dependentToggle.setVisible(!this.dependentToggle.isVisible());
     }
 
     PublicProfileOwnerBooleanToggleClickHandler(BooleanToggleComponent dependentToggle) {

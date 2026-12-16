@@ -58,8 +58,8 @@ extends PanelComponent {
             this.selectedFilterPanel.setExplicitHeight(26.0);
             this.suggestionsPanel.setVisible(false);
         }
-        this.tokenSelector.H(true);
-        this.selectedFilterPanel.H(true);
+        this.tokenSelector.refreshLayoutAndChildren(true);
+        this.selectedFilterPanel.refreshLayoutAndChildren(true);
         if (changed) {
             this.refreshSuggestions();
         }
@@ -158,7 +158,7 @@ extends PanelComponent {
 
     public PublicProfileSearchFilterPanel(double d, Runnable runnable) {
         super(d, 42.0);
-        this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("wrap");
+        this.getComponentLayout().setDefaultConstraints("wrap");
         this.searchCallback = runnable;
         this.buildSortButtons();
         Runnable selectorChanged = this::executeSearch;
@@ -169,7 +169,7 @@ extends PanelComponent {
         this.suggestionsPanel.setShowDisabledOverlay(false);
         this.selectedFilterPanel = new PublicProfileSelectedFilterPanel(this, d, 26.0);
         this.selectedFilterPanel.setShowDisabledOverlay(false);
-        this.selectedFilterPanel.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("wrap");
+        this.selectedFilterPanel.getComponentLayout().setDefaultConstraints("wrap");
         this.selectedFilterPanel.h(this.tokenSelector, new Object[0]);
         this.selectedFilterPanel.h(new SpacerComponent(1.0, 4.0), new Object[0]);
         this.selectedFilterPanel.h(new PaddedComponent(3.0, 0.0, 4.0, 4.0, this.suggestionsPanel), new Object[0]);
@@ -182,7 +182,7 @@ extends PanelComponent {
     private void buildSortButtons() {
         this.sortButtonsPanel = new PanelComponent(this.A(), 20.0);
         this.sortButtonsPanel.setShowDisabledOverlay(false);
-        this.sortButtonsPanel.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("widthwrap");
+        this.sortButtonsPanel.getComponentLayout().setDefaultConstraints("widthwrap");
         for (PublicProfileSortMode publicProfileSortMode : PublicProfileSortMode.VALUES) {
             PublicProfileSortModeButton publicProfileSortModeButton = new PublicProfileSortModeButton(publicProfileSortMode.getDisplayName().toUpperCase(), 0.7, PublicProfileSearchFilterPanel.J.B, PublicProfileSearchFilterPanel.J.O, publicProfileSortMode);
             publicProfileSortModeButton.setCornerRadius(7.0f);

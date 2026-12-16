@@ -7,17 +7,17 @@ import java.awt.Color;
 
 public class ClickGuiQuickActionsOnlineSettingsButton
 extends IconButtonComponent {
-    final ClickGuiQuickActionsComponent PY;
+    private final ClickGuiQuickActionsComponent quickActionsComponent;
 
 
     public ClickGuiQuickActionsOnlineSettingsButton(ClickGuiQuickActionsComponent clickGuiQuickActionsComponent, String string, double d) {
         super(string, d);
-        this.PY = clickGuiQuickActionsComponent;
+        this.quickActionsComponent = clickGuiQuickActionsComponent;
     }
 
     @Override
     public void H() {
-        if (this.w$src$Z$e457mb()) {
+        if (this.isHovered()) {
             GuiRenderPrimitives.V(this.G$src$D$1b2f02a() + 1.5, this.n() + 4.0, 11.0, 1.0, new Color(255, 255, 255, 15));
         }
         super.H();

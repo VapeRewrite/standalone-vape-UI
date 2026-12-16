@@ -130,7 +130,7 @@ extends GuiComponent {
         double height = this.L();
         if (this.linkText != null && this.linkWidth > 0.0) {
             MousePosition mousePosition = RenderUtils.h();
-            this.linkHovered = (double)mousePosition.O >= this.linkX && (double)mousePosition.O <= this.linkX + this.linkWidth && (double)mousePosition.H >= this.linkY && (double)mousePosition.H <= this.linkY + this.linkHeight;
+            this.linkHovered = (double)mousePosition.screenX >= this.linkX && (double)mousePosition.screenX <= this.linkX + this.linkWidth && (double)mousePosition.screenY >= this.linkY && (double)mousePosition.screenY <= this.linkY + this.linkHeight;
         } else {
             this.linkHovered = false;
         }

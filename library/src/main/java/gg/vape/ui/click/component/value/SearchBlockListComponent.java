@@ -41,7 +41,7 @@ extends AbstractListValueComponent {
 
     private void openEditor() {
         Frame frame;
-        if (this.mode == ValueComponentMode.STANDALONE && this.getParentFrameComponent() != null && (frame = this.getParentFrameComponent().L$src$Lgg_vape_ui_click_frame_Frame_$1djx6sa()) instanceof ClickGuiMainFrame) {
+        if (this.mode == ValueComponentMode.STANDALONE && this.getParentFrameComponent() != null && (frame = this.getParentFrameComponent().getContainingFrame()) instanceof ClickGuiMainFrame) {
             ClickGuiMainFrame clickGuiMainFrame = (ClickGuiMainFrame)frame;
             ClickGuiModulesSidecarPanel clickGuiModulesSidecarPanel = new ClickGuiModulesSidecarPanel(null);
             clickGuiModulesSidecarPanel.setFavoriteVisible(false);
@@ -214,7 +214,7 @@ extends AbstractListValueComponent {
         this.addClickListener(new SearchBlockListOpenClickListener(this));
         if (valueComponentMode != ValueComponentMode.STANDALONE) {
             this.dropdownLayer = new SearchBlockListDropdownLayer(this);
-            ClientSettings.INSTANCE.getActiveStack().q(this.dropdownLayer);
+            ClientSettings.INSTANCE.getActiveStack().addFrame(this.dropdownLayer);
         }
     }
 

@@ -12,7 +12,7 @@ implements GuiMouseListener {
     final GuiClickListener clickListener;
 
     @Override
-    public void g(Point point, MouseClickButton mouseClickButton) {
+    public void onMouseClick(Point point, MouseClickButton mouseClickButton) {
         this.clickListener.onPrimaryClick();
     }
 

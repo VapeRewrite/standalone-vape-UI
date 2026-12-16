@@ -21,62 +21,116 @@ import java.awt.Color;
 
 public class QuickActionsFrame
 extends Frame {
-    private DoubleAnimation m_;
-    private QuickActionRowComponent m0;
-    private int mG;
-    private QuickActionRowComponent mP;
-    private DoubleAnimation mI = new DoubleAnimation(0.15, 0.0, 100.0);
-    private QuickActionRowComponent mF;
-    private QuickActionRowComponent mX;
-    private QuickActionRowComponent mO;
-    private QuickActionRowComponent mW;
+    private DoubleAnimation slideAnimation;
+    private QuickActionRowComponent partyOverlayAction;
+    private int transitionState;
+    private QuickActionRowComponent rearviewAction;
+    private DoubleAnimation backdropOpacityAnimation = new DoubleAnimation(0.15, 0.0, 100.0);
+    private QuickActionRowComponent textGuiAction;
+    private QuickActionRowComponent duelInfoAction;
+    private QuickActionRowComponent targetInfoAction;
+    private QuickActionRowComponent radarAction;
 
+    public QuickActionRowComponent getTextGuiAction() {
+        return this.textGuiAction;
+    }
+
+    @Deprecated
     public QuickActionRowComponent m$src$Lgg_vape_ui_click_frame_impl_quickactions_QuickA$1kmfigl() {
-        return this.mF;
+        return this.getTextGuiAction();
+    }
+
+    public QuickActionRowComponent getDuelInfoAction() {
+        return this.duelInfoAction;
+    }
+
+    @Deprecated
+    public QuickActionRowComponent Y$src$Lgg_vape_ui_click_frame_impl_quickactions_QuickA$p4ezt5() {
+        return this.getDuelInfoAction();
+    }
+
+    public QuickActionRowComponent getRearviewAction() {
+        return this.rearviewAction;
+    }
+
+    @Deprecated
+    public QuickActionRowComponent N$src$Lgg_vape_ui_click_frame_impl_quickactions_QuickA$1smecqc() {
+        return this.getRearviewAction();
+    }
+
+    public QuickActionRowComponent getTargetInfoAction() {
+        return this.targetInfoAction;
+    }
+
+    public QuickActionRowComponent getPartyOverlayAction() {
+        return this.partyOverlayAction;
+    }
+
+    public QuickActionRowComponent getRadarAction() {
+        return this.radarAction;
+    }
+
+    @Deprecated
+    public QuickActionRowComponent E$src$Lgg_vape_ui_click_frame_impl_quickactions_QuickA$1snij4t() {
+        return this.getRadarAction();
+    }
+
+    public int getTransitionState() {
+        return this.transitionState;
+    }
+
+    public void setTransitionState(int transitionState) {
+        this.transitionState = transitionState;
+    }
+
+    @Deprecated
+    public int Q$src$I$1o5zb27() {
+        return this.getTransitionState();
+    }
+
+    @Deprecated
+    public void w(int transitionState) {
+        this.setTransitionState(transitionState);
     }
 
     public QuickActionsFrame() {
-        this.m_ = new DoubleAnimation(0.15, 0.0, 1.0);
-        this.mF = new QuickActionRowComponent("Text GUI", "newtextgui", 0.9, 6);
-        this.mP = new QuickActionRowComponent("Rearview", "newrearview", 0.9, 7);
-        this.mX = new QuickActionRowComponent("Duel Info", "newduelinfo", 0.9, 7);
-        this.mO = new QuickActionRowComponent("Target Info", "newtargetinfo", 0.9, 7);
-        this.m0 = new QuickActionRowComponent("Party Overlay", "party@2x", 0.9, 7);
-        this.mW = new QuickActionRowComponent("Radar", "newradar", 0.9, 7);
-        this.I2 = false;
+        this.slideAnimation = new DoubleAnimation(0.15, 0.0, 1.0);
+        this.textGuiAction = new QuickActionRowComponent("Text GUI", "newtextgui", 0.9, 6);
+        this.rearviewAction = new QuickActionRowComponent("Rearview", "newrearview", 0.9, 7);
+        this.duelInfoAction = new QuickActionRowComponent("Duel Info", "newduelinfo", 0.9, 7);
+        this.targetInfoAction = new QuickActionRowComponent("Target Info", "newtargetinfo", 0.9, 7);
+        this.partyOverlayAction = new QuickActionRowComponent("Party Overlay", "party@2x", 0.9, 7);
+        this.radarAction = new QuickActionRowComponent("Radar", "newradar", 0.9, 7);
+        this.movable = false;
         this.D(false);
         this.setDisabledOverlayColor(QuickActionsFrame.J.i);
-        this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M(false);
-        this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("wrap");
+        this.getComponentLayout().setLayoutChildrenVertically(false);
+        this.getComponentLayout().setDefaultConstraints("wrap");
         PublicProfilesFrameHeaderActionComponent publicProfilesFrameHeaderActionComponent = new PublicProfilesFrameHeaderActionComponent(this, "newoverlays", "Overlays", 0.7);
         publicProfilesFrameHeaderActionComponent.O$src$Lgg_vape_ui_click_component_SquareIconButtonComp$z3cp96().clearClickListeners();
         publicProfilesFrameHeaderActionComponent.O$src$Lgg_vape_ui_click_component_SquareIconButtonComp$z3cp96().addClickListener(new QuickActionsHeaderCloseCallback(this));
-        this.mF.setTargetFrameClass(TextGuiSettingsFrame.class);
-        this.mP.setTargetFrameClass(OnlinePlayerPreviewSettingsFrame.class);
-        this.mX.setTargetFrameClass(OnlineCombatStatsSettingsFrame.class);
-        this.mO.setTargetFrameClass(TargetInfoSettingsFrame.class);
-        this.m0.setTargetFrameClass(OnlineActivitySettingsFrame.class);
-        this.mW.setTargetFrameClass(OnlineRadarSettingsFrame.class);
+        this.textGuiAction.setTargetFrameClass(TextGuiSettingsFrame.class);
+        this.rearviewAction.setTargetFrameClass(OnlinePlayerPreviewSettingsFrame.class);
+        this.duelInfoAction.setTargetFrameClass(OnlineCombatStatsSettingsFrame.class);
+        this.targetInfoAction.setTargetFrameClass(TargetInfoSettingsFrame.class);
+        this.partyOverlayAction.setTargetFrameClass(OnlineActivitySettingsFrame.class);
+        this.radarAction.setTargetFrameClass(OnlineRadarSettingsFrame.class);
         this.Y(publicProfilesFrameHeaderActionComponent);
         this.h(new ColorDividerComponent(QuickActionsFrame.J.l), new Object[0]);
-        this.addChildren(this.mF, this.mP, this.mX, this.mO, this.m0, this.mW);
+        this.addChildren(this.textGuiAction, this.rearviewAction, this.duelInfoAction, this.targetInfoAction, this.partyOverlayAction, this.radarAction);
         this.setVisible(false);
         this.L(false, false);
     }
 
     @Override
     public void g(GuiMouseEvent guiMouseEvent) {
-        if (!this.w$src$Z$e457mb()) {
-            this.mG = 3;
+        if (!this.isHovered()) {
+            this.transitionState = 3;
         }
     }
 
     @Override
     public void M() {
-    }
-
-    public QuickActionRowComponent Y$src$Lgg_vape_ui_click_frame_impl_quickactions_QuickA$p4ezt5() {
-        return this.mX;
     }
 
     @Override
@@ -88,13 +142,10 @@ extends Frame {
         return "Overlays";
     }
 
-    public static int Y(QuickActionsFrame quickActionsFrame, int n) {
-        quickActionsFrame.mG = n;
-        return quickActionsFrame.mG;
-    }
-
-    public QuickActionRowComponent N$src$Lgg_vape_ui_click_frame_impl_quickactions_QuickA$1smecqc() {
-        return this.mP;
+    @Deprecated
+    public static int Y(QuickActionsFrame quickActionsFrame, int transitionState) {
+        quickActionsFrame.setTransitionState(transitionState);
+        return quickActionsFrame.getTransitionState();
     }
 
     @Override
@@ -103,46 +154,34 @@ extends Frame {
         if (clientSettingsSearchFrame == null) {
             return;
         }
-        if (this.mG == 1) {
-            this.mG = 2;
-            this.mI.J();
-            this.m_.J();
+        if (this.transitionState == 1) {
+            this.transitionState = 2;
+            this.backdropOpacityAnimation.J();
+            this.slideAnimation.J();
         }
-        if (this.mG == 3) {
-            this.mG = 4;
-            this.mI.J();
-            this.m_.J();
+        if (this.transitionState == 3) {
+            this.transitionState = 4;
+            this.backdropOpacityAnimation.J();
+            this.slideAnimation.J();
         }
-        if (this.mG == 4 && this.mI.getInterpolatedValue().doubleValue() == this.mI.getStartValue()) {
-            this.mG = 0;
+        if (this.transitionState == 4 && this.backdropOpacityAnimation.getInterpolatedValue().doubleValue() == this.backdropOpacityAnimation.getStartValue()) {
+            this.transitionState = 0;
             this.setVisible(false);
             return;
         }
-        if (this.m_.getInterpolatedValue().doubleValue() != this.m_.getEndValue()) {
+        if (this.slideAnimation.getInterpolatedValue().doubleValue() != this.slideAnimation.getEndValue()) {
             this.D(true);
             this.h(new RectData(clientSettingsSearchFrame.G$src$D$1b2f02a(), clientSettingsSearchFrame.n(), clientSettingsSearchFrame.A(), clientSettingsSearchFrame.L()));
             this.K(clientSettingsSearchFrame.G$src$D$1b2f02a());
-            this.S(clientSettingsSearchFrame.n() + clientSettingsSearchFrame.L() - 2.0 - this.L() * this.m_.getInterpolatedValue());
-            this.l$src$V$1mibm4x();
+            this.S(clientSettingsSearchFrame.n() + clientSettingsSearchFrame.L() - 2.0 - this.L() * this.slideAnimation.getInterpolatedValue());
+            this.refreshLayoutAfterChildrenChange();
         }
         if (this.G$src$D$1b2f02a() != clientSettingsSearchFrame.G$src$D$1b2f02a() || this.n() != clientSettingsSearchFrame.n()) {
-            this.M(clientSettingsSearchFrame.G$src$D$1b2f02a(), clientSettingsSearchFrame.n() + clientSettingsSearchFrame.L() - 2.0 - this.L() * this.m_.getInterpolatedValue());
+            this.M(clientSettingsSearchFrame.G$src$D$1b2f02a(), clientSettingsSearchFrame.n() + clientSettingsSearchFrame.L() - 2.0 - this.L() * this.slideAnimation.getInterpolatedValue());
         }
-        this.S(clientSettingsSearchFrame.n() + clientSettingsSearchFrame.L() - 2.0 - this.L() * this.m_.getInterpolatedValue());
-        GuiRenderPrimitives.d(clientSettingsSearchFrame.G$src$D$1b2f02a(), clientSettingsSearchFrame.n(), clientSettingsSearchFrame.A(), clientSettingsSearchFrame.L(), new Color(0, 0, 0, this.mI.getInterpolatedValue().intValue()));
+        this.S(clientSettingsSearchFrame.n() + clientSettingsSearchFrame.L() - 2.0 - this.L() * this.slideAnimation.getInterpolatedValue());
+        GuiRenderPrimitives.d(clientSettingsSearchFrame.G$src$D$1b2f02a(), clientSettingsSearchFrame.n(), clientSettingsSearchFrame.A(), clientSettingsSearchFrame.L(), new Color(0, 0, 0, this.backdropOpacityAnimation.getInterpolatedValue().intValue()));
     }
 
-
-    public QuickActionRowComponent E$src$Lgg_vape_ui_click_frame_impl_quickactions_QuickA$1snij4t() {
-        return this.mW;
-    }
-
-    public void w(int n) {
-        this.mG = n;
-    }
-
-    public int Q$src$I$1o5zb27() {
-        return this.mG;
-    }
 }
 

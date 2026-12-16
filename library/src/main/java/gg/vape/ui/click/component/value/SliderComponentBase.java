@@ -19,11 +19,11 @@ extends GuiComponent {
     }
 
     public double getMouseDeltaY() {
-        return RenderUtils.h().H - this.dragStartMousePosition.H;
+        return RenderUtils.h().screenY - this.dragStartMousePosition.screenY;
     }
 
     public double getMouseDeltaX() {
-        return RenderUtils.h().O - this.dragStartMousePosition.O;
+        return RenderUtils.h().screenX - this.dragStartMousePosition.screenX;
     }
 
     public String getLabel() {

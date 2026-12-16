@@ -75,14 +75,14 @@ implements FocusableComponent {
         PopupFrame popupFrame = this.popupFrame;
         if (popupFrame != null) {
             this.positionPopup();
-            this.optionsPanel.H(true);
+            this.optionsPanel.refreshLayoutAndChildren(true);
             this.optionsPanel.c();
         }
     }
 
     @Override
     public void u() {
-        if (this.pressed && !this.w$src$Z$e457mb() && !this.isExpanded()) {
+        if (this.pressed && !this.isHovered() && !this.isExpanded()) {
             this.borderAnimation.J();
             this.pressed = false;
         }
@@ -188,7 +188,7 @@ implements FocusableComponent {
                         DropdownSelectOptionComponent optionComponent = new DropdownSelectOptionComponent(optionText, 0.85);
                         if (option instanceof DescribedOption) {
                             DescribedOption describedOption = (DescribedOption)option;
-                            optionComponent.w(describedOption.getDescription());
+                            optionComponent.setToolTipText(describedOption.getDescription());
                         }
                         if (option instanceof FontOption) {
                             FontOption fontOption = (FontOption)option;
@@ -206,8 +206,8 @@ implements FocusableComponent {
                     }
                 }
                 this.optionsPanel.h(new SpacerComponent(0.0, 0.5), "wrap");
-                this.optionsPanel.setExplicitHeight(Math.min(this.optionsPanel.d$src$D$ibccpu(), this.optionsPanel.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().y()));
-                this.optionsPanel.H(true);
+                this.optionsPanel.setExplicitHeight(Math.min(this.optionsPanel.getViewportHeight(), this.optionsPanel.getComponentLayout().getContentHeight()));
+                this.optionsPanel.refreshLayoutAndChildren(true);
                 this.popupFrame = ClientSettings.createPopup(this, this.optionsPanel, PopupFrame.class);
                 this.popupFrame.addGlobalMouseListener(new DropdownPopupCloseClickHandler(this));
                 ClientSettings.activeComponent = this;
@@ -219,7 +219,7 @@ implements FocusableComponent {
 
     private void updateParentLayout() {
         if (this.getParentFrameComponent() != null) {
-            this.getParentFrameComponent().l$src$V$1mibm4x();
+            this.getParentFrameComponent().refreshLayoutAfterChildrenChange();
         }
     }
 
@@ -256,9 +256,9 @@ implements FocusableComponent {
         this.selectedValue = selectedValue;
         if (selectedValue instanceof DescribedOption) {
             DescribedOption describedOption = (DescribedOption)selectedValue;
-            this.w(describedOption.getDescription());
+            this.setToolTipText(describedOption.getDescription());
         } else {
-            this.w((String)null);
+            this.setToolTipText((String)null);
         }
     }
 
@@ -380,7 +380,7 @@ implements FocusableComponent {
             selectionListener.onSelectionChanged();
         }
         if (this.modeValue != null && !this.modeValue.getDependentValues().isEmpty()) {
-            this.getParentFrameComponent().l$src$V$1mibm4x();
+            this.getParentFrameComponent().refreshLayoutAfterChildrenChange();
         }
     }
 
@@ -394,7 +394,7 @@ implements FocusableComponent {
         this.o(110.0);
         this.optionsByGroup.put(null, options);
         this.optionsPanel = new PanelComponent(110.0, 20.0);
-        this.optionsPanel.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("wrap");
+        this.optionsPanel.getComponentLayout().setDefaultConstraints("wrap");
         this.optionsPanel.t(120.0);
         this.optionsPanel.setShowDisabledOverlay(false);
         this.optionsPanel.setDisabledOverlayColor(DropdownSelectComponent.J.R);

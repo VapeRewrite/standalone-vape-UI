@@ -72,7 +72,7 @@ extends InteractiveComponent {
     public void H() {
         double x = this.G$src$D$1b2f02a();
         double centerY = this.n() + this.L() / 2.0;
-        boolean hovered = this.w$src$Z$e457mb();
+        boolean hovered = this.isHovered();
         this.iconColorAnimation.u(hovered);
         this.labelColorAnimation.u(hovered);
         this.icon.K(x);

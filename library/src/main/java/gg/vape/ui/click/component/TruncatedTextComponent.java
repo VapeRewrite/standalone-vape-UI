@@ -119,10 +119,10 @@ extends GuiComponent {
         boolean textWasTruncated = truncationIndex < this.textSpec.getText().length() - 1;
         if (this.truncationTooltipEnabled && textWasTruncated) {
             String tooltipText = this.textSpec.getText() + (!this.additionalTooltipText.isEmpty() ? "\n" + this.additionalTooltipText : "");
-            this.w(tooltipText);
+            this.setToolTipText(tooltipText);
             return;
         }
-        this.w(!this.additionalTooltipText.isEmpty() ? this.additionalTooltipText : "");
+        this.setToolTipText(!this.additionalTooltipText.isEmpty() ? this.additionalTooltipText : "");
     }
 
     public double getMaxWidth() {

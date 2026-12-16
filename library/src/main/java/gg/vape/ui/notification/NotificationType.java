@@ -8,104 +8,104 @@ public enum NotificationType {
     WARNING("Warning message", new Color(236, 129, 44), new Color(156, 85, 29)),
     ERROR("Error Message", new Color(240, 100, 100), new Color(165, 33, 37));
 
-    private static boolean F;
-    private static final /* synthetic */ NotificationType[] u;
-    Color b;
-    Color D;
-    int M;
-    String p;
+    private static boolean initializationState;
+    private static final /* synthetic */ NotificationType[] ENUM_VALUES;
+    Color outlineColor;
+    Color backgroundColor;
+    int durationMillis;
+    String description;
 
-    public void p(String string) {
-        this.p = string;
+    public void setDescription(String description) {
+        this.description = description;
     }
 
-    public void f(Color color) {
-        this.b = color;
+    public void setOutlineColor(Color color) {
+        this.outlineColor = color;
     }
 
-    public static boolean u() {
-        return F;
+    public static boolean isInitializationStateSet() {
+        return initializationState;
     }
 
     static {
-        if (!NotificationType.i()) {
-            NotificationType.S(true);
+        if (!NotificationType.isInitializationPending()) {
+            NotificationType.setInitializationState(true);
         }
         String[] stringArray = new String[]{"Error Message", "SUCCESS", "FRIENDINVITESENT", "ERROR", "Warning message", "Success message", "WARNING", "Friend invite sent"};
 
 
 
 
-        u = new NotificationType[]{FRIENDINVITESENT, SUCCESS, WARNING, ERROR};
+        ENUM_VALUES = new NotificationType[]{FRIENDINVITESENT, SUCCESS, WARNING, ERROR};
     }
 
     private NotificationType(String string2, Color color, Color color2, int n2) {
-        this.p = string2;
-        this.D = color;
-        this.b = color2;
-        this.M = n2;
+        this.description = string2;
+        this.backgroundColor = color;
+        this.outlineColor = color2;
+        this.durationMillis = n2;
     }
 
     private NotificationType(String string2, Color color, Color color2) {
-        this.p = string2;
-        this.D = color;
-        this.b = color2;
-        this.M = 3000;
+        this.description = string2;
+        this.backgroundColor = color;
+        this.outlineColor = color2;
+        this.durationMillis = 3000;
     }
 
 
-    public void p(int n) {
-        this.M = n;
+    public void setDurationMillis(int durationMillis) {
+        this.durationMillis = durationMillis;
     }
 
-    public static boolean i() {
-        boolean bl = NotificationType.u();
+    public static boolean isInitializationPending() {
+        boolean bl = NotificationType.isInitializationStateSet();
         return !bl;
     }
 
     private NotificationType(Color color, Color color2, int n2) {
-        this.p = "";
-        this.D = color;
-        this.b = color2;
-        this.M = n2;
+        this.description = "";
+        this.backgroundColor = color;
+        this.outlineColor = color2;
+        this.durationMillis = n2;
     }
 
     private NotificationType(Color color, Color color2) {
-        this.p = "";
-        this.D = color;
-        this.b = color2;
-        this.M = 3000;
+        this.description = "";
+        this.backgroundColor = color;
+        this.outlineColor = color2;
+        this.durationMillis = 3000;
     }
 
-    public int G() {
-        return this.M;
+    public int getDurationMillis() {
+        return this.durationMillis;
     }
 
-    public void V(Color color) {
-        this.D = color;
+    public void setBackgroundColor(Color color) {
+        this.backgroundColor = color;
     }
 
-    public Color S() {
-        return this.b;
+    public Color getOutlineColor() {
+        return this.outlineColor;
     }
 
     private NotificationType(String string2, Color color) {
-        this.p = string2;
-        this.D = color;
-        this.b = color.darker();
-        this.M = 3000;
+        this.description = string2;
+        this.backgroundColor = color;
+        this.outlineColor = color.darker();
+        this.durationMillis = 3000;
     }
 
-    public String K() {
-        return this.p;
+    public String getDescription() {
+        return this.description;
     }
 
-    public Color s() {
-        return this.D;
+    public Color getBackgroundColor() {
+        return this.backgroundColor;
     }
 
-    public static void S(boolean bl) {
-        F = bl;
+    public static void setInitializationState(boolean initialized) {
+        initializationState = initialized;
     }
 }
 

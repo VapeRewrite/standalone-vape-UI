@@ -30,7 +30,7 @@ extends GuiComponent {
 
     @Override
     public void u() {
-        if (this.hovered && !this.w$src$Z$e457mb()) {
+        if (this.hovered && !this.isHovered()) {
             this.hovered = false;
         }
         this.syncEnabledState();

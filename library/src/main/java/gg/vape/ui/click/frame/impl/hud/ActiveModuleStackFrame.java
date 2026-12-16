@@ -47,7 +47,7 @@ extends Frame {
     public void u() {
         boolean shouldBeVisible = (ClientSettings.INSTANCE.isInputEnabled()
                 || ClientSettings.INSTANCE.isMainGuiStack()) && !this.activeModules.isEmpty();
-        if (shouldBeVisible != this.V$src$Z$1xhop3l()) {
+        if (shouldBeVisible != this.isVisible()) {
             this.setVisible(shouldBeVisible);
         }
     }

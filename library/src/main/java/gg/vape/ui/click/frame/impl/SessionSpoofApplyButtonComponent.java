@@ -12,19 +12,25 @@ extends TextButton {
     private static final String cb = "Logged in (";
 
     @Override
-    public boolean w$src$Z$e457mb() {
-        if (SessionSpoofFrame.t(this.X_) == null) {
+    public boolean isHovered() {
+        if (SessionSpoofFrame.getActiveSession(this.X_) == null) {
             return false;
         }
-        return super.w$src$Z$e457mb();
+        return super.isHovered();
+    }
+
+    @Override
+    @Deprecated
+    public boolean w$src$Z$e457mb() {
+        return this.isHovered();
     }
 
     @Override
     public void u() {
         MinecraftSessionWrapper minecraftSessionWrapper;
         super.u();
-        if (SessionSpoofFrame.t(this.X_) == null && (minecraftSessionWrapper = Minecraft.Q$src$Lgg_vape_account_MinecraftSessionWrapper_$1ftnn3u()).isNotNull()) {
-            SessionSpoofFrame.i(this.X_).setLabelText(cb + minecraftSessionWrapper.getUsername() + ")");
+        if (SessionSpoofFrame.getActiveSession(this.X_) == null && (minecraftSessionWrapper = Minecraft.Q$src$Lgg_vape_account_MinecraftSessionWrapper_$1ftnn3u()).isNotNull()) {
+            SessionSpoofFrame.getApplyButton(this.X_).setLabelText(cb + minecraftSessionWrapper.getUsername() + ")");
         }
     }
 

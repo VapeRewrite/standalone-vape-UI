@@ -12,8 +12,8 @@ implements GuiClickListener {
     @Override
     public void onPrimaryClick() {
         this.configFrame.setVisible(false);
-        for (GuiComponent guiComponent : this.configFrame.f()) {
-            if (guiComponent == this.configFrame.j$src$Lgg_vape_ui_click_frame_FrameHeaderComponent_$175vsfc()) continue;
+        for (GuiComponent guiComponent : this.configFrame.getChildren()) {
+            if (guiComponent == this.configFrame.getHeaderComponent()) continue;
             guiComponent.setVisible(false);
         }
     }

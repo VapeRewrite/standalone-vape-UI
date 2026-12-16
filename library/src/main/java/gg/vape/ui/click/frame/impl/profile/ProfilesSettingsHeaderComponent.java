@@ -23,7 +23,7 @@ extends ToggleableFrameHeaderComponent {
         super(profilesFrame, title, iconKey, width);
         this.backButton = new IconButtonComponent("moduleback");
         this.profilesFrame = profilesFrame;
-        this.editHiddenProfilesButton.w("Edit hidden profiles");
+        this.editHiddenProfilesButton.setToolTipText("Edit hidden profiles");
         this.editHiddenProfilesButton.addClickListener(new ProfilesHeaderShowAllRowsClickHandler(profilesFrame));
         this.backButton.addClickListener(new ProfilesHeaderApplyPendingProfileClickHandler(profilesFrame));
         this.doneButton.addClickListener(new ProfilesHeaderShowActiveRowsClickHandler(profilesFrame));
@@ -40,8 +40,8 @@ extends ToggleableFrameHeaderComponent {
         super.H();
         SmoothFontRenderer font = this.getFontRenderer(0.9);
         if (this.profilesFrame.getActivePopup() != null) {
-            this.Y(false);
-            this.L$src$Lgg_vape_ui_click_component_IconButtonComponent_$1i7gwfq().setVisible(false);
+            this.setLeadingIconVisible(false);
+            this.getSettingsButton().setVisible(false);
             this.editHiddenProfilesButton.setVisible(false);
             this.doneButton.setVisible(false);
             this.backButton.setOverrideColor(ProfilesSettingsHeaderComponent.J.A);
@@ -51,10 +51,10 @@ extends ToggleableFrameHeaderComponent {
             this.backButton.Y(this.L());
             return;
         }
-        this.Y(true);
+        this.setLeadingIconVisible(true);
         this.backButton.setVisible(false);
         if (this.profilesFrame.isShowingAllProfiles()) {
-            this.L$src$Lgg_vape_ui_click_component_IconButtonComponent_$1i7gwfq().setVisible(false);
+            this.getSettingsButton().setVisible(false);
             this.profilesFrame.closePopupAndDiscardDraft();
             this.editHiddenProfilesButton.setVisible(false);
             this.doneButton.setVisible(true);
@@ -63,7 +63,7 @@ extends ToggleableFrameHeaderComponent {
             this.doneButton.S(this.n());
             this.doneButton.Y(this.L());
         } else {
-            this.L$src$Lgg_vape_ui_click_component_IconButtonComponent_$1i7gwfq().setVisible(true);
+            this.getSettingsButton().setVisible(true);
             this.doneButton.setVisible(false);
             this.editHiddenProfilesButton.setVisible(true);
             this.editHiddenProfilesButton.setOverrideColor((Color)null);

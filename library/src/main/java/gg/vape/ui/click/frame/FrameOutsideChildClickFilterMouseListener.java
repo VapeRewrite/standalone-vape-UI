@@ -19,11 +19,11 @@ implements GuiMouseListener {
 
 
     @Override
-    public boolean Q(Point point) {
+    public boolean shouldBlockMouseEvent(Point point) {
         if (this.I.getBounds().R(point) && !this.G.getBounds().R(point)) {
             return true;
         }
-        return GuiMouseListener.super.Q(point);
+        return GuiMouseListener.super.shouldBlockMouseEvent(point);
     }
 }
 

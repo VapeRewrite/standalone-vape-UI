@@ -30,7 +30,7 @@ extends TextLabel {
         double d2 = smoothFontRenderer.N(this.text) + 1.0;
         double d3 = this.G$src$D$1b2f02a() + this.A() / 2.0;
         double d4 = this.n() + this.L() / 2.0 - d / 2.0;
-        Color color = this.w$src$Z$e457mb() ? this.getTextColor().brighter() : this.getTextColor();
+        Color color = this.isHovered() ? this.getTextColor().brighter() : this.getTextColor();
         smoothFontRenderer.W(this.text, d3, d4, color);
         double d5 = d3 - d2 / 2.0 + 1.0;
         GuiRenderPrimitives.z(d5, d4 + d, d5 + d2, d4 + d, 1.0, 1.5, color);

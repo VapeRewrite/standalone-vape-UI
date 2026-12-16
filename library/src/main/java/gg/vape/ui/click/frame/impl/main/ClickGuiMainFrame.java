@@ -73,8 +73,8 @@ extends OutlinedFrameBase {
         }
         this.F();
         this.setHovered(true);
-        for (GuiComponent guiComponent : this.f()) {
-            if (!guiComponent.V$src$Z$1xhop3l() || !guiComponent.t()) continue;
+        for (GuiComponent guiComponent : this.getChildren()) {
+            if (!guiComponent.isVisible() || !guiComponent.t()) continue;
             if (bl) {
                 if (guiComponent != this.frameOverlayController.getNavigationPanel() && guiComponent != this.frameOverlayController.getBackdrop()) continue;
                 guiComponent.J();
@@ -134,7 +134,7 @@ extends OutlinedFrameBase {
         }
         if (this.activePage == clickGuiPanelBase) {
             clickGuiPanelBase.Z$src$V$15w0jcm();
-            clickGuiPanelBase.H(true);
+            clickGuiPanelBase.refreshLayoutAndChildren(true);
             return;
         }
         if (this.activePage != null) {
@@ -248,16 +248,16 @@ extends OutlinedFrameBase {
         this.g(false);
         this.L(false, true);
         this.Y(true);
-        ComponentLayout componentLayout = this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij();
-        componentLayout.t(false);
-        componentLayout.M(false);
-        componentLayout.U(false);
-        componentLayout.I(false);
-        componentLayout.u(false);
+        ComponentLayout componentLayout = this.getComponentLayout();
+        componentLayout.setNormalizeRowWidths(false);
+        componentLayout.setLayoutChildrenVertically(false);
+        componentLayout.setFitRowsToWidth(false);
+        componentLayout.setEqualizeRowHeights(false);
+        componentLayout.setScaleRowsToMatchWidestWidth(false);
         this.header = new ClickGuiMainFrameHeader(this);
         this.Y(this.header);
         this.contentPanel = new PanelComponent(FRAME_WIDTH, FRAME_HEIGHT - HEADER_HEIGHT);
-        this.contentPanel.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("widthwrap");
+        this.contentPanel.getComponentLayout().setDefaultConstraints("widthwrap");
         this.contentPanel.setShowDisabledOverlay(false);
         this.contentPanel.setShadowEnabled(false);
         this.h(this.contentPanel, new Object[0]);
@@ -326,7 +326,7 @@ extends OutlinedFrameBase {
             this.contentPanel.K(d3);
             this.contentPanel.o(FRAME_WIDTH);
             this.contentPanel.h(null);
-            this.contentPanel.H(true);
+            this.contentPanel.refreshLayoutAndChildren(true);
             d2 = 10.0 * d4;
             if (this.activePage != null && d2 != this.lastContentInset) {
                 this.lastContentInset = d2;
@@ -340,7 +340,7 @@ extends OutlinedFrameBase {
         this.contentPanel.K(d8);
         this.contentPanel.o(FRAME_WIDTH);
         this.contentPanel.h(null);
-        this.contentPanel.H(true);
+        this.contentPanel.refreshLayoutAndChildren(true);
         double d9 = 0.0;
         if (this.activePage != null && d9 != this.lastContentInset) {
             this.lastContentInset = d9;

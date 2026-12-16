@@ -27,7 +27,7 @@ extends SimpleTextLabelComponent {
 
     @Override
     public void H() {
-        if (!this.targetComponent.w$src$Z$e457mb() || !this.targetComponent.t() || !this.targetComponent.V$src$Z$1xhop3l() || this.targetComponent.L$src$Lgg_vape_ui_click_frame_Frame_$1djx6sa() != null && !this.targetComponent.L$src$Lgg_vape_ui_click_frame_Frame_$1djx6sa().i$src$Z$1f7f2w6()) {
+        if (!this.targetComponent.isHovered() || !this.targetComponent.isMouseCursorOver() || !this.targetComponent.isVisible() || this.targetComponent.getContainingFrame() != null && !this.targetComponent.getContainingFrame().i$src$Z$1f7f2w6()) {
             this.targetComponent.hideToolTips();
             return;
         }

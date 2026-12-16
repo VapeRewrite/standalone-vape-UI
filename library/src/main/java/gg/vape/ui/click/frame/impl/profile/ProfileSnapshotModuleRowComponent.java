@@ -46,7 +46,7 @@ extends InteractiveComponent {
             GuiRenderPrimitives.B(this.G$src$D$1b2f02a(), this.n() + 1.0, this.A(), this.L() - 2.0, ProfileSnapshotModuleRowComponent.J.m, 2.0f);
             GuiRenderPrimitives.P(this.G$src$D$1b2f02a(), this.n() + 1.0, this.A(), this.L() - 2.0, ProfileSnapshotModuleRowComponent.J.l, 2.0f, 0.9f, 1.0f);
         }
-        if (this.w$src$Z$e457mb()) {
+        if (this.isHovered()) {
             GuiRenderPrimitives.B(this.G$src$D$1b2f02a(), this.n() + 1.0, this.A(), this.L() - 2.0, new Color(255, 255, 255, 7), 2.0f);
         }
         float f = (float)(this.G$src$D$1b2f02a() + this.A() - 8.0);

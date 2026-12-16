@@ -1,15 +1,17 @@
 package gg.vape.ui.click.frame;
 
 public interface CollapsibleFrame {
+    @Deprecated
     public void w();
 
+    @Deprecated
     public boolean q();
 
-    default public /* synthetic */ void void_w() {
+    default public void toggleCollapseState() {
         this.w();
     }
 
-    default public /* synthetic */ boolean boolean_q() {
+    default public boolean isCollapseStateActive() {
         return this.q();
     }
 }

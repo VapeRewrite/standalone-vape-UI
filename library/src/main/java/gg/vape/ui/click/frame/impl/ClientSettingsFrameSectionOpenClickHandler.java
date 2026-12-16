@@ -7,17 +7,17 @@ import gg.vape.ui.click.frame.impl.ClientSettingsSectionFrame;
 
 public class ClientSettingsFrameSectionOpenClickHandler
 implements GuiClickListener {
-    final String c;
-    final ClientSettingsFrame I;
+    private final String sectionName;
+    private final ClientSettingsFrame settingsFrame;
 
     @Override
     public void onPrimaryClick() {
-        ClientSettingsSectionFrame clientSettingsSectionFrame = ClientSettingsFrame.m(this.I, this.c);
-        clientSettingsSectionFrame.addChildren((GuiComponent[])ClientSettingsFrame.t(this.I).get(this.c));
+        ClientSettingsSectionFrame sectionFrame = ClientSettingsFrame.openSection(this.settingsFrame, this.sectionName);
+        sectionFrame.addChildren(this.settingsFrame.getSectionComponents().get(this.sectionName));
     }
 
-    public ClientSettingsFrameSectionOpenClickHandler(ClientSettingsFrame sG2, String string) {
-        this.I = sG2;
-        this.c = string;
+    public ClientSettingsFrameSectionOpenClickHandler(ClientSettingsFrame settingsFrame, String sectionName) {
+        this.settingsFrame = settingsFrame;
+        this.sectionName = sectionName;
     }
 }

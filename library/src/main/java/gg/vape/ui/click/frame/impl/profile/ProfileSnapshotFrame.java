@@ -62,7 +62,7 @@ extends Frame {
         this.rootPanel.h(paddedComponent2, new Object[0]);
         this.rootPanel.h(new SpacerComponent(2.0, 0.0), new Object[0]);
         this.rootPanel.h(this.detailsContainer, new Object[0]);
-        this.detailsContainer.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("wrap");
+        this.detailsContainer.getComponentLayout().setDefaultConstraints("wrap");
         this.detailsContainer.h(panelComponent, "alignright");
         this.detailsContainer.h(this.moduleDetailsPanel, new Object[0]);
         this.closeButton.addClickListener(this::showCloseConfirmation);
@@ -98,7 +98,7 @@ extends Frame {
 
     @Override
     public void c() {
-        this.H(true);
+        this.refreshLayoutAndChildren(true);
         GuiRenderPrimitives.P(this.G$src$D$1b2f02a() - 0.5, this.n() - 0.5, this.A() + 1.0, this.L() + 1.0 + 2.0, ProfileSnapshotFrame.J.y, 2.0f, 0.8f, 1.0f);
         super.c();
     }
@@ -126,7 +126,7 @@ extends Frame {
     }
 
     private void showCloseConfirmation() {
-        ConfirmationDialogComponent.show(this.L$src$Lgg_vape_ui_click_frame_Frame_$1djx6sa(), "Do you want to apply changes to profile?", "Apply", null, this::applyChangesAndClose, 80.0, "Discard", this::discardChangesAndClose);
+        ConfirmationDialogComponent.show(this.getContainingFrame(), "Do you want to apply changes to profile?", "Apply", null, this::applyChangesAndClose, 80.0, "Discard", this::discardChangesAndClose);
     }
 
     public void resetAllSettings() {

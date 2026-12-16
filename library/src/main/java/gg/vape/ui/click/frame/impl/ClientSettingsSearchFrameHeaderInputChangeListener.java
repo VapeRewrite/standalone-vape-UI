@@ -7,21 +7,21 @@ import gg.vape.ui.click.frame.impl.ClientSettingsSearchFrameHeader;
 
 public class ClientSettingsSearchFrameHeaderInputChangeListener
 implements GuiKeyTypedListener {
-    final ClientSettingsSearchFrameHeader W;
-    final ClientSettingsSearchFrame y;
+    private final ClientSettingsSearchFrameHeader searchHeader;
+    private final ClientSettingsSearchFrame searchFrame;
 
 
     @Override
     public void onKeyTyped(char c, int n) {
-        if (ClientSettingsSearchFrameHeader.b(this.W) != ClientSettingsSearchFrameHeader.j(this.W).getText().length()) {
-            this.y.rebuildContent();
+        if (this.searchHeader.getPreviousQueryLength() != this.searchHeader.getSearchInput().getText().length()) {
+            this.searchFrame.rebuildContent();
             ClientSettings.activeTooltips = null;
         }
-        ClientSettingsSearchFrameHeader.L(this.W, ClientSettingsSearchFrameHeader.j(this.W).getText().length());
+        this.searchHeader.setPreviousQueryLength(this.searchHeader.getSearchInput().getText().length());
     }
 
     public ClientSettingsSearchFrameHeaderInputChangeListener(ClientSettingsSearchFrameHeader clientSettingsSearchFrameHeader, ClientSettingsSearchFrame clientSettingsSearchFrame) {
-        this.W = clientSettingsSearchFrameHeader;
-        this.y = clientSettingsSearchFrame;
+        this.searchHeader = clientSettingsSearchFrameHeader;
+        this.searchFrame = clientSettingsSearchFrame;
     }
 }

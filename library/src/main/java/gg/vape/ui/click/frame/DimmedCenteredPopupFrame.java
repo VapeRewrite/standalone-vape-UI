@@ -14,7 +14,7 @@ extends CenteredPopupFrame {
 
     @Override
     public void c() {
-        GuiRenderPrimitives.d(this.X$src$Lgg_vape_ui_click_frame_Frame_$1aw5qf9().G$src$D$1b2f02a(), this.X$src$Lgg_vape_ui_click_frame_Frame_$1aw5qf9().n(), this.X$src$Lgg_vape_ui_click_frame_Frame_$1aw5qf9().A(), this.X$src$Lgg_vape_ui_click_frame_Frame_$1aw5qf9().L() + (double)(this.g$src$Z$iczr0v() ? 2 : 0), new Color(0, 0, 0, 100));
+        GuiRenderPrimitives.d(this.getRootFrame().getX(), this.getRootFrame().getY(), this.getRootFrame().getComponentWidth(), this.getRootFrame().getRenderedHeight() + (double)(this.hasHeaderBottomPadding() ? 2 : 0), new Color(0, 0, 0, 100));
         super.c();
     }
 }

@@ -50,11 +50,13 @@ extends TextInputComponentBase {
 
     @Override
     public void u() {
-        int n;
-        if (this.V$src$Z$1xhop3l() && this.moduleSearchHeader != null && (n = this.getText().length()) != this.previousQueryLength) {
-            this.moduleSearchHeader.l$src$V$11ec2hr();
-            this.moduleSearchHeader.K$src$V$10w6uwu();
-            this.previousQueryLength = n;
+        if (this.isVisible() && this.moduleSearchHeader != null) {
+            int queryLength = this.getText().length();
+            if (queryLength != this.previousQueryLength) {
+                this.moduleSearchHeader.collapseExpandedModules();
+                this.moduleSearchHeader.refreshSearchResults();
+                this.previousQueryLength = queryLength;
+            }
         }
     }
 
@@ -74,7 +76,7 @@ extends TextInputComponentBase {
         if (bl) {
             if (guiMouseEvent.getAction().equals((Object)MouseButton.RIGHT_CLICK)) {
                 this.setText("");
-                ((ClientSettingsSearchFrame)this.clientSettingsHeader.w$src$Lgg_vape_ui_click_frame_Frame_$y4htd0()).rebuildContent();
+                ((ClientSettingsSearchFrame)this.clientSettingsHeader.getContainingFrame()).rebuildContent();
             }
             if (ClientSettings.activeComponent != null) {
                 // empty if block
@@ -83,7 +85,7 @@ extends TextInputComponentBase {
         }
         if (ClientSettings.activeComponent != null) {
             ClientSettings.activeComponent = null;
-            this.clientSettingsHeader.a(false);
+            this.clientSettingsHeader.setSearchFocused(false);
             this.setVisible(false);
         }
     }

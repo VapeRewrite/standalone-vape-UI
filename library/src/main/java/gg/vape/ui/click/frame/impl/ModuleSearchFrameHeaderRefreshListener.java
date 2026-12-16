@@ -5,14 +5,14 @@ import gg.vape.ui.click.frame.impl.ModuleSearchFrameHeader;
 
 public class ModuleSearchFrameHeaderRefreshListener
 implements GuiRefreshListener {
-    final ModuleSearchFrameHeader Q;
+    private final ModuleSearchFrameHeader searchHeader;
 
     public ModuleSearchFrameHeaderRefreshListener(ModuleSearchFrameHeader moduleSearchFrameHeader) {
-        this.Q = moduleSearchFrameHeader;
+        this.searchHeader = moduleSearchFrameHeader;
     }
 
     @Override
     public void onRefresh() {
-        this.Q.l$src$V$11ec2hr();
+        this.searchHeader.collapseExpandedModules();
     }
 }

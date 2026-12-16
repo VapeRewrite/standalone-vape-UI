@@ -29,7 +29,7 @@ extends IconButtonComponent {
 
     @Override
     public void F() {
-        if (!this.w$src$Z$e457mb()) {
+        if (!this.isHovered()) {
             this.ringAnimation.J();
         }
         super.F();

@@ -24,196 +24,260 @@ import java.util.List;
 public class SettingsSubpageFrame
 extends OutlinedFrameBase
 implements CollapsibleFrame {
-    private final FrameToolbarComponent fP;
-    private final IconButtonComponent fE;
-    private boolean fH = false;
-    private final String fW;
-    private PanelComponent fh;
-    private CenteredPopupFrame f8;
-    private final IconButtonComponent fy;
-    private final List<GuiComponent> fv = new ArrayList<GuiComponent>();
-    private CenteredPopupFrame fu;
+    private final FrameToolbarComponent toolbarComponent;
+    private final IconButtonComponent settingsNavigationButton;
+    private boolean collapsed;
+    private final String subpageTitle;
+    private PanelComponent sectionPopupContent;
+    private CenteredPopupFrame activeSectionPopup;
+    private final IconButtonComponent collapseToggleButton;
+    private final List<GuiComponent> settingsComponents = new ArrayList<GuiComponent>();
+    private CenteredPopupFrame settingsNavigationPopup;
 
-    private void W() {
-        if (this.fu != null) {
-            ClientSettings.removePopup(this.fu);
-            this.fu = null;
+    private void closeSettingsNavigationPopup() {
+        if (this.settingsNavigationPopup != null) {
+            ClientSettings.removePopup(this.settingsNavigationPopup);
+            this.settingsNavigationPopup = null;
         }
     }
 
-    public void n(GuiComponent ... guiComponentArray) {
-        this.fv.addAll(Arrays.asList(guiComponentArray));
-        for (GuiComponent guiComponent : this.fv) {
-            guiComponent.setDisabledOverlayColor(SettingsSubpageFrame.J.t);
-            if (guiComponent.getBoundValue() == null || guiComponent.getBoundValue().getParent() == null) continue;
-            guiComponent.setDisabledOverlayColor(SettingsSubpageFrame.J.r);
+    public void addSettingsComponents(GuiComponent ... components) {
+        this.settingsComponents.addAll(Arrays.asList(components));
+        for (GuiComponent component : this.settingsComponents) {
+            component.setDisabledOverlayColor(SettingsSubpageFrame.J.t);
+            if (component.getBoundValue() == null || component.getBoundValue().getParent() == null) continue;
+            component.setDisabledOverlayColor(SettingsSubpageFrame.J.r);
         }
     }
 
-    public SettingsSubpageFrame(String string, String string2) {
-        this(string, string2, true, true);
+    @Deprecated
+    public void n(GuiComponent ... components) {
+        this.addSettingsComponents(components);
+    }
+
+    public SettingsSubpageFrame(String title, String subpageTitle) {
+        this(title, subpageTitle, true, true);
     }
 
     @Override
-    public void w() {
-        this.K$src$V$qg5iru();
-        this.i$src$Lgg_vape_ui_click_frame_FrameToolbarComponent_$gnpgc6().restoreDefaultNavigation();
-        this.fH = !this.fH;
-        for (GuiComponent guiComponent : this.f()) {
+    public void toggleCollapseState() {
+        this.handleSettingsBackNavigation();
+        this.toolbarComponent.restoreDefaultNavigation();
+        this.collapsed = !this.collapsed;
+        for (GuiComponent guiComponent : this.getChildren()) {
             if (!guiComponent.isRemovable()) continue;
-            guiComponent.setVisible(!this.fH);
+            guiComponent.setVisible(!this.collapsed);
         }
-        if (this.fH) {
-            this.h$src$V$q8u99h();
+        if (this.collapsed) {
+            this.onCollapsed();
         }
-        this.fy.setIconResource(this.fH ? "downexpand" : "upcollapse");
-        this.H(true);
+        this.collapseToggleButton.setIconResource(this.collapsed ? "downexpand" : "upcollapse");
+        this.refreshLayoutAndChildren(true);
     }
 
-    public SettingsSubpageFrame(String string, String string2, boolean bl, boolean bl2) {
-        this.fW = string2;
-        ComponentLayout componentLayout = this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij();
-        componentLayout.t(false);
-        componentLayout.U(false);
-        componentLayout.M(false);
-        componentLayout.I(false);
-        componentLayout.M("wrap");
-        this.fy = new IconButtonComponent(this.fH ? "downexpand" : "upcollapse", 0.25);
-        this.fy.addClickListener(new SettingsSubpageFrameRefreshClickHandler(this));
-        this.fE = new IconButtonComponent("newsettings", 0.9);
-        this.fE.addClickListener(new SettingsSubpageFrameCollapseClickHandler(this));
-        this.fP = new FrameToolbarComponent(this, string, string2);
-        this.Y(this.fP);
-        if (bl) {
-            this.i$src$Lgg_vape_ui_click_frame_FrameToolbarComponent_$gnpgc6().addEntry(new FrameToolbarEntry(this.fy, false));
-        }
-        if (bl2) {
-            this.i$src$Lgg_vape_ui_click_frame_FrameToolbarComponent_$gnpgc6().addAction(this.fE);
-            this.i$src$Lgg_vape_ui_click_frame_FrameToolbarComponent_$gnpgc6().getCloseButton().addClickListener(this::p);
-        }
-        this.i$src$Lgg_vape_ui_click_frame_FrameToolbarComponent_$gnpgc6().getNavigationButton().addClickListener(this::K$src$V$qg5iru);
+    @Deprecated
+    @Override
+    public void w() {
+        this.toggleCollapseState();
     }
 
+    public SettingsSubpageFrame(String title, String subpageTitle, boolean showCollapseButton, boolean showSettingsButton) {
+        this.subpageTitle = subpageTitle;
+        ComponentLayout componentLayout = this.getComponentLayout();
+        componentLayout.setNormalizeRowWidths(false);
+        componentLayout.setFitRowsToWidth(false);
+        componentLayout.setLayoutChildrenVertically(false);
+        componentLayout.setEqualizeRowHeights(false);
+        componentLayout.setDefaultConstraints("wrap");
+        this.collapseToggleButton = new IconButtonComponent(this.collapsed ? "downexpand" : "upcollapse", 0.25);
+        this.collapseToggleButton.addClickListener(new SettingsSubpageFrameRefreshClickHandler(this));
+        this.settingsNavigationButton = new IconButtonComponent("newsettings", 0.9);
+        this.settingsNavigationButton.addClickListener(new SettingsSubpageFrameCollapseClickHandler(this));
+        this.toolbarComponent = new FrameToolbarComponent(this, title, subpageTitle);
+        this.Y(this.toolbarComponent);
+        if (showCollapseButton) {
+            this.toolbarComponent.addEntry(new FrameToolbarEntry(this.collapseToggleButton, false));
+        }
+        if (showSettingsButton) {
+            this.toolbarComponent.addAction(this.settingsNavigationButton);
+            this.toolbarComponent.getCloseButton().addClickListener(this::toggleSettingsNavigation);
+        }
+        this.toolbarComponent.getNavigationButton().addClickListener(this::handleSettingsBackNavigation);
+    }
+
+    public FrameToolbarComponent getToolbarComponent() {
+        return this.toolbarComponent;
+    }
+
+    @Deprecated
     public FrameToolbarComponent i$src$Lgg_vape_ui_click_frame_FrameToolbarComponent_$gnpgc6() {
-        return this.fP;
+        return this.getToolbarComponent();
     }
 
+    public IconButtonComponent getSettingsNavigationButton() {
+        return this.settingsNavigationButton;
+    }
+
+    @Deprecated
     public IconButtonComponent q$src$Lgg_vape_ui_click_component_IconButtonComponent_$1bvowkh() {
-        return this.fE;
+        return this.getSettingsNavigationButton();
     }
 
-    public void K$src$V$qg5iru() {
-        if (this.f8 != null) {
-            ClientSettings.removePopup(this.f8);
-            this.f8 = null;
+    public void handleSettingsBackNavigation() {
+        if (this.activeSectionPopup != null) {
+            ClientSettings.removePopup(this.activeSectionPopup);
+            this.activeSectionPopup = null;
             ArrayList arrayList = new ArrayList();
-            this.fv.forEach(arg_0 -> SettingsSubpageFrame.lambda$onSettingsBack$0(arrayList, arg_0));
+            this.settingsComponents.forEach(arg_0 -> SettingsSubpageFrame.lambda$onSettingsBack$0(arrayList, arg_0));
             if (arrayList.size() == 1 && arrayList.get(0) instanceof SettingsSectionComponent) {
-                this.fP.restoreDefaultNavigation();
-                this.W();
+                this.toolbarComponent.restoreDefaultNavigation();
+                this.closeSettingsNavigationPopup();
             }
-        } else if (this.fu != null) {
-            this.p();
+        } else if (this.settingsNavigationPopup != null) {
+            this.toggleSettingsNavigation();
         }
     }
 
-    private void D(GuiComponent guiComponent, double d) {
-        guiComponent.setUseExplicitWidth(true);
-        guiComponent.o(d);
-        guiComponent.setExplicitWidth(d);
-        for (GuiComponent guiComponent2 : guiComponent.f()) {
-            this.D(guiComponent2, d);
+    @Deprecated
+    public void K$src$V$qg5iru() {
+        this.handleSettingsBackNavigation();
+    }
+
+    private void setComponentWidthRecursively(GuiComponent component, double width) {
+        component.setUseExplicitWidth(true);
+        component.setComponentWidth(width);
+        component.setExplicitWidth(width);
+        for (GuiComponent child : component.getChildren()) {
+            this.setComponentWidthRecursively(child, width);
         }
     }
 
     private static void lambda$onSettingsBack$0(ArrayList arrayList, GuiComponent guiComponent) {
-        if (guiComponent.V$src$Z$1xhop3l()) {
+        if (guiComponent.isVisible()) {
             arrayList.add(guiComponent);
         }
     }
 
     @Override
+    public boolean isCollapseStateActive() {
+        return this.collapsed;
+    }
+
+    @Deprecated
+    @Override
     public boolean q() {
-        return this.fH;
+        return this.isCollapseStateActive();
     }
 
+    public CenteredPopupFrame getSettingsNavigationPopup() {
+        return this.settingsNavigationPopup;
+    }
+
+    @Deprecated
     public CenteredPopupFrame H$src$Lgg_vape_ui_click_frame_CenteredPopupFrame_$1qmombx() {
-        return this.fu;
+        return this.getSettingsNavigationPopup();
     }
 
+    public void onCollapsed() {
+    }
+
+    @Deprecated
     public void h$src$V$q8u99h() {
+        this.onCollapsed();
     }
 
-    private static Exception a(Exception exception) {
-        return exception;
-    }
-
-    public SettingsSectionComponent s(String string, GuiComponent ... guiComponentArray) {
-        SettingsSectionComponent settingsSectionComponent = new SettingsSectionComponent(string, 0.9, guiComponentArray);
+    public SettingsSectionComponent createSettingsSection(String title, GuiComponent ... components) {
+        SettingsSectionComponent settingsSectionComponent = new SettingsSectionComponent(title, 0.9, components);
         settingsSectionComponent.addClickListener(new SettingsSectionPopupOpenClickHandler(this, settingsSectionComponent));
         return settingsSectionComponent;
     }
 
-    public static CenteredPopupFrame q(SettingsSubpageFrame settingsSubpageFrame) {
-        return settingsSubpageFrame.f8;
+    @Deprecated
+    public SettingsSectionComponent s(String title, GuiComponent ... components) {
+        return this.createSettingsSection(title, components);
     }
 
+    public CenteredPopupFrame getActiveSectionPopup() {
+        return this.activeSectionPopup;
+    }
+
+    @Deprecated
+    public static CenteredPopupFrame q(SettingsSubpageFrame settingsSubpageFrame) {
+        return settingsSubpageFrame.getActiveSectionPopup();
+    }
+
+    public List<GuiComponent> getSettingsComponents() {
+        return this.settingsComponents;
+    }
+
+    @Deprecated
     public List<GuiComponent> h() {
-        return this.fv;
+        return this.getSettingsComponents();
     }
 
     @Override
+    public void refreshLayoutAfterChildrenChange() {
+        super.refreshLayoutAndChildren(true);
+        this.toolbarComponent.updateLayout();
+    }
+
+    @Override
+    @Deprecated
     public void l$src$V$1mibm4x() {
-        super.H(true);
-        this.i$src$Lgg_vape_ui_click_frame_FrameToolbarComponent_$gnpgc6().updateLayout();
+        this.refreshLayoutAfterChildrenChange();
     }
 
     @Override
     public void u() {
         super.u();
-        if (this.fh != null && this.fu != null) {
-            this.fh.l$src$V$1mibm4x();
-            this.fu.l$src$V$1mibm4x();
+        if (this.sectionPopupContent != null && this.settingsNavigationPopup != null) {
+            this.sectionPopupContent.refreshLayoutAfterChildrenChange();
+            this.settingsNavigationPopup.refreshLayoutAfterChildrenChange();
         }
     }
 
     @Override
     public String getName() {
-        return this.fW;
+        return this.subpageTitle;
     }
 
+    public void setActiveSectionPopup(CenteredPopupFrame popup) {
+        this.activeSectionPopup = popup;
+    }
+
+    @Deprecated
     public static CenteredPopupFrame j(SettingsSubpageFrame settingsSubpageFrame, CenteredPopupFrame centeredPopupFrame) {
-        settingsSubpageFrame.f8 = centeredPopupFrame;
-        return settingsSubpageFrame.f8;
+        settingsSubpageFrame.setActiveSectionPopup(centeredPopupFrame);
+        return settingsSubpageFrame.getActiveSectionPopup();
     }
 
-    public void p() {
-        if (this.fu == null) {
-            this.fP.showSettingsNavigation(true);
+    public void toggleSettingsNavigation() {
+        if (this.settingsNavigationPopup == null) {
+            this.toolbarComponent.showSettingsNavigation(true);
             try {
-                double d = this.A();
-                this.fh = new PanelComponent(d, this.L() - this.fP.L());
-                this.fu = ClientSettings.createPopup(this, this.fh, CenteredPopupFrame.class);
-                this.fu.n(18.0);
-                this.fu.o(d);
-                this.fh.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("wrap");
-                this.fu.l$src$V$1mibm4x();
-                this.fh.h(new ColorDividerComponent(SettingsSubpageFrame.J.l, 0.5, d), new Object[0]);
-                this.fh.h(new SpacerComponent(0.0, 0.5), new Object[0]);
-                ArrayList<GuiComponent> arrayList = new ArrayList<GuiComponent>();
-                for (GuiComponent guiComponent : this.fv) {
-                    this.fh.addChildren(guiComponent);
-                    guiComponent.setDisabledOverlayColor(SettingsSubpageFrame.J.r);
-                    if (guiComponent.getBoundValue() != null && guiComponent.getBoundValue().getParent() != null) {
-                        guiComponent.setDisabledOverlayColor(SettingsSubpageFrame.J.r);
+                double popupWidth = this.A();
+                this.sectionPopupContent = new PanelComponent(popupWidth, this.L() - this.toolbarComponent.L());
+                this.settingsNavigationPopup = ClientSettings.createPopup(this, this.sectionPopupContent, CenteredPopupFrame.class);
+                this.settingsNavigationPopup.n(18.0);
+                this.settingsNavigationPopup.o(popupWidth);
+                this.sectionPopupContent.getComponentLayout().setDefaultConstraints("wrap");
+                this.settingsNavigationPopup.refreshLayoutAfterChildrenChange();
+                this.sectionPopupContent.h(new ColorDividerComponent(SettingsSubpageFrame.J.l, 0.5, popupWidth), new Object[0]);
+                this.sectionPopupContent.h(new SpacerComponent(0.0, 0.5), new Object[0]);
+                ArrayList<GuiComponent> visibleSettingsComponents = new ArrayList<GuiComponent>();
+                for (GuiComponent component : this.settingsComponents) {
+                    this.sectionPopupContent.addChildren(component);
+                    component.setDisabledOverlayColor(SettingsSubpageFrame.J.r);
+                    if (component.getBoundValue() != null && component.getBoundValue().getParent() != null) {
+                        component.setDisabledOverlayColor(SettingsSubpageFrame.J.r);
                     }
-                    this.D(guiComponent, d);
-                    if (!guiComponent.V$src$Z$1xhop3l()) continue;
-                    arrayList.add(guiComponent);
+                    this.setComponentWidthRecursively(component, popupWidth);
+                    if (!component.isVisible()) continue;
+                    visibleSettingsComponents.add(component);
                 }
-                this.fu.l$src$V$1mibm4x();
-                if (arrayList.size() == 1 && arrayList.get(0) instanceof SettingsSectionComponent) {
-                    SettingsSectionComponent settingsSectionComponent = (SettingsSectionComponent)arrayList.get(0);
+                this.settingsNavigationPopup.refreshLayoutAfterChildrenChange();
+                if (visibleSettingsComponents.size() == 1 && visibleSettingsComponents.get(0) instanceof SettingsSectionComponent) {
+                    SettingsSectionComponent settingsSectionComponent = (SettingsSectionComponent)visibleSettingsComponents.get(0);
                     settingsSectionComponent.dispatchPrimaryClick();
                 }
             }
@@ -221,19 +285,30 @@ implements CollapsibleFrame {
                 Vape.logThrowable(exception);
             }
         } else {
-            this.fP.restoreDefaultNavigation();
-            this.W();
-            if (this.f8 != null) {
-                ClientSettings.removePopup(this.f8);
-                this.f8 = null;
+            this.toolbarComponent.restoreDefaultNavigation();
+            this.closeSettingsNavigationPopup();
+            if (this.activeSectionPopup != null) {
+                ClientSettings.removePopup(this.activeSectionPopup);
+                this.activeSectionPopup = null;
             }
         }
     }
 
-    public void J(String string, boolean bl) {
+    @Deprecated
+    public void p() {
+        this.toggleSettingsNavigation();
+    }
+
+    public void setSectionVisible(String sectionTitle, boolean visible) {
         for (GuiComponent guiComponent : this.X(new ArrayList<GuiComponent>(Arrays.asList(this)), 0)) {
-            if (!(guiComponent instanceof SettingsSectionComponent) || !((SettingsSectionComponent)guiComponent).A$src$Ljava_lang_String_$9tmd4u().equals(string)) continue;
-            guiComponent.setVisible(bl);
+            if (!(guiComponent instanceof SettingsSectionComponent) || !((SettingsSectionComponent)guiComponent).getTitle().equals(sectionTitle)) continue;
+            guiComponent.setVisible(visible);
         }
     }
+
+    @Deprecated
+    public void J(String sectionTitle, boolean visible) {
+        this.setSectionVisible(sectionTitle, visible);
+    }
+
 }

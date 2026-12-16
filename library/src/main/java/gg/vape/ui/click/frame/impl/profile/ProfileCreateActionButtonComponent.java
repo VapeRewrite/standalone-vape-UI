@@ -28,7 +28,7 @@ extends InteractiveComponent {
             : this.getFontRenderer(this.textScale);
         float iconSize = 8.0f * (float)this.iconScale;
         double contentX = this.G$src$D$1b2f02a() + iconSize / 2.0f + this.iconOffset + this.getHorizontalInset();
-        boolean hovered = this.w$src$Z$e457mb();
+        boolean hovered = this.isHovered();
         if (hovered && this.hoverBackgroundVisible) {
             GuiRenderPrimitives.d(this.G$src$D$1b2f02a(), this.n(), this.A(), this.L(), J.z());
         }

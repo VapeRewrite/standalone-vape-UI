@@ -5,19 +5,17 @@ import gg.vape.ui.click.frame.ToggleableFrameHeaderComponent;
 
 class ToggleableFrameHeaderToggleClickHandler
 implements GuiClickListener {
-    final ToggleableFrameHeaderComponent w;
+    private final ToggleableFrameHeaderComponent header;
 
     @Override
     public void onPrimaryClick() {
-        ToggleableFrameHeaderComponent toggleableFrameHeaderComponent = this.w;
-        boolean bl = !ToggleableFrameHeaderComponent.i(this.w);
-        ToggleableFrameHeaderComponent.a(toggleableFrameHeaderComponent, bl);
-        this.w.R();
+        boolean bl = !ToggleableFrameHeaderComponent.isExpanded(this.header);
+        this.header.setExpanded(bl);
     }
 
 
     ToggleableFrameHeaderToggleClickHandler(ToggleableFrameHeaderComponent toggleableFrameHeaderComponent) {
-        this.w = toggleableFrameHeaderComponent;
+        this.header = toggleableFrameHeaderComponent;
     }
 }
 

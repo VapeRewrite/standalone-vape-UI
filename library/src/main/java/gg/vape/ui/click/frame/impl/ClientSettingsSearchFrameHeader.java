@@ -22,108 +22,117 @@ import java.awt.Color;
 
 public class ClientSettingsSearchFrameHeader
 extends FrameHeaderComponent {
-    private final IconButtonComponent G;
-    private int Q;
-    private final IconButtonComponent v;
+    private final IconButtonComponent manualSyncButton;
+    private int previousQueryLength;
+    private final IconButtonComponent searchFocusButton;
     private final HalfScaleIconButtonComponent legitButton = new HalfScaleIconButtonComponent("legit_switch");
-    private final ModuleSearchInputComponent o;
-    private boolean i;
-    private final IconButtonComponent R = new IconButtonComponent("newsettings", 0.9);
+    private final ModuleSearchInputComponent searchInput;
+    private boolean searchFocused;
+    private final IconButtonComponent settingsButton = new IconButtonComponent("newsettings", 0.9);
 
     public ClientSettingsSearchFrameHeader(ClientSettingsSearchFrame clientSettingsSearchFrame) {
         super(clientSettingsSearchFrame);
-        this.G = new IconButtonComponent("newsync", 0.9);
-        this.v = new IconButtonComponent("newsearch", 0.9);
+        this.manualSyncButton = new IconButtonComponent("newsync", 0.9);
+        this.searchFocusButton = new IconButtonComponent("newsearch", 0.9);
         this.legitButton.addClickListener(() ->
-                ClientSettings.getFrame(ModuleSearchFrame.class).n$src$Lgg_vape_ui_click_frame_impl_ModuleSearchFrameHe$xia8v2().openLegitModules());
-        if (CloseableFrameHeaderComponent.A$src$AI$cq4488() != null) {
-            this.o = new ClientSettingsSearchInputComponent(this, this);
-            this.i = false;
-            this.Q = 0;
+                ClientSettings.getFrame(ModuleSearchFrame.class).getHeader().openLegitModules());
+        if (CloseableFrameHeaderComponent.getLegacyHeaderState() != null) {
+            this.searchInput = new ClientSettingsSearchInputComponent(this, this);
+            this.searchFocused = false;
+            this.previousQueryLength = 0;
             ModuleNameSuggestionProvider moduleNameSuggestionProvider = new ModuleNameSuggestionProvider(true);
             moduleNameSuggestionProvider.setComparator(null);
-            this.o.setSuggestionProvider(moduleNameSuggestionProvider);
-            this.R.addClickListener(new ClientSettingsSearchFrameHeaderSettingsToggleClickHandler(this));
-            this.R.w("Open settings");
-            this.v.addClickListener(new ClientSettingsSearchFrameHeaderSearchFocusClickHandler(this));
-            this.v.w("Search for modules");
-            this.G.addClickListener(new ClientSettingsSearchFrameHeaderManualSyncClickHandler(this));
-            this.G.w("Save your profiles to the cloud");
-            this.o.addKeyTypedListener(new ClientSettingsSearchFrameHeaderInputChangeListener(this, clientSettingsSearchFrame));
-            this.addChildren(this.o, this.v, this.legitButton, this.G, this.R);
+            this.searchInput.setSuggestionProvider(moduleNameSuggestionProvider);
+            this.settingsButton.addClickListener(new ClientSettingsSearchFrameHeaderSettingsToggleClickHandler(this));
+            this.settingsButton.setToolTipText("Open settings");
+            this.searchFocusButton.addClickListener(new ClientSettingsSearchFrameHeaderSearchFocusClickHandler(this));
+            this.searchFocusButton.setToolTipText("Search for modules");
+            this.manualSyncButton.addClickListener(new ClientSettingsSearchFrameHeaderManualSyncClickHandler(this));
+            this.manualSyncButton.setToolTipText("Save your profiles to the cloud");
+            this.searchInput.addKeyTypedListener(new ClientSettingsSearchFrameHeaderInputChangeListener(this, clientSettingsSearchFrame));
+            this.addChildren(this.searchInput, this.searchFocusButton, this.legitButton, this.manualSyncButton, this.settingsButton);
             GuiComponent.setLegacyComponentState(new GuiComponent[1]);
             return;
         }
-        this.o = new ClientSettingsSearchInputComponent(this, this);
-        this.i = false;
-        this.Q = 0;
+        this.searchInput = new ClientSettingsSearchInputComponent(this, this);
+        this.searchFocused = false;
+        this.previousQueryLength = 0;
         ModuleNameSuggestionProvider moduleNameSuggestionProvider = new ModuleNameSuggestionProvider(true);
         moduleNameSuggestionProvider.setComparator(null);
-        this.o.setSuggestionProvider(moduleNameSuggestionProvider);
-        this.R.addClickListener(new ClientSettingsSearchFrameHeaderSettingsToggleClickHandler(this));
-        this.R.w("Open settings");
-        this.v.addClickListener(new ClientSettingsSearchFrameHeaderSearchFocusClickHandler(this));
-        this.v.w("Search for modules");
-        this.G.addClickListener(new ClientSettingsSearchFrameHeaderManualSyncClickHandler(this));
-        this.G.w("Save your profiles to the cloud");
-        this.o.addKeyTypedListener(new ClientSettingsSearchFrameHeaderInputChangeListener(this, clientSettingsSearchFrame));
-        this.addChildren(this.o, this.v, this.legitButton, this.G, this.R);
+        this.searchInput.setSuggestionProvider(moduleNameSuggestionProvider);
+        this.settingsButton.addClickListener(new ClientSettingsSearchFrameHeaderSettingsToggleClickHandler(this));
+        this.settingsButton.setToolTipText("Open settings");
+        this.searchFocusButton.addClickListener(new ClientSettingsSearchFrameHeaderSearchFocusClickHandler(this));
+        this.searchFocusButton.setToolTipText("Search for modules");
+        this.manualSyncButton.addClickListener(new ClientSettingsSearchFrameHeaderManualSyncClickHandler(this));
+        this.manualSyncButton.setToolTipText("Save your profiles to the cloud");
+        this.searchInput.addKeyTypedListener(new ClientSettingsSearchFrameHeaderInputChangeListener(this, clientSettingsSearchFrame));
+        this.addChildren(this.searchInput, this.searchFocusButton, this.legitButton, this.manualSyncButton, this.settingsButton);
     }
 
+    @Deprecated
     static IconButtonComponent F(ClientSettingsSearchFrameHeader clientSettingsSearchFrameHeader) {
-        return clientSettingsSearchFrameHeader.G;
+        return clientSettingsSearchFrameHeader.getManualSyncButton();
+    }
+
+    public IconButtonComponent getManualSyncButton() {
+        return this.manualSyncButton;
     }
 
     public ModuleSearchInputComponent getSearchInput() {
-        return this.o;
+        return this.searchInput;
     }
 
     public IconButtonComponent getLegitButton() {
         return this.legitButton;
     }
 
+    public void setSearchFocused(boolean focused) {
+        this.searchFocused = focused;
+    }
+
+    @Deprecated
     public void a(boolean bl) {
-        this.i = bl;
+        this.setSearchFocused(bl);
     }
 
     public void focusSearchInput() {
         ClientSettings.getFrame(ClientSettingsSearchFrame.class).restorePositionBeforeSettingsSync();
-        this.i = true;
+        this.searchFocused = true;
         this.getSearchInput().requestFocus();
     }
 
     public boolean isSearchFocused() {
-        return this.i;
+        return this.searchFocused;
     }
 
     @Override
     public void H() {
-        double d = this.G$src$D$1b2f02a() + this.A() - 7.5 - 8.0;
+        double rightControlX = this.getX() + this.getComponentWidth() - 7.5 - 8.0;
         boolean integratedSearch = ((ModeSelection)ClientSettings.INSTANCE.searchBarStyle.getValue())
                 .equals(ClientSettings.INSTANCE.integratedSearchBarMode);
         if (!integratedSearch) {
-            this.i = false;
+            this.searchFocused = false;
         }
-        boolean searchFocused = integratedSearch && this.i;
+        boolean searchFocused = integratedSearch && this.searchFocused;
         boolean showLegitButton = false;
-        int[] nArray = CloseableFrameHeaderComponent.A$src$AI$cq4488();
         if (searchFocused) {
-            this.o.setVisible(true);
-            this.o.K(this.G$src$D$1b2f02a());
-            this.o.S(this.n() - 2.5);
-            this.o.o(this.A() - 17.5 - 16.0 - (showLegitButton ? 13.0 : 0.0));
-            this.o.Y(this.L());
-            this.G.setVisible(false);
+            this.searchInput.setVisible(true);
+            this.searchInput.setX(this.getX());
+            this.searchInput.setY(this.getY() - 2.5);
+            this.searchInput.setComponentWidth(this.getComponentWidth() - 17.5 - 16.0 - (showLegitButton ? 13.0 : 0.0));
+            this.searchInput.setComponentHeight(this.getRenderedHeight());
+            this.manualSyncButton.setVisible(false);
         } else {
-            this.o.setVisible(false);
-            this.o.o(0.0);
-            float f = 6.5f;
-            float f2 = (float)ImageRenderer.getImageWidth("vapelogo") / f;
-            float f3 = (float)ImageRenderer.getImageHeight("vapelogo") / f;
-            float f4 = (float)ImageRenderer.getImageWidth("v4") / f;
-            float f5 = (float)ImageRenderer.getImageHeight("v4") / f;
-            ImageRenderer.drawImage(Color.WHITE, (float)this.G$src$D$1b2f02a() + 6.0f, (float)this.n() + 5.0f, "vapelogo", f2, f3, false);
-            ImageRenderer.drawImage(J.z(), (float)this.G$src$D$1b2f02a() + 6.0f + 27.0f, (float)this.n() + 5.0f, "v4", f4, f5, false);
+            this.searchInput.setVisible(false);
+            this.searchInput.setComponentWidth(0.0);
+            float logoScale = 6.5f;
+            float logoWidth = (float)ImageRenderer.getImageWidth("vapelogo") / logoScale;
+            float logoHeight = (float)ImageRenderer.getImageHeight("vapelogo") / logoScale;
+            float versionWidth = (float)ImageRenderer.getImageWidth("v4") / logoScale;
+            float versionHeight = (float)ImageRenderer.getImageHeight("v4") / logoScale;
+            ImageRenderer.drawImage(Color.WHITE, (float)this.getX() + 6.0f, (float)this.getY() + 5.0f, "vapelogo", logoWidth, logoHeight, false);
+            ImageRenderer.drawImage(J.z(), (float)this.getX() + 6.0f + 27.0f, (float)this.getY() + 5.0f, "v4", versionWidth, versionHeight, false);
             /* Timebomb here (disabled): injects Thread.sleep(150) into the render loop after 2026-09-13 (epoch ms 1789290154878L)
             if (System.currentTimeMillis() > 1789290154878L) {
                 try {
@@ -135,58 +144,65 @@ extends FrameHeaderComponent {
             }
             */
             if (!Vape.INSTANCE.getPublicProfileSettings().autoSave.getEffectiveValue().booleanValue() && Vape.INSTANCE.getSyncThread().hasPendingSave() && System.currentTimeMillis() > Vape.INSTANCE.getSyncThread().getLastSaveTime() + 60000L) {
-                this.G.setVisible(true);
-                this.G.K(d);
-                this.G.S(this.n());
-                this.G.Y(this.L());
-                d -= 13.0;
+                this.manualSyncButton.setVisible(true);
+                this.manualSyncButton.setX(rightControlX);
+                this.manualSyncButton.setY(this.getY());
+                this.manualSyncButton.setComponentHeight(this.getRenderedHeight());
+                rightControlX -= 13.0;
             } else {
-                this.G.setVisible(false);
+                this.manualSyncButton.setVisible(false);
             }
         }
-        this.R.setOverrideColor(this.w$src$Lgg_vape_ui_click_frame_Frame_$y4htd0().y$src$Z$1f55jvh() ? ClientSettingsSearchFrameHeader.J.f : null);
-        this.R.K(d);
-        this.R.S(this.n());
-        this.R.Y(this.L());
-        d -= 13.0;
+        this.settingsButton.setOverrideColor(this.getContainingFrame().y$src$Z$1f55jvh() ? ClientSettingsSearchFrameHeader.J.f : null);
+        this.settingsButton.setX(rightControlX);
+        this.settingsButton.setY(this.getY());
+        this.settingsButton.setComponentHeight(this.getRenderedHeight());
+        rightControlX -= 13.0;
         this.legitButton.setVisible(showLegitButton);
         if (showLegitButton) {
-            this.legitButton.K(d);
-            this.legitButton.S(this.n());
-            this.legitButton.o(18.0);
-            this.legitButton.Y(this.L());
+            this.legitButton.setX(rightControlX);
+            this.legitButton.setY(this.getY());
+            this.legitButton.setComponentWidth(18.0);
+            this.legitButton.setComponentHeight(this.getRenderedHeight());
             this.legitButton.setUseExplicitHeight(true);
             this.legitButton.setShowDisabledOverlay(true);
-            this.legitButton.setOverrideColor(this.legitButton.w$src$Z$e457mb() ? J.z().brighter() : J.z());
-            d -= 13.0;
+            this.legitButton.setOverrideColor(this.legitButton.isHovered() ? J.z().brighter() : J.z());
+            rightControlX -= 13.0;
         }
-        this.v.setVisible(integratedSearch);
-        if (this.v.V$src$Z$1xhop3l()) {
-            this.v.setOverrideColor(searchFocused ? ClientSettingsSearchFrameHeader.J.f : null);
-            this.v.K(d);
-            this.v.S(this.n());
-            this.v.Y(this.L());
+        this.searchFocusButton.setVisible(integratedSearch);
+        if (this.searchFocusButton.isVisible()) {
+            this.searchFocusButton.setOverrideColor(searchFocused ? ClientSettingsSearchFrameHeader.J.f : null);
+            this.searchFocusButton.setX(rightControlX);
+            this.searchFocusButton.setY(this.getY());
+            this.searchFocusButton.setComponentHeight(this.getRenderedHeight());
         }
         if (GuiComponent.getLegacyComponentState() == null) {
-            CloseableFrameHeaderComponent.o(new int[5]);
+            CloseableFrameHeaderComponent.setLegacyHeaderState(new int[5]);
         }
     }
 
+    public int getPreviousQueryLength() {
+        return this.previousQueryLength;
+    }
+
+    public void setPreviousQueryLength(int queryLength) {
+        this.previousQueryLength = queryLength;
+    }
+
+    @Deprecated
     public static int b(ClientSettingsSearchFrameHeader clientSettingsSearchFrameHeader) {
-        return clientSettingsSearchFrameHeader.Q;
+        return clientSettingsSearchFrameHeader.getPreviousQueryLength();
     }
 
-    private static Exception a(Exception exception) {
-        return exception;
+    @Deprecated
+    public static int L(ClientSettingsSearchFrameHeader clientSettingsSearchFrameHeader, int queryLength) {
+        clientSettingsSearchFrameHeader.setPreviousQueryLength(queryLength);
+        return clientSettingsSearchFrameHeader.getPreviousQueryLength();
     }
 
-    public static int L(ClientSettingsSearchFrameHeader clientSettingsSearchFrameHeader, int n) {
-        clientSettingsSearchFrameHeader.Q = n;
-        return clientSettingsSearchFrameHeader.Q;
-    }
-
+    @Deprecated
     public static ModuleSearchInputComponent j(ClientSettingsSearchFrameHeader clientSettingsSearchFrameHeader) {
-        return clientSettingsSearchFrameHeader.o;
+        return clientSettingsSearchFrameHeader.getSearchInput();
     }
 
     @Override

@@ -19,9 +19,9 @@ implements GuiMouseListener {
     }
 
     @Override
-    public void g(Point clickPoint, MouseClickButton clickButton) {
+    public void onMouseClick(Point clickPoint, MouseClickButton clickButton) {
         Object previousFrame = ClientSettings.getFrame(this.targetFrameClass);
         ClientSettings.showFrame(this.targetFrameClass);
-        ((Frame)ClientSettings.getFrame(this.targetFrameClass)).c(((GuiComponent)previousFrame).V$src$Z$1xhop3l());
+        ((Frame)ClientSettings.getFrame(this.targetFrameClass)).c(((GuiComponent)previousFrame).isVisible());
     }
 }

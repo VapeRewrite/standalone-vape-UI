@@ -70,7 +70,7 @@ extends InsetFrameBase {
 
     @Override
     public void J() {
-        if (ClientSettings.getFrame(HudModuleConfigFrame.class).V$src$Z$1xhop3l()) {
+        if (ClientSettings.getFrame(HudModuleConfigFrame.class).isVisible()) {
             return;
         }
         super.J();
@@ -78,12 +78,12 @@ extends InsetFrameBase {
 
     public HudModuleListPanel(HudModuleSelectorFrame hudModuleSelectorFrame) {
         this.selectorFrame = hudModuleSelectorFrame;
-        this.I2 = false;
-        this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M(false);
-        this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().t(false);
-        this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().I(false);
-        this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().U(false);
-        this.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().u(false);
+        this.movable = false;
+        this.getComponentLayout().setLayoutChildrenVertically(false);
+        this.getComponentLayout().t(false);
+        this.getComponentLayout().I(false);
+        this.getComponentLayout().U(false);
+        this.getComponentLayout().u(false);
         this.L(false, true);
         this.setVisible(true);
         this.t(150.0);
@@ -116,7 +116,7 @@ extends InsetFrameBase {
 
     @Override
     public void dispatchMouseEvent(GuiMouseEvent guiMouseEvent) {
-        if (ClientSettings.getFrame(HudModuleConfigFrame.class).V$src$Z$1xhop3l()) {
+        if (ClientSettings.getFrame(HudModuleConfigFrame.class).isVisible()) {
             ClientSettings.getFrame(HudModuleConfigFrame.class).g(guiMouseEvent);
             return;
         }

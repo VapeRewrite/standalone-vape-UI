@@ -66,7 +66,7 @@ extends GuiComponent {
     public List<InteractiveComponent> getVisibleButtons() {
         ArrayList<InteractiveComponent> visibleButtons = new ArrayList<InteractiveComponent>();
         for (InteractiveComponent button : this.buttons) {
-            if (!button.V$src$Z$1xhop3l()) continue;
+            if (!button.isVisible()) continue;
             visibleButtons.add(button);
         }
         return visibleButtons;
@@ -86,7 +86,7 @@ extends GuiComponent {
     }
 
     public ActionButtonGroupComponent(List<InteractiveComponent> buttons) {
-        this.buttonPanel.l$src$Lgg_vape_ui_click_layout_ComponentLayout_$di1tij().M("widthwrap");
+        this.buttonPanel.getComponentLayout().setDefaultConstraints("widthwrap");
         this.buttonPanel.setShowDisabledOverlay(false);
         this.buttons = buttons;
         this.addChildren(this.buttonPanel);
