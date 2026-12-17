@@ -7,7 +7,7 @@ import gg.vape.ui.click.component.gui.InteractiveComponent;
 public abstract class AbstractListValueComponent
 extends InteractiveComponent {
     private boolean expanded;
-    private boolean hovered;
+    private boolean hoverAnimationActive;
     private ColorAnimation hoverAnimation;
 
     public void setExpanded(boolean expanded) {
@@ -22,9 +22,9 @@ extends InteractiveComponent {
 
     @Override
     public void u() {
-        if (this.hovered && !this.isHovered()) {
+        if (this.hoverAnimationActive && !this.isHovered()) {
             this.hoverAnimation.J();
-            this.hovered = false;
+            this.hoverAnimationActive = false;
         }
     }
 
@@ -54,17 +54,12 @@ extends InteractiveComponent {
         return this.expanded;
     }
 
-    public boolean isHovered() {
-        return this.hovered;
-    }
-
-
     @Override
     public void F() {
-        if (!this.hovered) {
+        if (!this.hoverAnimationActive) {
             this.hoverAnimation.J();
         }
-        this.hovered = true;
+        this.hoverAnimationActive = true;
     }
 }
 

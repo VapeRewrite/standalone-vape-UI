@@ -1340,8 +1340,12 @@ public final class IntegratedHostRuntimeProbe {
     private static void verifyFramesTextGuiPlaceholder(OriginalUiInputAdapter input) {
         gg.vape.module.none.TextGuiSettingsFrame textGui =
                 ClientSettings.getFrame(gg.vape.module.none.TextGuiSettingsFrame.class);
+        if (textGui.isShowDisabledOverlay()) {
+            throw new IllegalStateException("The Text GUI frame is drawing a full-frame background");
+        }
         gg.vape.ui.click.frame.impl.TextGuiOverlayComponent overlay =
                 textGui.K$src$Lgg_vape_ui_click_frame_impl_TextGuiOverlayCompo$1shgn4i();
+        verifyListValueHoverClears();
         boolean originalInputEnabled = ClientSettings.INSTANCE.isInputEnabled();
         ClientSettings.INSTANCE.switchFrameStack(ClientSettings.mainStack);
         try {
@@ -1360,6 +1364,18 @@ public final class IntegratedHostRuntimeProbe {
             ClientSettings.INSTANCE.setInputEnabled(originalInputEnabled);
         }
         System.out.println("Frames Text GUI placeholder preview passed.");
+    }
+
+    private static void verifyListValueHoverClears() {
+        gg.vape.ui.click.component.value.AbstractListValueComponent component =
+                new gg.vape.ui.click.component.value.AbstractListValueComponent() { };
+        component.setHovered(true);
+        component.F();
+        component.setHovered(false);
+        component.u();
+        if (component.isHovered()) {
+            throw new IllegalStateException("A list-value control remained hovered after the pointer left it");
+        }
     }
 
     private static void verifyFramesMinecraftFriendAdding(OnlineFriendsFrame frame,
