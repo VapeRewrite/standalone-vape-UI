@@ -78,7 +78,7 @@ implements FocusableComponent {
     }
 
     public double getComponentWidth() {
-        return this.A();
+        return super.getComponentWidth();
     }
 
     public void setBorderAnimation(ColorAnimation borderAnimation) {

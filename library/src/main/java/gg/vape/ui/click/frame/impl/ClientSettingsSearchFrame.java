@@ -53,8 +53,14 @@ extends ModuleCategoryFrame {
     }
 
     @Override
-    public double A() {
+    public double getComponentWidth() {
         return MENU_WIDTH;
+    }
+
+    @Override
+    @Deprecated
+    public double A() {
+        return this.getComponentWidth();
     }
 
     private void addDefaultMenuComponent(GuiComponent component) {

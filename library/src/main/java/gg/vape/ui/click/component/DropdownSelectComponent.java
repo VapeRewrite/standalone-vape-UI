@@ -64,9 +64,15 @@ implements FocusableComponent {
     }
 
     @Override
+    public double getRenderedHeight() {
+        double height = super.getRenderedHeight();
+        return this.isExpanded() ? height + this.optionsPanel.getRenderedHeight() : height;
+    }
+
+    @Override
+    @Deprecated
     public double L() {
-        double height = super.L();
-        return this.isExpanded() ? height + this.optionsPanel.L() : height;
+        return this.getRenderedHeight();
     }
 
     @Override
@@ -99,7 +105,7 @@ implements FocusableComponent {
             displayText = this.label + " - " + displayText;
         }
         double textHeight = fontRenderer.d(displayText);
-        double dropdownHeight = super.L();
+        double dropdownHeight = super.getRenderedHeight();
         double centeredTextY = this.n() + dropdownHeight / 2.0 - textHeight / 2.0;
         this.getClass();
         double textY = centeredTextY + (double)(5.0f / 8.0f);

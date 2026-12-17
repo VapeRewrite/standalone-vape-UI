@@ -87,6 +87,10 @@ extends FrameHeaderComponent {
         return this.legitButton;
     }
 
+    public IconButtonComponent getSearchFocusButton() {
+        return this.searchFocusButton;
+    }
+
     public void setSearchFocused(boolean focused) {
         this.searchFocused = focused;
     }

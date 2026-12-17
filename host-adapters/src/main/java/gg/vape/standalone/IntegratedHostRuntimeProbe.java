@@ -858,7 +858,7 @@ public final class IntegratedHostRuntimeProbe {
         dropdown.S(160.0);
         input.setActiveFrame(central);
         input.renderFrame(central);
-        double collapsedHeight = dropdown.L();
+        double collapsedHeight = dropdown.getRenderedHeight();
         moveToComponent(input, dropdown, 960, 600, 960, 600);
         input.onMouseButton(0, org.lwjgl.glfw.GLFW.GLFW_PRESS);
         input.onMouseButton(0, org.lwjgl.glfw.GLFW.GLFW_RELEASE);
@@ -881,7 +881,8 @@ public final class IntegratedHostRuntimeProbe {
         PanelComponent optionsPanel = (PanelComponent)optionsPanelField.get(dropdown);
         if (dropdown.getPopupFrame() == null
                 || dropdown.getPopupFrame().n() != dropdown.n() + 17.0
-                || dropdown.L() != collapsedHeight + optionsPanel.L()) {
+                || dropdown.L() != collapsedHeight + optionsPanel.L()
+                || dropdown.getRenderedHeight() != collapsedHeight + optionsPanel.getRenderedHeight()) {
             throw new IllegalStateException("Mode options did not use the original popup position"
                     + " (popupY=" + (dropdown.getPopupFrame() == null ? "missing" : dropdown.getPopupFrame().n())
                     + ", controlY=" + dropdown.n() + ", collapsedHeight=" + collapsedHeight
@@ -912,7 +913,7 @@ public final class IntegratedHostRuntimeProbe {
         input.onMouseButton(0, org.lwjgl.glfw.GLFW.GLFW_PRESS);
         input.onMouseButton(0, org.lwjgl.glfw.GLFW.GLFW_RELEASE);
         if (dropdown.isExpanded() || !"Slow".equals(dropdown.getSelectedValue())
-                || dropdown.L() != collapsedHeight) {
+                || dropdown.L() != collapsedHeight || dropdown.getRenderedHeight() != collapsedHeight) {
             throw new IllegalStateException("Clicking the original dropdown option did not select and close it"
                     + " (popupHovered=" + popupHovered + ", optionHovered=" + optionHovered
                     + ", selected=" + dropdown.getSelectedValue() + ", expanded=" + dropdown.isExpanded()
@@ -931,7 +932,7 @@ public final class IntegratedHostRuntimeProbe {
         }
         central.refreshLayoutAfterChildrenChange();
         input.renderFrame(central);
-        if (dropdown.L() != collapsedHeight) {
+        if (dropdown.L() != collapsedHeight || dropdown.getRenderedHeight() != collapsedHeight) {
             throw new IllegalStateException("Closing the mode dropdown left its expanded layout height behind");
         }
     }
@@ -1462,7 +1463,7 @@ public final class IntegratedHostRuntimeProbe {
             throw new IllegalStateException("The Frames menu Settings button did not open Settings");
         }
         input.renderFrames(frames);
-        getSettingsHeaderButton(settingsFrame, "R").dispatchPrimaryClick();
+        getSettingsHeaderButton(settingsFrame, "closeButton").dispatchPrimaryClick();
         input.renderFrames(frames);
         if (settingsFrame.isVisible() || !searchFrame.isVisible()) {
             throw new IllegalStateException("Closing Frames Settings with X did not return to the main menu");
@@ -1474,7 +1475,7 @@ public final class IntegratedHostRuntimeProbe {
 
         new ClientSettingsSearchFrameHeaderSettingsToggleClickHandler(searchFrame.getHeader()).onPrimaryClick();
         input.renderFrames(frames);
-        getSettingsHeaderButton(settingsFrame, "K").dispatchPrimaryClick();
+        getSettingsHeaderButton(settingsFrame, "backButton").dispatchPrimaryClick();
         input.renderFrames(frames);
         if (settingsFrame.isVisible() || !searchFrame.isVisible()) {
             throw new IllegalStateException("Closing Frames Settings with Back did not return to the main menu");
@@ -1567,12 +1568,56 @@ public final class IntegratedHostRuntimeProbe {
         }
         java.util.List<Frame> legitFrames = ClientSettings.hudEditorStack.Y();
         input.setActiveFrames(legitFrames);
+        input.renderFrames(ClientSettings.mainStack.Y());
         input.renderFrames(legitFrames);
+        if (Math.abs(header.getComponentWidth() - 22.0) > 0.5
+                || Math.abs(searchFrame.getComponentWidth() - 22.0) > 0.5
+                || header.getSearchInput().isVisible()) {
+            throw new IllegalStateException("Opening the Legit modules UI did not collapse its floating search bar"
+                    + " (header=" + header.getComponentWidth() + ", frame=" + searchFrame.getComponentWidth()
+                    + ", inputVisible=" + header.getSearchInput().isVisible() + ")");
+        }
         HudModuleSelectorFrame selector = ClientSettings.getFrame(HudModuleSelectorFrame.class);
         HudModuleListPanel moduleList = ClientSettings.getFrame(HudModuleListPanel.class);
         if (selector == null || moduleList == null || !selector.isVisible()
                 || !moduleList.isVisible()) {
             throw new IllegalStateException("The Legit modules UI did not render its selector and module list");
+        }
+        HudEditorReturnToMainLayerFrame returnFrame =
+                ClientSettings.getFrame(HudEditorReturnToMainLayerFrame.class);
+        if (returnFrame == null
+                || Math.abs(returnFrame.getComponentWidth() - 22.0) > 0.5
+                || Math.abs(returnFrame.getHeader().getComponentWidth() - 22.0) > 0.5) {
+            throw new IllegalStateException("The Legit return-control frame did not fit its 22px icon header"
+                    + " (frame=" + (returnFrame == null ? "missing" : returnFrame.getComponentWidth())
+                    + ", header=" + (returnFrame == null ? "missing"
+                            : returnFrame.getHeader().getComponentWidth()) + ")");
+        }
+        IconButtonComponent returnButton = returnFrame.getHeader().getReturnButton();
+        double returnButtonCenterX = returnButton.getX() + returnButton.getComponentWidth() / 2.0;
+        double returnButtonCenterY = returnButton.getY() + returnButton.getRenderedHeight() / 2.0;
+        double returnFrameCenterX = returnFrame.getX() + returnFrame.getComponentWidth() / 2.0;
+        double returnFrameCenterY = returnFrame.getY() + returnFrame.getRenderedHeight() / 2.0;
+        if (Math.abs(returnButton.getComponentWidth() - 20.0) > 0.5
+                || Math.abs(returnButton.getRenderedHeight() - 16.0) > 0.5
+                || Math.abs(returnButtonCenterX - returnFrameCenterX) > 0.01
+                || Math.abs(returnButtonCenterY - returnFrameCenterY) > 0.01) {
+            throw new IllegalStateException("The Legit return icon is not centered in its inset frame bounds"
+                    + " (frame=" + returnFrame.getX() + "," + returnFrame.getY() + ","
+                    + returnFrame.getComponentWidth() + "," + returnFrame.getRenderedHeight()
+                    + "; button=" + returnButton.getX() + "," + returnButton.getY() + ","
+                    + returnButton.getComponentWidth() + "," + returnButton.getRenderedHeight()
+                    + "; centers=" + returnFrameCenterX + "," + returnFrameCenterY + " vs "
+                    + returnButtonCenterX + "," + returnButtonCenterY + ")");
+        }
+        double stableReturnButtonX = returnButton.getX();
+        double stableReturnButtonY = returnButton.getY();
+        for (int i = 0; i < 3; i++) {
+            input.renderFrames(legitFrames);
+            if (Math.abs(returnButton.getX() - stableReturnButtonX) > 0.01
+                    || Math.abs(returnButton.getY() - stableReturnButtonY) > 0.01) {
+                throw new IllegalStateException("The Legit return icon shifted between Frames renders");
+            }
         }
         boolean foundSampleHud = false;
         for (GuiComponent child : moduleList.getChildren()) {
@@ -1620,8 +1665,6 @@ public final class IntegratedHostRuntimeProbe {
             throw new IllegalStateException("The Legit menu Settings button did not display its settings panel");
         }
         legitSettings.setVisible(false);
-        HudEditorReturnToMainLayerFrame returnFrame =
-                ClientSettings.getFrame(HudEditorReturnToMainLayerFrame.class);
         moveToComponent(input, returnFrame.getHeader().getReturnButton(), 960, 600, 960, 600);
         input.onMouseButton(0, org.lwjgl.glfw.GLFW.GLFW_PRESS);
         input.onMouseButton(0, org.lwjgl.glfw.GLFW.GLFW_RELEASE);
@@ -1633,6 +1676,9 @@ public final class IntegratedHostRuntimeProbe {
             ClientSettingsSearchFrame integratedSearchMenu =
                     ClientSettings.getFrame(ClientSettingsSearchFrame.class);
             ClientSettingsSearchFrameHeader integratedHeader = integratedSearchMenu.getHeader();
+            if (Math.abs(integratedSearchMenu.getComponentWidth() - integratedSearchMenu.A()) > 0.5) {
+                throw new IllegalStateException("The integrated search frame semantic width differs from its fixed width");
+            }
             IconButtonComponent integratedLegitButton = integratedHeader.getLegitButton();
             ModuleSearchFrameHeader searchHeader =
                     searchFrame.getHeader();
@@ -1678,9 +1724,7 @@ public final class IntegratedHostRuntimeProbe {
                     || Math.abs(searchFrame.G$src$D$1b2f02a() + searchFrame.A() / 2.0 - screenCenterX) > 0.5) {
                 throw new IllegalStateException("Integrated search without an open field did not use the centered original search frame");
             }
-            Field searchButtonField = ClientSettingsSearchFrameHeader.class.getDeclaredField("v");
-            searchButtonField.setAccessible(true);
-            IconButtonComponent searchButton = (IconButtonComponent)searchButtonField.get(integratedHeader);
+            IconButtonComponent searchButton = integratedHeader.getSearchFocusButton();
             moveToComponent(input, searchButton, 960, 600, 960, 600);
             input.onMouseButton(0, org.lwjgl.glfw.GLFW.GLFW_PRESS);
             input.onMouseButton(0, org.lwjgl.glfw.GLFW.GLFW_RELEASE);
@@ -1697,6 +1741,12 @@ public final class IntegratedHostRuntimeProbe {
                         + centeredLegitButton.isVisible());
             }
             GuiComponent integratedSearchInput = integratedHeader.getSearchInput();
+            double expectedSearchInputWidth = integratedHeader.getComponentWidth() - 33.5;
+            if (Math.abs(integratedSearchInput.getComponentWidth() - expectedSearchInputWidth) > 0.5) {
+                throw new IllegalStateException("The integrated search field did not use the full header width"
+                        + " (expected=" + expectedSearchInputWidth + ", actual="
+                        + integratedSearchInput.getComponentWidth() + ")");
+            }
             double searchInputX = integratedSearchInput.G$src$D$1b2f02a();
             double searchInputY = integratedSearchInput.n();
             double searchInputWidth = integratedSearchInput.A();
@@ -1743,18 +1793,24 @@ public final class IntegratedHostRuntimeProbe {
         }
         input.setActiveFrames(frames);
         input.renderFrames(frames);
+        double restoredSearchHeaderWidth = originalSearchStyle.equals(ClientSettings.INSTANCE.floatingSearchBarMode)
+                ? 110.0
+                : 22.0;
+        if (Math.abs(searchFrame.getHeader().getComponentWidth() - restoredSearchHeaderWidth) > 0.5) {
+            throw new IllegalStateException("Returning from the Legit modules UI did not restore the search header width");
+        }
         System.out.println("Frames floating and integrated search/Legit navigation passed.");
     }
 
-    private static IconButtonComponent getSettingsHeaderButton(Frame frame, String fieldName)
+    private static InteractiveComponent getSettingsHeaderButton(Frame frame, String fieldName)
             throws ReflectiveOperationException {
-        Object header = frame.j$src$Lgg_vape_ui_click_frame_FrameHeaderComponent_$175vsfc();
+        Object header = frame.getHeaderComponent();
         if (!(header instanceof SettingsFrameHeaderComponent)) {
             throw new IllegalStateException("Settings frame has no settings header");
         }
         Field field = SettingsFrameHeaderComponent.class.getDeclaredField(fieldName);
         field.setAccessible(true);
-        return (IconButtonComponent)field.get(header);
+        return (InteractiveComponent)field.get(header);
     }
 
     private static GuiComponent findComponent(GuiComponent component, Class<?> componentType) {

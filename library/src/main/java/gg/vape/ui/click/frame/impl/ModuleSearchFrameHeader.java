@@ -27,6 +27,7 @@ extends FrameHeaderComponent {
     private final SquareIconButtonComponent clearButton;
     private final IconButtonComponent searchButton = new IconButtonComponent("newsearch", 0.9);
     private final ModuleSearchInputComponent searchInput;
+    private boolean legitModulesOpen;
 
     public void refreshSearchResults() {
         this.searchFrame.G(null);
@@ -134,10 +135,14 @@ extends FrameHeaderComponent {
     public void H() {
         this.searchFrame.positionSearchFrame();
         boolean usesFloatingSearchBar = ((ModeSelection)ClientSettings.INSTANCE.searchBarStyle.getValue()).equals(ClientSettings.INSTANCE.floatingSearchBarMode);
+        boolean legitMenuActive = this.legitModulesOpen
+                || ClientSettings.INSTANCE.getActiveStack() == ClientSettings.hudEditorStack;
         boolean showCenteredLegitButton = this.searchFrame.shouldShowCenteredLegitButton();
-        this.searchFrame.setDisabledOverlayColor(showCenteredLegitButton ? ModuleSearchFrameHeader.J.i : ModuleSearchFrameHeader.J.r);
-        if (usesFloatingSearchBar) {
-            if (ClientSettings.INSTANCE.showLegitMode.getEffectiveValue().booleanValue()) {
+        boolean showLegitMode = ClientSettings.INSTANCE.showLegitMode.getEffectiveValue().booleanValue();
+        boolean showCompactLegitButton = showCenteredLegitButton || (legitMenuActive && showLegitMode);
+        this.searchFrame.setDisabledOverlayColor(showCompactLegitButton ? ModuleSearchFrameHeader.J.i : ModuleSearchFrameHeader.J.r);
+        if (usesFloatingSearchBar && !legitMenuActive) {
+            if (showLegitMode) {
                 this.legitModeButton.setVisible(true);
                 this.legitModeButton.setX(this.getX() + 3.0);
                 this.legitModeButton.setY(this.getY() + 1.0);
@@ -187,8 +192,12 @@ extends FrameHeaderComponent {
             this.setUseExplicitWidth(true);
             return;
         }
-        this.legitModeButton.setVisible(showCenteredLegitButton);
-        if (showCenteredLegitButton) {
+        this.layoutCompactHeader(showCompactLegitButton);
+    }
+
+    private void layoutCompactHeader(boolean showLegitButton) {
+        this.legitModeButton.setVisible(showLegitButton);
+        if (showLegitButton) {
             this.legitModeButton.setX(this.getX() + 3.0);
             this.legitModeButton.setY(this.getY() + 1.0);
             this.legitModeButton.setComponentWidth(18.0);
@@ -240,6 +249,7 @@ extends FrameHeaderComponent {
     }
 
     public void openLegitModules() {
+        this.legitModulesOpen = true;
         this.searchInput.setText("");
         this.refreshSearchResults();
         if (HudModuleSelectorFrame.overviewVisible) {
@@ -248,5 +258,11 @@ extends FrameHeaderComponent {
             ClientSettings.getFrame(HudModuleListPanel.class).refreshModules();
         }
         ClientSettings.INSTANCE.switchFrameStack(ClientSettings.hudEditorStack);
+        this.searchFrame.setDisabledOverlayColor(ModuleSearchFrameHeader.J.i);
+        this.layoutCompactHeader(ClientSettings.INSTANCE.showLegitMode.getEffectiveValue().booleanValue());
+    }
+
+    public void setLegitModulesOpen(boolean open) {
+        this.legitModulesOpen = open;
     }
 }

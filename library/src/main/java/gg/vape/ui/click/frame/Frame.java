@@ -63,7 +63,7 @@ implements FrameStateSerializable {
 
     @Override
     public void setY(double y) {
-        super.S(Math.floor(y));
+        super.setY(Math.floor(y));
     }
 
     @Override
@@ -391,7 +391,7 @@ implements FrameStateSerializable {
 
     @Override
     public void setX(double x) {
-        super.K(Math.floor(x));
+        super.setX(Math.floor(x));
     }
 
     @Override

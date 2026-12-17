@@ -38,7 +38,7 @@ extends TextInputComponentBase {
 
     @Override
     public double getComponentWidth() {
-        return this.A() + 2.5;
+        return super.getComponentWidth() + 2.5;
     }
 
 

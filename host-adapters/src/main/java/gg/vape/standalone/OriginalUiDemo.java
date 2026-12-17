@@ -112,7 +112,10 @@ public final class OriginalUiDemo {
             glfwSetCharCallback(window, characterCallback);
             glfwSetKeyCallback(window, keyCallback);
             glfwSetMouseButtonCallback(window, mouseButtonCallback);
-            glfwSetCursorPos(window, 0.0, 0.0);
+            double[] cursorX = new double[1];
+            double[] cursorY = new double[1];
+            glfwGetCursorPos(window, cursorX, cursorY);
+            input.onCursorPosition(cursorX[0], cursorY[0]);
             while (!glfwWindowShouldClose(window)) {
                 glfwPollEvents();
                 ClientSettings.INSTANCE.processPendingFrame(new EventPreRenderTick(0.0f));

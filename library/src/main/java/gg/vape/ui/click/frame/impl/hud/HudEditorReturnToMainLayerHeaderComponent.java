@@ -1,10 +1,12 @@
 package gg.vape.ui.click.frame.impl.hud;
 
+import gg.vape.module.none.ClientSettings;
 import gg.vape.ui.click.GuiMouseEvent;
 import gg.vape.ui.click.component.HalfScaleIconButtonComponent;
 import gg.vape.ui.click.component.IconButtonComponent;
 import gg.vape.ui.click.frame.FrameHeaderComponent;
 import gg.vape.ui.click.frame.FrameHeaderMainLayerClickHandler;
+import gg.vape.ui.click.frame.impl.ModuleSearchFrame;
 import gg.vape.ui.click.frame.impl.hud.HudEditorReturnToMainLayerFrame;
 
 public class HudEditorReturnToMainLayerHeaderComponent
@@ -29,10 +31,12 @@ extends FrameHeaderComponent {
     @Override
     public void H() {
         this.frame.centerAtTop();
-        this.returnButton.K(this.G$src$D$1b2f02a() + 1.0);
-        this.returnButton.S(this.n() + 1.5);
-        this.returnButton.o(this.A());
-        this.returnButton.Y(this.L());
+        this.returnButton.setComponentWidth(this.getComponentWidth() - 2.0);
+        this.returnButton.setComponentHeight(this.getRenderedHeight() - 2.0);
+        this.returnButton.setX(this.getX()
+                + (this.getComponentWidth() - this.returnButton.getComponentWidth()) / 2.0);
+        this.returnButton.setY(this.getY()
+                + (this.getRenderedHeight() - this.returnButton.getRenderedHeight()) / 2.0);
         if (this.isHovered()) {
             this.returnButton.setOverrideColor(J.z().brighter());
         } else {
@@ -43,6 +47,11 @@ extends FrameHeaderComponent {
 
     @Override
     public double A() {
+        return 22.0;
+    }
+
+    @Override
+    public double getIntrinsicWidth() {
         return 22.0;
     }
 
@@ -67,6 +76,12 @@ extends FrameHeaderComponent {
         super(hudEditorReturnToMainLayerFrame);
         this.frame = hudEditorReturnToMainLayerFrame;
         this.returnButton.addClickListener(new FrameHeaderMainLayerClickHandler());
+        this.returnButton.addClickListener(() -> {
+            ModuleSearchFrame moduleSearchFrame = ClientSettings.moduleSearchFrame;
+            if (moduleSearchFrame != null) {
+                moduleSearchFrame.getHeader().setLegitModulesOpen(false);
+            }
+        });
         this.addChildren(this.returnButton);
         this.setVisible(true);
     }
