@@ -1340,8 +1340,10 @@ public final class IntegratedHostRuntimeProbe {
     private static void verifyFramesTextGuiPlaceholder(OriginalUiInputAdapter input) {
         gg.vape.module.none.TextGuiSettingsFrame textGui =
                 ClientSettings.getFrame(gg.vape.module.none.TextGuiSettingsFrame.class);
-        if (textGui.isShowDisabledOverlay()) {
-            throw new IllegalStateException("The Text GUI frame is drawing a full-frame background");
+        if (textGui.isShowDisabledOverlay()
+                || !textGui.isHeaderBackgroundWhenFrameBackgroundDisabled()) {
+            throw new IllegalStateException(
+                    "The Text GUI frame must hide its full-frame background while retaining its header background");
         }
         gg.vape.ui.click.frame.impl.TextGuiOverlayComponent overlay =
                 textGui.K$src$Lgg_vape_ui_click_frame_impl_TextGuiOverlayCompo$1shgn4i();

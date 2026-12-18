@@ -45,6 +45,7 @@ extends GuiComponent {
     private boolean scrollbarDragging;
     private FrameScrollbarPlacement scrollbarPlacement;
     private boolean headerBottomPaddingEnabled;
+    private boolean headerBackgroundWhenFrameBackgroundDisabled;
     private boolean scrollbarTrackVisible;
     private ComponentLayout componentLayout;
     protected RectData scrollbarTrackBounds;
@@ -260,6 +261,14 @@ extends GuiComponent {
 
     public boolean isHeaderBackgroundEnabled() {
         return this.headerBackgroundEnabled;
+    }
+
+    public void setHeaderBackgroundWhenFrameBackgroundDisabled(boolean enabled) {
+        this.headerBackgroundWhenFrameBackgroundDisabled = enabled;
+    }
+
+    public boolean isHeaderBackgroundWhenFrameBackgroundDisabled() {
+        return this.headerBackgroundWhenFrameBackgroundDisabled;
     }
 
     public boolean usesPositiveScrollOffsets() {
@@ -696,6 +705,26 @@ extends GuiComponent {
         GuiRenderPrimitives.p(this.getX(), this.getY(), this.getComponentWidth(), useViewportHeight ? this.getViewportHeight() + d : this.getComponentHeight() + d, this.getDisabledOverlayColor(), this.headerBackgroundEnabled && this.getHeaderComponent() != null, 1.5f, 1.0f, 8.0f, FrameComponent.J.u, this.shadowSize);
     }
 
+    private void renderFrameHeaderBackground() {
+        FrameHeaderComponent header = this.getHeaderComponent();
+        if (header == null || !header.isVisible()) {
+            return;
+        }
+        double padding = this.headerBottomPaddingEnabled ? 2.0 : 0.0;
+        GuiRenderPrimitives.p(this.getX(), this.getY(), this.getComponentWidth(),
+                header.getRenderedHeight() + padding, this.getDisabledOverlayColor(),
+                this.headerBackgroundEnabled, 1.5f, 1.0f, 8.0f, FrameComponent.J.u,
+                this.shadowSize);
+    }
+
+    private void renderFrameBackgroundOrHeader(boolean useViewportHeight) {
+        if (this.isShowDisabledOverlay()) {
+            this.renderFrameBackground(useViewportHeight);
+        } else if (this.headerBackgroundWhenFrameBackgroundDisabled) {
+            this.renderFrameHeaderBackground();
+        }
+    }
+
     @Deprecated
     public void z(boolean useViewportHeight) {
         this.renderFrameBackground(useViewportHeight);
@@ -860,8 +889,8 @@ extends GuiComponent {
         }
         this.updateScrollableState();
         this.H();
-        if (this.clipBounds == null && this.isShowDisabledOverlay()) {
-            this.renderFrameBackground(this.scrollableState);
+        if (this.clipBounds == null) {
+            this.renderFrameBackgroundOrHeader(this.scrollableState);
         }
         int n2 = n = this.scrollableState && this.headerComponent != null ? 3 : 0;
         if (!this.isVisible()) {
@@ -889,8 +918,8 @@ extends GuiComponent {
             bl = true;
         }
         try {
-            if (this.clipBounds != null && this.isShowDisabledOverlay()) {
-                this.renderFrameBackground(this.scrollableState);
+            if (this.clipBounds != null) {
+                this.renderFrameBackgroundOrHeader(this.scrollableState);
             }
             this.updateChildClipping();
             for (GuiComponent guiComponent : this.getChildren()) {

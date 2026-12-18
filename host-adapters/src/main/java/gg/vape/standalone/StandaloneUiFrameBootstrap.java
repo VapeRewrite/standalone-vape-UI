@@ -150,6 +150,7 @@ public final class StandaloneUiFrameBootstrap {
     private static void registerOverlayFrames() throws ReflectiveOperationException {
         TextGuiSettingsFrame textGuiFrame = new TextGuiSettingsFrame();
         textGuiFrame.setShowDisabledOverlay(false);
+        textGuiFrame.setHeaderBackgroundWhenFrameBackgroundDisabled(true);
         addOverlayFrame(textGuiFrame, 340.0, 20.0);
         addOverlayFrame(new OnlinePlayerPreviewSettingsFrame(), 340.0, 20.0);
         addOverlayFrame(new OnlineCombatStatsSettingsFrame(), 200.0, 20.0);
