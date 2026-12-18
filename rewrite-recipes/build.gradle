@@ -1,0 +1,38 @@
+plugins {
+    id 'java-library'
+}
+
+group = 'gg.vape'
+version = '1.0.0'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.openrewrite:rewrite-java:8.90.4'
+
+    testImplementation 'org.openrewrite:rewrite-test:8.90.4'
+    runtimeOnly 'org.openrewrite:rewrite-java-17:8.90.4'
+    runtimeOnly 'org.openrewrite:rewrite-java-25:8.90.4'
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 17
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
+
+tasks.register('stripModules', JavaExec) {
+    dependsOn tasks.named('classes')
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'gg.vape.rewrite.ApplyStripModuleBehavior'
+    args rootProject.projectDir.parentFile.absolutePath
+    if (project.hasProperty('dryRun')) {
+        args '--dry-run'
+    }
+}
