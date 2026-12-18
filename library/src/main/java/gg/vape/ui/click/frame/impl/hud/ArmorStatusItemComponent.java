@@ -10,7 +10,6 @@ import gg.vape.utils.render.GuiRenderPrimitives;
 import gg.vape.utils.render.ImageRenderer;
 import gg.vape.utils.render.ItemIconRenderer;
 import gg.vape.utils.render.RenderUtils;
-import gg.vape.wrapper.impl.ForgeVersion;
 import gg.vape.wrapper.impl.Item;
 import gg.vape.wrapper.impl.ItemStack;
 import gg.vape.wrapper.impl.Minecraft;
@@ -105,8 +104,7 @@ extends GuiComponent {
         if (item.isNull()) {
             return -1;
         }
-        float maximumDamage = ForgeVersion.MC_1_20_6.d()
-                ? (float)itemStack.y() : (float)item.a();
+        float maximumDamage = (float)item.a();
         float currentDamage = itemStack.L();
         if (maximumDamage <= 0.0f) {
             return -1;

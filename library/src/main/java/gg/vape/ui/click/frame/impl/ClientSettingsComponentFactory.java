@@ -34,7 +34,6 @@ import gg.vape.ui.font.SmoothFontRenderer;
 import gg.vape.ui.theme.ThemeColors;
 import gg.vape.utils.render.ItemIconRenderer;
 import gg.vape.wrapper.Wrapper;
-import gg.vape.wrapper.impl.ForgeVersion;
 import gg.vape.wrapper.impl.I18n;
 import gg.vape.wrapper.impl.Item;
 import gg.vape.wrapper.impl.ItemStack;
@@ -106,27 +105,16 @@ public final class ClientSettingsComponentFactory {
 
     private static void lambda$createSubmenuComponents$16() {
         int n = 0;
-        Vape.debugLog("Potion Data Dump Version: " + ForgeVersion.c());
         Vape.debugLog("__________________________________________________________");
         while (true) {
             Wrapper wrapper;
-            if (ForgeVersion.MC_1_16_5.d()) {
-                wrapper = StatusEffect.E(n);
-                if (wrapper.isNull()) {
-                    if (n != 0) break;
-                    ++n;
-                    continue;
-                }
-                Vape.debugLog(n + " -> Display Name: " + ((StatusEffect)wrapper).d());
-            } else {
-                wrapper = Potion.getPotionById(n);
-                if (wrapper.isNull()) {
-                    if (n != 0) break;
-                    ++n;
-                    continue;
-                }
-                Vape.debugLog(n + " -> Translation Key: " + ((Potion)wrapper).y$src$Ljava_lang_String_$yl6pfj() + " Display Name: " + I18n.format(((Potion)wrapper).y$src$Ljava_lang_String_$yl6pfj(), new Object[0]));
+            wrapper = Potion.getPotionById(n);
+            if (wrapper.isNull()) {
+                if (n != 0) break;
+                ++n;
+                continue;
             }
+            Vape.debugLog(n + " -> Translation Key: " + ((Potion)wrapper).y$src$Ljava_lang_String_$yl6pfj() + " Display Name: " + I18n.format(((Potion)wrapper).y$src$Ljava_lang_String_$yl6pfj(), new Object[0]));
             ++n;
         }
         Vape.debugLog("__________________________________________________________");

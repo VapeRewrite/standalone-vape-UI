@@ -24,10 +24,6 @@ repositories {
     mavenCentral()
 }
 
-configurations {
-    originalProjectRuntime
-}
-
 dependencies {
     implementation "org.lwjgl:lwjgl:${lwjglVersion}"
     implementation "org.lwjgl:lwjgl-glfw:${lwjglVersion}"
@@ -37,19 +33,19 @@ dependencies {
     runtimeOnly "org.lwjgl:lwjgl-glfw:${lwjglVersion}:${lwjglNatives}"
     runtimeOnly "org.lwjgl:lwjgl-opengl:${lwjglVersion}:${lwjglNatives}"
 
-    originalProjectRuntime 'org.javassist:javassist:3.29.2-GA'
-    originalProjectRuntime 'org.ow2.asm:asm:9.7.1'
-    originalProjectRuntime 'org.ow2.asm:asm-tree:9.7.1'
-    originalProjectRuntime 'org.ow2.asm:asm-analysis:9.7.1'
-    originalProjectRuntime 'org.ow2.asm:asm-util:9.7.1'
-    originalProjectRuntime 'org.ow2.asm:asm-commons:9.7.1'
-    originalProjectRuntime 'com.google.guava:guava:17.0'
-    originalProjectRuntime 'com.google.code.gson:gson:2.10.1'
-    originalProjectRuntime 'io.netty:netty-all:4.0.23.Final'
-    originalProjectRuntime 'commons-io:commons-io:2.4'
-    originalProjectRuntime 'org.lwjgl.lwjgl:lwjgl:2.9.3'
-    originalProjectRuntime 'org.lwjgl.lwjgl:lwjgl_util:2.9.3'
-    originalProjectRuntime 'org.jetbrains:annotations:24.1.0'
+    implementation 'org.javassist:javassist:3.29.2-GA'
+    implementation 'org.ow2.asm:asm:9.7.1'
+    implementation 'org.ow2.asm:asm-tree:9.7.1'
+    implementation 'org.ow2.asm:asm-analysis:9.7.1'
+    implementation 'org.ow2.asm:asm-util:9.7.1'
+    implementation 'org.ow2.asm:asm-commons:9.7.1'
+    implementation 'com.google.guava:guava:17.0'
+    implementation 'com.google.code.gson:gson:2.10.1'
+    implementation 'io.netty:netty-all:4.0.23.Final'
+    implementation 'commons-io:commons-io:2.4'
+    implementation 'org.lwjgl.lwjgl:lwjgl:2.9.3'
+    implementation 'org.lwjgl.lwjgl:lwjgl_util:2.9.3'
+    implementation 'org.jetbrains:annotations:24.1.0'
 }
 
 application {
@@ -68,60 +64,18 @@ tasks.register('compileIntegratedDemoJava', JavaCompile) {
     description = 'Compiles the copied UI with the existing project source/runtime graph.'
     source = files(
             fileTree('src/main/java') { include '**/*.java' },
-            fileTree('library/src/main/java') { include '**/*.java' },
-            fileTree('host-adapters/src/main/java') { include '**/*.java' },
-            fileTree('../src/main/java') {
-                exclude 'gg/vape/ui/click/**'
-                exclude 'gg/vape/ui/notification/**'
-                exclude 'gg/vape/friend/ui/OnlineRadarPreviewComponent.java'
-                exclude 'gg/vape/render/OffscreenRenderContext.java'
-                exclude 'gg/vape/utils/render/CachedTextTexture.java'
-                exclude 'gg/vape/lifecycle/ClientDirectoryCleanupCallback.java'
-                exclude 'gg/vape/runtime/NativeBridge.java'
-                exclude 'gg/vape/wrapper/impl/GL20.java'
-                exclude 'gg/vape/wrapper/impl/Minecraft.java'
-                exclude 'gg/vape/mapping/mappings/MGL11.java'
-            }
+            fileTree('library/src/main/java') { include '**/*.java' }
     )
-    classpath = configurations.compileClasspath + configurations.originalProjectRuntime
+    classpath = configurations.compileClasspath
     destinationDirectory = layout.buildDirectory.dir('integrated-demo/classes')
     options.encoding = 'UTF-8'
     options.release = 17
     options.compilerArgs += ['-Xmaxerrs', '10000']
 }
 
-tasks.register('probeIntegratedHostRuntime', JavaExec) {
-    description = 'Renders both original UI frames once in a compatibility context.'
-    dependsOn(tasks.named('compileIntegratedDemoJava'))
-    classpath = files(tasks.named('compileIntegratedDemoJava').flatMap { it.destinationDirectory }) +
-            configurations.runtimeClasspath + configurations.originalProjectRuntime +
-            files('../src/main/resources')
-    mainClass = 'gg.vape.standalone.IntegratedHostRuntimeProbe'
-}
-
-tasks.register('probeOverlayNavigation', JavaExec) {
-    description = 'Exercises the original Overlays control and its return navigation.'
-    dependsOn(tasks.named('compileIntegratedDemoJava'))
-    classpath = files(tasks.named('compileIntegratedDemoJava').flatMap { it.destinationDirectory }) +
-            configurations.runtimeClasspath + configurations.originalProjectRuntime +
-            files('../src/main/resources')
-    mainClass = 'gg.vape.standalone.IntegratedHostRuntimeProbe'
-    args '--overlay-only'
-}
-
-tasks.register('probeDropdownPopup', JavaExec) {
-    description = 'Checks the original mode dropdown popup background and placement.'
-    dependsOn(tasks.named('compileIntegratedDemoJava'))
-    classpath = files(tasks.named('compileIntegratedDemoJava').flatMap { it.destinationDirectory }) +
-            configurations.runtimeClasspath + configurations.originalProjectRuntime +
-            files('../src/main/resources')
-    mainClass = 'gg.vape.standalone.IntegratedHostRuntimeProbe'
-    args '--dropdown-only'
-}
-
 tasks.named('run', JavaExec) {
     dependsOn(tasks.named('compileIntegratedDemoJava'))
     classpath = files(tasks.named('compileIntegratedDemoJava').flatMap { it.destinationDirectory }) +
-            configurations.runtimeClasspath + configurations.originalProjectRuntime +
-            files('../src/main/resources')
+            configurations.runtimeClasspath +
+            files('src/main/resources')
 }

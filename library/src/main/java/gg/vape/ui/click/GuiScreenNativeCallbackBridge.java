@@ -4,7 +4,6 @@ import gg.vape.Vape;
 import gg.vape.input.InputEventDispatcher;
 import gg.vape.module.none.ClientSettings;
 import gg.vape.utils.render.RenderBatchManager;
-import gg.vape.wrapper.impl.ForgeVersion;
 
 public class GuiScreenNativeCallbackBridge {
     private static boolean clickGuiRenderLogged;
@@ -13,6 +12,10 @@ public class GuiScreenNativeCallbackBridge {
 
     public static void setWindowHandle(long windowHandle) {
         InputEventDispatcher.getInstance().setWindowHandle(windowHandle);
+    }
+
+    public static void h(long windowHandle) {
+        setWindowHandle(windowHandle);
     }
 
     public static void updateScreen(Object screen) {
@@ -31,18 +34,6 @@ public class GuiScreenNativeCallbackBridge {
         ClientSettings clientSettings = Vape.INSTANCE.getModManager().getMod(ClientSettings.class);
         if (!clientSettings.inputEnabled) {
             clientSettings.renderGui();
-            if (ForgeVersion.MC_26_2.d() && !clickGuiRenderLogged) {
-                clickGuiRenderLogged = true;
-                try {
-                    RenderBatchManager batchManager = RenderBatchManager.getInstance();
-                    Vape.debugLog("ClickGUI 26.2: render callback queued "
-                            + batchManager.guiBatches.size() + " batch group(s), framebuffer="
-                            + batchManager.getTargetFramebufferId());
-                }
-                catch (Exception exception) {
-                    Vape.logThrowable(exception);
-                }
-            }
         }
     }
 

@@ -40,7 +40,6 @@ import gg.vape.ui.click.frame.impl.main.ClickGuiOverlaySpec;
 import gg.vape.ui.click.frame.impl.main.ClickGuiPageBase;
 import gg.vape.ui.click.frame.impl.main.ClickGuiThemeOverlayFactory;
 import gg.vape.wrapper.impl.EntityPlayer;
-import gg.vape.wrapper.impl.ForgeVersion;
 import gg.vape.wrapper.impl.Minecraft;
 import gg.vape.wrapper.impl.PlayerInfo;
 import gg.vape.wrapper.impl.WorldClient;
@@ -91,7 +90,7 @@ extends ClickGuiPageBase {
                 this.searchResultsPanel.h((GuiComponent)new PaddedComponent(0.0, 3.0, 0.0, 0.0, (GuiComponent)nearbyPlayerComponent), new Object[0]);
             }
         }
-        if (ForgeVersion.MC_1_8_9.d() && (playerInfoMap = Minecraft.N().getPlayerInfoMap()) != null && !playerInfoMap.isEmpty()) {
+        if ((playerInfoMap = Minecraft.N().getPlayerInfoMap()) != null && !playerInfoMap.isEmpty()) {
             for (Object playerInfoHandle : playerInfoMap) {
                 PlayerInfo playerInfo = new PlayerInfo(playerInfoHandle);
                 String onlinePlayerName = playerInfo.v().getName();

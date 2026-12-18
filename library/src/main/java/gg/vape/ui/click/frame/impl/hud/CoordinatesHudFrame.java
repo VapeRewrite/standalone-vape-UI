@@ -11,7 +11,6 @@ import gg.vape.wrapper.impl.BlockPos;
 import gg.vape.wrapper.impl.Chunk;
 import gg.vape.wrapper.impl.ChunkWorldBridge;
 import gg.vape.wrapper.impl.EntityPlayerSP;
-import gg.vape.wrapper.impl.ForgeVersion;
 import gg.vape.wrapper.impl.Minecraft;
 import java.awt.Color;
 
@@ -85,9 +84,6 @@ extends HudModuleConfigFrameBase {
         EntityPlayerSP player = Minecraft.thePlayer();
         int blockX = (int)Math.floor(player.z());
         int blockZ = (int)Math.floor(player.h());
-        if (ForgeVersion.MC_1_16_5.d()) {
-            return Minecraft.theWorld().Y(BlockPos.create(blockX, 0, blockZ)).n();
-        }
         Chunk chunk = Minecraft.theWorld().P(blockX, blockZ);
         ChunkWorldBridge chunkWorldBridge = Minecraft.theWorld().C();
         if (chunk == null || chunkWorldBridge == null) {

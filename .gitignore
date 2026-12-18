@@ -4,3 +4,7 @@
 # why is JDTLS adding this
 /.classpath
 /.settings/
+/bin/
+/rewrite-recipes/.gradle/
+/rewrite-recipes/bin/
+/rewrite-recipes/build/

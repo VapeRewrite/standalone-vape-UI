@@ -14,7 +14,6 @@ import gg.vape.ui.click.frame.impl.hud.KeystrokesMouseButtonComponent;
 import gg.vape.ui.font.SmoothFontRenderer;
 import gg.vape.utils.render.GuiRenderPrimitives;
 import gg.vape.utils.render.ImageRenderer;
-import gg.vape.wrapper.impl.ForgeVersion;
 import gg.vape.wrapper.impl.GameSettings;
 import gg.vape.wrapper.impl.KeyBinding;
 import gg.vape.wrapper.impl.Minecraft;
@@ -114,7 +113,7 @@ extends HudModuleConfigFrameBase {
     }
 
     public void handleKeyEvent(EventKeyPress event) {
-        this.updateKeyCode(event.getKey(), event.isDown(), ForgeVersion.MC_1_16_5.v());
+        this.updateKeyCode(event.getKey(), event.isDown(), false);
     }
 
     @Override
@@ -237,9 +236,6 @@ extends HudModuleConfigFrameBase {
     public void handleMouseEvent(EventMouseButton event) {
         for (KeystrokesKeyComponent key : this.keys) {
             int keyCode = key.keyBinding.getKeyCode();
-            if (ForgeVersion.MC_1_16_5.v()) {
-                keyCode += 100;
-            }
             if (keyCode != event.getButton()) continue;
             if (event.getButtonState() != key.pressed) {
                 key.press();

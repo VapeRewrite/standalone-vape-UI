@@ -34,10 +34,9 @@ and its other default dimensions remain unchanged.
 For one-frame launch checks, add `--one-frame` (for example,
 `.\gradlew.bat run --args="--frames --one-frame"`).
 
-The demo builds the copied UI with the root project's source/dependency graph,
-but runs in a separate Gradle project. Its host adapters provide only inert
-configuration, a sample render-category module, GLFW-backed screen metrics,
-native-bridge stubs, and LWJGL 3 compatibility shims. No gameplay or network
+The standalone build uses only sources and resources contained in this
+directory. It uses inert configuration and sample data for modules, profiles,
+friends, HUD values, and GLFW-backed screen metrics. No gameplay or network
 features are enabled.
 
 Mouse movement and clicks are translated to the original `MouseInputState`,
@@ -78,9 +77,9 @@ legacy LWJGL 2 `GLContext`. `Central` additionally needs the module/category
 and settings data used by its page constructors; `Frames` needs the registry
 and initialization lifecycle that populates the frame stacks.
 
-`compileIntegratedDemoJava` compiles the copied UI with the root project's Java
-sources and dependency coordinates. Isolated host adapters replace the absent
-native bridge and bridge a small set of LWJGL 2 renderer calls to LWJGL 3. The
+`compileIntegratedDemoJava` compiles the copied UI with the standalone Java
+source and resource graph. The standalone compatibility shims bridge the
+legacy renderer calls without an external host project. The
 `probeIntegratedHostRuntime` task creates both original frames and executes
 their original render methods in a compatibility context; it fails the build
 if initialization or rendering throws. The demo also uses a small isolated
@@ -92,7 +91,7 @@ adapter advances the original frame lifecycle each render so overlay close
 animations complete and the controller clears its active spec.
 The copied mode dropdown also gets a visible options panel, relayouts its popup
 and containing component while open, and restores its collapsed layout on
-selection or dismissal. The host adapter updates popup hover state even when
+selection or dismissal. The standalone runtime updates popup hover state even when
 the popup extends beyond its owning frame. The Settings reset action keeps its
 original component but now renders a filled button background.
 The probe checks for non-background framebuffer pixels and writes verified

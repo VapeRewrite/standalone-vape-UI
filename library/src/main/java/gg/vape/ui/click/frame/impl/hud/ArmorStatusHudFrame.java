@@ -5,7 +5,6 @@ import gg.vape.module.render.hud.ArmorStatusHudModule;
 import gg.vape.ui.click.component.GuiComponent;
 import gg.vape.ui.click.frame.impl.hud.ArmorStatusItemComponent;
 import gg.vape.ui.click.frame.impl.hud.HudModuleConfigFrameBase;
-import gg.vape.wrapper.impl.ForgeVersion;
 import gg.vape.wrapper.impl.Item;
 import gg.vape.wrapper.impl.ItemStack;
 import gg.vape.wrapper.impl.Minecraft;
@@ -105,32 +104,6 @@ extends HudModuleConfigFrameBase {
         int chestplateItemId = 311;
         int leggingsItemId = 312;
         int bootsItemId = 313;
-        if (ForgeVersion.MC_1_21_10.d()) {
-            helmetItemId = 970;
-            chestplateItemId = 971;
-            leggingsItemId = 972;
-            bootsItemId = 973;
-        } else if (ForgeVersion.MC_1_21_0.d()) {
-            helmetItemId = 899;
-            chestplateItemId = 900;
-            leggingsItemId = 901;
-            bootsItemId = 902;
-        } else if (ForgeVersion.MC_1_20_6.d()) {
-            helmetItemId = 868;
-            chestplateItemId = 869;
-            leggingsItemId = 870;
-            bootsItemId = 871;
-        } else if (ForgeVersion.MC_1_17.d()) {
-            helmetItemId = 750;
-            chestplateItemId = 751;
-            leggingsItemId = 752;
-            bootsItemId = 753;
-        } else if (ForgeVersion.MC_1_16_5.d()) {
-            helmetItemId = 634;
-            chestplateItemId = 635;
-            leggingsItemId = 636;
-            bootsItemId = 637;
-        }
         this.helmet = new ArmorStatusItemComponent(this, 5, ItemStack.S(Item.T(helmetItemId)));
         this.chestplate = new ArmorStatusItemComponent(this, 6,
                 ItemStack.S(Item.T(chestplateItemId)));
