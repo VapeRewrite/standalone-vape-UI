@@ -165,7 +165,7 @@ extends PanelComponent {
         double selectionOffset = this.selectionAnimation.getInterpolatedValue();
         double indicatorWidth = Math.max(12.0, this.A() / 2.0 - 20.0);
         double indicatorX = this.G$src$D$1b2f02a() + selectionOffset + (this.A() / 2.0 - indicatorWidth) / 2.0;
-        GuiRenderPrimitives.V(indicatorX, this.n() + this.L() - 1.5, indicatorWidth, 1.0, Color.WHITE);
+        GuiRenderPrimitives.C(indicatorX, this.n() + this.L() - 1.5, indicatorWidth, 1.0, Color.WHITE);
         boolean bl = this.isLeftSelected();
         if (bl) {
             SmoothFontRenderer smoothFontRenderer = this.getFontRenderer(0.6);

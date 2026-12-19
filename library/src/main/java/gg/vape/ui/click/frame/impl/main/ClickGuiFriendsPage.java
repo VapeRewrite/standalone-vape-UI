@@ -8,6 +8,7 @@ import gg.vape.friend.OnlineFriend;
 import gg.vape.friend.OnlineStatus;
 import gg.vape.friend.PartyInvite;
 import gg.vape.friend.PartyManager;
+import gg.vape.manager.client.OnlineManager;
 import gg.vape.friend.ui.FriendAliasEditInputComponent;
 import gg.vape.friend.ui.OnlineFriendUiHelper;
 import gg.vape.friend.ui.PartyMemberEntryComponent;
@@ -139,9 +140,10 @@ extends ClickGuiPageBase {
         friendModuleInteractiveComponent2.addClickListener(this::selectOnlineSource);
         this.getSidebarContent().h((GuiComponent)new PaddedComponent(0.0, 3.0, 0.0, 0.0, (GuiComponent)friendModuleInteractiveComponent), new Object[]{"wrap"});
         this.getSidebarContent().h((GuiComponent)new PaddedComponent(0.0, 3.0, 0.0, 0.0, (GuiComponent)friendModuleInteractiveComponent2), new Object[]{"wrap"});
-        PartyManager partyManager = Vape.INSTANCE.getOnlineManager().getPartyManager();
-        boolean bl = partyManager.getCurrentParty() != null;
-        LocalOnlineFriend localOnlineFriend = Vape.INSTANCE.getOnlineManager().getLocalFriend();
+        OnlineManager onlineManager = Vape.INSTANCE.getOnlineManager();
+        PartyManager partyManager = onlineManager != null ? onlineManager.getPartyManager() : null;
+        boolean bl = partyManager != null && partyManager.getCurrentParty() != null;
+        LocalOnlineFriend localOnlineFriend = onlineManager != null ? onlineManager.getLocalFriend() : null;
         OnlineStatus onlineStatus = localOnlineFriend != null ? localOnlineFriend.getStatus() : null;
         String string = this.firstNonBlank(localOnlineFriend != null ? localOnlineFriend.getDisplayName() : null, "You");
         String string2 = onlineStatus != null ? onlineStatus.getDisplayName() : "Offline";
@@ -405,9 +407,12 @@ extends ClickGuiPageBase {
         Object object;
         int onlineFriend = 0;
         this.getMainContent().removeMarkedChildren();
-        PartyManager partyManager = Vape.INSTANCE.getOnlineManager().getPartyManager();
-        Collection<PartyInvite> collection = partyManager.getInvites();
-        boolean bl = partyManager.getCurrentParty() != null;
+        OnlineManager onlineManager = Vape.INSTANCE.getOnlineManager();
+        PartyManager partyManager = onlineManager != null ? onlineManager.getPartyManager() : null;
+        Collection<PartyInvite> collection = partyManager != null
+                ? partyManager.getInvites()
+                : Collections.emptyList();
+        boolean bl = partyManager != null && partyManager.getCurrentParty() != null;
         this.getMainContent().h((GuiComponent)new PaddedComponent(0.0, 3.0, 0.0, 0.0, (GuiComponent)this.createSectionLabel("Party")), new Object[]{"wrap"});
         boolean bl2 = false;
         if (bl) {

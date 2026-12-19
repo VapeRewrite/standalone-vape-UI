@@ -1,6 +1,5 @@
 package gg.vape.mapping;
 
-import gg.vape.event.impl.EventPreRenderLiving;
 import gg.vape.mapping.InsertedEventCallback;
 import gg.vape.wrapper.impl.Entity;
 import gg.vape.wrapper.impl.ITextComponent;
@@ -8,6 +7,7 @@ import gg.vape.wrapper.impl.Minecraft;
 import gg.vape.wrapper.impl.Render;
 import gg.vape.wrapper.impl.RenderManager;
 import gg.vape.wrapper.impl.RenderStateBridge;
+import gg.vape.event.impl.EventPreRenderLiving;
 
 public class EventPreRenderEntityCallback
 implements InsertedEventCallback {
@@ -60,4 +60,3 @@ implements InsertedEventCallback {
         new EventPreRenderEntityCallback(object, null).fire();
     }
 }
-

@@ -288,15 +288,10 @@ public class PlayerSimulationUtil {
         entityPlayer.r(entityPlayer2.t());
         entityPlayer.k(entityPlayer2.q());
         entityPlayer.i(entityPlayer2.T());
-        if (FreeLookHudModule.isActive() && entityPlayer2.isInstance(MappedClasses.z5)) {
-            entityPlayer.H(FreeLookHudModule.getSavedPitch());
-            entityPlayer.C(FreeLookHudModule.getSavedYaw());
-        } else {
-            entityPlayer.H(entityPlayer2.J());
-            entityPlayer.D(entityPlayer2.j());
-            entityPlayer.C(entityPlayer2.V());
-            entityPlayer.l(entityPlayer2.D());
-        }
+        entityPlayer.H(entityPlayer2.J());
+        entityPlayer.D(entityPlayer2.j());
+        entityPlayer.C(entityPlayer2.V());
+        entityPlayer.l(entityPlayer2.D());
         entityPlayer.M(entityPlayer2.F());
         entityPlayer.k$src$V$5315b7(entityPlayer2.N$src$F$14ypudi());
         entityPlayer.R(entityPlayer2.B$src$Z$f90iek());
@@ -313,4 +308,3 @@ public class PlayerSimulationUtil {
         }
     }
 }
-

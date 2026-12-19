@@ -67,6 +67,11 @@ extends Wrapper {
     }
 
     public static Enchantment[] getEnchantments() {
+        if (Enchantment.vapeInstance == null
+                || Enchantment.vapeInstance.getMappings() == null
+                || Enchantment.vapeInstance.getMappings().RC == null) {
+            return new Enchantment[0];
+        }
         if (ForgeVersion.MC_1_21_4.d()) {
             return EnchantmentUtil.B();
         }

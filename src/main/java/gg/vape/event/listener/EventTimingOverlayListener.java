@@ -6,8 +6,6 @@ import gg.vape.event.EventDispatchTrace;
 import gg.vape.event.EventHandler;
 import gg.vape.event.EventListener;
 import gg.vape.event.EventListenerTiming;
-import gg.vape.event.impl.EventPreTick;
-import gg.vape.event.impl.EventRender2D;
 import gg.vape.event.listener.EventTimingDisplayLine;
 import gg.vape.ui.font.SmoothFontRenderer;
 import gg.vape.utils.TimerUtil;
@@ -19,6 +17,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Collectors;
+import gg.vape.event.impl.EventPreTick;
+import gg.vape.event.impl.EventRender2D;
 
 public class EventTimingOverlayListener
 implements EventListener {

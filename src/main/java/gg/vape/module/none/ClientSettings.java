@@ -8,9 +8,6 @@ import func.skidline.RectData;
 import gg.vape.Vape;
 import gg.vape.config.PublicProfileSettings;
 import gg.vape.event.EventHandler;
-import gg.vape.event.impl.EventKeyPress;
-import gg.vape.event.impl.EventMouseButton;
-import gg.vape.event.impl.EventPreRenderTick;
 import gg.vape.friend.ui.EnemySettingsFrame;
 import gg.vape.friend.ui.OnlineActivitySettingsFrame;
 import gg.vape.friend.ui.OnlineCombatStatsSettingsFrame;
@@ -108,6 +105,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.CopyOnWriteArrayList;
+import gg.vape.event.impl.EventKeyPress;
+import gg.vape.event.impl.EventMouseButton;
+import gg.vape.event.impl.EventPreRenderTick;
 
 public class ClientSettings
 extends Mod {

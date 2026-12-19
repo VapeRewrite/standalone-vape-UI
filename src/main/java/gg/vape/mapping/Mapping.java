@@ -67,6 +67,10 @@ public class Mapping {
         Mapper.RF.add(this);
     }
 
+    protected Mapping() {
+        this.mappedClass = null;
+    }
+
     protected MappingMethodBuilder constructorBuilder(Class ... classArray) {
         String[] state = Mapping.getControlFlowState();
         MappingMethodBuilder mappingMethodBuilder = ((MappingMethodBuilder)((MappingMethodBuilder)((MappingMethodBuilder)((MappingMethodBuilder)((MappingMethodBuilder)new MappingMethodBuilder().setMappingOwner(this)).setOwnerClass(this.mappedClass)).setMappedMember(false)).setMemberName("<init>")).setType(Void.TYPE)).setParameterTypes(classArray);

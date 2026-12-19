@@ -2,9 +2,6 @@ package gg.vape.module.blatant.scaffold;
 
 import gg.vape.config.ClientSettings;
 import gg.vape.event.EventHandler;
-import gg.vape.event.impl.EventPostTick;
-import gg.vape.event.impl.EventPreEntityUpdate;
-import gg.vape.event.impl.EventPreTick;
 import gg.vape.input.KeyboardCodeUtil;
 import gg.vape.module.Mod;
 import gg.vape.module.SubModule;
@@ -32,6 +29,9 @@ import gg.vape.wrapper.impl.RayTraceResult_type;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Arrays;
+import gg.vape.event.impl.EventPostTick;
+import gg.vape.event.impl.EventPreEntityUpdate;
+import gg.vape.event.impl.EventPreTick;
 
 public class BlatantScaffoldMode
 extends SubModule<Scaffold> {

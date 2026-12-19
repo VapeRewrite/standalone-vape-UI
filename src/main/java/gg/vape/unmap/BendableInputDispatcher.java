@@ -2,11 +2,11 @@ package gg.vape.unmap;
 
 import gg.vape.event.EventHandler;
 import gg.vape.event.EventListener;
-import gg.vape.event.impl.EventKeyPress;
-import gg.vape.event.impl.EventMouseButton;
 import gg.vape.ui.click.component.GuiComponent;
 import gg.vape.unmap.Bendable;
 import java.util.ArrayList;
+import gg.vape.event.impl.EventKeyPress;
+import gg.vape.event.impl.EventMouseButton;
 
 public class BendableInputDispatcher
 implements EventListener {
@@ -50,4 +50,3 @@ implements EventListener {
         BendableInputDispatcher.setLegacyComponents(new GuiComponent[1]);
     }
 }
-

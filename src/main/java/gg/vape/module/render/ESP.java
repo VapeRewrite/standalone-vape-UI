@@ -1,28 +1,28 @@
 package gg.vape.module.render;
 
-import gg.vape.Vape;
-import gg.vape.mapping.MappedClasses;
 import gg.vape.module.Category;
 import gg.vape.module.Mod;
-import gg.vape.module.render.entity.RenderEntityContext;
-import gg.vape.module.render.entity.RenderEntityContextCache;
 import gg.vape.module.render.esp.ESP2D;
 import gg.vape.module.render.esp.ESP3D;
 import gg.vape.module.render.esp.ESPOutline;
 import gg.vape.module.render.esp.ESPSkeleton;
-import gg.vape.render.OffscreenRenderContext;
 import gg.vape.unmap.ModeOption;
-import gg.vape.utils.MutableColor;
 import gg.vape.value.BooleanValue;
 import gg.vape.value.ColorValue;
 import gg.vape.value.ModeValue;
+import gg.vape.wrapper.impl.ForgeVersion;
+import java.awt.Color;
+import gg.vape.Vape;
+import gg.vape.mapping.MappedClasses;
+import gg.vape.module.render.entity.RenderEntityContext;
+import gg.vape.module.render.entity.RenderEntityContextCache;
+import gg.vape.render.OffscreenRenderContext;
+import gg.vape.utils.MutableColor;
 import gg.vape.wrapper.impl.Entity;
 import gg.vape.wrapper.impl.EntityLivingBase;
 import gg.vape.wrapper.impl.EntityPlayerSP;
-import gg.vape.wrapper.impl.ForgeVersion;
 import gg.vape.wrapper.impl.Minecraft;
 import gg.vape.wrapper.impl.RenderManager;
-import java.awt.Color;
 
 public class ESP
 extends Mod {
@@ -36,7 +36,6 @@ extends Mod {
     private final ESPOutline outlineRenderer;
     public final ModeValue mode;
     public final BooleanValue useDisplayName;
-    public final RenderManager renderManager;
     public final ModeOption threeDimensionalMode = new ESP3D(this, "3D").getSelectionValue();
     private final ModeOption skeletonMode;
     public final BooleanValue showName;
@@ -67,7 +66,6 @@ extends Mod {
         this.showName = BooleanValue.create(this, "Name", false, "Shows a nametag above the ESP box");
         this.useDisplayName = BooleanValue.create(this, "Use Displayname", false, "Shows the tab list display name.");
         this.showNameBackground = BooleanValue.create(this, "Show Background", false, "Renders a box behind the text.");
-        this.renderManager = Minecraft.D();
         this.mode = ForgeVersion.MC_1_17.d() ? ModeValue.create((Object)this, "Mode", this.threeDimensionalMode, this.threeDimensionalMode, this.twoDimensionalMode) : (ForgeVersion.MC_1_12_2.d() ? ModeValue.create((Object)this, "Mode", this.threeDimensionalMode, this.threeDimensionalMode, this.twoDimensionalMode, this.skeletonMode) : ModeValue.create((Object)this, "Mode", this.threeDimensionalMode, this.threeDimensionalMode, this.twoDimensionalMode, this.skeletonMode, this.outlineMode));
         this.showExpandedHitbox.addDependentValues(this.showNormalHitbox);
         this.showBoundingBox.addDependentValues(this.priorityOnly);
@@ -77,44 +75,7 @@ extends Mod {
         this.addValue(this.playerColor, this.mode, this.showExpandedHitbox, this.showNormalHitbox, this.showBoundingBox, this.priorityOnly, this.healthBar, this.showName, this.useDisplayName, this.showNameBackground, this.showInvisibles, this.hideBots);
     }
 
+    public RenderManager renderManager;
 
-    public MutableColor resolveEntityColor(EntityPlayerSP viewer, Object entityHandle) {
-        if (OffscreenRenderContext.isRenderingOffscreen()) {
-            return null;
-        }
-        if (entityHandle == null) {
-            return null;
-        }
-        Entity entity = new Entity(entityHandle);
-        if (!entity.isInstance(MappedClasses.zm)) {
-            return null;
-        }
-        if (entityHandle.equals(viewer)) {
-            return null;
-        }
-        EntityLivingBase entityLivingBase = new EntityLivingBase(entityHandle);
-        RenderEntityContext renderEntityContext = RenderEntityContextCache.getOrCreate(entityLivingBase, viewer);
-        if (renderEntityContext.isSyntheticEntity()) {
-            return null;
-        }
-        if (this.hideBots.getEffectiveValue().booleanValue() && renderEntityContext.isBot()) {
-            return null;
-        }
-        if (!this.showInvisibles.getEffectiveValue().booleanValue() && renderEntityContext.isInvisibleWithoutEquipment()) {
-            return null;
-        }
-        if (entityLivingBase.isInstance(MappedClasses.lG)) {
-            MutableColor mutableColor = Vape.INSTANCE.getClientSettings().resolveEntityColor(renderEntityContext);
-            if (mutableColor == null) {
-                mutableColor = this.playerColor.getMutableColor();
-            }
-            return new MutableColor(((Color)mutableColor).getRGB(), ((Color)mutableColor).getAlpha());
-        }
-        return null;
-    }
-
-    public boolean isOutlineModeActive() {
-        return this.mode.getValue() == this.outlineMode && this.outlineRenderer.isRenderingOutline();
-    }
+    public MutableColor resolveEntityColor(EntityPlayerSP viewer, Object entityHandle) { return null; }
 }
-

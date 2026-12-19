@@ -35,7 +35,7 @@ public final class StandaloneUiFrameBootstrap {
     private StandaloneUiFrameBootstrap() {
     }
 
-    public static List<Frame> initialize(ModuleCategoryFrame sampleCategory)
+    public static List<Frame> initialize(ModuleCategoryFrame renderCategory)
             throws ReflectiveOperationException {
         ArrayList<Frame> frames = new ArrayList<>();
         registerOverlayFrames();
@@ -43,6 +43,7 @@ public final class StandaloneUiFrameBootstrap {
         VisibleModuleListFrame favoritesFrame = new VisibleModuleListFrame();
         register(favoritesFrame);
         frames.add(favoritesFrame);
+        VisibleModuleListFrame.e();
 
         OnlineFriendsFrame friendsFrame = new OnlineFriendsFrame();
         register(friendsFrame);
@@ -101,7 +102,7 @@ public final class StandaloneUiFrameBootstrap {
         categories.add(Category.INVENTORY);
         for (Category category : categories) {
             ModuleCategoryFrame categoryFrame = category == Category.RENDER
-                    ? sampleCategory
+                    ? renderCategory
                     : new ModuleCategoryFrame(category);
             register(categoryFrame);
             frames.add(categoryFrame);

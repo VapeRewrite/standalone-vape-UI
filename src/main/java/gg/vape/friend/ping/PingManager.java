@@ -4,8 +4,6 @@ import gg.vape.Vape;
 import gg.vape.event.EventHandler;
 import gg.vape.event.EventListener;
 import gg.vape.event.EventPriority;
-import gg.vape.event.impl.EventRender2D;
-import gg.vape.event.impl.EventRender3D;
 import gg.vape.friend.OnlineFriend;
 import gg.vape.friend.OnlineFriendActivityState;
 import gg.vape.friend.ping.EntityPingMarker;
@@ -31,6 +29,8 @@ import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 import org.jetbrains.annotations.Nullable;
 import org.lwjgl.opengl.GL11;
+import gg.vape.event.impl.EventRender2D;
+import gg.vape.event.impl.EventRender3D;
 
 public class PingManager
 implements EventListener {

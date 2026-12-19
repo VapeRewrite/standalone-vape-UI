@@ -1,10 +1,10 @@
 package gg.vape.mapping;
 
 import gg.vape.Vape;
-import gg.vape.event.impl.EventKeyBindingState;
 import gg.vape.mapping.JavassistMappingTask;
 import gg.vape.mapping.MappedClasses;
 import gg.vape.wrapper.impl.ForgeVersion;
+import gg.vape.event.impl.EventKeyBindingState;
 
 public class KeyBindingStateEventMappingTask
 extends JavassistMappingTask {
@@ -32,4 +32,3 @@ extends JavassistMappingTask {
         }
     }
 }
-

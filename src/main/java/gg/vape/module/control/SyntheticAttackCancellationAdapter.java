@@ -2,6 +2,7 @@ package gg.vape.module.control;
 
 import gg.vape.event.impl.SyntheticAttackRequestEvent;
 
+
 public class SyntheticAttackCancellationAdapter
 implements AttackCancellationAdapter {
     private final SyntheticAttackRequestEvent attackRequestEvent;
@@ -15,4 +16,3 @@ implements AttackCancellationAdapter {
         this.attackRequestEvent = attackRequestEvent;
     }
 }
-

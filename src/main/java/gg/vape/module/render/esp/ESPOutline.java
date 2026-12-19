@@ -3,12 +3,6 @@ package gg.vape.module.render.esp;
 import com.google.common.collect.Lists;
 import gg.vape.Vape;
 import gg.vape.event.EventHandler;
-import gg.vape.event.impl.EventPrePlayerTick;
-import gg.vape.event.impl.EventPreRenderEntity;
-import gg.vape.event.impl.EventPreRenderLiving;
-import gg.vape.event.impl.EventPreRenderPlayerSpec;
-import gg.vape.event.impl.EventRender3D;
-import gg.vape.event.impl.EventSetArmorModel;
 import gg.vape.mapping.MappedClasses;
 import gg.vape.module.Mod;
 import gg.vape.module.SubModule;
@@ -29,6 +23,12 @@ import gg.vape.wrapper.impl.WorldClient;
 import java.util.ArrayList;
 import java.util.List;
 import org.lwjgl.opengl.GL11;
+import gg.vape.event.impl.EventPrePlayerTick;
+import gg.vape.event.impl.EventPreRenderEntity;
+import gg.vape.event.impl.EventPreRenderLiving;
+import gg.vape.event.impl.EventPreRenderPlayerSpec;
+import gg.vape.event.impl.EventRender3D;
+import gg.vape.event.impl.EventSetArmorModel;
 
 public class ESPOutline
 extends SubModule<ESP> {

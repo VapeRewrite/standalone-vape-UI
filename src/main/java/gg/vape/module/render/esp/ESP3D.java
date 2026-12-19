@@ -2,7 +2,6 @@ package gg.vape.module.render.esp;
 
 import gg.vape.Vape;
 import gg.vape.event.EventHandler;
-import gg.vape.event.impl.EventRender3D;
 import gg.vape.module.Mod;
 import gg.vape.module.SubModule;
 import gg.vape.module.blatant.HitBoxes;
@@ -15,6 +14,7 @@ import gg.vape.wrapper.impl.Entity;
 import gg.vape.wrapper.impl.RenderManager;
 import java.awt.Color;
 import org.lwjgl.opengl.GL11;
+import gg.vape.event.impl.EventRender3D;
 
 public class ESP3D
 extends SubModule<ESP> {

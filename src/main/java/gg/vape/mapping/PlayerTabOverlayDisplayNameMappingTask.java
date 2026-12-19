@@ -1,10 +1,10 @@
 package gg.vape.mapping;
 
 import gg.vape.Vape;
-import gg.vape.event.impl.EventPlayerTabOverlayDisplayName;
 import gg.vape.mapping.EventInjectionSpec;
 import gg.vape.mapping.JavassistMappingTask;
 import gg.vape.mapping.MappedClasses;
+import gg.vape.event.impl.EventPlayerTabOverlayDisplayName;
 
 public class PlayerTabOverlayDisplayNameMappingTask
 extends JavassistMappingTask {

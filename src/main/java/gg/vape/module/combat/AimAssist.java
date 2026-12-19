@@ -38,7 +38,6 @@ import org.jetbrains.annotations.Nullable;
 
 public class AimAssist
 extends Mod {
-    private int blockBreakCooldown = 0;
     private final BooleanValue strafeIncrease;
     public ModeValue targetArea;
     protected final ModeValue mode;
@@ -64,102 +63,6 @@ extends Mod {
     private final BooleanValue requireMouseDown;
     public final ModeOption armorMode;
     private final NumberValue distance;
-
-    @Nullable
-    public EntityLivingBase findBestTarget() {
-        WorldClient worldClient = Minecraft.theWorld();
-        if (worldClient.isNull()) {
-            return null;
-        }
-        ArrayList<EntityLivingBase> targets = new ArrayList<EntityLivingBase>();
-        ArrayList<?> loadedEntities = new ArrayList<Object>(worldClient.z());
-        for (Object entityObject : loadedEntities) {
-            Entity entity = new Entity(entityObject);
-            EntityLivingBase livingEntity;
-            if (ClientSettings.IS_LEGACY_1_7 && entity.isInstance(MappedClasses.FT)
-                    || !entity.isInstance(MappedClasses.zm)
-                    || !this.isValidTarget(livingEntity = new EntityLivingBase(entityObject))) {
-                continue;
-            }
-            targets.add(livingEntity);
-        }
-        if (this.targetMode.getValue() == this.yawMode) {
-            targets.sort(new EntityAngleComparator());
-        } else if (this.targetMode.getValue() == this.distanceMode) {
-            targets.sort(new EntityDistanceComparator());
-        } else if (this.targetMode.getValue() == this.threatMode) {
-            targets.sort(new EntityArmorValueComparator());
-        } else if (this.targetMode.getValue() == this.armorMode) {
-            targets.sort(new EntityEquipmentValueComparator());
-        } else if (this.targetMode.getValue() == this.healthMode) {
-            targets.sort(new EntityHealthComparator());
-        }
-        if (!targets.isEmpty()) {
-            return targets.get(0);
-        }
-        return null;
-    }
-
-    private boolean passesItemFilter(EntityLivingBase target) {
-        if (this.limitToItems.getEffectiveValue().booleanValue()) {
-            ItemStack itemStack = Minecraft.thePlayer().getHeldItemHand();
-            if (!this.allowedItems.isValid(itemStack, false)) {
-                return false;
-            }
-            return this.targetFilter.isValidTarget(target);
-        }
-        return this.targetFilter.isValidTarget(target);
-    }
-
-    public BooleanValue getStrafeIncrease() {
-        return this.strafeIncrease;
-    }
-
-    public BooleanValue getRequireMouseDown() {
-        return this.requireMouseDown;
-    }
-
-    public NumberValue getVerticalSpeed() {
-        return this.verticalSpeed;
-    }
-
-    public boolean isValidTarget(EntityLivingBase target) {
-        if (target.isNull()) {
-            return false;
-        }
-        if (target.equals(Minecraft.thePlayer())) {
-            return false;
-        }
-        if (target.w$src$F$15l9epb() <= 0.0f || target.M$src$Z$ff28xj()) {
-            return false;
-        }
-        if (Minecraft.thePlayer().getDistanceToEntity(target) >= (float)((Double)this.distance.getValue()).intValue()) {
-            return false;
-        }
-        if (RotationUtil.a(Minecraft.thePlayer(), target) > ((Double)this.maxAngle.getValue()).intValue() / 2) {
-            return false;
-        }
-        if (Vape.INSTANCE.getFriendManager().isFriend(target)) {
-            return false;
-        }
-        if (target.equals(Minecraft.thePlayer().S$src$Lgg_vape_wrapper_impl_Entity_$dgzs12())) {
-            return false;
-        }
-        return this.passesItemFilter(target);
-    }
-
-
-    public NumberValue getHorizontalSpeed() {
-        return this.horizontalSpeed;
-    }
-
-    private boolean hasRequiredItem() {
-        if (!this.limitToItems.getEffectiveValue().booleanValue()) {
-            return true;
-        }
-        ItemStack itemStack = Minecraft.thePlayer().getHeldItemHand();
-        return this.allowedItems.isValid(itemStack, false);
-    }
 
     public AimAssist() {
         super("AimAssist", -327674, Category.COMBAT, "Smoothly aims to closest valid target");
@@ -197,63 +100,25 @@ extends Mod {
         this.horizontalSpeed.setMaximumFractionDigits(0);
     }
 
-    public BooleanValue getAimVertically() {
-        return this.aimVertically;
-    }
 
-    @Override
-    public String getDetailedSuffix() {
-        return this.horizontalSpeed.getDisplayValue();
-    }
+    public boolean canAim() { return false; }
 
-    @Nullable
-    public EntityLivingBase getCurrentTarget() {
-        if (this.simpleRotation.isSelectedSubModule()) {
-            return this.simpleRotation.getTarget();
-        }
-        if (this.adaptiveTargeting.isSelectedSubModule()) {
-            return this.adaptiveTargeting.getTarget();
-        }
-        return null;
-    }
+    public EntityLivingBase findBestTarget() { return null; }
 
-    public NumberValue getMaxAngle() {
-        return this.maxAngle;
-    }
+    public BooleanValue getAimVertically() { return null; }
 
-    public NumberValue getDistance() {
-        return this.distance;
-    }
+    public EntityLivingBase getCurrentTarget() { return null; }
 
-    public boolean canAim() {
-        EntityPlayerSP player = Minecraft.thePlayer();
-        PlayerControllerMP playerController = Minecraft.playerController();
-        if (player.isNull() || playerController.isNull()) {
-            return false;
-        }
-        if (SharedModuleControlClaims.movementInput.isLocked()) {
-            return false;
-        }
-        boolean checkCurrentBlock = this.checkBlockBreak.getEffectiveValue();
-        if (checkCurrentBlock && this.breakBlocksWhitelist.getEffectiveValue().booleanValue()) {
-            checkCurrentBlock = this.blockBreakItems.matches(player.getHeldItemHand());
-        }
-        if (checkCurrentBlock) {
-            RayTraceResult mouseOver = RayTraceUtil.o();
-            boolean aimingAtBlock = mouseOver.isNotNull() && mouseOver.getTypeOfHit().equals(RayTraceResult_type.block());
-            if (aimingAtBlock) {
-                this.blockBreakCooldown = 250;
-                return false;
-            }
-            if (this.blockBreakCooldown > 0) {
-                --this.blockBreakCooldown;
-            }
-            if (this.blockBreakCooldown > 0) {
-                return false;
-            }
-        }
-        return this.hasRequiredItem();
-    }
+    public NumberValue getDistance() { return null; }
 
+    public NumberValue getHorizontalSpeed() { return null; }
+
+    public BooleanValue getRequireMouseDown() { return null; }
+
+    public BooleanValue getStrafeIncrease() { return null; }
+
+    public NumberValue getVerticalSpeed() { return null; }
+
+    public boolean isValidTarget(EntityLivingBase target) { return false; }
 }
 

@@ -7,7 +7,6 @@ import gg.vape.event.EventListener;
 import gg.vape.event.EventPriority;
 import gg.vape.event.ICancelableEvent;
 import gg.vape.event.IEvent;
-import gg.vape.event.impl.EventPreTick;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -86,7 +85,6 @@ public class EventListenerRegistration {
     }
 
     public <T extends IEvent> T dispatch(T event, EventPriority priority) {
-        boolean isPreTickEvent = event instanceof EventPreTick;
         ArrayList<EventHandlerEntry> handlers = this.handlersByEventType.get(event.getClass());
         if (handlers == null || handlers.isEmpty()) {
             return event;

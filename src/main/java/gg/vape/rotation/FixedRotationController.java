@@ -1,12 +1,12 @@
 package gg.vape.rotation;
 
-import gg.vape.event.impl.EventPreEntityRendererMouseUpdate;
 import gg.vape.rotation.MouseRotationController;
 import gg.vape.rotation.RotationAngles;
 import gg.vape.rotation.RotationManager;
 import gg.vape.utils.MathUtil;
 import gg.vape.wrapper.impl.EntityPlayerSP;
 import gg.vape.wrapper.impl.Minecraft;
+import gg.vape.event.impl.EventPreEntityRendererMouseUpdate;
 
 public class FixedRotationController
 extends MouseRotationController {

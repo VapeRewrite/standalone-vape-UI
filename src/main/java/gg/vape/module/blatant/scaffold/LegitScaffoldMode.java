@@ -2,8 +2,6 @@ package gg.vape.module.blatant.scaffold;
 
 import gg.vape.config.ClientSettings;
 import gg.vape.event.EventHandler;
-import gg.vape.event.impl.EventPostTick;
-import gg.vape.event.impl.EventPreEntityUpdate;
 import gg.vape.input.KeyBindingHelper;
 import gg.vape.module.Mod;
 import gg.vape.module.SubModule;
@@ -19,6 +17,8 @@ import gg.vape.wrapper.impl.GameSettings;
 import gg.vape.wrapper.impl.KeyBinding;
 import gg.vape.wrapper.impl.Minecraft;
 import gg.vape.wrapper.impl.MovementInput;
+import gg.vape.event.impl.EventPostTick;
+import gg.vape.event.impl.EventPreEntityUpdate;
 
 public class LegitScaffoldMode
 extends SubModule<Scaffold> {

@@ -1,6 +1,10 @@
 package gg.vape.mapping;
 
 import gg.vape.Vape;
+import gg.vape.mapping.EventInjectionSpec;
+import gg.vape.mapping.JavassistMappingTask;
+import gg.vape.mapping.MappedClasses;
+import gg.vape.mapping.MappingMethod;
 import gg.vape.event.impl.EventBlockFluidRender;
 import gg.vape.event.impl.EventBlockRenderBounds;
 import gg.vape.event.impl.EventLegacyXRayRenderFaceXNeg;
@@ -9,10 +13,6 @@ import gg.vape.event.impl.EventLegacyXRayRenderFaceYNeg;
 import gg.vape.event.impl.EventLegacyXRayRenderFaceYPos;
 import gg.vape.event.impl.EventLegacyXRayRenderFaceZNeg;
 import gg.vape.event.impl.EventLegacyXRayRenderFaceZPos;
-import gg.vape.mapping.EventInjectionSpec;
-import gg.vape.mapping.JavassistMappingTask;
-import gg.vape.mapping.MappedClasses;
-import gg.vape.mapping.MappingMethod;
 
 public class RenderBlocksEventMappingTask
 extends JavassistMappingTask {

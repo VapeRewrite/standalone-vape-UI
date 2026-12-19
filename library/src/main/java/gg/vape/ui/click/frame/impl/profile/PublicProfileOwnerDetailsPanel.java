@@ -17,7 +17,6 @@ import gg.vape.config.PublicProfileShareInfo;
 import gg.vape.event.EventBus;
 import gg.vape.event.EventHandler;
 import gg.vape.event.EventListener;
-import gg.vape.event.impl.PublicProfileReviewEvent;
 import gg.vape.manager.client.PublicProfileManager;
 import gg.vape.module.none.ClientSettings;
 import gg.vape.sync.RemoteProfileDataMap;
@@ -65,6 +64,7 @@ import java.util.concurrent.Executor;
 import java.util.function.Function;
 import java.util.function.Predicate;
 import org.jetbrains.annotations.Nullable;
+import gg.vape.event.impl.PublicProfileReviewEvent;
 
 public class PublicProfileOwnerDetailsPanel
 extends PublicProfileSnapshotPanelBase

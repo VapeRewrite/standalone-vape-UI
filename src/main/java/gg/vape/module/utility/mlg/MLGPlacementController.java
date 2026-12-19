@@ -38,9 +38,6 @@ public class MLGPlacementController {
         if (preparedController instanceof PointRotationController || preparedController instanceof AdaptiveRotationController) {
             BlockPlacementUtility.updateRotationTarget((WorldPointRotationTarget)((Object)preparedController), targetCoordinate, itemMappingEntry);
         }
-        if (this.MLG.acquireRotationControl() && preparedController != null && !preparedController.equals(RotationManager.INSTANCE.getActiveController())) {
-            RotationManager.INSTANCE.setController(preparedController);
-        }
         return preparedController;
     }
 
@@ -62,10 +59,6 @@ public class MLGPlacementController {
                 return HotbarSlotResolution.success("AimJob was already completed");
             }
             if (!preparedController.equals(RotationManager.INSTANCE.getActiveController())) {
-                if (this.MLG.acquireRotationControl()) {
-                    RotationManager.INSTANCE.setController(preparedController);
-                    return HotbarSlotResolution.pending("AimJob set as current job");
-                }
                 return HotbarSlotResolution.pending("AimJob is not current job");
             }
             return HotbarSlotResolution.pending("Waiting for AimJob to complete");
@@ -105,13 +98,6 @@ public class MLGPlacementController {
         EntityPlayerSP localPlayer = Minecraft.thePlayer();
         if (localPlayer.isNull()) {
             return (HotbarSlotResolutionWithValue)result.markPending("Player is unavailable");
-        }
-        HotbarSlotResolution closeResult = this.MLG.closeInventory();
-        if (closeResult.isFailure()) {
-            return result.markFailure("Failed to close GUI due to: " + closeResult.getMessage()).setForced(closeResult.canContinue());
-        }
-        if (closeResult.isPending()) {
-            return (HotbarSlotResolutionWithValue)result.markPending("Waiting to close GUI");
         }
         RayTraceResult rayTraceResult = BlockPlacementUtility.getPlacementRayTrace(itemMappingEntry);
         if (rayTraceResult.isNull()) {

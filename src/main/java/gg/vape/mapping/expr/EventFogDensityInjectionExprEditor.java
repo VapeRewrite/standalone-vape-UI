@@ -1,13 +1,13 @@
 package gg.vape.mapping.expr;
 
 import gg.vape.event.EventBus;
-import gg.vape.event.impl.EventFogDensity;
 import gg.vape.mapping.EntityRendererEventMappingTask;
 import gg.vape.mapping.MappingMethod;
 import java.util.concurrent.atomic.AtomicBoolean;
 import javassist.CannotCompileException;
 import javassist.expr.ExprEditor;
 import javassist.expr.MethodCall;
+import gg.vape.event.impl.EventFogDensity;
 
 public class EventFogDensityInjectionExprEditor
 extends ExprEditor {

@@ -1,10 +1,10 @@
 package gg.vape.mapping;
 
 import gg.vape.Vape;
-import gg.vape.event.impl.EventFogDensity;
 import gg.vape.mapping.JavassistMappingTask;
 import gg.vape.mapping.MappedClasses;
 import javassist.CtBehavior;
+import gg.vape.event.impl.EventFogDensity;
 
 public class FogDensityEventMappingTask
 extends JavassistMappingTask {

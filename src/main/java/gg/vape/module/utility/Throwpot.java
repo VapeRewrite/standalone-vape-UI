@@ -1,7 +1,6 @@
 package gg.vape.module.utility;
 
 import gg.vape.event.EventHandler;
-import gg.vape.event.impl.EventPreTick;
 import gg.vape.input.KeyBindingHelper;
 import gg.vape.mapping.MappedClasses;
 import gg.vape.module.Category;
@@ -26,6 +25,7 @@ import gg.vape.wrapper.impl.PotionEffect;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.concurrent.CopyOnWriteArrayList;
+import gg.vape.event.impl.EventPreTick;
 
 public class Throwpot
 extends UtilityMod {
@@ -199,4 +199,3 @@ extends UtilityMod {
         this.itemsToThrow.clear();
     }
 }
-

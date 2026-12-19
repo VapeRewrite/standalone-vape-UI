@@ -8,8 +8,6 @@ import gg.vape.config.ConfigJsonUtils;
 import gg.vape.event.EventBus;
 import gg.vape.event.EventListener;
 import gg.vape.event.IEvent;
-import gg.vape.event.impl.EventKeyPress;
-import gg.vape.event.impl.EventModStateChange;
 import gg.vape.input.BindActivationMode;
 import gg.vape.notification.NotificationType;
 import gg.vape.notification.ReusableTextNotification;
@@ -30,6 +28,8 @@ import java.util.Collections;
 import java.util.List;
 import java.util.function.Predicate;
 import org.jetbrains.annotations.Nullable;
+import gg.vape.event.impl.EventKeyPress;
+import gg.vape.event.impl.EventModStateChange;
 
 public class Mod
 extends PropertyContainer

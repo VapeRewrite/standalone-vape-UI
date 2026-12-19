@@ -2,9 +2,6 @@ package gg.vape.combat;
 
 import gg.vape.event.EventHandler;
 import gg.vape.event.EventListener;
-import gg.vape.event.impl.EventPacketReceive;
-import gg.vape.event.impl.EventPacketSend;
-import gg.vape.event.impl.EventPreAttack;
 import gg.vape.mapping.MappedClasses;
 import gg.vape.wrapper.impl.Entity;
 import gg.vape.wrapper.impl.EntityLivingBase;
@@ -16,6 +13,9 @@ import gg.vape.wrapper.impl.SPacketEntityVelocity;
 import gg.vape.wrapper.impl.UseEntityPacketBridge;
 import java.util.ArrayList;
 import java.util.List;
+import gg.vape.event.impl.EventPacketReceive;
+import gg.vape.event.impl.EventPacketSend;
+import gg.vape.event.impl.EventPreAttack;
 
 public class AttackPacketTimingTracker
 implements EventListener {
@@ -154,4 +154,3 @@ implements EventListener {
         AttackPacketTimingTracker.setInitialized(false);
     }
 }
-

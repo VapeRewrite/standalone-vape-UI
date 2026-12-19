@@ -1,7 +1,7 @@
 package gg.vape.mapping;
 
-import gg.vape.event.impl.EventPreTick;
 import gg.vape.mapping.InsertedTickCallbackBase;
+import gg.vape.event.impl.EventPreTick;
 
 public class EventPreTickCallback
 extends InsertedTickCallbackBase {
@@ -9,4 +9,3 @@ extends InsertedTickCallbackBase {
         new EventPreTick().fire();
     }
 }
-

@@ -4,9 +4,9 @@ import gg.vape.Vape;
 import gg.vape.asm.helper.DescUtils;
 import gg.vape.asm.helper.TypedIndexedLocal;
 import gg.vape.asm.transform.ClassTransformer;
-import gg.vape.event.impl.EventScoreboardObjectiveRender;
 import gg.vape.mapping.MappedClasses;
 import gg.vape.wrapper.impl.ForgeVersion;
+import gg.vape.event.impl.EventScoreboardObjectiveRender;
 
 public class ScoreboardObjectiveRenderMappingTask
 extends ClassTransformer {
@@ -29,4 +29,3 @@ extends ClassTransformer {
         }
     }
 }
-

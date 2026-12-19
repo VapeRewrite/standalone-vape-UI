@@ -2,10 +2,10 @@ package gg.vape.module.render.hud;
 
 import gg.vape.module.render.hud.HudModule;
 import gg.vape.module.render.hud.HudModuleGroup;
-import gg.vape.ui.click.frame.impl.hud.ClockHudFrame;
 import gg.vape.unmap.ModeOption;
 import gg.vape.value.BooleanValue;
 import gg.vape.value.ModeValue;
+import gg.vape.ui.click.frame.impl.hud.ClockHudFrame;
 
 public class ClockHudModule
 extends HudModule {
@@ -26,4 +26,3 @@ extends HudModule {
         this.addValue(this.clockType, this.showDate, this.use24HourTime);
     }
 }
-

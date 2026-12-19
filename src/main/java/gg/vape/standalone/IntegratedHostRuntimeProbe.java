@@ -3,7 +3,6 @@ package gg.vape.standalone;
 import gg.vape.Vape;
 import gg.vape.input.BindCaptureTask;
 import gg.vape.input.MouseInput;
-import gg.vape.event.impl.EventPreRenderTick;
 import gg.vape.module.Category;
 import gg.vape.module.none.ClientSettings;
 import gg.vape.standalone.InertSampleMod;
@@ -76,6 +75,7 @@ import org.lwjgl.system.MemoryUtil;
 import javax.imageio.ImageIO;
 
 import static org.lwjgl.glfw.GLFW.*;
+import gg.vape.event.impl.EventPreRenderTick;
 
 public final class IntegratedHostRuntimeProbe {
     private IntegratedHostRuntimeProbe() {
@@ -129,9 +129,10 @@ public final class IntegratedHostRuntimeProbe {
             verifyFriendsAndProfilesPages(central, input);
             System.out.println("Original Central frame constructed.");
             ModuleCategoryFrame frames = new ModuleCategoryFrame(Category.RENDER);
-            ModuleComponent compactSample = StandaloneUiDemoLayout.compactSampleModuleRow(frames);
-            if (compactSample == null || compactSample.L() != 16.0) {
-                throw new IllegalStateException("The standalone sample module row was not compacted");
+            ModuleComponent compactNameTags =
+                    StandaloneUiDemoLayout.compactModuleRow(frames, gg.vape.module.render.NameTags.class);
+            if (compactNameTags == null || compactNameTags.L() != 16.0) {
+                throw new IllegalStateException("The NameTags module row was not compacted");
             }
             frames.M(35.0, 45.0);
             frames.t(false, false);
@@ -250,61 +251,61 @@ public final class IntegratedHostRuntimeProbe {
             verifyFramesOverlayMenu(framesStack, input);
             verifyFramesModuleSearchAndLegitMenu(framesStack, input);
             verifyOnlineConnectionBackdropDismissal(framesStack, input);
-            ModuleComponent sample = findModule(frames, "Sample Toggle");
-            if (sample == null || sample.getToolTips() == null) {
-                throw new IllegalStateException("Sample module does not have the copied UI tooltip");
+            ModuleComponent nameTags = findModule(frames, "NameTags");
+            if (nameTags == null || nameTags.getToolTips() == null) {
+                throw new IllegalStateException("NameTags does not have a module tooltip");
             }
-            if (sample.getValueComponents().isEmpty()) {
-                throw new IllegalStateException("Sample module has no setting to expand in Frames mode");
+            if (nameTags.getValueComponents().isEmpty()) {
+                throw new IllegalStateException("NameTags has no setting to expand in Frames mode");
             }
-            GuiComponent sampleSetting = sample.getValueComponents().get(0);
-            if (sampleSetting.isVisible()) {
-                throw new IllegalStateException("Sample setting was expanded before the Frames control was clicked");
+            GuiComponent nameTagsSetting = nameTags.getValueComponents().get(0);
+            if (nameTagsSetting.isVisible()) {
+                throw new IllegalStateException("NameTags setting was expanded before the Frames control was clicked");
             }
-            boolean wasEnabled = sample.getModule().isEnabled();
-            boolean wasFavorite = sample.getModule().isFavorite();
-            moveToComponent(input, sample, 960, 600, 960, 600);
+            boolean wasEnabled = nameTags.getModule().isEnabled();
+            boolean wasFavorite = nameTags.getModule().isFavorite();
+            moveToComponent(input, nameTags, 960, 600, 960, 600);
             input.onMouseButton(0, org.lwjgl.glfw.GLFW.GLFW_PRESS);
             input.onMouseButton(0, org.lwjgl.glfw.GLFW.GLFW_RELEASE);
-            if (sample.getModule().isEnabled() == wasEnabled) {
+            if (nameTags.getModule().isEnabled() == wasEnabled) {
                 throw new IllegalStateException("Left-clicking a Frames module did not toggle it");
             }
-            moveToComponent(input, sample, 960, 600, 960, 600);
+            moveToComponent(input, nameTags, 960, 600, 960, 600);
             input.onMouseButton(0, org.lwjgl.glfw.GLFW.GLFW_PRESS);
             input.onMouseButton(0, org.lwjgl.glfw.GLFW.GLFW_RELEASE);
-            if (sample.getModule().isEnabled() != wasEnabled) {
+            if (nameTags.getModule().isEnabled() != wasEnabled) {
                 throw new IllegalStateException("A second Frames module click did not restore its enabled state");
             }
-            moveToComponent(input, sample, 960, 600, 960, 600);
+            moveToComponent(input, nameTags, 960, 600, 960, 600);
             input.onMouseButton(1, org.lwjgl.glfw.GLFW.GLFW_PRESS);
             input.onMouseButton(1, org.lwjgl.glfw.GLFW.GLFW_RELEASE);
             input.renderFrame(frames);
-            if (!sampleSetting.isVisible() || sample.getModule().isEnabled() != wasEnabled
-                    || sample.getModule().isFavorite() != wasFavorite) {
+            if (!nameTagsSetting.isVisible() || nameTags.getModule().isEnabled() != wasEnabled
+                    || nameTags.getModule().isFavorite() != wasFavorite) {
                 throw new IllegalStateException("Right-clicking a Frames module did not expand its settings");
             }
-            moveToComponent(input, sample, 960, 600, 960, 600);
+            moveToComponent(input, nameTags, 960, 600, 960, 600);
             input.onMouseButton(1, org.lwjgl.glfw.GLFW.GLFW_PRESS);
             input.onMouseButton(1, org.lwjgl.glfw.GLFW.GLFW_RELEASE);
             input.renderFrame(frames);
-            if (sampleSetting.isVisible()) {
+            if (nameTagsSetting.isVisible()) {
                 throw new IllegalStateException("Right-clicking an expanded Frames module did not collapse its settings");
             }
-            moveToComponent(input, sample.getSettingsButton(), 960, 600, 960, 600);
+            moveToComponent(input, nameTags.getSettingsButton(), 960, 600, 960, 600);
             frames.J();
-            if (!sample.getSettingsButton().isHovered()) {
+            if (!nameTags.getSettingsButton().isHovered()) {
                 throw new IllegalStateException("Pointer did not reach the Frames settings control");
             }
             input.onMouseButton(0, org.lwjgl.glfw.GLFW.GLFW_PRESS);
             input.onMouseButton(0, org.lwjgl.glfw.GLFW.GLFW_RELEASE);
             input.renderFrame(frames);
-            if (!sampleSetting.isVisible() || sample.getModule().isEnabled() != wasEnabled
-                    || sample.getModule().isFavorite() != wasFavorite) {
+            if (!nameTagsSetting.isVisible() || nameTags.getModule().isEnabled() != wasEnabled
+                    || nameTags.getModule().isFavorite() != wasFavorite) {
                 throw new IllegalStateException("Expanding Frames settings toggled the module instead of opening its setting");
             }
             System.out.println("Frames module settings expansion passed.");
-            input.onCursorPosition((sample.G$src$D$1b2f02a() + sample.A() / 2.0) * 2.0,
-                    (sample.n() + sample.L() / 2.0) * 2.0);
+            input.onCursorPosition((nameTags.G$src$D$1b2f02a() + nameTags.A() / 2.0) * 2.0,
+                    (nameTags.n() + nameTags.L() / 2.0) * 2.0);
             long tooltipDeadline = System.nanoTime() + 2_500_000_000L;
             while (System.nanoTime() < tooltipDeadline && ClientSettings.activeTooltips == null) {
                 input.renderFrame(frames);
@@ -312,8 +313,9 @@ public final class IntegratedHostRuntimeProbe {
             }
             ToolTips activeTooltip = ClientSettings.activeTooltips;
             if (activeTooltip == null || !activeTooltip.isVisible()
-                    || !Objects.equals(activeTooltip.getText(), "Standalone UI sample data")) {
-                throw new IllegalStateException("Original tooltip did not appear after hovering the sample module");
+                    || !Objects.equals(activeTooltip.getText(),
+                            "Renders nametags on entities through walls.")) {
+                throw new IllegalStateException("Original tooltip did not appear after hovering NameTags");
             }
             input.renderFrame(frames);
             GuiRenderPrimitives.D();
@@ -1101,19 +1103,20 @@ public final class IntegratedHostRuntimeProbe {
     }
 
     private static void verifyFavoriteToggle() {
-        InertSampleMod sample = Vape.INSTANCE.getModManager().getMod(InertSampleMod.class);
-        if (sample == null || VisibleModuleListFrame.U$src$Lgg_vape_ui_click_frame_impl_VisibleModuleListFr$168oq2s() == null) {
+        gg.vape.module.render.NameTags nameTags =
+                Vape.INSTANCE.getModManager().getMod(gg.vape.module.render.NameTags.class);
+        if (nameTags == null || VisibleModuleListFrame.U$src$Lgg_vape_ui_click_frame_impl_VisibleModuleListFr$168oq2s() == null) {
             throw new IllegalStateException("The favorites frame was not initialized");
         }
-        sample.K(false);
-        if (sample.isFavorite()) {
-            throw new IllegalStateException("Removing a demo favorite did not clear its state");
+        nameTags.K(false);
+        if (nameTags.isFavorite()) {
+            throw new IllegalStateException("Removing a normal module favorite did not clear its state");
         }
-        sample.K(true);
-        if (!sample.isFavorite()) {
-            throw new IllegalStateException("Restoring a demo favorite did not update its state");
+        nameTags.K(true);
+        if (!nameTags.isFavorite()) {
+            throw new IllegalStateException("Restoring a normal module favorite did not update its state");
         }
-        System.out.println("Favorite removal and restoration passed.");
+        System.out.println("Normal module favorite removal and restoration passed.");
     }
 
     private static void verifyFriendsAndProfilesPages(ClickGuiMainFrame frame, OriginalUiInputAdapter input)
@@ -1637,17 +1640,17 @@ public final class IntegratedHostRuntimeProbe {
                 throw new IllegalStateException("The Legit return icon shifted between Frames renders");
             }
         }
-        boolean foundSampleHud = false;
+        boolean foundNormalHud = false;
         for (GuiComponent child : moduleList.getChildren()) {
             if (child instanceof gg.vape.ui.click.frame.impl.hud.HudModuleListEntry
                     && ((gg.vape.ui.click.frame.impl.hud.HudModuleListEntry)child).getModule()
-                            instanceof InertSampleHudModule) {
-                foundSampleHud = true;
+                            instanceof gg.vape.module.render.hud.KeystrokesHudModule) {
+                foundNormalHud = true;
                 break;
             }
         }
-        if (!foundSampleHud) {
-            throw new IllegalStateException("The Legit modules list did not render the sample HUD placeholder");
+        if (!foundNormalHud) {
+            throw new IllegalStateException("The Legit modules list did not render a normal HUD module");
         }
         gg.vape.ui.click.frame.impl.hud.HudModuleConfigFrame legitSettings =
                 ClientSettings.getFrame(gg.vape.ui.click.frame.impl.hud.HudModuleConfigFrame.class);

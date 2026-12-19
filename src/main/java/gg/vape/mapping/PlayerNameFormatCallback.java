@@ -1,10 +1,10 @@
 package gg.vape.mapping;
 
-import gg.vape.event.impl.EventNameFormat;
 import gg.vape.mapping.InsertedEventCallback;
 import gg.vape.module.render.entity.RenderEntityContextCache;
 import gg.vape.wrapper.impl.EntityPlayer;
 import gg.vape.wrapper.impl.ITextComponent;
+import gg.vape.event.impl.EventNameFormat;
 
 public class PlayerNameFormatCallback
 implements InsertedEventCallback {
@@ -53,4 +53,3 @@ implements InsertedEventCallback {
         return this.I.getObject();
     }
 }
-

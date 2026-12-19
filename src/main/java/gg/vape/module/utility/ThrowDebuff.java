@@ -1,7 +1,6 @@
 package gg.vape.module.utility;
 
 import gg.vape.event.EventHandler;
-import gg.vape.event.impl.EventPreTick;
 import gg.vape.input.KeyBindingHelper;
 import gg.vape.mapping.MappedClasses;
 import gg.vape.module.Category;
@@ -22,6 +21,7 @@ import gg.vape.wrapper.impl.Minecraft;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Queue;
+import gg.vape.event.impl.EventPreTick;
 
 public class ThrowDebuff
 extends UtilityMod {
@@ -146,4 +146,3 @@ extends UtilityMod {
         return false;
     }
 }
-

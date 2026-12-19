@@ -1,13 +1,13 @@
 package gg.vape.mapping.expr;
 
 import gg.vape.Vape;
-import gg.vape.event.impl.EventRender2D;
 import gg.vape.mapping.EntityRendererEventMappingTask;
 import gg.vape.wrapper.impl.ForgeVersion;
 import java.util.concurrent.atomic.AtomicBoolean;
 import javassist.CannotCompileException;
 import javassist.expr.ExprEditor;
 import javassist.expr.MethodCall;
+import gg.vape.event.impl.EventRender2D;
 
 public class EventRender2DInjectionExprEditor
 extends ExprEditor {

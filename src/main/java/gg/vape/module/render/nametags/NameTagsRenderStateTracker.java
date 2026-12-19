@@ -2,10 +2,6 @@ package gg.vape.module.render.nametags;
 
 import gg.vape.event.EventHandler;
 import gg.vape.event.EventListener;
-import gg.vape.event.impl.EventPostRenderTick;
-import gg.vape.event.impl.EventPreRenderTick;
-import gg.vape.event.impl.EventRenderTickBase;
-import gg.vape.event.impl.EventWorldChange;
 import gg.vape.mapping.MappedClasses;
 import gg.vape.utils.RenderThreadTaskQueue;
 import gg.vape.utils.ItemStackFingerprint;
@@ -19,6 +15,10 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import org.jetbrains.annotations.Nullable;
+import gg.vape.event.impl.EventPostRenderTick;
+import gg.vape.event.impl.EventPreRenderTick;
+import gg.vape.event.impl.EventRenderTickBase;
+import gg.vape.event.impl.EventWorldChange;
 
 public class NameTagsRenderStateTracker
 implements EventListener {

@@ -1,10 +1,10 @@
 package gg.vape.mapping;
 
 import gg.vape.Vape;
-import gg.vape.event.impl.EventBlockRenderColorOverride;
 import gg.vape.mapping.expr.EventBlockRenderColorOverrideExprEditor;
 import gg.vape.wrapper.impl.ForgeVersion;
 import javassist.CtBehavior;
+import gg.vape.event.impl.EventBlockRenderColorOverride;
 
 public class RenderLivingBaseEventMappingTask
 extends JavassistMappingTask {

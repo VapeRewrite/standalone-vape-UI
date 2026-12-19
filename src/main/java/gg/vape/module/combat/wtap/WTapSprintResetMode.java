@@ -2,12 +2,6 @@ package gg.vape.module.combat.wtap;
 
 import gg.vape.config.ClientSettings;
 import gg.vape.event.EventHandler;
-import gg.vape.event.impl.EventClickMouse;
-import gg.vape.event.impl.EventPacketReceive;
-import gg.vape.event.impl.EventPlayerUseItem;
-import gg.vape.event.impl.EventPreTick;
-import gg.vape.event.impl.EventRightClickMouse;
-import gg.vape.event.impl.EventSendClickBlockToController;
 import gg.vape.mapping.MappedClasses;
 import gg.vape.module.Mod;
 import gg.vape.module.SubModule;
@@ -22,6 +16,12 @@ import gg.vape.wrapper.impl.Minecraft;
 import gg.vape.wrapper.impl.Packet;
 import gg.vape.wrapper.impl.RayTraceResult;
 import gg.vape.wrapper.impl.SPacketEntityVelocity;
+import gg.vape.event.impl.EventClickMouse;
+import gg.vape.event.impl.EventPacketReceive;
+import gg.vape.event.impl.EventPlayerUseItem;
+import gg.vape.event.impl.EventPreTick;
+import gg.vape.event.impl.EventRightClickMouse;
+import gg.vape.event.impl.EventSendClickBlockToController;
 
 public class WTapSprintResetMode
 extends SubModule<HitSelect> {

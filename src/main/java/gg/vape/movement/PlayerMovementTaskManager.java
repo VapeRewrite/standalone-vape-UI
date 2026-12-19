@@ -4,9 +4,9 @@ import gg.vape.Vape;
 import gg.vape.event.EventHandler;
 import gg.vape.event.EventListener;
 import gg.vape.event.EventPriority;
+import gg.vape.wrapper.impl.Minecraft;
 import gg.vape.event.impl.EventPreLocalPlayerTick;
 import gg.vape.event.impl.EventPreTick;
-import gg.vape.wrapper.impl.Minecraft;
 
 public class PlayerMovementTaskManager
 implements EventListener {

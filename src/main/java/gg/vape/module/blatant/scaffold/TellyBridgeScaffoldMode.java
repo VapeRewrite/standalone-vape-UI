@@ -2,9 +2,6 @@ package gg.vape.module.blatant.scaffold;
 
 import gg.vape.config.ClientSettings;
 import gg.vape.event.EventHandler;
-import gg.vape.event.impl.EventPostTick;
-import gg.vape.event.impl.EventPreEntityUpdate;
-import gg.vape.event.impl.EventPreTick;
 import gg.vape.input.KeyBindingInputState;
 import gg.vape.input.KeyboardCodeUtil;
 import gg.vape.module.Mod;
@@ -29,6 +26,9 @@ import gg.vape.wrapper.impl.RayTraceResult;
 import gg.vape.wrapper.impl.RayTraceResult_type;
 import java.math.BigDecimal;
 import java.util.ArrayList;
+import gg.vape.event.impl.EventPostTick;
+import gg.vape.event.impl.EventPreEntityUpdate;
+import gg.vape.event.impl.EventPreTick;
 
 public class TellyBridgeScaffoldMode
 extends SubModule<Scaffold> {

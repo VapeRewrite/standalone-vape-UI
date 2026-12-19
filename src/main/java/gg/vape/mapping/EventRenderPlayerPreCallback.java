@@ -1,7 +1,7 @@
 package gg.vape.mapping;
 
-import gg.vape.event.impl.EventRenderPlayerPre;
 import gg.vape.mapping.AbstractEventRenderPlayerCallback;
+import gg.vape.event.impl.EventRenderPlayerPre;
 
 public class EventRenderPlayerPreCallback
 extends AbstractEventRenderPlayerCallback {
@@ -13,4 +13,3 @@ extends AbstractEventRenderPlayerCallback {
         new EventRenderPlayerPre(object, object2, object3).fire();
     }
 }
-

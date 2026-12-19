@@ -1,7 +1,6 @@
 package gg.vape.module.combat;
 
 import gg.vape.event.EventHandler;
-import gg.vape.event.impl.EventPacketSend;
 import gg.vape.mapping.MappedClasses;
 import gg.vape.module.Category;
 import gg.vape.module.Mod;
@@ -21,23 +20,4 @@ extends Mod {
         super("NoItemRelease", (int)MODULE_ID, Category.OTHER);
         this.addValue(this.allowedItems);
     }
-
-    @EventHandler
-    public void onPacketSend(EventPacketSend event) {
-        Packet packet = event.getPacket();
-        boolean inGui = Minecraft.l$src$Z$b9uwii();
-        if (inGui) {
-            if (packet.isInstance(MappedClasses.DN)
-                    && new CPacketPlayerDigging(packet).isReleaseUseItem()) {
-                event.setCancelled(true);
-            }
-            return;
-        }
-        if (packet.isInstance(MappedClasses.DN)
-                && new CPacketPlayerDigging(packet).isReleaseUseItem()
-                && this.allowedItems.matches(Minecraft.thePlayer().B$src$Lgg_vape_wrapper_impl_ItemStack_$impdvt())) {
-            event.setCancelled(true);
-        }
-    }
 }
-

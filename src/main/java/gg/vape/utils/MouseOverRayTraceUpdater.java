@@ -219,11 +219,6 @@ public class MouseOverRayTraceUpdater {
         if (Minecraft.thePlayer().isNull()) {
             return;
         }
-        if (t.isEnabled() && !t.getMisplaceSetting().getEffectiveValue().booleanValue() || s.isEnabled()) {
-            float f = (float)t.getReachDistance();
-            float f2 = bl ? 0.0f : s.getExpansionAmount();
-            MouseOverRayTraceUpdater.s(f, f2);
-        }
     }
 
     private static void p(float f, float f2) {
@@ -270,4 +265,3 @@ public class MouseOverRayTraceUpdater {
         }
     }
 }
-

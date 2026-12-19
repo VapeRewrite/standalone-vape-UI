@@ -1,7 +1,5 @@
 package gg.vape.rotation;
 
-import gg.vape.event.impl.EventPostRenderTick;
-import gg.vape.event.impl.EventPreEntityRendererMouseUpdate;
 import gg.vape.mapping.MappedClasses;
 import gg.vape.module.render.hud.FreeLookHudModule;
 import gg.vape.rotation.FixedRotationController;
@@ -19,6 +17,8 @@ import gg.vape.wrapper.impl.GuiScreen;
 import gg.vape.wrapper.impl.Minecraft;
 import gg.vape.wrapper.impl.Vec3;
 import java.util.Random;
+import gg.vape.event.impl.EventPostRenderTick;
+import gg.vape.event.impl.EventPreEntityRendererMouseUpdate;
 
 public class AdaptiveRotationController
 extends FixedRotationController

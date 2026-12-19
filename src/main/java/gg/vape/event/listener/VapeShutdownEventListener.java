@@ -4,9 +4,9 @@ import gg.vape.config.ClientSettings;
 import gg.vape.event.EventHandler;
 import gg.vape.event.EventListener;
 import gg.vape.event.EventPriority;
-import gg.vape.event.impl.EventPacketSend;
 import gg.vape.wrapper.impl.Packet;
 import gg.vape.wrapper.impl.UseEntityPacketBridge;
+import gg.vape.event.impl.EventPacketSend;
 
 public class VapeShutdownEventListener
 implements EventListener {
@@ -21,4 +21,3 @@ implements EventListener {
         }
     }
 }
-

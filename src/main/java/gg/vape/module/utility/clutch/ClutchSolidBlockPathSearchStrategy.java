@@ -14,7 +14,7 @@ implements BlockPathSearchStrategy<BlockPlacementNode> {
 
     @Override
     public int scorePath(Vector<BlockPlacementNode> path) {
-        return this.blockIn.computePathCost(this.world, path);
+        return 0;
     }
 
     @Override
@@ -33,4 +33,3 @@ implements BlockPathSearchStrategy<BlockPlacementNode> {
         return 4;
     }
 }
-

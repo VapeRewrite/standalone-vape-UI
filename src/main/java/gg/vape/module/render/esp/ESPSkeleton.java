@@ -1,7 +1,6 @@
 package gg.vape.module.render.esp;
 
 import gg.vape.event.EventHandler;
-import gg.vape.event.impl.EventRenderPlayerPost;
 import gg.vape.mapping.MappedClasses;
 import gg.vape.module.Mod;
 import gg.vape.module.SubModule;
@@ -21,6 +20,7 @@ import gg.vape.wrapper.impl.RenderManager;
 import gg.vape.wrapper.impl.RenderPlayer;
 import java.awt.Color;
 import org.lwjgl.opengl.GL11;
+import gg.vape.event.impl.EventRenderPlayerPost;
 
 public class ESPSkeleton
 extends SubModule<ESP> {
@@ -188,4 +188,3 @@ extends SubModule<ESP> {
         super(parent, name);
     }
 }
-

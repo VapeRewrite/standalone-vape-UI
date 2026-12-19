@@ -1,13 +1,13 @@
 package gg.vape.module.blatant.phase;
 
 import gg.vape.event.EventHandler;
-import gg.vape.event.impl.EventPreMotion;
 import gg.vape.module.Mod;
 import gg.vape.module.SubModule;
 import gg.vape.wrapper.impl.CPacketPlayerPosition;
 import gg.vape.wrapper.impl.EntityPlayerSP;
 import gg.vape.wrapper.impl.ForgeVersion;
 import gg.vape.wrapper.impl.Minecraft;
+import gg.vape.event.impl.EventPreMotion;
 
 public class HypixelPhase
 extends SubModule {
@@ -38,4 +38,3 @@ extends SubModule {
     }
 
 }
-

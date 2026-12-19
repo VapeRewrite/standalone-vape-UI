@@ -90,7 +90,7 @@ extends FrameHeaderComponent {
         this.contentPanel = new PanelComponent(this.getIntrinsicWidth() - 8.0, this.getIntrinsicHeight() - 8.0);
         this.paddedContent = new PaddedComponent(4.0, 4.0, this.contentPanel);
         FlowLayoutComponent titleLayout = new FlowLayoutComponent(90.0);
-        this.navigationButton = new IconButtonComponent(defaultIconResource);
+        this.navigationButton = new IconButtonComponent(defaultIconResource, 1.0, 13.0, 12.0);
         titleLayout.h(this.navigationButton, new Object[0]);
         this.titleLabel = new SimpleTextLabelComponent(defaultTitle, 0.9, FrameToolbarComponent.J.A);
         this.titleLabel.setOffsetX(0.0f);

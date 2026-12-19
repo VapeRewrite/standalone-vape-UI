@@ -1,7 +1,6 @@
 package gg.vape.module.combat.aimassist;
 
 import gg.vape.event.EventHandler;
-import gg.vape.event.impl.EventPreRenderTick;
 import gg.vape.module.Mod;
 import gg.vape.module.SubModule;
 import gg.vape.module.combat.AimAssist;
@@ -17,6 +16,7 @@ import gg.vape.wrapper.impl.ForgeVersion;
 import gg.vape.wrapper.impl.Minecraft;
 import java.util.Random;
 import org.jetbrains.annotations.Nullable;
+import gg.vape.event.impl.EventPreRenderTick;
 
 public class AimAssistRotationSubModule
 extends SubModule<AimAssist> {

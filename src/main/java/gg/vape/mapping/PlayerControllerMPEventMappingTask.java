@@ -1,12 +1,12 @@
 package gg.vape.mapping;
 
 import gg.vape.Vape;
+import gg.vape.wrapper.impl.ForgeVersion;
 import gg.vape.event.impl.EventBedBreakerUpdate;
 import gg.vape.event.impl.EventPlayerUseItem;
 import gg.vape.event.impl.EventPostAttack;
 import gg.vape.event.impl.EventPreAttack;
 import gg.vape.event.impl.EventWindowClick;
-import gg.vape.wrapper.impl.ForgeVersion;
 
 public class PlayerControllerMPEventMappingTask
 extends JavassistMappingTask {
@@ -36,4 +36,3 @@ extends JavassistMappingTask {
     }
 
 }
-

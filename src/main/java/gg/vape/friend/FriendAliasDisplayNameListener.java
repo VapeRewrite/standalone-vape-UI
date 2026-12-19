@@ -3,7 +3,6 @@ package gg.vape.friend;
 import gg.vape.Vape;
 import gg.vape.event.EventHandler;
 import gg.vape.event.EventListener;
-import gg.vape.event.impl.EventPreTick;
 import gg.vape.friend.FriendEntry;
 import gg.vape.manager.client.FriendManager;
 import gg.vape.utils.MutablePair;
@@ -15,6 +14,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 import org.jetbrains.annotations.Nullable;
+import gg.vape.event.impl.EventPreTick;
 
 public class FriendAliasDisplayNameListener
 implements EventListener {
@@ -86,4 +86,3 @@ implements EventListener {
         return this.getFriendManager().useAlias.getEffectiveValue();
     }
 }
-

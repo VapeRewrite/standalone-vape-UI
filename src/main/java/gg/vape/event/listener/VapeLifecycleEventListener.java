@@ -2,9 +2,9 @@ package gg.vape.event.listener;
 
 import gg.vape.event.EventHandler;
 import gg.vape.event.EventListener;
-import gg.vape.event.impl.EventPacketReceive;
 import gg.vape.mapping.MappedClasses;
 import gg.vape.wrapper.impl.PlayerEventNameFormat;
+import gg.vape.event.impl.EventPacketReceive;
 
 public class VapeLifecycleEventListener
 implements EventListener {
@@ -18,4 +18,3 @@ implements EventListener {
         }
     }
 }
-

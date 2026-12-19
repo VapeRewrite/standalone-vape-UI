@@ -1,9 +1,9 @@
 package gg.vape.mapping;
 
-import gg.vape.event.impl.EventPreRenderLiving;
 import gg.vape.mapping.InsertedEventCallback;
 import gg.vape.wrapper.impl.EntityLivingBase;
 import gg.vape.wrapper.impl.PreRenderEntityForgeEvent;
+import gg.vape.event.impl.EventPreRenderLiving;
 
 public class EventPreRenderEntityForgeCallback
 implements InsertedEventCallback {
@@ -55,4 +55,3 @@ implements InsertedEventCallback {
         return this.a;
     }
 }
-

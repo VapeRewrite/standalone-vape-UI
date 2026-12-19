@@ -5,8 +5,6 @@ import gg.vape.click.ClickButton;
 import gg.vape.click.ClickEngine;
 import gg.vape.event.EventHandler;
 import gg.vape.event.EventPriority;
-import gg.vape.event.impl.EventPreTick;
-import gg.vape.event.impl.EventSendClickBlockToController;
 import gg.vape.input.InputEventDispatcher;
 import gg.vape.mapping.MappedClasses;
 import gg.vape.module.control.SharedModuleControlClaims;
@@ -29,6 +27,8 @@ import gg.vape.wrapper.impl.PlayerControllerMP;
 import gg.vape.wrapper.impl.RayTraceResult;
 import gg.vape.wrapper.impl.RayTraceResult_type;
 import java.util.Arrays;
+import gg.vape.event.impl.EventPreTick;
+import gg.vape.event.impl.EventSendClickBlockToController;
 
 public class LeftClicker
 extends ClickerMod {

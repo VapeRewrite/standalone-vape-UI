@@ -1,12 +1,12 @@
 package gg.vape.movement;
 
 import gg.vape.config.ClientSettings;
-import gg.vape.event.impl.EventTickBase;
 import gg.vape.utils.SleepUtil;
 import gg.vape.wrapper.impl.EntityPlayerSP;
 import gg.vape.wrapper.impl.KeyBinding;
 import gg.vape.wrapper.impl.Minecraft;
 import java.util.ArrayList;
+import gg.vape.event.impl.EventTickBase;
 
 public abstract class PlayerMovementTask {
     public double remainingX;
@@ -173,4 +173,3 @@ public abstract class PlayerMovementTask {
         this.requireSupportedMovement = requireSupportedMovement;
     }
 }
-

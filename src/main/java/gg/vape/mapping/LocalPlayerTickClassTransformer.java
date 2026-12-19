@@ -3,11 +3,11 @@ package gg.vape.mapping;
 import gg.vape.Vape;
 import gg.vape.asm.helper.Local;
 import gg.vape.asm.transform.ClassTransformer;
-import gg.vape.event.impl.EventPostLocalPlayerTick;
-import gg.vape.event.impl.EventPreLocalPlayerTick;
 import gg.vape.mapping.MappedClasses;
 import gg.vape.mapping.MappingMethod;
 import gg.vape.wrapper.impl.ForgeVersion;
+import gg.vape.event.impl.EventPostLocalPlayerTick;
+import gg.vape.event.impl.EventPreLocalPlayerTick;
 
 public class LocalPlayerTickClassTransformer
 extends ClassTransformer {
@@ -30,4 +30,3 @@ extends ClassTransformer {
         this.w();
     }
 }
-

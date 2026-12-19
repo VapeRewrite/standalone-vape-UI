@@ -11,9 +11,6 @@ import gg.vape.config.Profile;
 import gg.vape.config.ProfilesSyncPayloadBuilder;
 import gg.vape.config.PublicProfile;
 import gg.vape.event.EventBus;
-import gg.vape.event.impl.ProfileChangeEvent;
-import gg.vape.event.impl.ProfileListMutationAction;
-import gg.vape.event.impl.ProfileListMutationEvent;
 import gg.vape.module.Category;
 import gg.vape.module.Mod;
 import gg.vape.module.none.ClientSettings;
@@ -32,6 +29,9 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import org.jetbrains.annotations.Nullable;
+import gg.vape.event.impl.ProfileChangeEvent;
+import gg.vape.event.impl.ProfileListMutationEvent;
+import gg.vape.event.impl.ProfileListMutationAction;
 
 public class ProfilesManager {
     private final List<Profile> profiles = new ArrayList<Profile>();

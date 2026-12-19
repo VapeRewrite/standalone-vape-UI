@@ -2,7 +2,6 @@ package gg.vape.module.render.animations;
 
 import gg.vape.config.ClientSettings;
 import gg.vape.event.EventHandler;
-import gg.vape.event.impl.EventMouseButton;
 import gg.vape.module.Mod;
 import gg.vape.module.render.Animations;
 import gg.vape.module.render.animations.AnimationsMode;
@@ -13,6 +12,7 @@ import gg.vape.wrapper.impl.ItemStack;
 import gg.vape.wrapper.impl.Minecraft;
 import gg.vape.wrapper.impl.RayTraceResult;
 import gg.vape.wrapper.impl.RayTraceResult_type;
+import gg.vape.event.impl.EventMouseButton;
 
 public class SwordUseMouseGuardAnimationsMode
 extends AnimationsMode {

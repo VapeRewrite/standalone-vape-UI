@@ -28,15 +28,4 @@ extends Mod {
         this.addValue(this.modeValue, this.delay);
         this.delay.setMaximumFractionDigits(0);
     }
-
-    @Override
-    public String getSimpleSuffix() {
-        return this.modeValue.getDisplayValue();
-    }
-
-    @Override
-    public String getDetailedSuffix() {
-        SubModuleValue subModuleValue = (SubModuleValue)this.modeValue.getValue();
-        return ((Mod)subModuleValue.getInstance()).getDetailedSuffix();
-    }
 }

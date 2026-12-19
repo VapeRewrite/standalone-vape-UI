@@ -1,14 +1,14 @@
 package gg.vape.module.render.hud;
 
 import gg.vape.event.EventHandler;
-import gg.vape.event.impl.EventPreRenderTick;
-import gg.vape.event.impl.EventPreTick;
-import gg.vape.event.impl.EventWorldTime;
 import gg.vape.module.render.hud.HudModule;
 import gg.vape.module.render.hud.HudModuleGroup;
 import gg.vape.value.NumberValue;
 import gg.vape.wrapper.impl.ForgeVersion;
 import gg.vape.wrapper.impl.WorldClient;
+import gg.vape.event.impl.EventPreRenderTick;
+import gg.vape.event.impl.EventPreTick;
+import gg.vape.event.impl.EventWorldTime;
 
 public class TimeChangerHudModule
 extends HudModule {
@@ -63,4 +63,3 @@ extends HudModule {
         this.overriddenWorldTime = Math.round(hours * 1000.0);
     }
 }
-

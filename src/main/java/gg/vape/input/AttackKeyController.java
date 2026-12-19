@@ -1,10 +1,10 @@
 package gg.vape.input;
 
-import gg.vape.event.impl.SyntheticAttackRequestEvent;
 import gg.vape.input.KeyBindingHelper;
 import gg.vape.module.Mod;
 import gg.vape.wrapper.impl.KeyBinding;
 import gg.vape.wrapper.impl.Minecraft;
+import gg.vape.event.impl.SyntheticAttackRequestEvent;
 
 public class AttackKeyController {
     public static void releaseAttackKey() {
@@ -26,4 +26,3 @@ public class AttackKeyController {
         KeyBindingHelper.updateKeyBinding(Minecraft.a_w3_0_S().F(), true, true);
     }
 }
-

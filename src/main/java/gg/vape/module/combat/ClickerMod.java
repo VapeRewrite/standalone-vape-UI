@@ -4,8 +4,6 @@ import gg.vape.click.ClickButton;
 import gg.vape.click.ClickEngine;
 import gg.vape.click.ClickerWorker;
 import gg.vape.event.EventHandler;
-import gg.vape.event.impl.EventPreRenderTick;
-import gg.vape.event.impl.EventPreTick;
 import gg.vape.input.InputEventDispatcher;
 import gg.vape.module.Category;
 import gg.vape.module.Mod;
@@ -20,6 +18,8 @@ import gg.vape.wrapper.impl.Minecraft;
 import gg.vape.wrapper.impl.RayTraceResult;
 import gg.vape.wrapper.impl.RayTraceResult_type;
 import java.util.Random;
+import gg.vape.event.impl.EventPreRenderTick;
+import gg.vape.event.impl.EventPreTick;
 
 public class ClickerMod
 extends Mod {

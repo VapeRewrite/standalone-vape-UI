@@ -4,12 +4,12 @@ import gg.vape.Vape;
 import gg.vape.asm.transform.impl.GuiScreenOpenTransformer;
 import gg.vape.asm.transform.impl.MinecraftMouseActionTransformer;
 import gg.vape.asm.transform.impl.PlayerControllerMPTransformer;
+import gg.vape.runtime.NativeBridge;
+import gg.vape.wrapper.impl.ForgeVersion;
 import gg.vape.event.impl.EventChatMessageRender;
 import gg.vape.event.impl.EventFogDensity;
 import gg.vape.event.impl.EventPreRenderLivingSpecials;
 import gg.vape.event.impl.EventRender2D;
-import gg.vape.runtime.NativeBridge;
-import gg.vape.wrapper.impl.ForgeVersion;
 
 public class PrimaryMappingTaskSet
 extends MappingTaskSet {
@@ -112,7 +112,6 @@ extends MappingTaskSet {
         if (ForgeVersion.MC_1_21_6.d()) {
             this.D.add(new GlStateManagerBlendFuncMappingTask());
         }
-        this.D.add(new ThreadBoundTickEventMappingTask());
         if (ForgeVersion.MC_1_20_6.d()) {
             this.D.add(new ChatMessageRenderMappingTask());
         }
@@ -171,4 +170,3 @@ extends MappingTaskSet {
         this.D.add(renderWorldPassExecutorDrainMappingTask);
     }
 }
-

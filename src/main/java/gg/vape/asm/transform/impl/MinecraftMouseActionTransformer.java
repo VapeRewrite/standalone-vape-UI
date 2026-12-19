@@ -5,12 +5,12 @@ import gg.vape.asm.ITramsformNode;
 import gg.vape.asm.helper.DescUtils;
 import gg.vape.asm.helper.TypedIndexedLocal;
 import gg.vape.asm.transform.ClassTransformer;
+import gg.vape.mapping.MappedClasses;
+import gg.vape.wrapper.impl.ForgeVersion;
 import gg.vape.event.impl.EventClickMouse;
 import gg.vape.event.impl.EventGuiOpen;
 import gg.vape.event.impl.EventRightClickMouse;
 import gg.vape.event.impl.EventSendClickBlockToController;
-import gg.vape.mapping.MappedClasses;
-import gg.vape.wrapper.impl.ForgeVersion;
 
 public class MinecraftMouseActionTransformer
 extends ClassTransformer {
@@ -35,4 +35,3 @@ extends ClassTransformer {
     }
 
 }
-

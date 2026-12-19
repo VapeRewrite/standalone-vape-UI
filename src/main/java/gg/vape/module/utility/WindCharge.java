@@ -1,7 +1,6 @@
 package gg.vape.module.utility;
 
 import gg.vape.event.EventHandler;
-import gg.vape.event.impl.EventPreTick;
 import gg.vape.module.UtilityMod;
 import gg.vape.module.control.SharedModuleControlClaims;
 import gg.vape.rotation.AdaptiveRotationController;
@@ -15,6 +14,7 @@ import gg.vape.wrapper.impl.Item;
 import gg.vape.wrapper.impl.ItemStack;
 import gg.vape.wrapper.impl.KeyBinding;
 import gg.vape.wrapper.impl.Minecraft;
+import gg.vape.event.impl.EventPreTick;
 
 public class WindCharge
 extends UtilityMod {

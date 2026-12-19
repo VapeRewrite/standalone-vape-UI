@@ -1,17 +1,17 @@
 package gg.vape.mapping;
 
 import gg.vape.Vape;
+import gg.vape.mapping.EventInjectionSpec;
+import gg.vape.mapping.JavassistMappingTask;
+import gg.vape.mapping.MappedClasses;
+import gg.vape.mapping.MappingMethod;
+import gg.vape.wrapper.impl.ForgeVersion;
 import gg.vape.event.impl.EventEntityRendererRayTrace;
 import gg.vape.event.impl.EventPostEntityUpdate;
 import gg.vape.event.impl.EventPostLivingTravel;
 import gg.vape.event.impl.EventPotionEffectCheck;
 import gg.vape.event.impl.EventPreEntityUpdate;
 import gg.vape.event.impl.EventPreLivingTravel;
-import gg.vape.mapping.EventInjectionSpec;
-import gg.vape.mapping.JavassistMappingTask;
-import gg.vape.mapping.MappedClasses;
-import gg.vape.mapping.MappingMethod;
-import gg.vape.wrapper.impl.ForgeVersion;
 
 public class EntityLivingBaseEventMappingTask
 extends JavassistMappingTask {
@@ -43,4 +43,3 @@ extends JavassistMappingTask {
         }
     }
 }
-

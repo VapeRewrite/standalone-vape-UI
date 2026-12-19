@@ -1,7 +1,6 @@
 package gg.vape.standalone;
 
 import gg.vape.Vape;
-import gg.vape.event.impl.EventPreRenderTick;
 import gg.vape.input.InputEventDispatcher;
 import gg.vape.input.KeyboardInputState;
 import gg.vape.input.MouseInput;
@@ -27,8 +26,10 @@ import java.awt.Point;
 import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import gg.vape.event.impl.EventPreRenderTick;
 
 public final class OriginalUiInputAdapter {
     private static final long UI_TICK_INTERVAL_NANOS = 50_000_000L;
@@ -45,6 +46,7 @@ public final class OriginalUiInputAdapter {
     private boolean hasComponentUpdate;
     private int mouseX;
     private int mouseY;
+    private double scrollRemainder;
     private double cursorX;
     private double cursorY;
     private int windowWidth = 960;
@@ -92,12 +94,39 @@ public final class OriginalUiInputAdapter {
 
     public void setActiveFrames(List<Frame> frames) {
         ArrayList<Frame> nextFrames = new ArrayList<>(frames);
-        if (!this.activeFrames.equals(nextFrames)) {
+        if (!new HashSet<>(this.activeFrames).equals(new HashSet<>(nextFrames))) {
             ClientSettings.activeTooltips = null;
-            ClientSettings.activeComponent = null;
-            this.selectedAllTextInput = null;
+            if (ClientSettings.activeComponent != null
+                    && !containsComponentInFrames(ClientSettings.activeComponent, nextFrames)) {
+                ClientSettings.activeComponent = null;
+            }
+            if (this.selectedAllTextInput != null
+                    && !containsComponentInFrames(this.selectedAllTextInput, nextFrames)) {
+                this.selectedAllTextInput = null;
+            }
         }
         this.activeFrames = nextFrames;
+    }
+
+    private static boolean containsComponentInFrames(GuiComponent component, List<Frame> frames) {
+        for (Frame frame : frames) {
+            if (containsComponent(frame, component)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static boolean containsComponent(GuiComponent parent, GuiComponent target) {
+        if (parent == target) {
+            return true;
+        }
+        for (GuiComponent child : parent.getChildren()) {
+            if (containsComponent(child, target)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public boolean updateWindowMetrics(int windowWidth, int windowHeight, int framebufferWidth, int framebufferHeight) {
@@ -119,6 +148,18 @@ public final class OriginalUiInputAdapter {
         this.cursorX = x;
         this.cursorY = y;
         this.updateCursorPosition();
+    }
+
+    public void onScroll(double yOffset) {
+        if (!Double.isFinite(yOffset)) {
+            return;
+        }
+        this.scrollRemainder += yOffset * 120.0;
+        int scrollSteps = (int)(this.scrollRemainder / 15.0);
+        if (scrollSteps != 0) {
+            MouseInput.getState().addStandaloneScrollDelta(scrollSteps * 15);
+            this.scrollRemainder -= scrollSteps * 15.0;
+        }
     }
 
     public void onCharacter(int codepoint) {
@@ -524,6 +565,7 @@ public final class OriginalUiInputAdapter {
         if (tooltip != null) {
             tooltip.c();
         }
+        MouseInput.getState().resetScrollDelta();
     }
 
     public void renderFrames(List<Frame> frames) {
@@ -540,6 +582,7 @@ public final class OriginalUiInputAdapter {
         if (tooltip != null) {
             tooltip.c();
         }
+        MouseInput.getState().resetScrollDelta();
     }
 
     public void renderOverlayFrames(List<Frame> frames) {

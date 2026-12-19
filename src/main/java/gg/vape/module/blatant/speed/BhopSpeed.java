@@ -1,7 +1,6 @@
 package gg.vape.module.blatant.speed;
 
 import gg.vape.event.EventHandler;
-import gg.vape.event.impl.EventPreMove;
 import gg.vape.module.Mod;
 import gg.vape.module.SubModule;
 import gg.vape.module.blatant.Speed;
@@ -11,6 +10,7 @@ import gg.vape.wrapper.impl.ForgeVersion;
 import gg.vape.wrapper.impl.Minecraft;
 import gg.vape.wrapper.impl.PotionRegistry;
 import java.util.List;
+import gg.vape.event.impl.EventPreMove;
 
 public class BhopSpeed
 extends SubModule<Speed> {
@@ -62,4 +62,3 @@ extends SubModule<Speed> {
         super(mod, string);
     }
 }
-

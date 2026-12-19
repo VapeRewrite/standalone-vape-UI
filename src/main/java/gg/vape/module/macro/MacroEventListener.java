@@ -3,14 +3,14 @@ package gg.vape.module.macro;
 import gg.vape.Vape;
 import gg.vape.event.EventHandler;
 import gg.vape.event.EventListener;
-import gg.vape.event.impl.EventKeyPress;
-import gg.vape.event.impl.EventMouseButton;
-import gg.vape.event.impl.EventPreTick;
 import gg.vape.mapping.MappedClasses;
 import gg.vape.module.Macro;
 import gg.vape.module.macro.MacroAction;
 import gg.vape.wrapper.impl.Minecraft;
 import java.util.List;
+import gg.vape.event.impl.EventKeyPress;
+import gg.vape.event.impl.EventMouseButton;
+import gg.vape.event.impl.EventPreTick;
 
 public class MacroEventListener
 implements EventListener {
@@ -74,4 +74,3 @@ implements EventListener {
         }
     }
 }
-

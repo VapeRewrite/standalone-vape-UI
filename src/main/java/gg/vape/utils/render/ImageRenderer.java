@@ -4,16 +4,7 @@ import gg.vape.Vape;
 import gg.vape.module.utility.inventory.cleaner.InventoryItemMatcher;
 import gg.vape.module.utility.inventory.cleaner.InventoryItemMatcherGroup;
 import gg.vape.module.utility.inventory.cleaner.InventoryItemMatcherRegistry;
-import gg.vape.ui.click.component.GuiComponent;
 import gg.vape.unmap.ImageParser$Format;
-import gg.vape.utils.render.BufferedGuiRenderPrimitives;
-import gg.vape.utils.render.GlImageTexture;
-import gg.vape.utils.render.GuiRenderPrimitives;
-import gg.vape.utils.render.OpenGlBackendHolder;
-import gg.vape.utils.render.RenderUtils;
-import gg.vape.utils.render.TextureAtlas;
-import gg.vape.utils.render.TextureAtlasRegion;
-import gg.vape.utils.render.TextureAtlasRegistry;
 import java.awt.Color;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
@@ -25,7 +16,6 @@ public class ImageRenderer {
     private static boolean texture2dWasEnabled;
     private static boolean batchActive;
     private static boolean blendingWasEnabled;
-    private static GuiComponent[] legacyComponents;
 
     public static double getImageHeight(String resourceName) {
         if (GuiRenderPrimitives.d()) {
@@ -114,7 +104,6 @@ public class ImageRenderer {
     }
 
     static {
-        ImageRenderer.setLegacyComponents(new GuiComponent[5]);
         textureCache = new HashMap();
         blendingWasEnabled = false;
         texture2dWasEnabled = false;
@@ -220,10 +209,6 @@ public class ImageRenderer {
         return exception;
     }
 
-    public static GuiComponent[] getLegacyComponents() {
-        return legacyComponents;
-    }
-
     public static void drawImageInternal(Color color, Color bottomColor, float x, float y, GlImageTexture texture, String resourceName, float width, float height, boolean shadow, float scale) {
         if (texture == null) {
             return;
@@ -305,9 +290,5 @@ public class ImageRenderer {
         GL11.glTexCoord2f((float)maxU, (float)maxV);
         GL11.glVertex2f((float)(x + width), (float)(y + height));
         GL11.glEnd();
-    }
-
-    public static void setLegacyComponents(GuiComponent[] components) {
-        legacyComponents = components;
     }
 }

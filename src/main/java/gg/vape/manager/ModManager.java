@@ -7,7 +7,6 @@ import gg.vape.Vape;
 import gg.vape.config.Profile;
 import gg.vape.event.EventHandler;
 import gg.vape.event.EventListener;
-import gg.vape.event.impl.EventModStateChange;
 import gg.vape.module.Category;
 import gg.vape.module.MinecraftVersionConstraint;
 import gg.vape.module.Mod;
@@ -121,6 +120,7 @@ import java.util.Map;
 import java.util.function.Consumer;
 import java.util.stream.Stream;
 import org.jetbrains.annotations.Nullable;
+import gg.vape.event.impl.EventModStateChange;
 
 public class ModManager
 implements EventListener {
@@ -132,6 +132,7 @@ implements EventListener {
     private ReusableTextNotification profileSwitchNotification;
     private Map<Class<? extends Mod>, Mod> activeModulesByType;
     private boolean suppressStateNotifications;
+    private boolean standaloneInitialization;
 
     public Collection<Mod> getTopLevelModules() {
         ArrayList<Mod> topLevelModules = new ArrayList<Mod>();
@@ -199,7 +200,7 @@ implements EventListener {
         coreModules[51] = new Animations();
         SilentAura silentAura = new SilentAura();
         coreModules[52] = silentAura;
-        coreModules[53] = new SilentAuraClicker(silentAura);
+        coreModules[53] = this.standaloneInitialization ? null : new SilentAuraClicker(silentAura);
         coreModules[54] = new HitFlick();
         coreModules[55] = new BlockIn();
         coreModules[56] = new InventoryManager();
@@ -207,7 +208,11 @@ implements EventListener {
         coreModules[58] = new Timer();
         coreModules[59] = new InventoryFill();
         coreModules[60] = new BedPlates();
-        this.registerModules(Stream.of(coreModules));
+        Stream<Mod> coreModuleStream = Stream.of(coreModules);
+        if (this.standaloneInitialization) {
+            coreModuleStream = coreModuleStream.filter(module -> module != null);
+        }
+        this.registerModules(coreModuleStream);
         ModRegistrationBuilder.create().setModule(new Explosions()).addVersionConstraint(ForgeVersion.MC_1_16_5.b()).registerWith(this);
         Mod[] versionConstrainedModules = new Mod[2];
         versionConstrainedModules[0] = new Chams();
@@ -295,6 +300,26 @@ implements EventListener {
         for (Mod mod : this.allModulesByType.values()) {
             mod.I();
         }
+    }
+
+    public void initStandalone() {
+        this.standaloneInitialization = true;
+        try {
+            this.init();
+        } finally {
+            this.standaloneInitialization = false;
+        }
+        this.activeModulesByType.clear();
+        this.activeModuleList.clear();
+        this.enabledModules.clear();
+        for (Mod mod : this.allModulesByType.values()) {
+            this.activeModulesByType.put(mod.getClass(), mod);
+            this.activeModuleList.add(mod);
+            if (mod.isEnabled()) {
+                this.enabledModules.add(mod);
+            }
+        }
+        this.initializeAllModules();
     }
 
     private void registerModules(Stream<Mod> modules, Consumer<ModRegistrationBuilder<?>> customizer) {

@@ -94,6 +94,66 @@ extends Wrapper {
         public boolean M() {
             return false;
         }
+
+        @Override
+        public KeyBinding s() {
+            return new KeyBinding(null);
+        }
+
+        @Override
+        public KeyBinding g$src$Lgg_vape_wrapper_impl_KeyBinding_$qqn5n3() {
+            return new KeyBinding(null);
+        }
+
+        @Override
+        public KeyBinding x$src$Lgg_vape_wrapper_impl_KeyBinding_$1cf7isg() {
+            return new KeyBinding(null);
+        }
+
+        @Override
+        public KeyBinding b$src$Lgg_vape_wrapper_impl_KeyBinding_$1yi3362() {
+            return new KeyBinding(null);
+        }
+
+        @Override
+        public KeyBinding y$src$Lgg_vape_wrapper_impl_KeyBinding_$1hvjjoh() {
+            return new KeyBinding(null);
+        }
+
+        @Override
+        public KeyBinding Y() {
+            return new KeyBinding(null);
+        }
+
+        @Override
+        public KeyBinding F() {
+            return new KeyBinding(null);
+        }
+
+        @Override
+        public KeyBinding O() {
+            return new KeyBinding(null);
+        }
+
+        @Override
+        public KeyBinding j() {
+            return new KeyBinding(null);
+        }
+
+        @Override
+        public KeyBinding v$src$Lgg_vape_wrapper_impl_KeyBinding_$11ijh0e() {
+            return new KeyBinding(null);
+        }
+
+        @Override
+        public KeyBinding d$src$Lgg_vape_wrapper_impl_KeyBinding_$adn2z0() {
+            return new KeyBinding(null);
+        }
+
+        @Override
+        public KeyBinding r() {
+            return new KeyBinding(null);
+        }
     };
     private static final WorldClient DEMO_OVERLAY_WORLD = new WorldClient(new Object()) {
         @Override

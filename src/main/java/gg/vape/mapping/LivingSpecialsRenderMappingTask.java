@@ -1,10 +1,10 @@
 package gg.vape.mapping;
 
 import gg.vape.Vape;
-import gg.vape.event.impl.EventPreRenderLivingSpecials;
 import gg.vape.mapping.JavassistMappingTask;
 import gg.vape.mapping.MappedClasses;
 import gg.vape.wrapper.impl.ForgeVersion;
+import gg.vape.event.impl.EventPreRenderLivingSpecials;
 
 public class LivingSpecialsRenderMappingTask
 extends JavassistMappingTask {
@@ -25,4 +25,3 @@ extends JavassistMappingTask {
         this.O(Vape.INSTANCE.getMappings().U.d, EventPreRenderLivingSpecials.class, "$2", "0");
     }
 }
-

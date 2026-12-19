@@ -14,8 +14,6 @@ import gg.vape.config.PublicProfileSummary;
 import gg.vape.event.EventBus;
 import gg.vape.event.EventHandler;
 import gg.vape.event.EventListener;
-import gg.vape.event.impl.PublicProfileCreatedEvent;
-import gg.vape.event.impl.PublicProfileDeletedEvent;
 import gg.vape.friend.ui.OnlineConnectionStatusPanelBody;
 import gg.vape.manager.client.OnlineConnectionManager;
 import gg.vape.manager.client.OnlineConnectionState;
@@ -53,6 +51,8 @@ import java.util.function.Predicate;
 import java.util.stream.Collectors;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import gg.vape.event.impl.PublicProfileCreatedEvent;
+import gg.vape.event.impl.PublicProfileDeletedEvent;
 
 public class PublicProfilesFrame
 extends Frame

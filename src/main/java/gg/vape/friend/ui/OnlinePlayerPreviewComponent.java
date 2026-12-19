@@ -1,7 +1,6 @@
 package gg.vape.friend.ui;
 
 import gg.vape.Vape;
-import gg.vape.event.impl.EventPreRenderTick;
 import gg.vape.friend.ui.OnlinePlayerPreviewRenderContext;
 import gg.vape.friend.ui.OnlinePlayerPreviewSettingsFrame;
 import gg.vape.ui.click.GuiMouseEvent;
@@ -14,6 +13,7 @@ import gg.vape.wrapper.impl.GlStateManager;
 import gg.vape.wrapper.impl.Minecraft;
 import java.awt.Color;
 import org.lwjgl.opengl.GL11;
+import gg.vape.event.impl.EventPreRenderTick;
 
 public class OnlinePlayerPreviewComponent
 extends GuiComponent {
@@ -152,4 +152,3 @@ extends GuiComponent {
         }
     }
 }
-

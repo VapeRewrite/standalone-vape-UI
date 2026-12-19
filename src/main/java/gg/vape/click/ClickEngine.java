@@ -2,8 +2,6 @@ package gg.vape.click;
 
 import gg.vape.Vape;
 import gg.vape.config.ClientSettings;
-import gg.vape.event.impl.EventPreRenderTick;
-import gg.vape.event.impl.EventPreTick;
 import gg.vape.input.AttackKeyController;
 import gg.vape.input.KeyBindingHelper;
 import gg.vape.input.KeyBindingInputState;
@@ -21,6 +19,8 @@ import gg.vape.wrapper.impl.KeyBinding;
 import gg.vape.wrapper.impl.Minecraft;
 import gg.vape.wrapper.impl.WorldClient;
 import java.util.Random;
+import gg.vape.event.impl.EventPreRenderTick;
+import gg.vape.event.impl.EventPreTick;
 
 public class ClickEngine {
     private static GuiComponent[] clickStateMarker;

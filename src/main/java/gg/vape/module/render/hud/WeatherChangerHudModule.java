@@ -1,7 +1,6 @@
 package gg.vape.module.render.hud;
 
 import gg.vape.event.EventHandler;
-import gg.vape.event.impl.EventPreRenderTick;
 import gg.vape.module.render.hud.HudModule;
 import gg.vape.module.render.hud.HudModuleGroup;
 import gg.vape.unmap.ModeOption;
@@ -9,6 +8,7 @@ import gg.vape.unmap.ModeSelection;
 import gg.vape.value.ModeValue;
 import gg.vape.wrapper.impl.Minecraft;
 import gg.vape.wrapper.impl.WorldClient;
+import gg.vape.event.impl.EventPreRenderTick;
 
 public class WeatherChangerHudModule
 extends HudModule {
@@ -67,4 +67,3 @@ extends HudModule {
     }
 
 }
-

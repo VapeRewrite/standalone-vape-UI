@@ -1,8 +1,6 @@
 package gg.vape.mapping;
 
 import gg.vape.Vape;
-import gg.vape.event.impl.EventRender3D;
-import gg.vape.event.impl.EventRenderTracers3D;
 import gg.vape.mapping.InsertedEventCallback;
 import gg.vape.module.control.SharedModuleControlClaims;
 import gg.vape.utils.render.OpenGlBackendHolder;
@@ -15,6 +13,8 @@ import gg.vape.wrapper.impl.MatrixStack;
 import gg.vape.wrapper.impl.Minecraft;
 import gg.vape.wrapper.impl.RenderManager;
 import org.lwjgl.opengl.GL11;
+import gg.vape.event.impl.EventRender3D;
+import gg.vape.event.impl.EventRenderTracers3D;
 
 public class EventRender3DCallback
 implements InsertedEventCallback {

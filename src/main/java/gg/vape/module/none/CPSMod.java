@@ -10,9 +10,5 @@ extends Mod {
     public CPSMod() {
         super(NAME, 0, 0, Category.NONE, null);
     }
-
-    @Override
-    public void onFinishModuleInitialization() {
-    }
 }
 

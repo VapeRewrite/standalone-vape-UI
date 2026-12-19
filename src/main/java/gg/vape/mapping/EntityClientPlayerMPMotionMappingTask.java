@@ -1,15 +1,15 @@
 package gg.vape.mapping;
 
 import gg.vape.Vape;
-import gg.vape.event.impl.EventMotion;
-import gg.vape.event.impl.EventPostMotion;
-import gg.vape.event.impl.EventPreMotion;
 import gg.vape.runtime.NativeBridge;
 import gg.vape.wrapper.impl.ForgeVersion;
 import javassist.CannotCompileException;
 import javassist.CtBehavior;
 import javassist.CtClass;
 import javassist.NotFoundException;
+import gg.vape.event.impl.EventMotion;
+import gg.vape.event.impl.EventPostMotion;
+import gg.vape.event.impl.EventPreMotion;
 
 public class EntityClientPlayerMPMotionMappingTask
 extends JavassistMappingTask {

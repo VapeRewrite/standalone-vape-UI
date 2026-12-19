@@ -3,7 +3,6 @@ package gg.vape.utils.render;
 import gg.vape.Vape;
 import gg.vape.input.MouseInput;
 import gg.vape.runtime.NativeBridge;
-import gg.vape.ui.click.MousePosition;
 import gg.vape.ui.click.component.GuiComponentContract;
 import gg.vape.utils.render.BufferedGuiRenderPrimitives;
 import gg.vape.utils.render.BufferedRenderPrimitives;
@@ -19,6 +18,7 @@ import java.nio.IntBuffer;
 import java.util.Stack;
 import org.lwjgl.BufferUtils;
 import org.lwjgl.opengl.GL11;
+import gg.vape.ui.click.MousePosition;
 
 public final class RenderUtils {
     private static IntBuffer T;

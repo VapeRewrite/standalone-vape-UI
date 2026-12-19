@@ -9,4 +9,3 @@ extends InsertedCallbackMarker {
         EventRender2D.create();
     }
 }
-

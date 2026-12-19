@@ -2,8 +2,6 @@ package gg.vape.module.render.esp;
 
 import gg.vape.Vape;
 import gg.vape.event.EventHandler;
-import gg.vape.event.impl.EventPreRenderLiving;
-import gg.vape.event.impl.EventRender2D;
 import gg.vape.friend.FriendEntry;
 import gg.vape.mapping.MappedClasses;
 import gg.vape.module.Mod;
@@ -29,6 +27,8 @@ import java.awt.Color;
 import java.util.ArrayList;
 import java.util.List;
 import org.lwjgl.opengl.GL11;
+import gg.vape.event.impl.EventPreRenderLiving;
+import gg.vape.event.impl.EventRender2D;
 
 public class ESP2D
 extends SubModule<ESP> {

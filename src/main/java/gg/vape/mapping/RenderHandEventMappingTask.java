@@ -1,10 +1,10 @@
 package gg.vape.mapping;
 
 import gg.vape.Vape;
-import gg.vape.event.impl.EventPostRenderHand;
-import gg.vape.event.impl.EventPreRenderHand;
 import gg.vape.mapping.JavassistMappingTask;
 import gg.vape.mapping.MappedClasses;
+import gg.vape.event.impl.EventPostRenderHand;
+import gg.vape.event.impl.EventPreRenderHand;
 
 public class RenderHandEventMappingTask
 extends JavassistMappingTask {
@@ -21,4 +21,3 @@ extends JavassistMappingTask {
     }
 
 }
-

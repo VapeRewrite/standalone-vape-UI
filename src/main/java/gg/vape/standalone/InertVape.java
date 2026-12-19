@@ -16,13 +16,12 @@ import gg.vape.manager.client.IndependentSettingsManager;
 import gg.vape.manager.client.OnlineFriendManager;
 import gg.vape.manager.client.ProfilesManager;
 import gg.vape.mapping.Mapper;
-import gg.vape.mapping.mappings.MEnchantment;
 import gg.vape.mapping.mappings.MResourceLocation;
-import gg.vape.module.Mod;
-import gg.vape.module.none.TextGuiSettings;
+import gg.vape.module.none.ClientSettings;
+import gg.vape.module.render.NameTags;
 import gg.vape.notification.NotificationManager;
-import gg.vape.ui.click.frame.impl.VisibleModuleListFrame;
 import gg.vape.ui.font.FontSelector;
+import gg.vape.wrapper.impl.Minecraft;
 import java.util.function.Predicate;
 
 public final class InertVape extends Vape {
@@ -37,8 +36,7 @@ public final class InertVape extends Vape {
         setStandaloneIndependentSettingsManager(independentSettingsManager);
         setStandaloneValueManager(valueManager);
         Mapper mapper = new Mapper();
-        mapper.RC = new MEnchantment();
-        mapper.resourceLocation = new MResourceLocation() {
+        mapper.resourceLocation = new MResourceLocation(true) {
             @Override
             public Object create(String location) {
                 return location;
@@ -59,12 +57,6 @@ public final class InertVape extends Vape {
         EventBus.getInstance().registerListener(notificationManager, new Predicate[0]);
 
         ModuleProfileMetadataCodec metadata = new ModuleProfileMetadataCodec(true);
-        InertSampleMod sample = new InertSampleMod();
-        sample.setFavorite(true);
-        metadata.getSelectedModules().add(sample);
-        modManager.addStandaloneActiveModule(sample);
-        modManager.addStandaloneActiveModule(new TextGuiSettings());
-        modManager.addStandaloneActiveModule(new InertSampleHudModule());
 
         ProfilesManager profilesManager = new ProfilesManager();
         Profile demoProfile = new Profile("Standalone Demo", "4.21");
@@ -77,10 +69,6 @@ public final class InertVape extends Vape {
         profileJson.add("data", profileData);
         demoProfile.loadJson(profileJson);
         profilesManager.getProfiles().add(demoProfile);
-
-        gg.vape.module.none.ClientSettings demoClientSettings = new gg.vape.module.none.ClientSettings();
-        modManager.addStandaloneActiveModule(demoClientSettings);
-        profilesManager.setActiveProfile(demoProfile);
 
         setStandaloneDemoServices(
                 mapper,
@@ -98,8 +86,23 @@ public final class InertVape extends Vape {
                 metadata,
                 profilesManager,
                 null);
-        new VisibleModuleListFrame();
-        VisibleModuleListFrame.e();
+
+        new ClientSettings();
+        profilesManager.setActiveProfile(demoProfile);
+        Minecraft.setDemoOverlayMockMode(true, false);
+        try {
+            modManager.initStandalone();
+        } finally {
+            Minecraft.setDemoOverlayMockMode(false, false);
+        }
+        EventBus.getInstance().registerListener(modManager, new Predicate[0]);
+        NameTags nameTags = modManager.getMod(NameTags.class);
+        if (nameTags == null) {
+            throw new IllegalStateException("The NameTags module was not registered for the standalone UI");
+        }
+        nameTags.setFavorite(true);
+        metadata.getSelectedModules().add(nameTags);
+
     }
 
     @Override

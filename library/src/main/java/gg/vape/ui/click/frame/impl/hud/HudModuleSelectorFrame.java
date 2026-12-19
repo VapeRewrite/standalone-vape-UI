@@ -16,6 +16,7 @@ import gg.vape.ui.click.frame.impl.hud.HudModuleSelectorHeaderComponent;
 import gg.vape.utils.render.GuiRenderPrimitives;
 import java.awt.Color;
 import java.util.ArrayList;
+import java.util.Objects;
 
 public class HudModuleSelectorFrame
 extends Frame {
@@ -119,8 +120,18 @@ extends Frame {
     }
 
     public void setSearchQuery(String searchQuery) {
+        if (Objects.equals(this.searchQuery, searchQuery)) {
+            return;
+        }
+        boolean preserveSearchFocus = ClientSettings.activeComponent == this.searchBox.getInput();
         this.searchQuery = searchQuery;
-        moduleListPanel.refreshModules();
+        try {
+            moduleListPanel.refreshModules();
+        } finally {
+            if (preserveSearchFocus) {
+                ClientSettings.activeComponent = this.searchBox.getInput();
+            }
+        }
     }
 
     public HudModuleSelectorFrame() {

@@ -16,11 +16,6 @@ extends Mod {
     private final SubModuleValue<WTapSprintResetMode> sprintReset = new WTapSprintResetMode(this, "Normal").getSelectionValue();
     private final ModeValue mode = ModeValue.create((Object)this, "Mode", this.rightClickUseCancel, this.rightClickUseCancel, this.sprintReset);
 
-    @Override
-    public String getDetailedSuffix() {
-        return this.getSimpleSuffix() + " " + this.chance.getDisplayValue() + "%";
-    }
-
 
     public HitSelect() {
         super("HitSelect", 82881230, Category.COMBAT, "");
@@ -30,19 +25,7 @@ extends Mod {
         this.chance.setMaximumFractionDigits(0);
     }
 
-    public boolean shouldTrigger() {
-        return (Double)this.chance.java_lang_Object_K() >= Math.random() * 100.0;
-    }
+    public boolean isRightClickCancelActive() { return false; }
 
-    public boolean isRightClickCancelActive() {
-        if (!this.rightClickUseCancel.isSelected()) {
-            return false;
-        }
-        return this.rightClickUseCancel.getInstance().isCancelActive();
-    }
-
-    @Override
-    public String getSimpleSuffix() {
-        return ((ModeSelection)this.mode.java_lang_Object_K()).getName();
-    }
+    public boolean shouldTrigger() { return false; }
 }

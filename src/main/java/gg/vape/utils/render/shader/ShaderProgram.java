@@ -1,6 +1,5 @@
 package gg.vape.utils.render.shader;
 
-import gg.vape.ui.click.component.GuiComponent;
 import java.nio.IntBuffer;
 import org.lwjgl.BufferUtils;
 import org.lwjgl.opengl.GL11;
@@ -14,7 +13,6 @@ public class ShaderProgram {
     boolean linked;
     int programId = GL20.glCreateProgram();
     int fragmentShaderId = 0;
-    private static GuiComponent[] legacyComponents;
 
     public void compileAndLink(String vertexShaderSource, String fragmentShaderSource, String geometryShaderSource) {
         this.programId = GL20.glCreateProgram();
@@ -71,10 +69,6 @@ public class ShaderProgram {
         this.linked = linkStatusBuffer.get(0) == 1;
     }
 
-    public static GuiComponent[] getLegacyComponents() {
-        return legacyComponents;
-    }
-
     public static int getCurrentProgramId() {
         if (currentProgramId == -1) {
             currentProgramId = GL11.glGetInteger((int)35725);
@@ -113,7 +107,6 @@ public class ShaderProgram {
     }
 
     static {
-        ShaderProgram.setLegacyComponents(new GuiComponent[4]);
         currentProgramId = -1;
     }
 
@@ -125,9 +118,4 @@ public class ShaderProgram {
         ShaderProgram.useProgram(this.getProgramId());
         return true;
     }
-
-    public static void setLegacyComponents(GuiComponent[] components) {
-        legacyComponents = components;
-    }
 }
-

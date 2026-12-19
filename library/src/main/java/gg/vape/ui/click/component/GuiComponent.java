@@ -341,9 +341,7 @@ implements GuiComponentContract {
             return;
         }
         this.lastMouseEvent = guiMouseEvent;
-        if (guiMouseEvent.isCancelled()) {
-            return;
-        }
+        if (guiMouseEvent.isCancelled()) return;
         for (GuiMouseListener object2 : this.getMouseListeners()) {
             if (!object2.Q(new Point(guiMouseEvent.getX(), guiMouseEvent.getY()))) continue;
             return;
@@ -353,7 +351,12 @@ implements GuiComponentContract {
         Iterator iterator = arrayList.iterator();
         while (iterator.hasNext()) {
             GuiComponent guiComponent = (GuiComponent)iterator.next();
-            if (!guiComponent.isVisible() || guiComponent.isChildRenderingSuppressed() || !guiComponent.isHovered() || this instanceof FrameComponent && ((FrameComponent)this).getHeaderComponent() != null && ((FrameComponent)this).getHeaderComponent().isHovered() && !this.shouldDispatchChildWhenHeaderHovered(guiComponent) || !guiComponent.acceptsMouseInput()) continue;
+            if (!guiComponent.isVisible() || guiComponent.isChildRenderingSuppressed()
+                    || !guiComponent.isMouseCursorOver()
+                    || this instanceof FrameComponent && ((FrameComponent)this).getHeaderComponent() != null
+                    && ((FrameComponent)this).getHeaderComponent().isMouseCursorOver()
+                    && !this.shouldDispatchChildWhenHeaderHovered(guiComponent)
+                    || !guiComponent.acceptsMouseInput()) continue;
             guiComponent.dispatchMouseEvent(guiMouseEvent);
             if (guiComponent instanceof FrameHeaderComponent || this.propagateMouseEvents) continue;
             return;

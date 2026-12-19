@@ -5,7 +5,6 @@ import gg.vape.module.MinecraftVersionConstraint;
 import gg.vape.module.Mod;
 import gg.vape.module.none.textgui.TextGuiModuleWidthComparator;
 import gg.vape.unmap.ModeOption;
-import gg.vape.utils.NameComparator;
 import gg.vape.value.BooleanValue;
 import gg.vape.value.ColorValue;
 import gg.vape.value.ModeValue;
@@ -16,6 +15,7 @@ import gg.vape.value.StringValue;
 import java.awt.Color;
 import java.util.Arrays;
 import java.util.concurrent.CopyOnWriteArrayList;
+import gg.vape.utils.NameComparator;
 
 public class TextGuiSettings
 extends ConfigSettingsModule {
@@ -108,4 +108,3 @@ extends ConfigSettingsModule {
     }
 
 }
-

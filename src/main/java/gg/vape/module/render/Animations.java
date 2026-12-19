@@ -29,44 +29,6 @@ extends Mod {
     private final SubModuleValue<AnimationsMode> automaticMode;
     public final NumberValue targetAngle;
 
-    public boolean isHoldingSword() {
-        if (Minecraft.currentScreen().isNotNull()) {
-            return false;
-        }
-        return Minecraft.thePlayer().getHeldItemHand().isNotNull() && ItemStackScoreUtil.h(Minecraft.thePlayer().getHeldItemHand().getItem());
-    }
-
-    public boolean shouldBlock() {
-        return this.isEnabled() && this.getActiveMode().shouldBlock();
-    }
-
-
-    public boolean requiresMouseDown() {
-        return this.requireMouseDown.getEffectiveValue();
-    }
-
-    @Override
-    public String getDetailedSuffix() {
-        if (this.mode.getValue() == this.manualMode) {
-            return this.manualMode.getInstance().getDetailedSuffix();
-        }
-        if (this.mode.getValue() == this.lagMode) {
-            return this.lagMode.getInstance().getDetailedSuffix();
-        }
-        return this.getSimpleSuffix();
-    }
-
-    public EntityLivingBase findTarget(double angle, double distance) {
-        EntityLivingBase target = RotationUtil.u(distance, angle / 2.0);
-        if (target == null) {
-            return null;
-        }
-        if (RotationUtil.o(Minecraft.thePlayer(), target, distance, angle / 2.0, true)) {
-            return target;
-        }
-        return null;
-    }
-
     public Animations() {
         super("BlockHit", (int)MODULE_COLOR, Category.COMBAT, "Automatically blockhit");
         this.predictiveMode = new DamageResponsiveAnimationsMode(this, "Predict").getSelectionValue();
@@ -85,21 +47,12 @@ extends Mod {
         this.addValue(this.mode, this.requireMouseDown, this.ignoreManualBlock, this.targetAngle, this.targetDistance);
     }
 
-    public AnimationsMode getActiveMode() {
-        return (AnimationsMode)((SubModuleValue)this.mode.getValue()).getInstance();
-    }
+    public AnimationsMode getActiveMode() { return null; }
 
-    public boolean isBlocking() {
-        return this.getActiveMode().isBlocking();
-    }
+    public boolean isHoldingSword() { return false; }
 
-    @Override
-    public String getSimpleSuffix() {
-        return this.mode.getDisplayValue();
-    }
+    public boolean requiresMouseDown() { return false; }
 
-    public EntityLivingBase findDefaultTarget() {
-        return this.findTarget(90.0, 5.0);
-    }
+    public boolean shouldBlock() { return false; }
 }
 

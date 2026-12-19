@@ -1,9 +1,9 @@
 package gg.vape.input;
 
-import gg.vape.event.impl.EventMouseButton;
 import gg.vape.module.none.ClientSettings;
 import gg.vape.ui.click.GuiScreenNativeCallbackBridge;
 import java.util.HashMap;
+import gg.vape.event.impl.EventMouseButton;
 
 public class MouseInputState {
     private HashMap<Integer, Boolean> buttonStates = new HashMap();
@@ -73,6 +73,10 @@ public class MouseInputState {
         return false;
     }
 
+    public void addStandaloneScrollDelta(int scrollDelta) {
+        this.scrollDelta += scrollDelta;
+    }
+
     public int getMouseX() {
         return this.mouseX;
     }
@@ -100,4 +104,3 @@ public class MouseInputState {
         return this.scrollDelta;
     }
 }
-

@@ -1,9 +1,6 @@
 package gg.vape.rotation;
 
 import gg.vape.Vape;
-import gg.vape.event.impl.EventPostRenderTick;
-import gg.vape.event.impl.EventPreEntityRendererMouseUpdate;
-import gg.vape.event.impl.EventPreRenderTick;
 import gg.vape.module.render.Freecam;
 import gg.vape.utils.MathUtil;
 import gg.vape.utils.SleepUtil;
@@ -11,6 +8,9 @@ import gg.vape.utils.TimerUtil;
 import gg.vape.wrapper.impl.EntityPlayerSP;
 import gg.vape.wrapper.impl.GuiScreen;
 import java.util.Random;
+import gg.vape.event.impl.EventPostRenderTick;
+import gg.vape.event.impl.EventPreEntityRendererMouseUpdate;
+import gg.vape.event.impl.EventPreRenderTick;
 
 public abstract class MouseRotationController {
     private int yawJitterDirection;

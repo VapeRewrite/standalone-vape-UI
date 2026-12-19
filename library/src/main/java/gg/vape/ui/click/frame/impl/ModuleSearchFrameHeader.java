@@ -30,8 +30,15 @@ extends FrameHeaderComponent {
     private boolean legitModulesOpen;
 
     public void refreshSearchResults() {
-        this.searchFrame.G(null);
-        this.searchFrame.searchModules(this.searchInput.getText());
+        boolean preserveSearchFocus = ClientSettings.activeComponent == this.searchInput;
+        try {
+            this.searchFrame.G(null);
+            this.searchFrame.searchModules(this.searchInput.getText());
+        } finally {
+            if (preserveSearchFocus) {
+                ClientSettings.activeComponent = this.searchInput;
+            }
+        }
     }
 
     @Deprecated

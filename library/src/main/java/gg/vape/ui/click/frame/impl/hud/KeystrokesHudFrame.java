@@ -1,8 +1,6 @@
 package gg.vape.ui.click.frame.impl.hud;
 
 import gg.vape.Vape;
-import gg.vape.event.impl.EventKeyPress;
-import gg.vape.event.impl.EventMouseButton;
 import gg.vape.input.KeyboardCodeUtil;
 import gg.vape.input.KeyboardInput;
 import gg.vape.module.none.ClientSettings;
@@ -19,6 +17,8 @@ import gg.vape.wrapper.impl.KeyBinding;
 import gg.vape.wrapper.impl.Minecraft;
 import java.awt.Color;
 import java.util.ArrayList;
+import gg.vape.event.impl.EventKeyPress;
+import gg.vape.event.impl.EventMouseButton;
 
 public class KeystrokesHudFrame
 extends HudModuleConfigFrameBase {
@@ -300,4 +300,3 @@ extends HudModuleConfigFrameBase {
     }
 
 }
-

@@ -3,10 +3,6 @@ package gg.vape.module.render.freecam;
 import gg.vape.config.ClientSettings;
 import gg.vape.event.EventHandler;
 import gg.vape.event.EventPriority;
-import gg.vape.event.impl.EventPacketReceive;
-import gg.vape.event.impl.EventPacketSend;
-import gg.vape.event.impl.EventPreLivingTravel;
-import gg.vape.event.impl.EventPreTick;
 import gg.vape.mapping.MappedClasses;
 import gg.vape.module.render.Freecam;
 import gg.vape.module.render.freecam.FreecamController;
@@ -23,6 +19,10 @@ import gg.vape.wrapper.impl.PacketVelocityBridge;
 import gg.vape.wrapper.impl.PlayerInteractEventAction;
 import gg.vape.wrapper.impl.PlayerPositionLookPacketModern;
 import gg.vape.wrapper.impl.SPacketEntityVelocity;
+import gg.vape.event.impl.EventPacketReceive;
+import gg.vape.event.impl.EventPacketSend;
+import gg.vape.event.impl.EventPreLivingTravel;
+import gg.vape.event.impl.EventPreTick;
 
 public class FreecamLegacyController
 extends FreecamController<Freecam> {
@@ -231,4 +231,3 @@ extends FreecamController<Freecam> {
         return movementPacket;
     }
 }
-

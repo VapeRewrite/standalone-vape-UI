@@ -1,10 +1,10 @@
 package gg.vape.mapping;
 
-import gg.vape.event.impl.EventPlayerUseItem;
 import gg.vape.mapping.InsertedEventCallback;
 import gg.vape.wrapper.impl.EntityPlayer;
 import gg.vape.wrapper.impl.EnumHand;
 import gg.vape.wrapper.impl.ItemStack;
+import gg.vape.event.impl.EventPlayerUseItem;
 
 public class PlayerUseItemCallback
 implements InsertedEventCallback {
@@ -23,4 +23,3 @@ implements InsertedEventCallback {
         this.r = new EnumHand(object2);
     }
 }
-

@@ -1,7 +1,6 @@
 package gg.vape.module.utility;
 
 import gg.vape.event.EventHandler;
-import gg.vape.event.impl.EventPrePlayerTick;
 import gg.vape.input.KeyBindingHelper;
 import gg.vape.inventory.InventoryClick;
 import gg.vape.mapping.MappedClasses;
@@ -27,6 +26,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Queue;
 import java.util.concurrent.ConcurrentLinkedQueue;
+import gg.vape.event.impl.EventPrePlayerTick;
 
 public class Refill
 extends UtilityMod
@@ -261,4 +261,3 @@ extends UtilityMod
         this.opened = false;
     }
 }
-

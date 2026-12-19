@@ -1,15 +1,15 @@
 package gg.vape.mapping;
 
 import gg.vape.Vape;
-import gg.vape.event.impl.EventPreRenderPlayerSpec;
-import gg.vape.event.impl.EventRenderPlayerPost;
-import gg.vape.event.impl.EventRenderPlayerPre;
-import gg.vape.event.impl.EventSetArmorModel;
 import gg.vape.mapping.EventInjectionSpec;
 import gg.vape.mapping.JavassistMappingTask;
 import gg.vape.mapping.MappedClasses;
 import gg.vape.mapping.MappingMethod;
 import gg.vape.wrapper.impl.ForgeVersion;
+import gg.vape.event.impl.EventPreRenderPlayerSpec;
+import gg.vape.event.impl.EventRenderPlayerPost;
+import gg.vape.event.impl.EventRenderPlayerPre;
+import gg.vape.event.impl.EventSetArmorModel;
 
 public class RenderPlayerEventMappingTask
 extends JavassistMappingTask {
@@ -41,4 +41,3 @@ extends JavassistMappingTask {
     }
 
 }
-

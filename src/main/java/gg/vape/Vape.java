@@ -18,7 +18,6 @@ import gg.vape.event.ClientListenerBootstrap;
 import gg.vape.event.EventBus;
 import gg.vape.event.EventNameFormatRewriteService;
 import gg.vape.event.IEvent;
-import gg.vape.event.impl.EventRenderWorldPassExecutorDrain;
 import gg.vape.event.listener.ClientSettingsEventForwarder;
 import gg.vape.event.listener.EventTimingOverlayListener;
 import gg.vape.event.listener.VapeClientEventListener;
@@ -65,9 +64,6 @@ import gg.vape.runtime.NativeBridge;
 import gg.vape.status.NativePresenceUpdater;
 import gg.vape.sync.SyncThread;
 import gg.vape.tutorial.TutorialManager;
-import gg.vape.ui.click.component.GuiComponent;
-import gg.vape.ui.click.component.value.FloatingValueDropdownLayer;
-import gg.vape.ui.click.frame.Frame;
 import gg.vape.ui.font.FontManager;
 import gg.vape.ui.font.FontOption;
 import gg.vape.ui.font.FontSelector;
@@ -111,6 +107,7 @@ public class Vape {
     private boolean forgeAbsent;
     private boolean mappingsRemapped;
     private boolean vanillaMinecraftPresentCache;
+    private Boolean isFabricPresentCache;
     private boolean renderInitialized;
     private boolean vanillaMinecraftChecked;
     private boolean pendingTickAction; // one-shot: set via setPendingTickAction(true), consumed+cleared next client tick in EventTickBase.fire()
@@ -119,7 +116,6 @@ public class Vape {
     private FontManager fontManager;
     private ItemHelper itemHelper;
     private ProfilesManager profilesManager;
-    private ClientListenerBootstrap clientListenerBootstrap;
     private PublicProfileSettings publicProfileSettings;
     private InventoryFilterPresetRegistry inventoryFilterPresetRegistry;
     private NotificationSoundPlayer notificationSoundPlayer;
@@ -144,12 +140,8 @@ public class Vape {
     private ItemStackSemanticResolver itemStackSemanticResolver;
     private gg.vape.config.ClientSettings clientSettings;
     private NativePresenceUpdater nativePresenceUpdater;
-    private Boolean isFabricPresentCache;
     private ModuleProfileMetadataCodec moduleProfileMetadataCodec;
-    private Object directoryCleanupCallback;
     private SyncThread syncThread;
-    //used for time bomb
-    private static Date buildDate;
     private static int[] supportedVersionIds;
 
     public boolean isOnlineConnected() {
@@ -160,82 +152,13 @@ public class Vape {
         return this.mappingsRemapped;
     }
 
-    public void loadConfigData(JsonObject configRoot, boolean useNewOtherDataKey) {
-        JsonObject profilesData;
-        JsonObject profilesElement;
-        JsonArray friendsArray = ConfigJsonUtils.getJsonArray(configRoot, "friends");
-        if (friendsArray != null) {
-            this.friendManager.loadFriends(friendsArray);
-        }
-        if ((profilesElement = ConfigJsonUtils.getJsonObject(configRoot, "profiles")) != null) {
-            profilesData = configRoot.get("profiles").getAsJsonObject();
-            this.profilesManager.loadJson(profilesData);
-        } else {
-            Vape.debugLog("profilesData is NULL!");
-        }
-        JsonArray otherData = ConfigJsonUtils.getJsonArray(configRoot, useNewOtherDataKey ? "otherData" : "otherdata");
-        if (otherData != null && otherData.size() > 0) {
-            this.independentSettingsManager.loadIndependentSettings(otherData);
-        } else {
-            Vape.debugLog("otherData is NULL!");
-        }
-        INSTANCE.getProfilesManager().updatePublicProfileLinks();
-    }
+    public void loadConfigData(JsonObject configRoot, boolean useNewOtherDataKey) {}
 
     public MacroManager getMacrosManager() {
         return this.macroManager;
     }
 
-    public void loadMappings() {
-        this.traceStep(18);
-        int opaqueSeed = Vape.getOpaqueState();
-        MappedClasses.p();
-        mappingsLoaded = true;
-        int opaqueBranch = opaqueSeed;
-        if (opaqueBranch != 0) {
-            this.traceStep(19);
-            if (this.forgeAbsent && ForgeVersion.MC_26_1.v()) {
-                NativeBridge.fs();
-                MappedClasses.p();
-                NativeBridge.rsc();
-            }
-            MappingProfileSnapshotRegistry.X();
-            RuntimeNameMappingRegistry.initializeRegistry();
-            this.traceStep(20);
-            this.mapper = new Mapper();
-            this.mapper.loadMappings();
-            this.traceStep(21);
-            MappingProfileSnapshotRegistry.y();
-            if (this.isForgeRemapActive()) {
-                NativeBridge.fs();
-                Mapper.RF.clear();
-                this.mappingsRemapped = true;
-                this.mapper = new Mapper();
-                this.mapper.loadMappings();
-            } else {
-                this.mappingsRemapped = false;
-            }
-            MappingProfileSnapshotRegistry.h();
-            this.traceStep(22);
-            NativeBridge.su(Minecraft.Q$src$Lgg_vape_account_MinecraftSessionWrapper_$1ftnn3u().getUsername());
-            if (GuiComponent.getLegacyComponentState() == null) {
-                Vape.setOpaqueState(++opaqueBranch);
-            }
-            return;
-        }
-        this.traceStep(19);
-        this.mapper = new Mapper();
-        this.mapper.loadMappings();
-        this.traceStep(21);
-        MappingProfileSnapshotRegistry.y();
-        this.mappingsRemapped = false;
-        MappingProfileSnapshotRegistry.h();
-        this.traceStep(22);
-        NativeBridge.su(Minecraft.Q$src$Lgg_vape_account_MinecraftSessionWrapper_$1ftnn3u().getUsername());
-        if (GuiComponent.getLegacyComponentState() == null) {
-            Vape.setOpaqueState(++opaqueBranch);
-        }
-    }
+    public void loadMappings() {}
 
     public static String formatThrowable(Throwable error) {
         StringWriter stackTraceWriter = new StringWriter();
@@ -277,10 +200,6 @@ public class Vape {
         NativeBridge.mb(101);
     }
 
-    private static boolean lambda$registerListeners$0(IEvent event) {
-        return AttackStrengthTracker.INSTANCE.isHealthPredictionEnabled();
-    }
-
     public SearchManager getSearch() {
         return this.searchManager;
     }
@@ -306,11 +225,7 @@ public class Vape {
     }
 
     public boolean isFabricMinecraftPresent() {
-        if (this.isFabricPresentCache == null) {
-            String fabricMinecraftClass = "net/minecraft/class_310";
-            this.isFabricPresentCache = NativeBridge.gc(fabricMinecraftClass) != null;
-        }
-        return this.isFabricPresentCache;
+        return false;
     }
 
     public ItemHelper getItemHelper() {
@@ -322,10 +237,7 @@ public class Vape {
     }
 
     public boolean isForgeRemapActive() {
-        if (this.isLabyModPresent()) {
-            return false;
-        }
-        return ForgeVersion.MC_26_1.v();
+    	return false;
     }
 
     public static byte[] readResource(String resourceName) {
@@ -334,25 +246,6 @@ public class Vape {
     }
 
     public boolean initAccountInfo() {
-        ApiAccessTokenProvider.getAccessToken();
-        try {
-            ApiResponse<AccountInfoResponse> response = ApiServices.getInstance().getAccountInfo().join();
-            if (response == null || !response.isSuccessful() || response.getData() == null) {
-                String error = response == null ? "empty response" : response.getError();
-                Vape.logError("Failed to initialize account details1: " + error);
-                return false;
-            }
-            AccountInfo initializedAccount = AccountInfo.fromResponse(response.getData());
-            if (initializedAccount == null) {
-                Vape.logError("Failed to initialize account details1: empty account data");
-                return false;
-            }
-            this.accountInfo = initializedAccount;
-        }
-        catch (CancellationException | CompletionException error) {
-            Vape.logError("Failed to initialize account details2: " + Vape.formatThrowable(error));
-            return false;
-        }
         return true;
     }
 
@@ -373,7 +266,6 @@ public class Vape {
         this.glUtils.initializeVertexBuffer(24, 1);
         this.itemHelper = new ItemHelper();
         this.publicProfileManager = new PublicProfileManager();
-        Vape.opaquePredicate();
         this.fontSelector = new FontSelector();
         this.valueManager = new ValueManager();
         this.independentSettingsManager = new IndependentSettingsManager();
@@ -522,28 +414,9 @@ public class Vape {
     }
 
     public void saveAndStop() {
-        Profile activeProfile;
-        this.syncThread.markDirty();
-        if (this.profilesManager != null && (activeProfile = this.profilesManager.getActiveProfileOrNull()) != null) {
-            activeProfile.setDirty(true);
-        }
     }
 
     public void exportFramesConfig(String filePath) {
-        try {
-            String output = this.modManager.buildTranslationTemplate();
-            for (Frame frame : ClientSettings.getAllFrames()) {
-                if (frame instanceof FloatingValueDropdownLayer || !frame.J$src$Z$1eqdghz()) continue;
-                String frameLine = "frame." + frame.getName().toLowerCase().replace(" ", "_") + "=" + frame.getName();
-                output = output + frameLine + "\n";
-            }
-            FileOutputStream fileOut = new FileOutputStream(filePath);
-            fileOut.write(output.getBytes());
-        }
-        catch (Exception exception) {
-            Vape.logThrowable(exception);
-            exception.printStackTrace();
-        }
     }
 
     public FontManager getFontManager() {
@@ -566,49 +439,10 @@ public class Vape {
         return false;
     }
 
-    private static boolean lambda$registerListeners$1(IEvent event) {
-        return EventBus.timingEnabled;
-    }
-
     public void initClientListeners() {
-        this.primaryMappingTaskSet.X();
-        this.primaryMappingTaskSet.d();
-        this.clientListenerBootstrap = new ClientListenerBootstrap();
-        this.clientListenerBootstrap.registerListeners();
     }
 
     private void registerEventListeners() {
-        EventBus.getInstance().registerListener(PacketDispatchGuard.b, new Predicate[0]);
-        EventBus.getInstance().registerListener(new BendableInputDispatcher(), new Predicate[0]);
-        EventBus.getInstance().registerListener(AttackPacketTimingTracker.INSTANCE, new Predicate[0]);
-        EventBus.getInstance().registerListener(PingManager.INSTANCE, new Predicate[0]);
-        EventBus.getInstance().registerListener(RotationManager.INSTANCE, new Predicate[0]);
-        EventBus.getInstance().registerListener(PlayerMovementTaskManager.INSTANCE, new Predicate[0]);
-        EventBus.getInstance().registerListener(OnlineFriendActivityListener.INSTANCE, new Predicate[0]);
-        EventBus.getInstance().registerListener(OnlineActivityPanelOptions.INSTANCE, new Predicate[0]);
-        EventBus.getInstance().registerListener(AttackStrengthTracker.INSTANCE, Vape::lambda$registerListeners$0);
-        EventBus.getInstance().registerListener(new ClientSettingsEventForwarder(), new Predicate[0]);
-        EventBus.getInstance().registerListener(new WorldChangeEventDispatcher(), new Predicate[0]);
-        EventBus.getInstance().registerListener(new RenderEntityContextCacheListener(), new Predicate[0]);
-        EventBus.getInstance().registerListener(new MacroEventListener(), new Predicate[0]);
-        EventBus.getInstance().registerListener(new InventoryCleanerProfileValueRefreshListener(), new Predicate[0]);
-        EventBus.getInstance().registerListener(EventTimingOverlayListener.INSTANCE, Vape::lambda$registerListeners$1);
-        EventBus.getInstance().registerListener(new VapeShutdownEventListener(), new Predicate[0]);
-        EventBus.getInstance().registerListener(NameTagsRenderStateTracker.INSTANCE, new Predicate[0]);
-        EventBus.getInstance().registerListener(this.notificationManager, new Predicate[0]);
-        EventBus.getInstance().registerListener(new AttackCooldownUtil(), new Predicate[0]);
-        EventBus.getInstance().registerListener(this.modManager, new Predicate[0]);
-        if (ForgeVersion.MC_1_8_9.L()) {
-            EventBus.getInstance().registerListener(new VapeLifecycleEventListener(), new Predicate[0]);
-        }
-        if (ForgeVersion.MC_1_16_5.d()) {
-            EventBus.getInstance().registerListener(new EventNameFormatRewriteService(), new Predicate[0]);
-        } else {
-            EventBus.getInstance().registerListener(new FriendAliasEventListener(), new Predicate[0]);
-        }
-        if (ForgeVersion.MC_1_21_10.d()) {
-            EventBus.getInstance().registerListener(new VapeClientEventListener(), new Predicate[0]);
-        }
     }
 
     private void showLoadCompleteNotification() {
@@ -696,7 +530,6 @@ public class Vape {
         VERSION = "4.21";
         supportedVersionIds = new int[]{13, 15, 23, 35, 36, 37, 50, 51, 54,
                 55, 56, 60, 61, 100, 110};
-        buildDate = new Date(1710640988922L);
         renderReady = false;
         mappingsLoaded = false;
         loadTimer = new TimerUtil();
@@ -708,59 +541,6 @@ public class Vape {
      * Enabled aggressive exception aggregation
      */
     private void initPrimaryMappingTasks() {
-        int opaqueSeed = Vape.opaquePredicate();
-        this.primaryMappingTaskSet = new PrimaryMappingTaskSet();
-        if (NativeBridge.isBadlion189Runtime()) {
-            FutureTask<Void> initializationTask = new FutureTask<Void>(() -> {
-                ClientSettings.initializeFrames();
-                return null;
-            });
-            Minecraft.v(initializationTask);
-            try {
-                initializationTask.get(30L, TimeUnit.SECONDS);
-            }
-            catch (InterruptedException interrupted) {
-                Thread.currentThread().interrupt();
-                initializationTask.cancel(false);
-                throw new CompletionException(interrupted);
-            }
-            catch (ExecutionException execution) {
-                Throwable cause = execution.getCause();
-                throw new CompletionException(
-                        cause == null ? execution : cause);
-            }
-            catch (TimeoutException timeout) {
-                initializationTask.cancel(false);
-                throw new CompletionException(timeout);
-            }
-            return;
-        }
-        this.primaryMappingTaskSet.L();
-        this.primaryMappingTaskSet.d();
-        int opaqueBranch = opaqueSeed;
-        EventRenderWorldPassExecutorDrain.EXECUTOR.execute(ClientSettings::initializeFrames);
-        try {
-            while (!ClientSettings.framesInitialized) {
-                try {
-                    Thread.sleep(10L);
-                    if (opaqueBranch != 0) return;
-                }
-                catch (InterruptedException interrupted) {
-                    Vape.logThrowable(interrupted);
-                    if (opaqueBranch == 0) continue;
-                    break;
-                }
-            }
-        }
-        catch (CompletionException completionException) {
-            try {
-                throw Vape.rethrow(completionException);
-            }
-            catch (CompletionException retriedCompletionException) {
-                throw Vape.rethrow(retriedCompletionException);
-            }
-        }
-        this.primaryMappingTaskSet.C();
     }
 
     public OnlineFriendManager getOnlineFriendManager() {
@@ -874,8 +654,6 @@ public class Vape {
             this.traceStep(17);
             INSTANCE = this;
             this.forgeAbsent = NativeBridge.isForgeAbsent();
-            this.directoryCleanupCallback = new ClientDirectoryCleanupCallback();
-            GuiComponent.setLegacyComponentState(new GuiComponent[4]);
             return;
         }
         this.nativePresenceUpdater = new NativePresenceUpdater();
@@ -888,7 +666,6 @@ public class Vape {
         this.traceStep(17);
         INSTANCE = this;
         this.forgeAbsent = NativeBridge.isForgeAbsent();
-        this.directoryCleanupCallback = new ClientDirectoryCleanupCallback();
     }
 
     public synchronized String getDecodedAllData(boolean refresh) {

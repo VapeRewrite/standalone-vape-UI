@@ -7,9 +7,6 @@ import gg.vape.config.Profile;
 import gg.vape.config.PublicProfile;
 import gg.vape.config.PublicProfileShareInfo;
 import gg.vape.config.PublicProfileSummary;
-import gg.vape.event.impl.PublicProfileCreatedEvent;
-import gg.vape.event.impl.PublicProfileDeletedEvent;
-import gg.vape.event.impl.PublicProfileTagsUpdatedEvent;
 import gg.vape.notification.NotificationType;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -18,6 +15,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import org.jetbrains.annotations.UnmodifiableView;
+import gg.vape.event.impl.PublicProfileCreatedEvent;
+import gg.vape.event.impl.PublicProfileDeletedEvent;
+import gg.vape.event.impl.PublicProfileTagsUpdatedEvent;
 
 public class PublicProfileManager {
     private final Map<String, String> tagsByLowercase = new LinkedHashMap<String, String>();

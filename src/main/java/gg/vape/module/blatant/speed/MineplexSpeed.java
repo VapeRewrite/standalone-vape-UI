@@ -1,13 +1,13 @@
 package gg.vape.module.blatant.speed;
 
 import gg.vape.event.EventHandler;
-import gg.vape.event.impl.EventPreMove;
 import gg.vape.module.Mod;
 import gg.vape.module.SubModule;
 import gg.vape.module.blatant.Speed;
 import gg.vape.wrapper.impl.EntityPlayerSP;
 import gg.vape.wrapper.impl.Minecraft;
 import gg.vape.wrapper.impl.PotionRegistry;
+import gg.vape.event.impl.EventPreMove;
 
 public class MineplexSpeed
 extends SubModule<Speed> {
@@ -35,4 +35,3 @@ extends SubModule<Speed> {
         this.parentSpeed.strafe(eventPreMove, 0.4199999976158142, entityPlayerSP);
     }
 }
-

@@ -27,9 +27,6 @@ public class PlayerMouseRotationApplier {
     }
 
     private static void syncFreeLookRotation() {
-        FreeLookHudModule freeLook = Vape.INSTANCE.getModManager().getMod(FreeLookHudModule.class);
-        EntityPlayerSP player = Minecraft.thePlayer();
-        freeLook.capturePlayerRotation(player.J(), player.V());
     }
 
     public static void setLocalPlayerRotation(float yaw, float pitch) {

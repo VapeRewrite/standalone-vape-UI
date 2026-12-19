@@ -4,8 +4,6 @@ import gg.vape.api.ApiResponse;
 import gg.vape.api.ApiServices;
 import gg.vape.config.OnlineSettingsPayload;
 import gg.vape.config.SettingsDataType;
-import gg.vape.event.impl.EventKeyPress;
-import gg.vape.event.impl.EventMouseButton;
 import gg.vape.manager.client.OnlineSettingsNoopBindAction;
 import gg.vape.manager.client.OnlineSettingsPickPingBindAction;
 import gg.vape.notification.FriendNotificationSettings;
@@ -18,6 +16,8 @@ import gg.vape.wrapper.impl.Minecraft;
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Stream;
+import gg.vape.event.impl.EventKeyPress;
+import gg.vape.event.impl.EventMouseButton;
 
 public class OnlineSettings {
     private final ModeOption toggleModeOption;

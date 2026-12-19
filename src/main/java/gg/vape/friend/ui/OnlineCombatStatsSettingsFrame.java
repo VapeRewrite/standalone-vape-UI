@@ -4,9 +4,6 @@ import com.google.gson.JsonObject;
 import gg.vape.event.EventBus;
 import gg.vape.event.EventHandler;
 import gg.vape.event.EventListener;
-import gg.vape.event.impl.EventEntityJoinWorld;
-import gg.vape.event.impl.EventLivingUpdate;
-import gg.vape.event.impl.EventPlayerUseItem;
 import gg.vape.friend.ui.OnlineCombatStatComparisonComponent;
 import gg.vape.friend.ui.OnlineCombatStatsTargetLabelComponent;
 import gg.vape.mapping.MappedClasses;
@@ -31,6 +28,9 @@ import java.awt.Color;
 import java.util.ArrayList;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.Predicate;
+import gg.vape.event.impl.EventEntityJoinWorld;
+import gg.vape.event.impl.EventLivingUpdate;
+import gg.vape.event.impl.EventPlayerUseItem;
 
 public class OnlineCombatStatsSettingsFrame
 extends HudSettingsFrameBase
@@ -288,4 +288,3 @@ implements EventListener {
         return changed;
     }
 }
-

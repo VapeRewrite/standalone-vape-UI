@@ -3,8 +3,6 @@ package gg.vape.friend.ui;
 import gg.vape.Vape;
 import gg.vape.event.EventHandler;
 import gg.vape.event.EventListener;
-import gg.vape.event.impl.EventMouseButton;
-import gg.vape.event.impl.EventPreAttack;
 import gg.vape.friend.OnlineFriendActivityState;
 import gg.vape.friend.PartyState;
 import gg.vape.friend.ui.OnlineActivitySettingsFrame;
@@ -15,6 +13,8 @@ import gg.vape.value.BooleanValue;
 import gg.vape.wrapper.impl.Minecraft;
 import java.util.ArrayList;
 import java.util.List;
+import gg.vape.event.impl.EventMouseButton;
+import gg.vape.event.impl.EventPreAttack;
 
 public class OnlineActivityPanelOptions
 implements EventListener {
@@ -76,4 +76,3 @@ implements EventListener {
         }
     }
 }
-

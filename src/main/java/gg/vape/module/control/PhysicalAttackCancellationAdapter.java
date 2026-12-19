@@ -2,6 +2,7 @@ package gg.vape.module.control;
 
 import gg.vape.event.impl.EventKeyInputBase;
 
+
 public class PhysicalAttackCancellationAdapter
 implements AttackCancellationAdapter {
     private final EventKeyInputBase keyInputEvent;
@@ -15,4 +16,3 @@ implements AttackCancellationAdapter {
         this.keyInputEvent = eventKeyInputBase;
     }
 }
-

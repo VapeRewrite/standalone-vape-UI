@@ -1,7 +1,7 @@
 package gg.vape.event;
 
-import gg.vape.event.impl.EventPacketSend;
 import gg.vape.utils.network.PacketDispatchGuard;
+import gg.vape.event.impl.EventPacketSend;
 
 public class PacketSendDispatchGuardCallback {
     private final EventPacketSend event;

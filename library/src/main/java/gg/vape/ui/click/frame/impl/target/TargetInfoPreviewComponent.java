@@ -3,10 +3,6 @@ package gg.vape.ui.click.frame.impl.target;
 import gg.vape.event.EventBus;
 import gg.vape.event.EventHandler;
 import gg.vape.event.EventListener;
-import gg.vape.event.impl.EventEntityJoinWorld;
-import gg.vape.event.impl.EventLivingUpdate;
-import gg.vape.event.impl.EventPlayerUseItem;
-import gg.vape.event.impl.EventPostAttack;
 import gg.vape.mapping.MappedClasses;
 import gg.vape.module.none.ClientSettings;
 import gg.vape.ui.click.component.FlowLayoutComponent;
@@ -38,6 +34,10 @@ import gg.vape.wrapper.impl.Minecraft;
 import gg.vape.wrapper.impl.RayTraceResult;
 import java.awt.Color;
 import java.util.function.Predicate;
+import gg.vape.event.impl.EventEntityJoinWorld;
+import gg.vape.event.impl.EventLivingUpdate;
+import gg.vape.event.impl.EventPlayerUseItem;
+import gg.vape.event.impl.EventPostAttack;
 
 public class TargetInfoPreviewComponent
 extends PaddedComponent

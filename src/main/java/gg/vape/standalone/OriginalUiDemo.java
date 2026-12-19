@@ -2,9 +2,9 @@ package gg.vape.standalone;
 
 import gg.vape.Vape;
 import gg.vape.config.PublicProfileSettings;
-import gg.vape.event.impl.EventPreRenderTick;
 import gg.vape.module.Category;
 import gg.vape.module.none.ClientSettings;
+import gg.vape.module.render.NameTags;
 import gg.vape.ui.click.component.GlyphIconComponent;
 import gg.vape.ui.click.component.GuiComponent;
 import gg.vape.ui.click.component.GuiClickListener;
@@ -21,6 +21,7 @@ import org.lwjgl.glfw.GLFWCharCallback;
 import org.lwjgl.glfw.GLFWCursorPosCallback;
 import org.lwjgl.glfw.GLFWKeyCallback;
 import org.lwjgl.glfw.GLFWMouseButtonCallback;
+import org.lwjgl.glfw.GLFWScrollCallback;
 import org.lwjgl.opengl.GL;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.system.MemoryUtil;
@@ -28,6 +29,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static org.lwjgl.glfw.GLFW.*;
+import gg.vape.event.impl.EventPreRenderTick;
 
 public final class OriginalUiDemo {
     private OriginalUiDemo() {
@@ -47,6 +49,7 @@ public final class OriginalUiDemo {
         GLFWCursorPosCallback cursorCallback = null;
         GLFWKeyCallback keyCallback = null;
         GLFWMouseButtonCallback mouseButtonCallback = null;
+        GLFWScrollCallback scrollCallback = null;
         try {
             glfwDefaultWindowHints();
             glfwWindowHint(GLFW_VISIBLE, GLFW_TRUE);
@@ -76,13 +79,13 @@ public final class OriginalUiDemo {
             frameManager.A();
             ClickGuiMainFrame central = frameManager.getMainFrame();
             central.M(35.0, 45.0);
-            ModuleCategoryFrame sampleCategory = new ModuleCategoryFrame(Category.RENDER);
-            if (StandaloneUiDemoLayout.compactSampleModuleRow(sampleCategory) == null) {
-                throw new IllegalStateException("Could not locate the standalone sample module row");
+            ModuleCategoryFrame renderCategory = new ModuleCategoryFrame(Category.RENDER);
+            if (StandaloneUiDemoLayout.compactModuleRow(renderCategory, NameTags.class) == null) {
+                throw new IllegalStateException("Could not locate the registered NameTags module row");
             }
             installSettingsClickGuard(central);
-            List<Frame> frames = StandaloneUiFrameBootstrap.initialize(sampleCategory);
-            frameManager.q(sampleCategory);
+            List<Frame> frames = StandaloneUiFrameBootstrap.initialize(renderCategory);
+            frameManager.q(renderCategory);
             OriginalUiInputAdapter input = new OriginalUiInputAdapter();
 
             PublicProfileSettings profileSettings = Vape.INSTANCE.getPublicProfileSettings();
@@ -108,10 +111,15 @@ public final class OriginalUiDemo {
                         syncWindowMetrics(handle, input, central, frames);
                         input.onMouseButton(button, action);
                     });
+            scrollCallback = GLFWScrollCallback.create((handle, xOffset, yOffset) -> {
+                syncWindowMetrics(handle, input, central, frames);
+                input.onScroll(yOffset);
+            });
             glfwSetCursorPosCallback(window, cursorCallback);
             glfwSetCharCallback(window, characterCallback);
             glfwSetKeyCallback(window, keyCallback);
             glfwSetMouseButtonCallback(window, mouseButtonCallback);
+            glfwSetScrollCallback(window, scrollCallback);
             double[] cursorX = new double[1];
             double[] cursorY = new double[1];
             glfwGetCursorPos(window, cursorX, cursorY);
@@ -160,6 +168,9 @@ public final class OriginalUiDemo {
             }
             if (mouseButtonCallback != null) {
                 mouseButtonCallback.free();
+            }
+            if (scrollCallback != null) {
+                scrollCallback.free();
             }
             glfwTerminate();
             GLFWErrorCallback callback = glfwSetErrorCallback(null);

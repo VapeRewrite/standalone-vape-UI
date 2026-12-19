@@ -3,8 +3,6 @@ package gg.vape.module.render.entity;
 import gg.vape.event.EventHandler;
 import gg.vape.event.EventListener;
 import gg.vape.event.EventPriority;
-import gg.vape.event.impl.EventPreTick;
-import gg.vape.event.impl.EventWorldChange;
 import gg.vape.mapping.MappedClasses;
 import gg.vape.module.render.entity.RenderEntityContext;
 import gg.vape.module.render.entity.RenderEntityContextCache;
@@ -13,6 +11,8 @@ import gg.vape.wrapper.impl.EntityLivingBase;
 import gg.vape.wrapper.impl.EntityPlayerSP;
 import gg.vape.wrapper.impl.WorldClient;
 import java.util.LinkedHashSet;
+import gg.vape.event.impl.EventPreTick;
+import gg.vape.event.impl.EventWorldChange;
 
 public class RenderEntityContextCacheListener
 implements EventListener {
@@ -53,4 +53,3 @@ implements EventListener {
     }
 
 }
-

@@ -4,9 +4,9 @@ import gg.vape.Vape;
 import gg.vape.asm.helper.DescUtils;
 import gg.vape.asm.helper.TypedIndexedLocal;
 import gg.vape.asm.transform.ClassTransformer;
-import gg.vape.event.impl.EventGuiOpen;
 import gg.vape.mapping.MappedClasses;
 import gg.vape.mapping.MappingMethod;
+import gg.vape.event.impl.EventGuiOpen;
 
 public class GuiScreenOpenTransformer
 extends ClassTransformer {

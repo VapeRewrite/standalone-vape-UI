@@ -5,12 +5,6 @@ import gg.vape.account.MinecraftSessionWrapper;
 import gg.vape.config.Profile;
 import gg.vape.event.EventHandler;
 import gg.vape.event.EventListener;
-import gg.vape.event.impl.EventPreAttack;
-import gg.vape.event.impl.EventPrePlayerTick;
-import gg.vape.event.impl.EventPreTick;
-import gg.vape.event.impl.EventRender3D;
-import gg.vape.event.impl.EventWorldChange;
-import gg.vape.event.impl.ProfileChangeEvent;
 import gg.vape.friend.activity.ActivitySnapshotPayload;
 import gg.vape.input.MouseClickRateTracker;
 import gg.vape.manager.client.OnlineActivityManager;
@@ -55,6 +49,12 @@ import java.util.Map;
 import java.util.UUID;
 import org.jetbrains.annotations.Nullable;
 import org.lwjgl.opengl.GL11;
+import gg.vape.event.impl.EventPreAttack;
+import gg.vape.event.impl.EventPrePlayerTick;
+import gg.vape.event.impl.EventPreTick;
+import gg.vape.event.impl.EventRender3D;
+import gg.vape.event.impl.EventWorldChange;
+import gg.vape.event.impl.ProfileChangeEvent;
 
 public class OnlineFriendActivityListener
 implements EventListener {

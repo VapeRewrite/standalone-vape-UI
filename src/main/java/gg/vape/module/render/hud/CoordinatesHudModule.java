@@ -2,9 +2,9 @@ package gg.vape.module.render.hud;
 
 import gg.vape.module.render.hud.HudModule;
 import gg.vape.module.render.hud.HudModuleGroup;
-import gg.vape.ui.click.frame.impl.hud.CoordinatesHudFrame;
 import gg.vape.unmap.ModeOption;
 import gg.vape.value.ModeValue;
+import gg.vape.ui.click.frame.impl.hud.CoordinatesHudFrame;
 
 public class CoordinatesHudModule
 extends HudModule {

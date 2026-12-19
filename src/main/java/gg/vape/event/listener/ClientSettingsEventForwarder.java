@@ -3,11 +3,11 @@ package gg.vape.event.listener;
 import gg.vape.Vape;
 import gg.vape.event.EventHandler;
 import gg.vape.event.EventListener;
-import gg.vape.event.impl.EventPreRenderTick;
-import gg.vape.event.impl.EventPreTick;
 import gg.vape.friend.ui.OnlinePlayerPreviewComponent;
 import gg.vape.module.none.ClientSettings;
 import gg.vape.utils.render.RenderUtils;
+import gg.vape.event.impl.EventPreRenderTick;
+import gg.vape.event.impl.EventPreTick;
 
 public class ClientSettingsEventForwarder
 implements EventListener {
@@ -41,4 +41,3 @@ implements EventListener {
         clientSettings.onTick();
     }
 }
-

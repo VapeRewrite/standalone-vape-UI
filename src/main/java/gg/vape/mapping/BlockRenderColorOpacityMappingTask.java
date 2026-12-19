@@ -1,11 +1,11 @@
 package gg.vape.mapping;
 
 import gg.vape.Vape;
-import gg.vape.event.impl.EventBlockRenderColorOpacity;
 import gg.vape.mapping.EventInjectionSpec;
 import gg.vape.mapping.JavassistMappingTask;
 import gg.vape.mapping.MappedClasses;
 import gg.vape.mapping.MappingMethod;
+import gg.vape.event.impl.EventBlockRenderColorOpacity;
 
 public class BlockRenderColorOpacityMappingTask
 extends JavassistMappingTask {

@@ -1,13 +1,13 @@
 package gg.vape.mapping;
 
 import gg.vape.Vape;
-import gg.vape.event.impl.EventBlockLayerOverride;
-import gg.vape.event.impl.EventBlockRenderLayerGate;
-import gg.vape.event.impl.EventBlockShouldRender;
 import gg.vape.mapping.EventInjectionSpec;
 import gg.vape.mapping.JavassistMappingTask;
 import gg.vape.mapping.MappedClasses;
 import gg.vape.mapping.MappingMethod;
+import gg.vape.event.impl.EventBlockLayerOverride;
+import gg.vape.event.impl.EventBlockRenderLayerGate;
+import gg.vape.event.impl.EventBlockShouldRender;
 
 public class BlockRenderLayerEventMappingTask
 extends JavassistMappingTask {

@@ -6,7 +6,6 @@ import gg.vape.api.ApiServices;
 import gg.vape.config.PublicProfile;
 import gg.vape.config.PublicProfileReview;
 import gg.vape.config.PublicProfileReviewResponse;
-import gg.vape.event.impl.PublicProfileReviewEvent;
 import gg.vape.manager.client.PublicProfileManager;
 import gg.vape.module.none.ClientSettings;
 import gg.vape.ui.click.GuiMouseEvent;
@@ -88,7 +87,6 @@ extends GuiComponent {
             PublicProfileManager.showInfo("Response posted!");
         }
         publicProfileReview.setResponse((PublicProfileReviewResponse)apiResponse.getData());
-        new PublicProfileReviewEvent(publicProfileReview).fire();
         this.closeCallback.run();
     }
 

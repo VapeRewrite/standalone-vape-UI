@@ -3,11 +3,11 @@ package gg.vape.asm.transform.impl;
 import gg.vape.Vape;
 import gg.vape.asm.helper.IndexedLocal;
 import gg.vape.asm.transform.ClassTransformer;
-import gg.vape.event.impl.EventPostAttack;
-import gg.vape.event.impl.EventPreAttack;
 import gg.vape.mapping.MappedClasses;
 import gg.vape.mapping.MappingMethod;
 import gg.vape.mapping.PlayerControllerMPEventMappingTask;
+import gg.vape.event.impl.EventPostAttack;
+import gg.vape.event.impl.EventPreAttack;
 
 public class PlayerControllerMPTransformer
 extends ClassTransformer {
@@ -50,4 +50,3 @@ extends ClassTransformer {
         return 0;
     }
 }
-

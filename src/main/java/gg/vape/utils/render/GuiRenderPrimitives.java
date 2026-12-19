@@ -860,7 +860,6 @@ public class GuiRenderPrimitives {
 
 
     public static void R(double d, double d2, double d3, float f, float f2, float f3, Color color) {
-        float f4;
         if (GuiRenderPrimitives.d()) {
             BufferedRenderPrimitives.drawCylinderSides(d, d2, d3, f, f2, f3, color);
             return;
@@ -871,11 +870,6 @@ public class GuiRenderPrimitives {
         d -= d4;
         d2 -= d5;
         d3 -= d6;
-        float f5 = f4 = FreeLookHudModule.isActive() ? FreeLookHudModule.getRenderPitch() - Minecraft.thePlayer().J() : 0.0f;
-        if (!ForgeVersion.MC_1_16_5.d()) {
-            OpenGlBackendHolder.backend.translate(d, d2, d3);
-            OpenGlBackendHolder.backend.rotate(-f4, 0.0f, 1.0f, 0.0f);
-        }
         RenderUtil.d();
         Minecraft.m$src$Lgg_vape_wrapper_impl_EntityRenderer_$13begmf().B(1.0);
         RenderUtils.g();
@@ -1131,4 +1125,3 @@ public class GuiRenderPrimitives {
         OpenGlBackendHolder.backend.setColor((float)color.getRed() / 255.0f, (float)color.getGreen() / 255.0f, (float)color.getBlue() / 255.0f, (float)color.getAlpha() / 255.0f);
     }
 }
-

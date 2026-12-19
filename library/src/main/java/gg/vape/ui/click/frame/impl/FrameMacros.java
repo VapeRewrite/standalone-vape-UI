@@ -3,7 +3,6 @@ package gg.vape.ui.click.frame.impl;
 import gg.vape.event.EventBus;
 import gg.vape.event.EventHandler;
 import gg.vape.event.EventListener;
-import gg.vape.event.impl.ProfileChangeEvent;
 import gg.vape.module.Macro;
 import gg.vape.ui.click.GuiMouseEvent;
 import gg.vape.ui.click.component.GuiComponent;
@@ -16,6 +15,7 @@ import gg.vape.ui.click.frame.impl.FrameMacrosEditor;
 import gg.vape.unmap.ColorUtil;
 import gg.vape.utils.render.GuiRenderPrimitives;
 import java.util.function.Predicate;
+import gg.vape.event.impl.ProfileChangeEvent;
 
 public class FrameMacros
 extends OutlinedFrameBase
@@ -168,4 +168,3 @@ EventListener {
         return this.isCollapseStateActive();
     }
 }
-

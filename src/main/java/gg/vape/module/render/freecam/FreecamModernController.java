@@ -2,16 +2,6 @@ package gg.vape.module.render.freecam;
 
 import gg.vape.config.ClientSettings;
 import gg.vape.event.EventHandler;
-import gg.vape.event.impl.EventEntityRendererMouseUpdate;
-import gg.vape.event.impl.EventKeyBindingState;
-import gg.vape.event.impl.EventPostEntityRendererMouseUpdate;
-import gg.vape.event.impl.EventPostRenderTick;
-import gg.vape.event.impl.EventPostTick;
-import gg.vape.event.impl.EventPreEntityRendererMouseUpdate;
-import gg.vape.event.impl.EventPreLivingTravel;
-import gg.vape.event.impl.EventPreLocalPlayerTick;
-import gg.vape.event.impl.EventPreRenderTick;
-import gg.vape.event.impl.EventPreTick;
 import gg.vape.input.KeyboardInput;
 import gg.vape.module.control.SharedModuleControlClaims;
 import gg.vape.module.render.Freecam;
@@ -26,6 +16,16 @@ import gg.vape.wrapper.impl.Minecraft;
 import gg.vape.wrapper.impl.MovementInput;
 import gg.vape.wrapper.impl.Vec3;
 import java.util.UUID;
+import gg.vape.event.impl.EventEntityRendererMouseUpdate;
+import gg.vape.event.impl.EventKeyBindingState;
+import gg.vape.event.impl.EventPostEntityRendererMouseUpdate;
+import gg.vape.event.impl.EventPostRenderTick;
+import gg.vape.event.impl.EventPostTick;
+import gg.vape.event.impl.EventPreEntityRendererMouseUpdate;
+import gg.vape.event.impl.EventPreLivingTravel;
+import gg.vape.event.impl.EventPreLocalPlayerTick;
+import gg.vape.event.impl.EventPreRenderTick;
+import gg.vape.event.impl.EventPreTick;
 
 public class FreecamModernController
 extends FreecamController<Freecam> {
@@ -467,4 +467,3 @@ extends FreecamController<Freecam> {
         this.applyMovementInput();
     }
 }
-

@@ -1,12 +1,12 @@
 package gg.vape.mapping;
 
 import gg.vape.Vape;
-import gg.vape.event.impl.EventPacketReceive;
-import gg.vape.event.impl.EventPacketSend;
 import gg.vape.mapping.EventInjectionSpec;
 import gg.vape.mapping.JavassistMappingTask;
 import gg.vape.mapping.MappedClasses;
 import gg.vape.mapping.MappingMethod;
+import gg.vape.event.impl.EventPacketReceive;
+import gg.vape.event.impl.EventPacketSend;
 
 public class NetworkPacketEventMappingTask
 extends JavassistMappingTask {
@@ -36,4 +36,3 @@ extends JavassistMappingTask {
         this.registerEventInjection(eventInjectionSpec);
     }
 }
-

@@ -71,10 +71,6 @@ public class InventoryCleanerProfile {
 
     public void assignDefaultName() {
         int suffix = 1;
-        for (InventoryCleanerProfile profile : Vape.INSTANCE.getModManager().getMod(InventoryManager.class).getProfileValue().getProfiles()) {
-            if (!profile.getName().equalsIgnoreCase("Inventory #" + suffix)) continue;
-            ++suffix;
-        }
         this.name = "Inventory #" + suffix;
     }
 

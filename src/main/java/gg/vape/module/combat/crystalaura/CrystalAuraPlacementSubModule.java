@@ -3,12 +3,6 @@ package gg.vape.module.combat.crystalaura;
 import gg.vape.Vape;
 import gg.vape.config.ClientSettings;
 import gg.vape.event.EventHandler;
-import gg.vape.event.impl.EventPacketReceive;
-import gg.vape.event.impl.EventPacketSend;
-import gg.vape.event.impl.EventPostTick;
-import gg.vape.event.impl.EventPreTick;
-import gg.vape.event.impl.EventRender3D;
-import gg.vape.event.impl.EventWorldChange;
 import gg.vape.friend.FriendEntry;
 import gg.vape.manager.client.FriendManager;
 import gg.vape.mapping.MappedClasses;
@@ -82,6 +76,12 @@ import java.awt.Color;
 import java.util.ArrayList;
 import java.util.List;
 import org.lwjgl.opengl.GL11;
+import gg.vape.event.impl.EventPacketReceive;
+import gg.vape.event.impl.EventPacketSend;
+import gg.vape.event.impl.EventPostTick;
+import gg.vape.event.impl.EventPreTick;
+import gg.vape.event.impl.EventRender3D;
+import gg.vape.event.impl.EventWorldChange;
 
 public class CrystalAuraPlacementSubModule
 extends SubModule<CrystalAura> {

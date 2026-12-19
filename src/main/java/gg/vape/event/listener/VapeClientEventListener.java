@@ -2,7 +2,6 @@ package gg.vape.event.listener;
 
 import gg.vape.event.EventHandler;
 import gg.vape.event.EventListener;
-import gg.vape.event.impl.EventPreTick;
 import gg.vape.module.render.nametags.NameTagsRenderStateTracker;
 import gg.vape.utils.TimerUtil;
 import gg.vape.utils.render.EntityModelRenderCache;
@@ -17,6 +16,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import gg.vape.event.impl.EventPreTick;
 
 public class VapeClientEventListener
 implements EventListener {

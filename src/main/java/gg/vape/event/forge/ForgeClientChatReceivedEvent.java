@@ -3,11 +3,11 @@ package gg.vape.event.forge;
 import gg.vape.event.EventHandler;
 import gg.vape.event.EventListener;
 import gg.vape.event.EventPriority;
-import gg.vape.event.impl.EventChat;
-import gg.vape.event.impl.EventPacketReceive;
 import gg.vape.mapping.MappedClasses;
 import gg.vape.wrapper.impl.ClientChatReceivedEvent;
 import gg.vape.wrapper.impl.ForgeVersion;
+import gg.vape.event.impl.EventChat;
+import gg.vape.event.impl.EventPacketReceive;
 
 public class ForgeClientChatReceivedEvent
 implements EventListener {
@@ -30,4 +30,3 @@ implements EventListener {
         }
     }
 }
-

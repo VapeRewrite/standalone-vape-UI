@@ -1,14 +1,6 @@
 package gg.vape.mapping;
 
 import gg.vape.Vape;
-import gg.vape.event.impl.EventEntityRendererMouseUpdate;
-import gg.vape.event.impl.EventMouseOverUpdate;
-import gg.vape.event.impl.EventPostEntityRendererMouseUpdate;
-import gg.vape.event.impl.EventPostRenderHand;
-import gg.vape.event.impl.EventPostRenderTick;
-import gg.vape.event.impl.EventPreEntityRendererMouseUpdate;
-import gg.vape.event.impl.EventPreRenderHand;
-import gg.vape.event.impl.EventPreRenderTick;
 import gg.vape.mapping.EventInjectionSpec;
 import gg.vape.mapping.EventRender2DStaticCallback;
 import gg.vape.mapping.JavassistMappingTask;
@@ -23,6 +15,14 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import javassist.CannotCompileException;
 import javassist.CtBehavior;
 import javassist.NotFoundException;
+import gg.vape.event.impl.EventEntityRendererMouseUpdate;
+import gg.vape.event.impl.EventMouseOverUpdate;
+import gg.vape.event.impl.EventPostEntityRendererMouseUpdate;
+import gg.vape.event.impl.EventPostRenderHand;
+import gg.vape.event.impl.EventPostRenderTick;
+import gg.vape.event.impl.EventPreEntityRendererMouseUpdate;
+import gg.vape.event.impl.EventPreRenderHand;
+import gg.vape.event.impl.EventPreRenderTick;
 
 public class EntityRendererEventMappingTask
 extends JavassistMappingTask {

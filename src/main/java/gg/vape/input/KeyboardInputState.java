@@ -1,9 +1,9 @@
 package gg.vape.input;
 
 import gg.vape.config.ClientSettings;
-import gg.vape.event.impl.EventKeyPress;
 import gg.vape.wrapper.impl.Minecraft;
 import java.util.HashMap;
+import gg.vape.event.impl.EventKeyPress;
 
 public class KeyboardInputState {
     private int lastKey;
@@ -65,4 +65,3 @@ public class KeyboardInputState {
         this.keyStates.put(keyCode, false);
     }
 }
-

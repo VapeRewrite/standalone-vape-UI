@@ -7,7 +7,6 @@ import gg.vape.config.Profile;
 import gg.vape.event.EventBus;
 import gg.vape.event.EventHandler;
 import gg.vape.event.EventListener;
-import gg.vape.event.impl.ProfileListMutationEvent;
 import gg.vape.module.none.ClientSettings;
 import gg.vape.ui.click.animation.DoubleAnimation;
 import gg.vape.ui.click.component.FlowLayoutComponent;
@@ -45,6 +44,7 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
 import java.util.function.Predicate;
 import org.jetbrains.annotations.Nullable;
+import gg.vape.event.impl.ProfileListMutationEvent;
 
 public class ClickGuiProfilesPage
 extends ClickGuiPageBase

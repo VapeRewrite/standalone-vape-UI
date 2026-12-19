@@ -1,7 +1,6 @@
 package gg.vape.module.world;
 
 import gg.vape.event.EventHandler;
-import gg.vape.event.impl.EventPreTick;
 import gg.vape.mapping.MappedClasses;
 import gg.vape.module.Category;
 import gg.vape.module.Mod;
@@ -35,35 +34,4 @@ extends Mod {
         this.addValue(this.heldItemMode, this.delayValue);
     }
 
-    @EventHandler
-    public void onTick(EventPreTick eventPreTick) {
-        EntityPlayerSP entityPlayerSP = Minecraft.thePlayer();
-        if (entityPlayerSP.isNull()) {
-            return;
-        }
-        if (SharedModuleControlClaims.rightClickUse.isClaimed()) {
-            return;
-        }
-        ItemStack mainHandStack = entityPlayerSP.getHeldItemHand();
-        ItemStack offHandStack = ForgeVersion.MC_1_12_2.d() ? entityPlayerSP.i(EnumHand.offHand()) : new ItemStack(null);
-        if (this.heldItemMode.getValue() == this.blocksOption && !this.isBlock(mainHandStack) && !this.isBlock(offHandStack)) {
-            return;
-        }
-        if (this.heldItemMode.getValue() == this.projectilesOption && !this.isProjectile(mainHandStack) && !this.isProjectile(offHandStack)) {
-            return;
-        }
-        if ((double)Minecraft.w() > (Double)this.delayValue.getValue()) {
-            Minecraft.E(((Double)this.delayValue.getValue()).intValue());
-        }
-    }
-
-    private boolean isProjectile(ItemStack itemStack) {
-        return itemStack.isNotNull() && itemStack.getItem().isNotNull() && ItemStackScoreUtil.Z(itemStack.getItem());
-    }
-
-    private boolean isBlock(ItemStack itemStack) {
-        return itemStack.isNotNull() && itemStack.getItem().isNotNull() && itemStack.getItem().isInstance(MappedClasses.Vw);
-    }
-
 }
-

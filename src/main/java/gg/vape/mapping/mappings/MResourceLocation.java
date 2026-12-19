@@ -15,6 +15,14 @@ extends Mapping {
         this(BlockData.W());
     }
 
+    protected MResourceLocation(boolean standalone) {
+        super();
+        if (!standalone) {
+            throw new IllegalArgumentException("Standalone constructor requires standalone mode");
+        }
+        this.getPathMethod = null;
+    }
+
     private MResourceLocation(String[] resourceLocationMappingState) {
         super(MappedClasses.zC);
         if (resourceLocationMappingState != null) {

@@ -4,9 +4,9 @@ import gg.vape.Vape;
 import gg.vape.event.EventHandler;
 import gg.vape.event.EventListener;
 import gg.vape.event.EventPriority;
-import gg.vape.event.impl.EventPostRenderTick;
 import gg.vape.notification.NotificationType;
 import org.lwjgl.opengl.GL11;
+import gg.vape.event.impl.EventPostRenderTick;
 
 public class NotificationAlertEventListener
 implements EventListener {
@@ -40,4 +40,3 @@ implements EventListener {
         }
     }
 }
-

@@ -3,10 +3,6 @@ package gg.vape.combat;
 import gg.vape.Vape;
 import gg.vape.event.EventHandler;
 import gg.vape.event.EventListener;
-import gg.vape.event.impl.EventEntityJoinWorld;
-import gg.vape.event.impl.EventLivingUpdate;
-import gg.vape.event.impl.EventPostTick;
-import gg.vape.event.impl.EventPreAttack;
 import gg.vape.mapping.MappedClasses;
 import gg.vape.utils.ItemStackScoreUtil;
 import gg.vape.utils.RotationUtil;
@@ -29,6 +25,10 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import gg.vape.event.impl.EventEntityJoinWorld;
+import gg.vape.event.impl.EventLivingUpdate;
+import gg.vape.event.impl.EventPostTick;
+import gg.vape.event.impl.EventPreAttack;
 
 public class AttackStrengthTracker
 implements EventListener {
@@ -235,4 +235,3 @@ implements EventListener {
         return Vape.INSTANCE.getClientSettings().estimateFallDamage.getEffectiveValue();
     }
 }
-

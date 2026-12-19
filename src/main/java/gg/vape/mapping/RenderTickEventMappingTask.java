@@ -5,11 +5,11 @@ import gg.vape.asm.ITramsformNode;
 import gg.vape.asm.helper.DescUtils;
 import gg.vape.asm.helper.TypedIndexedLocal;
 import gg.vape.asm.transform.ClassTransformer;
-import gg.vape.event.impl.EventPostRenderTick;
-import gg.vape.event.impl.EventPreRenderTick;
 import gg.vape.mapping.MappedClasses;
 import gg.vape.mapping.MappingMethod;
 import gg.vape.wrapper.impl.ForgeVersion;
+import gg.vape.event.impl.EventPostRenderTick;
+import gg.vape.event.impl.EventPreRenderTick;
 
 public class RenderTickEventMappingTask
 extends ClassTransformer {
@@ -27,4 +27,3 @@ extends ClassTransformer {
         super(MappedClasses.FW);
     }
 }
-

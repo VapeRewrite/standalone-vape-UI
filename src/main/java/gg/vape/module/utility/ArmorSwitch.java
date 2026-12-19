@@ -2,7 +2,6 @@ package gg.vape.module.utility;
 
 import gg.vape.Vape;
 import gg.vape.event.EventHandler;
-import gg.vape.event.impl.EventPrePlayerTick;
 import gg.vape.input.KeyBindingHelper;
 import gg.vape.mapping.MappedClasses;
 import gg.vape.module.Category;
@@ -24,6 +23,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import gg.vape.module.utility.inventory.ArmorItemMappingEntry;
+import gg.vape.event.impl.EventPrePlayerTick;
 
 public class ArmorSwitch
 extends UtilityMod {
